@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy · CrankHog</title>
-  <meta name="description" content="Your CrankHog app data stays on your device. Read about app privacy and website download counts.">
+  <meta name="description" content="Your CrankHog app data stays on your device unless you sign in to an optional account. Read about app privacy, accounts and website download counts.">
   <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
@@ -39,17 +39,28 @@
   <main id="main" class="legal">
     <div class="wrap">
       <p class="eyebrow">Privacy policy</p>
-      <h1>Your app data stays on your device.</h1>
-      <p class="fine">Updated 19 November 2026. Covers the Mac app, the iPhone app, the web app and this website.</p>
+      <h1>Your app data stays on your device or in your own account.</h1>
+      <p class="fine">Updated 29 November 2026. Covers the Mac app, the iPhone app, the web app and this website.</p>
 
       <h2>What stays on your device</h2>
-      <p>Your rides, other activities, workouts, training plans, calendar, routes, journeys, FTP history, profile (name, photo, weight, heart-rate zones, threshold paces) and settings are stored only on your Mac, iPhone or browser. Every ride is also saved as a FIT file on the same device. The CrankHog apps have no accounts, no servers that hold your ride data, no analytics, no tracking and no ads. Website download counts are described separately below.</p>
+      <p>Your rides, other activities, workouts, training plans, calendar, routes, journeys, FTP history, profile (name, photo, weight, heart-rate zones, threshold paces) and settings are stored on your Mac, iPhone or browser. Every ride is also saved as a FIT file on the same device. Unless you sign in to an account, that's the only place they are kept. The CrankHog apps have no analytics, no tracking and no ads, and never sell or share your data. Website download counts are described separately below.</p>
+
+      <h2>Your account (optional)</h2>
+      <p>You can sign in under Settings → Account with your email and a 6-digit code. There's no password. Your CrankHog data then syncs to your own account, hosted on Supabase, and onto every Mac, iPhone or browser you sign in on:</p>
+      <ul>
+        <li>rides and their recordings, workouts, plans, the calendar and settings;</li>
+        <li>your name and photo, the rest of your profile, your coach chat and the coaches you make;</li>
+        <li>on a Mac, your keys and tokens (encrypted in Supabase Vault) and the files in <code>~/Documents/CrankHog</code>, such as FIT files and ride pictures.</li>
+      </ul>
+      <p>Your email is used only to sign you in. The codes are emailed by Resend. When a new rider signs up, the project owner gets a note with their email address.</p>
+      <p>Settings → Account → Delete my account deletes your account and its whole cloud copy. Your devices keep what they have.</p>
+      <p>Without an account nothing changes: everything stays on your device.</p>
 
       <h2>Bluetooth</h2>
-      <p>CrankHog uses Bluetooth only to connect to your smart trainer, heart-rate strap and other cycling sensors, so it can set the resistance and record your ride. Nothing about your devices leaves your device.</p>
+      <p>CrankHog uses Bluetooth only to connect to your smart trainer, heart-rate strap and other cycling sensors, so it can set the resistance and record your ride. The sensors you pair are remembered in your settings, which go to your account if you sign in. Nothing else about your devices leaves your device.</p>
 
       <h2>Camera and photos</h2>
-      <p>The iPhone app uses the camera only if you choose to take a photo for your rider or for a coach you make, and the photo library only if you pick one. The photo is shrunk to a small thumbnail and stays on your device with the rest of your profile. It is never sent to an AI provider.</p>
+      <p>The iPhone app uses the camera only if you choose to take a photo for your rider or for a coach you make, and the photo library only if you pick one. The photo is shrunk to a small thumbnail and kept with the rest of your profile, on your device and in your account if you sign in. It is never sent to an AI provider.</p>
 
       <h2>Things you choose to connect</h2>
       <p>Nothing is sent anywhere unless you set it up yourself:</p>
@@ -62,13 +73,13 @@
         <li><strong>Ride with others</strong> (Mac app, beta): if you turn it on, CrankHog connects to an OpenBikeNet server: openbikenet.cloud unless you name another, run by the OpenBikeNet project, not by CrankHog. It tells the server which shared track you're looking at, and while you ride one it sends, once a second, the name you chose for other riders, your lap, distance and speed, your power and cadence unless you turn them off, and your heart rate only if you turn it on. Everyone on that track sees them, and which app you use. The server also sees your IP address. Nothing is sent while it's off.</li>
         <li><strong>Bug reports</strong>: the report form opens a GitHub issue in your browser with the details you can see and edit. Nothing is sent unless you submit it on GitHub.</li>
       </ul>
-      <p>Any keys and tokens for these are kept in your Mac's keychain.</p>
+      <p>Any keys and tokens for these are kept in your Mac's keychain and, if you sign in, encrypted in Supabase Vault in your account.</p>
 
       <h2>Maps</h2>
       <p>Journey maps are drawn from road data that ships inside the app (© OpenStreetMap contributors). The real map and the 3D view on a journey (Mac app) load map tiles from OpenFreeMap and terrain from the AWS Terrain Tiles dataset, so those services see your IP address and which part of the world is on screen. The real map is used for CrankHog's famous journeys to start with. Routes you import stay on the drawn map unless you choose otherwise in Settings → Journeys, where you can also turn the real map off. If you turn on "Map on Strava", the virtual route is written into that ride's FIT file and uploaded with it.</p>
 
       <h2>Children</h2>
-      <p>CrankHog isn't aimed at children. The apps collect no data from anyone, of any age.</p>
+      <p>CrankHog isn't aimed at children. Without an account, the apps collect no data from anyone, of any age.</p>
 
       <h2>Website download counts</h2>
       <p>This website uses <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count clicks on the Mac download buttons. These are download attempts, not completed downloads or installs. This tracking does not run inside the apps.</p>
