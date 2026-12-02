@@ -40,20 +40,21 @@
     <div class="wrap">
       <p class="eyebrow">Privacy policy</p>
       <h1>Your app data stays on your device or in your own account.</h1>
-      <p class="fine">Updated 29 November 2026. Covers the Mac app, the iPhone app, the web app and this website.</p>
+      <p class="fine">Updated 1 December 2026. Covers the Mac app, the iPhone app, the web app and this website.</p>
 
       <h2>What stays on your device</h2>
-      <p>Your rides, other activities, workouts, training plans, calendar, routes, journeys, FTP history, profile (name, photo, weight, heart-rate zones, threshold paces) and settings are stored on your Mac, iPhone or browser. Every ride is also saved as a FIT file on the same device. Unless you sign in to an account, that's the only place they are kept. The CrankHog apps have no analytics, no tracking and no ads, and never sell or share your data. Website download counts are described separately below.</p>
+      <p>Your rides, other activities, workouts, training plans, calendar, routes, journeys, FTP history, profile (name, photo, weight, heart-rate zones, threshold paces, and whether your power skills are ranked on the women's or men's standards) and settings are stored on your Mac, iPhone or browser. Every ride is also saved as a FIT file on the same device. Your training levels and power skills are worked out on the device from those rides. Unless you sign in to an account, that's the only place they are kept. The CrankHog apps have no analytics, no tracking and no ads, and never sell or share your data. Website download counts are described separately below.</p>
 
       <h2>Your account (optional)</h2>
       <p>You can sign in under Settings → Account with your email and a 6-digit code. There's no password. Your CrankHog data then syncs to your own account, hosted on Supabase, and onto every Mac, iPhone or browser you sign in on:</p>
       <ul>
         <li>rides and their recordings, workouts, plans, the calendar and settings;</li>
-        <li>your name and photo, the rest of your profile, your coach chat and the coaches you make;</li>
+        <li>your name and photo, the rest of your profile (your power standards choice included), your coach chat and the coaches you make;</li>
         <li>on a Mac, your keys and tokens (encrypted in Supabase Vault) and the files in <code>~/Documents/CrankHog</code>, such as FIT files and ride pictures.</li>
       </ul>
+      <p>Each ride's training-level score stays on the device that worked it out. It isn't synced or put in backups: every device works it out again from your rides.</p>
       <p>Your email is used only to sign you in. The codes are emailed by Resend. When a new rider signs up, the project owner gets a note with their email address.</p>
-      <p>With an account you can also add friends on the Community page, by email or by an 8-character friend code. Until they accept, you each see only the other's name and photo. Friends see each other's name, photo, FTP and weight, and rides from the last five weeks. By default a friend can open any of those rides and see it as you do in History: every number, heart rate included, the power, cadence, heart-rate and speed charts second by second, the laps, time in zones, your notes and effort rating, and the coach's debrief. Friends can also give kudos, leave comments and see who joined the monthly challenges.</p>
+      <p>With an account you can also add friends on the Community page, by email or by an 8-character friend code. Until they accept, you each see only the other's name and photo. Friends see each other's name, photo, FTP and weight, and rides from the last five weeks. Your training levels, power skills and power standards choice aren't shared with them. By default a friend can open any of those rides and see it as you do in History: every number, heart rate included, the power, cadence, heart-rate and speed charts second by second, the laps, time in zones, your notes and effort rating, and the coach's debrief. Friends can also give kudos, leave comments and see who joined the monthly challenges.</p>
       <p>You choose what friends get in Settings → Community, where Share my rides with friends turns ride sharing off. Where you rode, simulated rides, file paths and the workout file are never shared. Removing a friend hides everything again, both ways.</p>
       <p>Settings → Account → Delete my account deletes your account and its whole cloud copy. Your devices keep what they have.</p>
       <p>Without an account nothing changes: everything stays on your device.</p>
@@ -70,15 +71,53 @@
         <li><strong>Strava</strong> (Mac app): when you connect your account, finished rides are uploaded to it. CrankHog never reads your Strava data.</li>
         <li><strong>intervals.icu</strong> (Mac app): when you connect your account, finished rides are uploaded to it. If you ask, CrankHog also brings in the workouts you plan there and, if you turn it on, your completed activities, and sends the planned runs and swims you choose to it.</li>
         <li><strong>Google Calendar</strong> (Mac app): if you sign in with Google, CrankHog makes a calendar named CrankHog in your Google account and keeps your planned sessions in it, from 30 days ago onward: each one's name, day and a description (sport, length, distance, effort, load, notes and steps). It can only reach the calendar it made, reading that calendar's events to keep them matching your plan. It can't see or change your other calendars or events. Signing out revokes its access. Google's privacy policy applies.</li>
-        <li><strong>AI coaching</strong> (Mac app): if you add an API key for Anthropic, OpenAI, xAI or use a local Ollama, the coach chat sends that provider what you keep in CrankHog, so it can answer you and propose changes: your rides, runs, swims and other activities (including those from intervals.icu), your training plans, calendar, races and days off, and your training numbers, such as FTP, weight, heart-rate zones and threshold paces. A ride debrief sends that ride, and the fitness overview your fitness numbers. If you make your own coach, its name, description and master prompt go too, and so do the notes you write for your coaches. If you import a plan document with AI, its text is sent on its own, only after you confirm. Your name, your photos and anything from Strava are never sent. Their own privacy policies apply.</li>
+        <li><strong>AI coaching</strong> (Mac app): if you add an API key for Anthropic, OpenAI, xAI or use a local Ollama, the coach chat sends that provider what you keep in CrankHog, so it can answer you and propose changes: your rides, runs, swims and other activities (including those from intervals.icu), your training plans, calendar, races and days off, and your training numbers, such as FTP, weight, heart-rate zones, threshold paces, training levels and power skills, and whether you chose the women's or men's power standards. A ride debrief sends that ride, and the fitness overview your fitness numbers. If you make your own coach, its name, description and master prompt go too, and so do the notes you write for your coaches. If you import a plan document with AI, its text is sent on its own, only after you confirm. Your name, your photos and anything from Strava are never sent. Their own privacy policies apply.</li>
         <li><strong>Claude Desktop and Claude Code</strong> (Mac app): if you turn on Claude in Settings → AI, those Claude apps on your Mac can read what the coach chat gets (see AI coaching) and, if you allow it, change your calendar, workouts and plans. What Claude reads goes to Anthropic under your own Claude account, and Anthropic's privacy policy applies. Only apps running on your Mac under your account can reach CrankHog. Your name, your photos and anything from Strava are never sent.</li>
         <li><strong>Ride with others</strong> (Mac app, beta): if you turn it on, CrankHog connects to an OpenBikeNet server: openbikenet.cloud unless you name another, run by the OpenBikeNet project, not by CrankHog. It tells the server which shared track you're looking at, and while you ride one it sends, once a second, the name you chose for other riders, your lap, distance and speed, your power and cadence unless you turn them off, and your heart rate only if you turn it on. Everyone on that track sees them, and which app you use. The server also sees your IP address. Nothing is sent while it's off.</li>
+        <li><strong>Natural voices</strong> (Mac app): if you pick Natural voices under Settings → Coach and press Download, CrankHog downloads about 179 MB, once: the Kokoro voice model and voices from Hugging Face (huggingface.co, which sends the files from its own download servers), at one fixed version, and the eSpeak NG phonemizer from jsDelivr (cdn.jsdelivr.net). The download only asks for those public files and carries nothing of yours, though both services see your IP address. The coach's words are then turned into speech on your Mac: nothing the coach says and nothing about you is sent anywhere.</li>
         <li><strong>Bug reports</strong>: the report form opens a GitHub issue in your browser with the details you can see and edit. Nothing is sent unless you submit it on GitHub.</li>
       </ul>
       <p>Any keys and tokens for these are kept in your Mac's keychain and, if you sign in, encrypted in Supabase Vault in your account.</p>
 
       <h2>Maps</h2>
-      <p>Journey maps are drawn from road data that ships inside the app (© OpenStreetMap contributors). The real map and the 3D view on a journey (Mac app) load map tiles from OpenFreeMap and terrain from the AWS Terrain Tiles dataset, so those services see your IP address and which part of the world is on screen. The real map is used for CrankHog's famous journeys to start with. Routes you import stay on the drawn map unless you choose otherwise in Settings → Journeys, where you can also turn the real map off. If you turn on "Map on Strava", the virtual route is written into that ride's FIT file and uploaded with it.</p>
+      <p>Journey roads ship inside the app (© OpenStreetMap contributors), and so do the bridges along them, which were looked up in OpenStreetMap before release. Riding a journey on the drawn map sends nothing anywhere.</p>
+      <p>The real map and the 3D view download what they show while they're on screen:</p>
+      <ul>
+        <li>the map from OpenFreeMap (tiles.openfreemap.org) and the hills from the AWS Terrain Tiles dataset (elevation-tiles-prod.s3.amazonaws.com);</li>
+        <li>in the 3D view, aerial photos: the EOxCloudless satellite mosaic from EOX (tiles.maps.eox.at) everywhere, and sharper photos from the country's or region's own mapping service where it publishes them (listed below). Only the services near the journey are asked.</li>
+      </ul>
+      <p>Each request shows that service your IP address and which part of the world is on screen. On CrankHog's famous journeys, that's the famous road, not where you are.</p>
+      <p>From version 1.6.0, a ride with Journeys off, which is the default, still goes along a famous road picked at random, just for the view. So unless you say no, every free ride and workout uses the real map, the 3D view and the services above. Nothing of that road is kept: no journey progress, and no GPS in the ride's file or on Strava. To keep the map services out of it:</p>
+      <ul>
+        <li>for every ride, choose No map under Settings → Journeys → Unless I pick;</li>
+        <li>for one ride, choose Nowhere: no map under Where to? on the ride screen;</li>
+        <li>or set Settings → Journeys → Real map to Off: the road is drawn on its own and nothing is downloaded.</li>
+      </ul>
+      <p>Routes you import stay on the drawn map unless you set Real map to For my imported routes too. Then the services see the area your own route is in, which may start at your door. If you turn on "Map on Strava", the virtual route is written into that ride's FIT file and uploaded with it.</p>
+      <p>The aerial photo services, by country or region:</p>
+      <ul>
+        <li>United States: USGS The National Map (basemap.nationalmap.gov, imagery.nationalmap.gov); Massachusetts: MassGIS, hosted on Esri's ArcGIS Online (tiles.arcgis.com); North Carolina: NC OneMap (services.nconemap.gov); Kentucky: KyFromAbove (kygisserver.ky.gov); Ohio: OGRIP (maps.ohio.gov)</li>
+        <li>Canada: Québec (servicesmatriciels.mern.gouv.qc.ca); Ontario: Geospatial Ontario (ws.geoservices.lrc.gov.on.ca)</li>
+        <li>Australia: New South Wales Spatial Services (maps.six.nsw.gov.au)</li>
+        <li>Uruguay: IDE Uruguay (mapas.ide.uy)</li>
+        <li>Japan: GSI (cyberjapandata.gsi.go.jp)</li>
+        <li>Spain: PNOA (tms-pnoa-ma.idee.es)</li>
+        <li>Portugal: Direção-Geral do Território (geo.dgterritorio.gov.pt)</li>
+        <li>France: IGN (data.geopf.fr)</li>
+        <li>Belgium: Wallonia (geoservices.wallonie.be); Flanders (geo.api.vlaanderen.be)</li>
+        <li>Netherlands: PDOK (service.pdok.nl)</li>
+        <li>Luxembourg: ACT (wmts1.geoportail.lu)</li>
+        <li>Switzerland: swisstopo (wmts.geo.admin.ch)</li>
+        <li>Austria: basemap.at (mapsneu.wien.gv.at)</li>
+        <li>Germany, state by state: Baden-Württemberg (owsproxy.lgl-bw.de), Bavaria (wmtsod1.bayernwolke.de), Berlin (gdi.berlin.de), Brandenburg (isk.geobasis-bb.de), Bremen (geodienste.bremen.de), Hamburg (geodienste.hamburg.de), Hesse (gds-srv.hessen.de), Lower Saxony (opendata.lgln.niedersachsen.de), Mecklenburg-Vorpommern (www.geodaten-mv.de), North Rhine-Westphalia (www.wms.nrw.de), Rhineland-Palatinate (geo4.service24.rlp.de), Saarland (geoportal.saarland.de), Saxony (geodienste.sachsen.de), Thuringia (www.geoproxy.geoportal-th.de)</li>
+        <li>Italy: AGEA (geoportale.agea.gov.it); South Tyrol (geoservices.buergernetz.bz.it)</li>
+        <li>Czechia: ČÚZK (ags.cuzk.gov.cz)</li>
+        <li>Slovenia: Geodetska uprava (ipi.eprostor.gov.si)</li>
+        <li>Estonia: Maa- ja Ruumiamet (tiles.maaamet.ee)</li>
+        <li>Finland: Maanmittauslaitos, served by Kapsi (tiles.kartat.kapsi.fi)</li>
+        <li>Moldova: Agency for Geodesy, Cartography and Cadastre (maps2.ingeocad.md)</li>
+      </ul>
+      <p>The app's own list, with each service's address, is <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/src/shared/map-tiles.ts"><code>IMAGERY</code> in its source</a>. In the Mac app, the map can't reach anything beyond these, OpenFreeMap and AWS.</p>
 
       <h2>Children</h2>
       <p>CrankHog isn't aimed at children. Without an account, the apps collect no data from anyone, of any age.</p>
