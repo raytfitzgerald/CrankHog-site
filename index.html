@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CrankHog: the free indoor trainer app</title>
-  <meta name="description" content="CrankHog is a free, open-source indoor cycling trainer for macOS, your phone and your browser. ERG, workouts, FTP tests, real routes, a training calendar for every sport, plans that count back from race day, and coaches with opinions. No subscription.">
+  <meta name="description" content="CrankHog is a free, open-source indoor cycling trainer for macOS, your phone and your browser. ERG, workouts, FTP tests, real roads in 3D, a training calendar for every sport, plans that count back from race day, and coaches with opinions. No subscription.">
   <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
@@ -58,7 +58,7 @@
       <div class="wrap">
         <p class="eyebrow">Indoor cycling for macOS, your phone and your browser</p>
         <h1>You already bought the bike. Stop paying rent to ride it.</h1>
-        <p class="lede">CrankHog drives your smart trainer in ERG, level, slope or heart-rate mode, runs structured workouts and FTP tests, rides real roads, and keeps every second on your Mac as a FIT file. It plans your runs and swims next to your rides, counts your training back from race day, and gives you a coach who rearranges your week when life gets in the way. It costs nothing, now or later.</p>
+        <p class="lede">CrankHog drives your smart trainer in ERG, level, slope or heart-rate mode, runs structured workouts and FTP tests, rides real roads in 3D, and keeps every second on your Mac as a FIT file. It plans your runs and swims next to your rides, counts your training back from race day, and gives you a coach who rearranges your week when life gets in the way. It costs nothing, now or later.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/raytfitzgerald/CrankHog/releases" data-dmg>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
@@ -66,7 +66,7 @@
           </a>
           <a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open in your browser</a>
         </div>
-        <p class="fine"><span data-version>v1.4.0</span> · Apple Silicon · Free and open source (MIT)</p>
+        <p class="fine"><span data-version>v1.6.2</span> · Apple Silicon · Free and open source (MIT)</p>
 
         <figure class="hero-shot">
           <picture>
@@ -125,7 +125,7 @@
         <article class="feature flip">
           <div class="feature-text">
             <h3>Your coach rides with you</h3>
-            <p>Your coach bikes next to you at your target. Ease off and they ride away and tell you about it. Push and you drop them, which is the best feeling in indoor cycling.</p>
+            <p>Your coach bikes with you: beside you, at your average power, or at the workout's target. Race them at the target and easing off lets them ride away, and they tell you about it. Push and you drop them, which is the best feeling in indoor cycling.</p>
             <p>The big numbers stay big: interval, target and power, with the workout chart filling in as you go.</p>
           </div>
           <figure class="shot"><img loading="lazy" src="assets/img/workout.png" width="1600" height="1000" alt="A workout mid-ride: the coach on the ride-along, the interval, target and power numbers, and the workout chart filling in"></figure>
@@ -196,9 +196,9 @@
 
         <article class="feature flip">
           <div class="feature-text">
-            <h3>Real roads, real gradients</h3>
-            <p>Import a GPX and the trainer climbs when the road does. Race a ghost of your last attempt if you're feeling brave.</p>
-            <p>Or turn on Journeys and ride somewhere real: Land's End to John o' Groats, the Danube, Route 66 or Tokyo to Hiroshima. Each ride picks up where the last one stopped, and lands on Strava with a map.</p>
+            <h3>Real roads, in 3D</h3>
+            <p>The ride panel opens on a 3D road with you on it, seen from behind: your rider pedals at your cadence, stands on the climbs and leans into the bends, with your coach alongside. Aerial photos, woods, water and real bridges, on hills pressed to the road's own profile, so the slope you see is the grade on screen. Press <kbd>F</kbd> and it fills the window.</p>
+            <p>Import a GPX and the trainer climbs when the road does, or race a ghost of your last attempt. Turn on Journeys and ride somewhere real: Land's End to John o' Groats, the Danube, Route 66 or Tokyo to Hiroshima, each ride picking up where the last one stopped and landing on Strava with a map. With Journeys off, you still ride a famous road, just for the view.</p>
           </div>
           <figure class="shot"><img loading="lazy" src="assets/img/route.png" width="1600" height="1000" alt="A route ride on a 6 % climb: speed, grade and power, the ride-along, and the next two kilometres of elevation"></figure>
         </article>
@@ -220,6 +220,17 @@
               <li>Interval rescue when a hard rep is failing</li>
               <li>FTP tests that save your FTP</li>
               <li>GPX and TCX routes: reactive, steady or ghost race</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>The road</h3>
+            <ul>
+              <li>A 3D road, seen from behind your own rider</li>
+              <li>Aerial photos, woods, water and real bridges</li>
+              <li>The map or 3D view fills the window with <kbd>F</kbd></li>
+              <li>Journeys across countries, a ride at a time</li>
+              <li>A famous road to look at, even with Journeys off</li>
+              <li>Ride with others over OpenBikeNet (beta)</li>
             </ul>
           </div>
           <div class="card">
@@ -248,9 +259,10 @@
             <h3>Coaches</h3>
             <ul>
               <li>Twenty-seven personas with faces and a voice</li>
+              <li>Natural voices that sound like people, made on your Mac</li>
               <li>Your own coach: name, photo, personality</li>
               <li>Spice 1–5, profanity Clean to Unhinged</li>
-              <li>The ride-along: pace them or drop them</li>
+              <li>Beside you, at your average, or racing you at the target</li>
               <li>Countdown beeps before every interval ends</li>
               <li>Mute with <kbd>C</kbd>; safety prompts still get through</li>
             </ul>
@@ -264,6 +276,7 @@
               <li>Builds a whole plan in the conversation</li>
               <li>Reads your coach's plan from a spreadsheet, Word or PDF</li>
               <li>A master prompt and notes, so it knows you</li>
+              <li>Claude Desktop and Claude Code can use CrankHog too</li>
             </ul>
           </div>
           <div class="card">
@@ -273,6 +286,7 @@
               <li>A, B and C races, rest, sick and travel days</li>
               <li>Plans built for you, imported, or started empty</li>
               <li>Plans that count back from race day</li>
+              <li>Home counts down to every race ahead</li>
               <li>Planned against done, by sport, every week</li>
               <li>Your plan in Google Calendar</li>
             </ul>
@@ -289,14 +303,34 @@
             </ul>
           </div>
           <div class="card">
+            <h3>Fitness</h3>
+            <ul>
+              <li>Fitness, fatigue and form; power curve; FTP history</li>
+              <li>A plain-English fitness overview</li>
+              <li>Training levels from endurance to sprint</li>
+              <li>Workout cards that say how hard each one is for you</li>
+              <li>Power skills on the Allen and Coggan profile</li>
+            </ul>
+          </div>
+          <div class="card">
             <h3>Your history</h3>
             <ul>
               <li>Every ride, newest first, and an optional AI debrief</li>
-              <li>Fitness, fatigue and form; power curve; FTP history</li>
-              <li>A plain-English fitness overview</li>
               <li>A FIT file for every ride</li>
               <li>Import old Garmin and Wahoo FIT files</li>
+              <li>Rebuild your history from the FIT folder</li>
               <li>Full backup and restore as a zip</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Friends</h3>
+            <ul>
+              <li>An optional account: your email and a 6-digit code</li>
+              <li>Everything on every Mac, phone and browser you sign in on</li>
+              <li>Friends by email or friend code</li>
+              <li>Their rides in a feed, with kudos and comments</li>
+              <li>Leaderboards for the week and the month</li>
+              <li>Monthly challenges: 500 km, 20 hours, Everest</li>
             </ul>
           </div>
           <div class="card">
@@ -323,8 +357,8 @@
         </div>
         <div class="data-text">
           <p>Everything lives on your Mac: the ride database, plus a FIT file per ride in <code>~/Documents/CrankHog/Rides</code>. Point that folder at iCloud Drive for free sync.</p>
-          <p>An account is optional. Sign in with your email and a 6-digit code, and everything syncs to your own account, hosted on Supabase, and onto every Mac, iPhone or browser you sign in on. Without one, nothing changes.</p>
-          <p>Nothing leaves the machine unless you sign in, connect Strava, intervals.icu or Google Calendar, turn on an AI provider, let Claude use CrankHog, ride with others, use the real journey map, or send a bug report. API keys are encrypted with your macOS Keychain.</p>
+          <p>An account is optional. Sign in with your email and a 6-digit code, and everything syncs to your own account, hosted on Supabase, and onto every Mac, iPhone or browser you sign in on. Signing in on another device keeps the settings you chose on each. Without an account, nothing changes.</p>
+          <p>Nothing leaves the machine unless you sign in, connect Strava, intervals.icu or Google Calendar, turn on an AI provider, let Claude use CrankHog, ride with others, ride with the map or the 3D road (they fetch map tiles and aerial photos for the road on screen, not where you are), download the natural voices, or send a bug report. API keys are encrypted with your macOS Keychain. The <a href="privacy/">privacy page</a> names every service.</p>
           <p>Your AI provider gets what you keep in CrankHog when you chat: rides, other sports, plans and the calendar. Never your name, and never anything from Strava. Google Calendar gets only your planned sessions, in a calendar of their own.</p>
         </div>
       </div>
@@ -381,7 +415,7 @@
             <h3>Mac</h3>
             <p>Needs a Mac with Apple Silicon and Bluetooth.</p>
             <ol>
-              <li>Download <span class="mono" data-dmg-name>CrankHog-1.4.0-arm64.dmg</span> and drag CrankHog to Applications.</li>
+              <li>Download <span class="mono" data-dmg-name>CrankHog-1.6.2-arm64.dmg</span> and drag CrankHog to Applications.</li>
               <li>Open CrankHog. It's signed and notarized by Apple, so macOS only asks the usual "downloaded from the Internet" question. Click <strong>Open</strong>.</li>
               <li>Quit Zwift and the Wahoo app so CrankHog can control the trainer, then press <strong>Connect trainer</strong>.</li>
             </ol>
