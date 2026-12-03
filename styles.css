@@ -434,6 +434,22 @@ h3 { font-size: 1.4rem; font-weight: 600; }
 }
 .feature-text p { color: var(--ink-dim); margin: 0.85rem 0 0; }
 .feature-text h3 { font-size: 1.75rem; }
+/* the app's own Beta badge, for Ride with others */
+.beta {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.35em;
+  padding: 0.15em 0.55em;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-stretch: 88%;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 @media (min-width: 900px) {
   .feature { grid-template-columns: 5fr 7fr; }
   .feature.flip .feature-text { order: 2; }
