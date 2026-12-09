@@ -427,6 +427,8 @@ h3 { font-size: 1.4rem; font-weight: 600; }
 
 .tour { padding: 5.5rem 0 2rem; }
 .tour h2 { margin-bottom: 3rem; }
+/* a lede under a tour heading sits close to it, like the hog's introduction */
+.tour h2 + .section-lede { margin: -2rem 0 2.5rem; }
 .feature {
   display: grid; gap: 1.5rem 3rem; align-items: center;
   padding: 2.5rem 0;
