@@ -457,6 +457,8 @@ h3 { font-size: 1.4rem; font-weight: 600; }
   .feature.flip .feature-text { order: 2; }
 }
 .feature .shot { margin: 0; }
+/* two pictures on one stop, one over the other */
+.feature .shots { display: grid; gap: 12px; min-width: 0; }
 
 /* Cards and grids */
 
