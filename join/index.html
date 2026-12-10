@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a crew · CrankHog</title>
+  <meta name="description" content="You're asked into a crew on CrankHog. Open the web app to join, or type the crew's code in the Mac or iPhone app.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CrankHog">
+  <meta property="og:title" content="You're asked into a crew on CrankHog">
+  <meta property="og:description" content="Open the link to join the crew in the web app, or type its code in the Mac or iPhone app.">
+  <meta property="og:image" content="https://crankhog.app/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CrankHog: the indoor trainer app that never sends you a bill. Free, open source, Mac and phone.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="You're asked into a crew on CrankHog">
+  <meta name="twitter:image" content="https://crankhog.app/assets/img/og.png">
+
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../assets/brand/crankhog-wordmark.svg">
+          <img src="../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- The crew code comes from this page's own link (?code=ABCD2345) and is
+       read here in the browser. It's checked against the app's alphabet and
+       only ever written as text. Nothing on this page sends it anywhere: there
+       is no download counting here, and the code leaves only in the web app
+       link, when the rider presses it. -->
+  <main id="main" class="legal join">
+    <div class="wrap">
+      <p class="eyebrow">Crew invite</p>
+
+      <section data-join hidden aria-labelledby="join-title">
+        <h1 id="join-title">You're asked into a crew on CrankHog</h1>
+        <p class="lede">A crew rides together: a board of who's riding most, a race to train for when the captain sets one, and a smack board for the trash talk.</p>
+        <div class="join-code-box">
+          <p class="eyebrow join-code-label">Crew code</p>
+          <p class="join-code" data-code></p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-open href="https://raytfitzgerald.github.io/CrankHog/">Open in the web app</a>
+        </div>
+        <p>The web app asks before it puts you in: press <strong>Join the crew</strong> there. Opening the link alone never adds you to a crew. The web app keeps the code in that browser until it's used, turned down or seven days old, so you can sign in first.</p>
+        <p>Using the Mac or iPhone app? Open <strong>Community → Crews → Join with a code</strong>, and type the code (or paste this link).</p>
+
+        <h2>New to CrankHog?</h2>
+        <p>CrankHog is a free, open-source indoor trainer app for the Mac, your phone and your browser. Crews need a free account, which you make with your email and a 6-digit code.</p>
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="https://github.com/raytfitzgerald/CrankHog/releases">Download for Mac</a>
+          <a class="btn btn-secondary" href="../">See what it does</a>
+        </div>
+        <p class="fine">Crew-mates who aren't your friends see what's on the crew's page: names, photos, avatars, weekly totals and hours, smack board posts and pictures, race cards and results. Never your rides. The <a href="../privacy/">privacy policy</a> has the rest.</p>
+      </section>
+
+      <section data-missing hidden aria-labelledby="missing-title">
+        <h1 id="missing-title">This link is missing its crew code.</h1>
+        <p class="lede">Ask whoever sent it for the code.</p>
+        <p>Once you have it, open <strong>Community → Crews → Join with a code</strong> in CrankHog and type it in.</p>
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open the web app</a>
+          <a class="btn btn-secondary" href="../#download">Download CrankHog</a>
+        </div>
+      </section>
+
+      <noscript>
+        <h1>You're asked into a crew on CrankHog</h1>
+        <p class="lede">This page needs JavaScript to read the crew's code from its link.</p>
+        <p>The code is the eight letters and digits after <span class="mono">code=</span> in the address. Type it in <strong>Community → Crews → Join with a code</strong> in CrankHog.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // A crew code is eight letters and digits from the app's alphabet, with
+    // nothing to misread: no 0, O, 1, I or L (src/core/community/crew-code.ts
+    // in the app). Spaces and dashes are dropped and case doesn't matter, so
+    // "abcd-2345" works too. Anything else is a link without a code.
+    (function () {
+      "use strict";
+      var CODE = /^[A-HJKMNP-Z2-9]{8}$/;
+      var WEB_APP_JOIN = "https://raytfitzgerald.github.io/CrankHog/#/community/join/";
+      var raw = "";
+      try {
+        raw = new URLSearchParams(window.location.search).get("code") || "";
+      } catch (_) {
+        raw = "";
+      }
+      var code = raw.replace(/[\s-]/g, "").toUpperCase();
+      var ok = CODE.test(code);
+      document.querySelector("[data-join]").hidden = !ok;
+      document.querySelector("[data-missing]").hidden = ok;
+      if (!ok) return;
+      document.querySelector("[data-code]").textContent = code.slice(0, 4) + "-" + code.slice(4);
+      document.querySelector("[data-open]").href = WEB_APP_JOIN + code;
+    })();
+  </script>
+</body>
+</html>
