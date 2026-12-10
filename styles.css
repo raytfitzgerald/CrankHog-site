@@ -523,3 +523,27 @@ h3 { font-size: 1.4rem; font-weight: 600; }
 .legal p, .legal li { max-width: 65ch; }
 .legal ul { padding-left: 1.25rem; }
 .legal li + li { margin-top: 0.5rem; }
+
+/* Crew invite page (join/): the crew's code, big enough to read off a phone
+   and type into the app. A tap selects the whole code to copy. */
+.join h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.join .lede { margin: 1rem 0 0; }
+.join-code {
+  display: inline-block;
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.5rem;
+  font-family: var(--font-display);
+  font-stretch: 88%;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 11vw, 4.5rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.join .cta-row { margin: 1.75rem 0 1rem; }
