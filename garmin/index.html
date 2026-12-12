@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garmin Connect · CrankHog</title>
+  <meta name="description" content="Connecting Garmin Connect to CrankHog: what happened, and what to do next.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icon.png">
+
+
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../assets/brand/crankhog-wordmark.svg">
+          <img src="../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Where Garmin's sign-in ends: CrankHog's server (supabase/functions/garmin-oauth
+       in the app's repo) sends the browser here with ?connected=1 or ?error=…, and
+       nothing else. The page reads that word and shows the matching section; it
+       keeps nothing and sends nothing, and counts nothing. -->
+  <main id="main" class="legal join">
+    <div class="wrap">
+      <p class="eyebrow">Garmin Connect</p>
+
+      <section data-state="connected" hidden aria-labelledby="connected-title">
+        <h1 id="connected-title">Garmin Connect is connected</h1>
+        <p class="lede">Go back to CrankHog: Settings → Integrations shows it in a few seconds.</p>
+        <p>From now on, each activity you record on your Garmin device shows up on CrankHog's Calendar a minute or so after it syncs to Garmin Connect. Garmin only sends activities from after you connect.</p>
+        <p>Your coach sees them only if you turn on <strong>Settings → Coach → Let my coach see Garmin data</strong>. <strong>Settings → Integrations → Disconnect</strong> ends it and deletes your Garmin activities from CrankHog. The <a href="../privacy/#garmin">privacy policy</a> has the rest.</p>
+      </section>
+
+      <section data-state="declined" hidden aria-labelledby="declined-title">
+        <h1 id="declined-title">Garmin Connect isn't connected</h1>
+        <p class="lede">You didn't allow it on Garmin's page, so nothing was shared.</p>
+        <p>To try again, press <strong>Connect Garmin</strong> in CrankHog's Settings → Integrations.</p>
+      </section>
+
+      <section data-state="expired" hidden aria-labelledby="expired-title">
+        <h1 id="expired-title">That sign-in ran out</h1>
+        <p class="lede">It was used already, or it's more than 30 minutes old.</p>
+        <p>Press <strong>Connect Garmin</strong> in CrankHog's Settings → Integrations again, and finish on Garmin's page then.</p>
+      </section>
+
+      <section data-state="taken" hidden aria-labelledby="taken-title">
+        <h1 id="taken-title">That Garmin account is connected to another CrankHog account</h1>
+        <p class="lede">A Garmin account goes with one CrankHog account at a time.</p>
+        <p>Disconnect it in the other CrankHog account (Settings → Integrations), then connect it here. Or, if it's someone else's Garmin account, they can keep it.</p>
+      </section>
+
+      <section data-state="trouble" hidden aria-labelledby="trouble-title">
+        <h1 id="trouble-title">Garmin Connect didn't connect</h1>
+        <p class="lede">Garmin or CrankHog's server didn't answer as it should.</p>
+        <p>Wait a minute, then press <strong>Connect Garmin</strong> in CrankHog's Settings → Integrations again. If it keeps happening, email <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a>.</p>
+      </section>
+
+      <section data-state="none" hidden aria-labelledby="none-title">
+        <h1 id="none-title">Garmin Connect and CrankHog</h1>
+        <p class="lede">CrankHog connects to Garmin Connect from Settings → Integrations, with a CrankHog account.</p>
+        <p>The <a href="../privacy/#garmin">privacy policy</a> says what CrankHog gets from Garmin and what it does with it.</p>
+      </section>
+
+      <p class="fine">Garmin, Garmin Connect and the Garmin logo are trademarks of Garmin Ltd. or its subsidiaries. CrankHog isn't made or endorsed by Garmin.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ?connected=1, or ?error= one of the server's words; anything else shows the plain page
+    (function () {
+      "use strict";
+      var q;
+      try {
+        q = new URLSearchParams(window.location.search);
+      } catch (_) {
+        q = null;
+      }
+      var errors = { declined: "declined", expired: "expired", taken: "taken", garmin: "trouble", server: "trouble" };
+      var state = "none";
+      if (q && q.get("connected") === "1") state = "connected";
+      else if (q && Object.prototype.hasOwnProperty.call(errors, q.get("error") || "")) state = errors[q.get("error")];
+      document.querySelector('[data-state="' + state + '"]').hidden = false;
+    })();
+  </script>
+</body>
+</html>
