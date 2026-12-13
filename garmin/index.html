@@ -40,18 +40,33 @@
   </header>
 
   <!-- Where Garmin's sign-in ends: CrankHog's server (supabase/functions/garmin-oauth
-       in the app's repo) sends the browser here with ?connected=1 or ?error=…, and
-       nothing else. The page reads that word and shows the matching section; it
-       keeps nothing and sends nothing, and counts nothing. -->
+       in the app's repo) sends the browser here with ?finish=1#claim=…[&port=…], or
+       ?error=…. The claim, in the fragment so it reaches no server, finishes the
+       sign-in in the CrankHog account that started it, and only there: this page
+       hands it to the Mac app on this computer (its loopback port came with the
+       sign-in), links the web app with it, or shows it to type in the iPhone app.
+       The page keeps nothing, sends nothing anywhere else, and counts nothing. -->
   <main id="main" class="legal join">
     <div class="wrap">
       <p class="eyebrow">Garmin Connect</p>
+
+      <section data-state="finish" hidden aria-labelledby="finish-title">
+        <h1 id="finish-title">One step left</h1>
+        <p class="lede" data-finish-mac hidden>Handing it to CrankHog on this Mac…</p>
+        <div data-finish-code hidden>
+          <p class="lede">Finish in CrankHog with this code. It works only in the CrankHog account that started connecting, and only for 30 minutes.</p>
+          <p class="claim-code" data-code aria-label="Your code"></p>
+          <p><a class="btn btn-primary" data-web-link href="https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections">Finish in the CrankHog web app</a></p>
+          <p>In the iPhone app, or a CrankHog already open: Settings → Connections → Garmin Connect, type the code, and press <strong>Finish with the code</strong>.</p>
+          <p class="fine">Didn't start connecting Garmin from your own CrankHog? Close this page: the code is no use to anyone else, and nothing is connected without it.</p>
+        </div>
+      </section>
 
       <section data-state="connected" hidden aria-labelledby="connected-title">
         <h1 id="connected-title">Garmin Connect is connected</h1>
         <p class="lede">Go back to CrankHog: Settings → Connections shows it in a few seconds.</p>
         <p>From now on, each activity you record on your Garmin device shows up on CrankHog's Calendar a minute or so after it syncs to Garmin Connect. Garmin only sends activities from after you connect.</p>
-        <p>Your coach sees them only if you turn on <strong>Settings → Coach → Let my coach see Garmin data</strong>. <strong>Settings → Connections → Disconnect</strong> ends it and deletes your Garmin activities from CrankHog. The <a href="../privacy/#garmin">privacy policy</a> has the rest.</p>
+        <p>Your coach chat sees them only if you turn on <strong>Settings → Coach → Let my coach see Garmin data</strong>. <strong>Settings → Connections → Disconnect</strong> ends it and deletes your Garmin activities from CrankHog. The <a href="../privacy/#garmin">privacy policy</a> has the rest.</p>
       </section>
 
       <section data-state="declined" hidden aria-labelledby="declined-title">
@@ -101,18 +116,38 @@
   </footer>
 
   <script>
-    // ?connected=1, or ?error= one of the server's words; anything else shows the plain page
+    // ?finish=1#claim=…[&port=…], ?connected=1 (older builds), or ?error= one of the server's words; anything else shows the plain page
     (function () {
       "use strict";
-      var q;
+      var q, h;
       try {
         q = new URLSearchParams(window.location.search);
+        h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
       } catch (_) {
         q = null;
+        h = null;
       }
       var errors = { declined: "declined", expired: "expired", taken: "taken", garmin: "trouble", server: "trouble" };
       var state = "none";
-      if (q && q.get("connected") === "1") state = "connected";
+      var claim = h && h.get("claim");
+      var port = h && h.get("port");
+      if (q && q.get("finish") === "1" && claim && /^[A-HJKMNP-Z2-9]{10}$/.test(claim)) {
+        state = "finish";
+        // the claim leaves the address bar (and the history) at once
+        try {
+          history.replaceState(null, "", window.location.pathname + "?finish=1");
+        } catch (_) {}
+        var section = document.querySelector('[data-state="finish"]');
+        if (port && /^\d{4,5}$/.test(port) && +port >= 1024 && +port <= 65535) {
+          // the Mac app that started it listens on this computer for it
+          section.querySelector("[data-finish-mac]").hidden = false;
+          window.location.replace("http://127.0.0.1:" + port + "/garmin/claim?claim=" + claim);
+        } else {
+          section.querySelector("[data-finish-code]").hidden = false;
+          section.querySelector("[data-code]").textContent = claim.slice(0, 5) + "-" + claim.slice(5);
+          section.querySelector("[data-web-link]").href = "https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections&garmin=" + claim;
+        }
+      } else if (q && q.get("connected") === "1") state = "connected";
       else if (q && Object.prototype.hasOwnProperty.call(errors, q.get("error") || "")) state = errors[q.get("error")];
       document.querySelector('[data-state="' + state + '"]').hidden = false;
     })();
