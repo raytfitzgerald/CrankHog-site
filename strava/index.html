@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strava · CrankHog</title>
+  <meta name="description" content="Connecting Strava to CrankHog: what happened, and what to do next.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icon.png">
+
+
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../assets/brand/crankhog-wordmark.svg">
+          <img src="../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Where Strava's sign-in ends for the CrankHog web and iPhone apps (the Mac
+       app's sign-in goes back to the Mac itself): CrankHog's server
+       (supabase/functions/strava-oauth in the app's repo) sends the browser here
+       with ?finish=1#claim=…[&app=web|ios], or ?error=…. The claim, in the
+       fragment so it reaches no server, finishes the sign-in in the CrankHog
+       account that started it, and only there: this page takes the web app
+       straight back with it, or shows it to type in the iPhone app. The page
+       keeps nothing, sends nothing anywhere else, and counts nothing. -->
+  <main id="main" class="legal join">
+    <div class="wrap">
+      <p class="eyebrow">Strava</p>
+
+      <section data-state="finish" hidden aria-labelledby="finish-title">
+        <h1 id="finish-title">One step left</h1>
+        <p class="lede" data-finish-web hidden>Taking you back to CrankHog…</p>
+        <div data-finish-code hidden>
+          <p class="lede">Finish in CrankHog with this code. It works only in the CrankHog account that started connecting, and only for 30 minutes. Never share it or send it to anyone.</p>
+          <p class="claim-code" data-code aria-label="Your code"></p>
+          <p>In the iPhone app: close this page, then in Settings → Connections → Strava, type the code and press <strong>Finish with the code</strong>.</p>
+          <p><a class="btn btn-primary" data-web-link href="https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections">Finish in the CrankHog web app</a></p>
+          <p class="fine">Didn't start connecting Strava from your own CrankHog? Close this page: the code is no use to anyone else, and nothing is connected without it.</p>
+        </div>
+      </section>
+
+      <section data-state="declined" hidden aria-labelledby="declined-title">
+        <h1 id="declined-title">Strava isn't connected</h1>
+        <p class="lede">You didn't allow it on Strava's page, so nothing was shared.</p>
+        <p>To try again, press <strong>Connect with Strava</strong> in CrankHog's Settings → Connections.</p>
+      </section>
+
+      <section data-state="scope" hidden aria-labelledby="scope-title">
+        <h1 id="scope-title">Strava isn't connected</h1>
+        <p class="lede">CrankHog needs Strava's permission to upload your activities, and that box was unticked.</p>
+        <p>Press <strong>Connect with Strava</strong> in CrankHog's Settings → Connections again, and leave <strong>Upload your activities</strong> ticked. CrankHog only ever uploads: it never reads anything from Strava.</p>
+      </section>
+
+      <section data-state="full" hidden aria-labelledby="full-title">
+        <h1 id="full-title">CrankHog's Strava app is full for now</h1>
+        <p class="lede">Strava lets a new app connect a limited number of riders until it reviews the app, and CrankHog's has all it may have just now.</p>
+        <p>In the meantime, upload a ride's FIT file at <a href="https://www.strava.com/upload/select">strava.com/upload</a> after you ride. In the Mac app, you can also connect a Strava API app of your own instead (it needs a Strava subscription).</p>
+      </section>
+
+      <section data-state="expired" hidden aria-labelledby="expired-title">
+        <h1 id="expired-title">That sign-in ran out</h1>
+        <p class="lede">It was used already, or it's more than 30 minutes old.</p>
+        <p>Press <strong>Connect with Strava</strong> in CrankHog's Settings → Connections again, and finish on Strava's page then.</p>
+      </section>
+
+      <section data-state="trouble" hidden aria-labelledby="trouble-title">
+        <h1 id="trouble-title">Strava didn't connect</h1>
+        <p class="lede">Strava or CrankHog's server didn't answer as it should.</p>
+        <p>Wait a minute, then press <strong>Connect with Strava</strong> in CrankHog's Settings → Connections again. If it keeps happening, email <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a>.</p>
+      </section>
+
+      <section data-state="none" hidden aria-labelledby="none-title">
+        <h1 id="none-title">Strava and CrankHog</h1>
+        <p class="lede">CrankHog connects to Strava from Settings → Connections, with the Connect with Strava button.</p>
+        <p>It only ever uploads your rides. The <a href="../privacy/">privacy policy</a> says what goes where.</p>
+      </section>
+
+      <p class="fine">Strava and the Strava logo are trademarks of Strava, Inc. CrankHog is compatible with Strava, and isn't made or endorsed by Strava.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ?finish=1#claim=…[&app=web|ios], or ?error= one of the server's words; anything else shows the plain page
+    (function () {
+      "use strict";
+      var q, h;
+      try {
+        q = new URLSearchParams(window.location.search);
+        h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      } catch (_) {
+        q = null;
+        h = null;
+      }
+      var WEB_APP = "https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections";
+      var errors = { declined: "declined", scope: "scope", full: "full", expired: "expired", strava: "trouble", server: "trouble" };
+      var state = "none";
+      var claim = h && h.get("claim");
+      var app = h && h.get("app");
+      if (q && q.get("finish") === "1" && claim && /^[A-HJKMNP-Z2-9]{10}$/.test(claim)) {
+        state = "finish";
+        // the claim leaves the address bar (and the history) at once
+        try {
+          history.replaceState(null, "", window.location.pathname + "?finish=1");
+        } catch (_) {}
+        var section = document.querySelector('[data-state="finish"]');
+        var back = WEB_APP + "&strava=" + claim;
+        if (app === "web") {
+          // the web app that started it: straight back, where it finishes by itself
+          section.querySelector("[data-finish-web]").hidden = false;
+          window.location.replace(back);
+        } else {
+          section.querySelector("[data-finish-code]").hidden = false;
+          section.querySelector("[data-code]").textContent = claim.slice(0, 5) + "-" + claim.slice(5);
+          section.querySelector("[data-web-link]").href = back;
+        }
+      } else if (q && Object.prototype.hasOwnProperty.call(errors, q.get("error") || "")) state = errors[q.get("error")];
+      document.querySelector('[data-state="' + state + '"]').hidden = false;
+    })();
+  </script>
+</body>
+</html>
