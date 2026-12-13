@@ -551,3 +551,14 @@ h3 { font-size: 1.4rem; font-weight: 600; }
   -webkit-user-select: all;
 }
 .join .cta-row { margin: 1.75rem 0 1rem; }
+
+/* The Garmin landing page's code to finish a sign-in with: big, spaced, easy to read off and type */
+.claim-code {
+  font-family: var(--font-display, "Saira", system-ui, sans-serif);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  margin: 0.5rem 0 1rem;
+  user-select: all;
+}
