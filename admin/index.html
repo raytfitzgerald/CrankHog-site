@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · CrankHog</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <!-- Without JavaScript, the browser goes on by itself after a moment. -->
+  <meta http-equiv="refresh" content="2; url=https://raytfitzgerald.github.io/CrankHog/#/admin">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icon.png">
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- CrankHog's admin page lives in the web app (/admin there), which signs in with a CrankHog account; the database
+       gives its report only to the accounts on its admin list (supabase/migrations/*_usage_admin.sql in the app's repo).
+       This page only sends the browser on. It counts nothing and keeps nothing. -->
+  <main id="main" class="legal join">
+    <div class="wrap">
+      <p class="eyebrow">Admin</p>
+      <h1>Opening the admin page…</h1>
+      <p class="lede">It's in the CrankHog web app. Sign in there with an admin account.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://raytfitzgerald.github.io/CrankHog/#/admin">Open the admin page</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    window.location.replace("https://raytfitzgerald.github.io/CrankHog/#/admin");
+  </script>
+</body>
+</html>
