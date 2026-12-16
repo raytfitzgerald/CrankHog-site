@@ -140,6 +140,8 @@ function featView() {
   document.getElementById('featrar').innerHTML = Object.entries(RARITY).map(([r, [n, m]]) => `<div class="rcard"><div class="rtop"><b>${n}</b><span class="rar r-${r}">${counts[r]} pets</span></div><div class="rmeta">About once every ${m < 120 ? m + ' minutes' : Math.round(m / 60) + ' hours'} ridden</div></div>`).join('')
   el.innerHTML = FEAT_THEMES.map(([theme, sub]) => { const pets = FEATS.filter((p) => p.theme === theme)
     return `<h3 style="margin:28px 0 2px">${theme} <span class="faint" style="font-size:15px;font-weight:400">· ${sub}</span></h3><div class="rgrid">${pets.map((p) => `<div class="rcard"><div class="rart"><canvas data-npet="${p.id}" data-z="3"></canvas></div>
-      <div class="rtop"><b>${p.n}</b>${chip(p.t)}</div><div class="unl"><span class="faint">Unlock:</span> ${p.unlock}</div><div class="rmeta"><span class="rar r-${p.rar}">${RARITY[p.rar][0]}</span> about once every ${RARITY[p.rar][1] < 120 ? RARITY[p.rar][1] + ' min' : Math.round(RARITY[p.rar][1] / 60) + ' h'}</div><p>${p.blurb}</p></div>`).join('')}</div>` }).join('')
+      <div class="rtop"><b>${p.n}</b>${chip(p.t)}</div><div class="unl"><span class="faint">Unlock:</span> ${p.unlock}</div><div class="rmeta"><span class="rar r-${p.rar}">${RARITY[p.rar][0]}</span> about once every ${RARITY[p.rar][1] < 120 ? RARITY[p.rar][1] + ' min' : Math.round(RARITY[p.rar][1] / 60) + ' h'}</div>${earnTag(FEAT_EARN[p.id])}<p>${p.blurb}</p></div>`).join('')}</div>` }).join('')
   PETART.paint(el)
 }
+
+function earnTag(e) { if (!e) return ''; const [n, why] = EARN[e[0]]; return `<div class="earnrow"><span class="earn e-${e[0]}" title="${why}">${n}</span>${e[1] ? ` <span class="faint" style="font-size:12px">${e[1]}</span>` : ''}</div>` }
