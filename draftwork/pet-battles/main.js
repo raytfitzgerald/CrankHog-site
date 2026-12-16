@@ -14,6 +14,7 @@ const tabs = (list, on) => `<div class="tabs">${list.map((t) => `<span class="${
 const plate = (name, pid, lvl, legs, max, g, side = 'l') => `<div class="nb" style="min-width:250px"><div class="row" style="gap:8px"><b class="d" style="font-size:17px">${name}</b><span style="font-size:12px;opacity:.8">${pid} · Lv ${lvl}</span><span class="sp"></span>${chip(TYPEOF[pid])}</div><div style="margin:6px 0 4px">${hp(Math.round((legs / max) * 100))}</div><div class="row" style="font-size:12px"><span>Legs ${legs} / ${max}</span><span class="sp"></span>${g != null ? grit(g) : ''}</div></div>`
 const TYPEOF = {}
 LINES.forEach(([, t, , st]) => st.forEach(([id, n]) => { TYPEOF[n] = t; TYPEOF[id] = t }))
+TYPEOF.Goose = TYPEOF.Goose || 'sprint'
 const bench = (ids, out = []) => `<div class="row" style="gap:4px">${ids.map((id) => `<div class="petbox" style="width:34px;height:30px;${out.includes(id) ? 'opacity:.35' : ''}">${pet(id, 1)}</div>`).join('')}</div>`
 const rideTop = (txt, right = '') => `<div class="row" style="padding:12px 20px;border-bottom:1px solid var(--ln);background:var(--p1)"><span class="eb" style="color:var(--acc)">Live bout</span><b>${txt}</b><span class="sp"></span>${right}<span class="btn sm">${ico('eye')} 3</span><span class="btn sm">Pause</span></div>`
 const hud = (pw, cad, hr, t, band) => `<div class="hud">
@@ -87,16 +88,78 @@ M.skill = () => `<div class="app" style="flex-direction:column">${rideTop('Ray v
 ${hud(298, 88, 171, '19:12', 'Band 290–305 W')}
 </div></div>`
 
+const PNGK = new Set(['crab', 'croc', 'dog', 'dragon', 'drake', 'drone', 'ducks', 'elder', 'geese', 'ghost', 'goose', 'hatchling', 'phoenix', 'pigeon', 'shark', 'ufo'])
+const apet = (k, look = '', col = '', px = 4, more = '') => `<canvas data-apet="${k}" data-src="${PNGK.has(k) ? 'png' : 'px'}"${look ? ` data-look="${look}" data-col="${col}"` : ''} data-px="${px}"${more}></canvas>`
+const hogball = (z = 40) => `<svg viewBox="0 0 20 20" width="${z}" height="${z}" style="image-rendering:pixelated;shape-rendering:crispEdges;display:block"><rect x="6" y="1" width="8" height="1" fill="#1a1d24"/><rect x="4" y="2" width="12" height="2" fill="#4c5d75"/><rect x="3" y="4" width="14" height="4" fill="#6b7a90"/><rect x="2" y="8" width="16" height="3" fill="#f2c23a"/><rect x="2" y="11" width="16" height="1" fill="#a8770f"/><rect x="3" y="12" width="14" height="4" fill="#4c5d75"/><rect x="4" y="16" width="12" height="2" fill="#32425a"/><rect x="6" y="18" width="8" height="1" fill="#1a1d24"/><rect x="7" y="7" width="6" height="5" fill="#ffe08a"/><rect x="8" y="9" width="1" height="1" fill="#1a1d24"/><rect x="11" y="9" width="1" height="1" fill="#1a1d24"/><rect x="5" y="4" width="3" height="1" fill="#9aadc4"/></svg>`
+
 M.wild = () => `<div class="app" style="flex-direction:column">
 <div class="row" style="padding:12px 20px;border-bottom:1px solid var(--ln);background:var(--p1)"><b>Sweet spot 3 × 12</b><span class="faint">· Interval 2 of 3</span><span class="sp"></span><span class="btn sm">Pause</span></div>
 <div style="padding:16px 20px;display:flex;flex-direction:column;gap:12px;flex:1">
 <div class="scene" style="height:400px"><canvas class="bg" data-scene="road" data-h="400"></canvas>
- <div class="pet" style="left:58%;bottom:70px">${pet('hoglet', 4, true)}</div>
- <div class="pet" style="left:22%;bottom:58px">${pet('razorback', 3)}</div>
- <div class="pc" style="position:absolute;left:50%;top:16px;transform:translateX(-50%);width:560px;display:flex;gap:14px;align-items:center"><div class="petbox" style="width:76px;height:64px">${pet('hoglet', 3, true)}</div><div><b class="d" style="font-size:20px">Something's in the hedge: a Hoglet</b><p class="dimt">Finish this interval clean and it follows you home. 7:40 to go at 88–94 %.</p></div></div>
+ <div class="pet" style="left:52%;bottom:66px">${pet('razorback', 3)}</div>
+ <div class="pet" style="left:33%;bottom:62px">${apet('goose', '', '', 4)}</div>
+ <div class="pet" style="left:31.5%;bottom:132px"><span class="nb" style="font-size:12px;padding:3px 8px;border-color:#a8770f;color:#fdc357">Wild Goose · Lv 18</span></div>
+ <div class="pc" style="position:absolute;right:18px;top:16px;width:330px;display:flex;gap:12px;align-items:center;padding:12px 14px"><div class="petbox" style="width:54px;height:50px">${apet('goose', '', '', 2)}</div><div><b>A Goose came out of the hedge</b><p class="dimt" style="font-size:13px">It's following you. Battle it after your ride.</p></div></div>
 </div>
-<div class="row" style="gap:10px">${[['Interval', '7:40', ''], ['Target', '255–273', 'W'], ['Power', '266', 'W'], ['Clean', '1.02', '']].map(([l, v, u]) => `<div class="pc" style="flex:1"><div class="eb">${l}</div><div class="big" style="font-size:44px">${v}<span class="unit">${u}</span></div></div>`).join('')}</div>
-<div class="pc2 dimt">Wild pets turn up after a feat of their kind: a Hoglet after you escape a piglet, a Puff after a sprint. One a day at most, and never in a test or a bout.</div>
+<div class="row" style="gap:10px">${[['Interval', '7:40', ''], ['Target', '255–273', 'W'], ['Power', '266', 'W'], ['Distance', '18.4', 'km']].map(([l, v, u]) => `<div class="pc" style="flex:1"><div class="eb">${l}</div><div class="big" style="font-size:44px">${v}<span class="unit">${u}</span></div></div>`).join('')}</div>
+<div class="pc2 dimt">Nothing to do on the bike: it follows you to the end of the ride. Pets turn up only past 10 km, at random, and only ones your minutes have made possible.</div>
+</div></div>`
+
+M.afterride = () => `<div class="app" style="position:relative">${side('Ride')}<div class="main"><div class="row"><h4>Sweet spot 3 × 12</h4><span class="faint">Saved · 1:04:12 · 31.8 km · 72 TSS</span><span class="sp"></span><span class="btn sm">View ride</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+ <div class="pc"><div class="eb">Your team</div>${[['razorback', 'Gristle', 36, 'Healed to full · +22 XP'], ['lampowl', 'Lamp', 33, 'Legs 72 → 100 %'], ['bidon', 'Squirt', 21, 'Legs 38 → 91 %']].map(([k, n, l, t]) => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--ln)"><div class="petbox" style="width:50px;height:40px">${pet(k, 1.4)}</div><b>${n}</b><span class="faint">Lv ${l}</span><span class="sp"></span><span class="dimt" style="font-size:13px">${t}</span></div>`).join('')}</div>
+ <div class="pc" style="border-color:#a8770f;background:linear-gradient(180deg,#2a2614,var(--p1))"><div class="row"><span class="eb" style="color:#fdc357">Followed you home</span><span class="sp"></span><b class="d warnt" style="font-size:20px">23:59</b><span class="faint" style="font-size:12px">left</span></div>
+  <div class="row" style="gap:16px;margin:12px 0"><div class="petbox" style="width:120px;height:100px">${apet('goose', '', '', 4, ' data-fit="84"')}</div><div><b class="d" style="font-size:26px">Wild Goose</b><div class="faint">Lv 18 · ${chip('sprint')}</div><p class="dimt" style="margin-top:8px;font-size:14px">Came out of the hedge at 12.6 km. Beat it within 24 hours and a Hog ball keeps it.</p></div></div>
+  <div class="row" style="gap:8px"><span class="btn pri">Battle it</span><span class="btn">Later</span><span class="btn" style="color:var(--faint)">Let it go</span><span class="sp"></span>${hogball(26)}<span class="dimt">3 Hog balls</span></div></div>
+</div>
+<div class="toast" style="right:24px;bottom:24px;width:340px"><div class="row"><span class="eb">CrankHog</span><span class="sp"></span><span class="faint" style="font-size:12px">now</span></div><b>A Goose followed you home</b><p class="dimt" style="font-size:13px">23 h left to battle it. It's waiting in your field.</p></div>
+</div></div>`
+
+M.wildbattle = () => `<div class="app" style="flex-direction:column;position:relative"><div class="row" style="padding:12px 20px;border-bottom:1px solid var(--ln);background:var(--p1)"><span class="eb" style="color:#fdc357">Wild battle</span><b>Wild Goose · Lv 18</b><span class="sp"></span><span class="faint">Turn 4 · off the bike</span><span class="btn sm">Run</span></div>
+<div style="padding:16px 20px;display:flex;flex-direction:column;gap:12px">
+<div class="scene" style="height:330px"><canvas class="bg" data-scene="arena" data-h="330"></canvas>
+ <div class="pet" style="left:14%;bottom:20px">${pet('razorback', 6)}</div><div class="pet" style="right:18%;top:56px">${apet('goose', '', '', 6, ' data-flip="1"')}</div>
+ <div style="position:absolute;left:16px;top:16px">${plate('Wild Goose', 'Goose', 18, 31, 210, 4)}</div><div style="position:absolute;right:16px;bottom:16px">${plate('Gristle', 'Razorback', 36, 288, 340, 6)}</div>
+ <div class="nb" style="position:absolute;left:50%;top:44%;transform:translateX(-50%);font-size:15px">Gristle used <b>Grind down</b>. It's very effective.</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr) 170px;gap:10px">${MOVES.filter((m) => m[1] === 'climb').slice(0, 4).map((m, i) => `<div class="mv ${i === 1 ? 'sel' : ''}"><span class="k">${i + 1}</span><b>${m[0]}</b>${chip('climb')}<span class="faint" style="font-size:12px">Rank II</span></div>`).join('')}<div class="mv"><b>Team</b><span class="faint" style="font-size:12px">Lamp, Squirt</span></div></div>
+<div class="pc2 dimt">Tap a move, see it land. Move strength is your pet's level and rank, from your riding; no watts needed now. About two minutes.</div>
+</div></div>`
+
+M.caught = () => `<div class="app" style="position:relative">${side('Community')}<div class="main"></div><div class="scrim" style="background:rgba(10,16,32,.86)"></div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:60px">
+ <div style="text-align:center"><div style="position:relative;width:240px;height:200px;margin:0 auto">
+  <div style="position:absolute;left:0;top:60px;opacity:.3">${apet('goose', '', '', 4, ' data-fit="110"')}</div>
+  <div style="position:absolute;left:130px;top:80px">${hogball(80)}</div>
+  ${[[120, 70], [210, 60], [200, 160], [110, 170]].map(([x, y]) => `<i style="position:absolute;left:${x}px;top:${y}px;width:6px;height:6px;background:#f2c23a"></i>`).join('')}
+ </div><div class="eb" style="color:#fdc357;margin-top:14px">Caught</div><h4 style="font-size:34px;margin-top:6px">The Goose is yours</h4><p class="dimt">Hog balls left: 2</p></div>
+ <div class="dlg" style="position:static;width:420px"><h5>Name your Goose</h5><div style="margin:12px 0;padding:10px 12px;border:1px solid var(--acc);border-radius:6px;background:var(--p2);font-size:16px">Honk<span style="color:var(--acc)">|</span></div>
+  <div class="eb">Give it a look</div><div class="row" style="gap:8px;margin:10px 0 14px">${[['', ''], ['collar', 'gold'], ['bandana', 'red'], ['scarf', 'blue'], ['cap', 'green']].map(([l, c], i) => `<div class="petbox" style="width:68px;height:62px;${i === 2 ? 'box-shadow:0 0 0 2px var(--acc) inset' : ''}">${apet('goose', l, c, 2)}</div>`).join('')}</div>
+  <p class="faint" style="font-size:13px">You have another Goose, Lv 31 Mabel. A look tells them apart.</p>
+  <div class="row" style="margin-top:16px"><span class="sp"></span><span class="btn">Later</span><span class="btn pri">Put it in my field</span></div></div>
+</div></div>`
+
+M.trough = () => { const owned = [['pigeon', 'Pigeon', 2], ['dog', 'Sausage dog', 1], ['crab', 'Crab', 1], ['goose', 'Goose', 1]]
+  const road = [['ducks', 'Ducklings'], ['drone', 'Drone']]
+  const hidden = ['ghost', 'hatchling', 'ufo', 'drake', 'geese', 'dragon']
+  const card = (inner, st = '') => `<div class="pc" style="padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;${st}">${inner}</div>`
+  return `<div class="app">${side('Trough')}<div class="main"><div class="row"><h4>The Trough</h4><span class="sp"></span><span class="nb" style="color:#f2c23a">4,210 Hogbucks</span></div>${tabs(['Pets', 'Hog balls', 'Looks', 'Your road', 'Coach', 'Silly'], 'Pets')}
+<div class="row" style="gap:16px;align-items:stretch">
+ <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+  ${owned.map(([k, n, c]) => card(`<div style="height:70px;display:grid;place-items:center">${apet(k, '', '', 3, ' data-fit="76"')}</div><b>${n}</b><span class="goodt" style="font-size:12px">Caught${c > 1 ? ` × ${c}` : ''}</span>`)).join('')}
+  ${road.map(([k, n]) => card(`<div style="height:70px;display:grid;place-items:center">${apet(k, '', '', 3, ' data-fit="76"')}</div><b>${n}</b><span class="warnt" style="font-size:12px">Out on the road</span>`, 'border-color:#a8770f')).join('')}
+  ${hidden.map((k) => card(`<div style="height:70px;display:grid;place-items:center">${apet(k, '', '', 3, ' data-sil="1" data-fit="76"')}</div><b class="faint">???</b><span class="faint" style="font-size:12px">Keep riding</span>`, 'opacity:.7')).join('')}
+ </div>
+ <div class="pc" style="width:250px;display:flex;flex-direction:column;gap:10px"><div class="eb">Hog balls</div><div class="row">${hogball(56)}<div><b class="d" style="font-size:22px">3 of 10</b><div class="faint" style="font-size:12px">One a catch</div></div></div>
+  <div class="row"><span>One</span><span class="sp"></span><span class="btn sm">100</span></div><div class="row"><span>Five</span><span class="sp"></span><span class="btn sm pri">400</span></div>
+  <p class="faint" style="font-size:12px">Pets aren't for sale. "Out on the road" means it can turn up on your rides now. Greyed ones need more riding; we don't say how much.</p></div>
+</div></div></div>` }
+
+M.looks = () => `<div class="app">${side('Community')}<div class="main"><div class="row"><span class="faint">Your field ›</span><h4>Pigeons</h4><span class="faint">3 caught</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${[['Gus', 14, 'bandana', 'red', 'Bandana, red'], ['Ruth', 9, 'bell', 'sky', 'Bell collar, sky'], ['Pidge', 2, 'cap', 'green', 'Little cap, green']].map(([n, l, lk, c, t], i) => `<div class="pc" style="text-align:center;${i === 2 ? 'border-color:var(--acc)' : ''}"><span class="nb" style="font-size:12px;padding:3px 8px">${n} · ${l}</span><div style="height:130px;display:grid;place-items:center">${apet('pigeon', lk, c, 7)}</div><b>${n}</b><div class="faint" style="font-size:13px">${t}</div></div>`).join('')}</div>
+<div class="pc"><div class="row"><b>Pidge's look</b><span class="sp"></span><span class="faint" style="font-size:13px">Looks never change stats</span></div>
+ <div class="row" style="gap:10px;margin-top:12px">${ACC.LOOKS.map(([id, n, how]) => `<div style="text-align:center;width:104px"><div class="petbox" style="height:70px;${id === 'cap' ? 'box-shadow:0 0 0 2px var(--acc) inset' : ''}">${apet('pigeon', id, id === 'cap' ? 'green' : 'gold', 3)}</div><div style="font-size:13px;margin-top:4px"><b>${n}</b></div><div class="faint" style="font-size:11px">${how}</div></div>`).join('')}</div>
+ <div class="row" style="gap:6px;margin-top:12px"><span class="faint" style="font-size:13px">Colour</span>${Object.values(ACC.COLS).map((c, i) => `<i style="width:22px;height:22px;border-radius:4px;background:${c};${i === 3 ? 'box-shadow:0 0 0 2px #eff4fa' : ''}"></i>`).join('')}</div></div>
 </div></div>`
 
 M.phone = () => `<div class="app phone">
@@ -292,6 +355,8 @@ M.learned = () => `<div class="app" style="position:relative">${side('Ride')}<di
 
 /* -------- render everything -------- */
 document.querySelectorAll('[data-mock]').forEach((el) => { el.innerHTML = M[el.dataset.mock]() })
+if ($('#looks')) $('#looks').innerHTML = ACC.LOOKS.map(([id, n, how], i) => `<div class="card">${apet(i % 2 ? 'hoglet' : 'pigeon', id, ['red', 'blue', 'gold', 'purple', 'green', 'sky', '', ''][i], 4, ' data-fit="110"')}<b>${n}</b><div class="faint" style="font-size:13px">${how}</div></div>`).join('')
+ACC.paintAll()
 
 $('#fair-pair').innerHTML = `<h3>Same ask, two riders</h3><p class="faint">Root: 40 s at 105–115 % of battle FTP, under 75 rpm.</p>
 ${[['Ray', 290, 72, '4.0'], ['Sam', 185, 68, '2.7']].map(([n, f, kg, wk]) => `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${n} · ${f} W · ${wk} W/kg</b><span class="num">${Math.round(f * 1.05)}–${Math.round(f * 1.15)} W</span></div><div style="position:relative;height:26px;margin-top:6px;background:var(--panel3);border-radius:6px"><div style="position:absolute;left:${(f * 1.05) / 4}%;width:${(f * 0.1) / 4}%;top:0;bottom:0;background:var(--climb);border-radius:4px"></div></div></div>`).join('')}
