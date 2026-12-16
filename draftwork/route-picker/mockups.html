@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route picker mockups · CrankHog draft work</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Saira";src:url("../../assets/fonts/saira.woff2") format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../../assets/fonts/atkinson.woff2") format("woff2");font-weight:200 800;font-display:swap}</style>
+<style>
+:root{color-scheme:dark;--bg:#111d36;--p:#182740;--p2:#1f2f49;--p3:#293a54;--line:#32425a;--ls:#4c5d75;--ink:#eff4fa;--dim:#bdccde;--faint:#9aadc4;--acc:#77c3ff;--on:#111d36;--good:#6add88;--warn:#fdc357;--hog:#f29bb8}
+:root[data-theme=light]{color-scheme:light;--bg:#ebf1f7;--p:#fcfeff;--p2:#f2f6fb;--p3:#e3eaf2;--line:#d8e1e9;--ls:#aeb9c5;--ink:#13213c;--dim:#44536c;--faint:#5a6a80;--acc:#1e59cd;--on:#fcfeff;--good:#067132;--warn:#9e5200;--hog:#c2477a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
+.d{font-family:Saira,system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums}
+header,main{max-width:1180px;margin:auto;padding:0 18px}
+header{padding-top:28px}
+h1{font:600 40px/1.05 Saira,sans-serif;font-stretch:80%;margin:0 0 8px}
+h2{font:600 28px/1.1 Saira,sans-serif;font-stretch:80%;margin:0 0 4px}
+p{margin:0 0 10px;color:var(--dim);max-width:72ch}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px;padding:4px;background:var(--p);border:1px solid var(--line);border-radius:14px;width:fit-content}
+.states button{min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:none;color:var(--dim);font:inherit;font-size:15px;cursor:pointer}
+.states button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:600}
+section{margin:36px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+@media(max-width:860px){section{grid-template-columns:minmax(0,1fr)}}
+.notes li{color:var(--dim);margin:4px 0}
+.dlg{background:var(--p);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px #0005}
+.dlg .t{font:600 24px/1.1 Saira,sans-serif;font-stretch:80%}
+.dlg .s{font-size:14px;color:var(--faint);margin-bottom:14px}
+.chart{height:70px;border-radius:10px;background:var(--p2);display:flex;align-items:flex-end;gap:2px;padding:8px;margin-bottom:14px}
+.chart i{flex:1;border-radius:2px 2px 0 0;background:var(--acc);opacity:.75}
+.sep{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.btn.gh{background:none;border-color:transparent;color:var(--dim);font-size:14px;min-height:34px;padding:0 10px}
+.date{min-height:40px;width:150px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--dim);padding:0 10px;display:inline-flex;align-items:center;font-size:15px}
+.friends{display:flex;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:14px;color:var(--dim)}
+.faces{display:flex}.faces b{width:24px;height:24px;border-radius:50%;border:2px solid var(--p2);margin-left:-6px;display:block}.faces b:first-child{margin:0}
+.sw{margin-left:auto;width:36px;height:22px;border-radius:11px;background:var(--acc);position:relative;flex:none}.sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--on)}
+svg{display:block}
+.ic{width:16px;height:16px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--ls);background:var(--p2);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;max-width:100%}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill .k{color:var(--faint)}
+.pop{margin-top:8px;background:var(--p);border:1px solid var(--ls);border-radius:14px;padding:6px;box-shadow:0 14px 34px #0006;max-width:420px}
+.grp{font-size:12px;color:var(--faint);padding:8px 10px 4px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--p2)}
+.opt[aria-selected=true]{background:color-mix(in oklab,var(--acc) 16%,transparent)}
+.opt .m{margin-left:auto;font-size:13px;color:var(--faint);white-space:nowrap}
+.tag{font-size:12px;padding:1px 7px;border-radius:6px;background:color-mix(in oklab,var(--warn) 22%,transparent);color:var(--warn);white-space:nowrap}
+.tag.j{background:color-mix(in oklab,var(--good) 20%,transparent);color:var(--good)}
+.rl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--p2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rl .nm{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl .mt{font-size:13px;color:var(--faint)}
+.thumb{width:84px;height:40px;border-radius:8px;background:var(--p3);overflow:hidden}
+.sheet{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:12px;background:var(--p2);padding:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.tile[aria-selected=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tile .thumb{width:100%;height:46px;margin-bottom:6px}
+.tile b{display:block;font-size:14px;line-height:1.25}
+.tile small{font-size:12px;color:var(--faint)}
+.byr{background:var(--p2);border:1px solid var(--line);border-radius:14px}
+.byr>div{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;color:var(--dim)}
+.byr>div+div{border-top:1px solid var(--line)}
+.byr .lab{width:62px;flex:none;font-size:13px;color:var(--faint)}
+.byr select{flex:1;min-height:40px;font:inherit;font-size:16px;color:var(--ink);background:var(--p);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.hint{font-size:13px;color:var(--faint);margin:0}
+.q{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.q h3{margin:0 0 6px;font:600 20px Saira,sans-serif;font-stretch:80%}
+footer{max-width:1180px;margin:30px auto 50px;padding:0 18px;font-size:13px;color:var(--faint)}
+.draft{background:#1e59cd;color:#fcfeff;padding:8px 16px;font-size:14px;text-align:center}.draft a{color:inherit}
+</style></head><body>
+<div class="draft">Draft, not a plan of record. The first round of mockups; Ray picked B, now built (see <a href="./">the route picker page</a>). <a href="../">All draft work</a></div>
+<header>
+<h1>Choosing your route before a ride</h1>
+<p>Three ways to put a route picker where you start a ride: the workout dialog (with the new Buttons A layout and the Ride with friends line), the planned workout dialog, the Ride page and the free ride screen all get the same one. It defaults to <b>your journey</b> when one is under way, otherwise <b>Somewhere random</b>, and lists them in that order, then your saved routes, race courses first.</p>
+<p>Flip the state to see each default:</p>
+<div class="states" role="group" aria-label="Rider state" id="states">
+<button data-s="none" aria-pressed="true">No journey yet</button>
+<button data-s="journey" aria-pressed="false">Journey under way</button>
+<button data-s="race" aria-pressed="false">Picked a race course</button>
+</div>
+<p class="hint">Sample names and numbers for the mockup.</p>
+</header>
+<main id="m"></main>
+<footer>CrankHog route picker mockups, December 2026.</footer>
+<script>
+{
+const S={state:'none',openA:true,openB:true}
+const ROUTES=[
+ {id:'race',name:'Oceanside 70.3 bike course',km:90,up:820,tag:'Crew race',prof:[3,4,6,9,7,5,4,6,8,12,10,7,5,4,3,5,7,6,4,3]},
+ {id:'loop',name:'Saturday coffee loop',km:42,up:310,prof:[2,3,3,4,6,5,3,2,2,3,5,7,6,4,3,2,2,3,2,2]},
+ {id:'hill',name:'Palomar from the bottom',km:19,up:1280,prof:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,17,18,18]}]
+const J={name:'Tour de France',day:4,done:612,len:3400,prof:[4,5,7,6,4,3,6,9,12,8,5,4,3,4,6,9,11,8,6,4]}
+const RANDOM={prof:[5,6,5,4,6,8,7,5,4,5,7,9,8,6,5,4,5,6,5,4]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+function pick(){if(S.state==='journey')return{kind:'journey',label:`Carry on: ${J.name}`,meta:`Day ${J.day}. ${J.done.toLocaleString()} of ${J.len.toLocaleString()} km`,prof:J.prof}
+ if(S.state==='race'){const r=ROUTES[0];return{kind:'route',id:r.id,label:r.name,meta:`${r.km} km · ↑ ${r.up} m`,prof:r.prof,tag:r.tag}}
+ return{kind:'random',label:'Somewhere random',meta:'A famous road, new each ride',prof:RANDOM.prof}}
+function prof(p,h=40){const w=200,mx=Math.max(...p),n=p.length-1
+ const pts=p.map((v,i)=>`${(i/n*w).toFixed(1)},${(h-3-(v/mx)*(h-10)).toFixed(1)}`).join(' ')
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" width="100%" height="100%"><polygon points="0,${h} ${pts} ${w},${h}" fill="color-mix(in oklab,var(--acc) 30%,transparent)"/><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+const pin=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>`
+const chev=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`
+const bike=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17 10 8h5l3 9M10 8l3 9"/></svg>`
+const friends=`<div class="friends"><span class="faces"><b style="background:#f29bb8"></b><b style="background:#6add88"></b></span>Jo and Sam are riding now. Start, and you'll ride beside them.<span class="sw" aria-hidden></span></div>`
+const chart=`<div class="chart">${[30,30,55,55,90,40,90,40,90,40,55,30].map(h=>`<i style="height:${h}%"></i>`).join('')}</div>`
+const head=`<div class="t">Sweet spot 3 × 12</div><div class="s">1:05:00 · 78 TSS</div>${chart}`
+const lower=`<div class="row" style="margin-left:-10px"><button class="btn gh">Copy to builder</button><button class="btn gh">Add to plan</button><button class="btn gh">Send to Zwift</button><button class="btn gh">Download</button></div>`
+function opts(cur,cls){
+ const sel=k=>cur.kind===k||(cur.kind==='route'&&cur.id===k)
+ const o=(k,label,meta,extra='')=>`<button class="${cls}" data-pick="${k}" aria-selected="${sel(k)}"><span>${esc(label)}</span>${extra}<span class="m">${esc(meta)}</span></button>`
+ return `<div class="grp">Ride somewhere</div>${o('journey',`Carry on: ${J.name}`,`day ${J.day} · ${J.done} of ${J.len} km`,'<span class="tag j">Journey</span>')}
+ ${o('random','Somewhere random','new each ride')}
+ <div class="grp">Your routes</div>${ROUTES.map(r=>o(r.id,r.name,`${r.km} km · ↑ ${r.up} m`,r.tag?`<span class="tag">${r.tag}</span>`:'')).join('')}
+ <div class="grp">Or</div>${o('none','No route: just the workout','')}`}
+function A(){const c=pick()
+ return `<div class="dlg">${head}<div class="sep">${friends}
+ <div class="row"><button class="pill" data-toggle="A" aria-expanded="${S.openA}">${pin}<span class="k">Route</span><span>${esc(c.label)}</span>${chev}</button></div>
+ ${S.openA?`<div class="pop" role="listbox">${opts(c,'opt')}</div>`:''}
+ <div class="row"><button class="btn pri">${bike} Ride it</button><span class="date">17 Dec 2026</span><button class="btn">Add to calendar</button></div>${lower}</div></div>`}
+function B(){const c=pick()
+ const tiles=[{k:'journey',name:`Carry on: ${J.name}`,sm:`day ${J.day}`,p:J.prof},{k:'random',name:'Somewhere random',sm:'new each ride',p:RANDOM.prof},...ROUTES.map(r=>({k:r.id,name:r.name,sm:`${r.km} km · ↑ ${r.up} m${r.tag?' · '+r.tag:''}`,p:r.prof}))]
+ const sel=k=>c.kind===k||(c.kind==='route'&&c.id===k)
+ return `<div class="dlg">${head}<div class="sep">
+ <div class="rl"><div class="thumb">${prof(c.prof)}</div><div><div class="nm">${esc(c.label)} ${c.tag?`<span class="tag">${c.tag}</span>`:''}${c.kind==='journey'?'<span class="tag j">Journey</span>':''}</div><div class="mt">${esc(c.meta)}</div></div><button class="btn" data-toggle="B">${S.openB?'Done':'Change'}</button></div>
+ ${S.openB?`<div class="sheet">${tiles.map(t=>`<button class="tile" data-pick="${t.k}" aria-selected="${sel(t.k)}"><div class="thumb">${prof(t.p,46)}</div><b>${esc(t.name)}</b><small>${esc(t.sm)}</small></button>`).join('')}</div>`:''}
+ ${friends}
+ <div class="row"><button class="btn pri">${bike} Ride it</button><span class="date">17 Dec 2026</span><button class="btn">Add to calendar</button></div>${lower}</div></div>`}
+function C(){const c=pick()
+ const v=c.kind==='route'?c.id:c.kind
+ const o=(k,l)=>`<option value="${k}"${v===k?' selected':''}>${esc(l)}</option>`
+ return `<div class="dlg">${head}<div class="sep">
+ <div class="byr"><div><span class="lab">Route</span><select data-sel aria-label="Route">${o('journey',`Carry on: ${J.name} (day ${J.day})`)}${o('random','Somewhere random')}<optgroup label="Your routes">${ROUTES.map(r=>o(r.id,`${r.name} · ${r.km} km${r.tag?' · '+r.tag:''}`)).join('')}</optgroup>${o('none','No route')}</select></div>
+ <div><span class="lab">Friends</span><span class="faces"><b style="background:#f29bb8"></b><b style="background:#6add88"></b></span>Jo and Sam are riding now<span class="sw" aria-hidden></span></div></div>
+ <p class="hint">${esc(c.meta)}</p>
+ <div class="row"><button class="btn pri">${bike} Ride it</button><span class="date">17 Dec 2026</span><button class="btn">Add to calendar</button></div>${lower}</div></div>`}
+function render(){
+ document.getElementById('m').innerHTML=`
+ <section><div><h2>A. A route pill by Ride it</h2><p>One line in the top tier, right above Ride it, so the choice sits with the button that uses it. Tap it for a short list: random, your journey, your routes (race courses tagged), or no route.</p>
+ <ul class="notes"><li>Smallest change to Buttons A: the lower tier is untouched.</li><li>Fits the planned workout dialog's footer the same way.</li><li>The list closes on a pick; it's open here to show it.</li></ul></div>${A()}</section>
+ <section><div><h2>B. A route line with its profile</h2><p>A card like the Ride with friends line, showing the route's climb at a glance. Change opens tiles with each route's profile, so a race course is easy to spot.</p>
+ <ul class="notes"><li>Most visual: you see the hills you're signing up for.</li><li>Takes the most room in the dialog while open.</li><li>The same card replaces "Where to?" on the Ride page and free ride.</li></ul></div>${B()}</section>
+ <section><div><h2>C. One "before you ride" box</h2><p>Route and Ride with friends folded into one quiet box with a plain dropdown each. Least new UI, closest to today's "Where to?" dropdown.</p>
+ <ul class="notes"><li>Compact, and familiar on phones (native picker).</li><li>No profile preview; the line under it says distance or journey day.</li></ul></div>${C()}</section>`}
+document.getElementById('states').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.state=b.dataset.s;for(const x of document.querySelectorAll('#states button'))x.setAttribute('aria-pressed',x===b);render()})
+document.getElementById('m').addEventListener('click',e=>{const t=e.target.closest('[data-toggle]');if(t){const k='open'+t.dataset.toggle;S[k]=!S[k];render();return}
+ const p=e.target.closest('[data-pick]');if(p){const k=p.dataset.pick;S.state=k==='journey'?'journey':k==='random'||k==='none'?'none':'race';if(k==='loop'||k==='hill'){ROUTES.unshift(...ROUTES.splice(ROUTES.findIndex(r=>r.id===k),1))}
+ for(const x of document.querySelectorAll('#states button'))x.setAttribute('aria-pressed',x.dataset.s===S.state);render()}})
+document.getElementById('m').addEventListener('change',e=>{if(e.target.matches('[data-sel]')){const k=e.target.value;S.state=k==='journey'?'journey':k==='random'||k==='none'?'none':'race';if(k==='loop'||k==='hill')ROUTES.unshift(...ROUTES.splice(ROUTES.findIndex(r=>r.id===k),1));render()}})
+render()
+}
+</script></body></html>
