@@ -101,3 +101,6 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 .rtop{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .rmeta{font-size:13px;color:var(--dim);margin-top:2px}
 .rcard p{font-size:14px;margin:6px 0 0;line-height:1.4}
+.unl{font-size:13px;margin-top:4px;line-height:1.35}
+.rar{font-family:Saira,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:4px;margin-right:4px;color:#111d36}
+.r-c{background:#c9d6e6}.r-u{background:#6add88}.r-r{background:#77c3ff}.r-e{background:#c7a2f0}.r-l{background:#f2c23a}

@@ -86,7 +86,7 @@ canvas{image-rendering:pixelated;display:block}
   <p class="lede">Two riders' pets face off in turns. Every move is a short effort on the bike, scored against the rider's own FTP, so a 2.6 W/kg rider and a 4.0 W/kg rider start level. Riding feats unlock power skills, riding minutes level pets up, and pets evolve when their rider does something hard. A bout is a real 25 minute interval session that two people build together, one move at a time.</p>
 </header>
 <nav class="top"><div class="wrap scroll">
-  <a href="#bout">The bout</a><a href="#fair">Fair fight</a><a href="#arena">The arena</a><a href="#types">Types and moves</a><a href="#skills">Power skills</a><a href="#pets">The pets</a><a href="#unlocks">Getting pets</a><a href="#roster">New ladder</a><a href="#catch">Catching</a><a href="#field">Your field</a><a href="#grow">Evolution</a><a href="#levels">Levels 1 to 100</a><a href="#workouts">Pen workouts</a><a href="#ranked">Ranked and tiers</a><a href="#stakes">Rating</a><a href="#recovery">Recovery</a><a href="#screens">Screens</a><a href="#match">Matchmaking</a><a href="#cheat">Anti-cheat</a><a href="#build">Build order</a><a href="#decide">Your calls</a>
+  <a href="#bout">The bout</a><a href="#fair">Fair fight</a><a href="#arena">The arena</a><a href="#types">Types and moves</a><a href="#skills">Power skills</a><a href="#pets">The pets</a><a href="#unlocks">Getting pets</a><a href="#roster">New ladder</a><a href="#feats">Feat pets</a><a href="#catch">Catching</a><a href="#field">Your field</a><a href="#grow">Evolution</a><a href="#levels">Levels 1 to 100</a><a href="#workouts">Pen workouts</a><a href="#ranked">Ranked and tiers</a><a href="#stakes">Rating</a><a href="#recovery">Recovery</a><a href="#screens">Screens</a><a href="#match">Matchmaking</a><a href="#cheat">Anti-cheat</a><a href="#build">Build order</a><a href="#decide">Your calls</a>
 </div></nav>
 
 <div class="wrap" style="padding-bottom:40px">
@@ -212,7 +212,19 @@ canvas{image-rendering:pixelated;display:block}
   <div id="rosterlist"></div>
 </div></section>
 
-<section id="catch"><div class="wrap">
+<section id="feats"><div class="wrap">
+  <div class="eb">Feat pets</div>
+  <h2>108 pets you unlock by doing something</h2>
+  <p class="lede">A second set, beside the minutes ladder: each one unlocks with a feat, from riding in fog to finishing last in a crew race. Once it's unlocked, it can turn up on any ride, at its own rate: a common pet about once an hour ridden, a legendary one about once every 67 hours. Each that turns up follows you home and waits in your Pen for 24 hours; battle whichever you like, as many as you have Hog balls for.</p>
+  <div class="grid" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    <div class="card"><h3>How the road picks</h3><p>Every minute past the first 10 km, each pet you've unlocked rolls its own chance (one in 60 for a common one). Ladder pets you can have roll as one in 240. The first to come up follows you; one pet a ride, never in a test or a bout. A pet you already own still turns up, at half its rate, so a second one is always possible.</p></div>
+    <div class="card"><h3>In your Pen</h3><p>Everything that followed you in the last 24 hours waits by the gate in your field, each with its own timer. Walk up, see its level and type, and battle it or let it go. Miss the window and it goes back to the hedge until it turns up again.</p></div>
+  </div>
+  <div id="featrar" class="rgrid" style="margin-top:16px"></div>
+  <div id="featlist"></div>
+</div></section>
+
+<section id="catch" class="alt"><div class="wrap">
   <div class="eb">Catching pets</div>
   <h2>Minutes make a pet possible. Catching it makes it yours.</h2>
   <p class="lede">Passing a pet's minutes on the ladder no longer hands it over. It means that pet can now turn up on your rides. It comes out of the hedge, follows you for the rest of the ride, and after the ride you have 24 hours to battle it. Win, and a Hog ball keeps it. Nothing about the bike ride changes: no battles while you pedal.</p>
@@ -233,7 +245,7 @@ canvas{image-rendering:pixelated;display:block}
   <div id="looks" class="lookgrid"></div>
 </div></section>
 
-<section id="field" class="alt"><div class="wrap">
+<section id="field"><div class="wrap">
   <div class="eb">Your field</div>
   <h2>Walk around your pets</h2>
   <p class="lede">On your profile, a fenced field with every pet you've caught. Walk with the arrow keys (or WASD, or tap where to go). Walk up to a pad or a pet and press Space to look. Try it: click the field below.</p>
@@ -250,7 +262,7 @@ canvas{image-rendering:pixelated;display:block}
   </div>
 </div></section>
 
-<section id="grow"><div class="wrap">
+<section id="grow" class="alt"><div class="wrap">
   <div class="eb">Levels and evolution</div>
   <h2>Riding levels a pet, feats evolve it</h2>
   <div class="grid" style="margin-top:18px">
@@ -424,4 +436,4 @@ canvas{image-rendering:pixelated;display:block}
 </div></section>
 
 <footer class="wrap" style="padding:30px 20px 60px;color:var(--faint);font-size:14px">CrankHog design exploration. Pets, names and art are original; the genre's mechanics (turns, types, evolution) are common to many games.</footer>
-<script src="sprites.js"></script><script src="data.js"></script><script src="acc.js"></script><script src="arena.js"></script><script src="roster.js"></script><script src="main.js"></script><script src="field.js"></script><script>ARENA.live(document.querySelector(".arenaapp"));rosterView()</script></body></html>
+<script src="sprites.js"></script><script src="data.js"></script><script src="acc.js"></script><script src="arena.js"></script><script src="roster.js"></script><script src="feats.js"></script><script src="main.js"></script><script src="field.js"></script><script>ARENA.live(document.querySelector(".arenaapp"));rosterView();featView()</script></body></html>
