@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route picker · CrankHog</title>
+  <meta name="description" content="The route card before a ride: chosen design and screenshots.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .drafts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin-top: 2rem; }
+    .draft-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .draft-card h2 { margin: 0; font-size: 1.6rem; }
+    .draft-card p { margin: 0; }
+    .draft-card .cta-row { margin: auto 0 0; padding-top: 0.75rem; }
+    .status { align-self: flex-start; font-size: 0.8125rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line-strong); }
+    .shots { display: grid; gap: 24px; margin-top: 1.5rem; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .shots figcaption { color: var(--ink-dim); margin-top: 0.5rem; }
+    .phone-shot img { max-width: 390px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../../assets/brand/crankhog-wordmark.svg">
+          <img src="../../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="wrap">
+      <p class="eyebrow"><a href="../">Draft work</a></p>
+      <h1>Choosing your route before a ride</h1>
+      <p class="lede">One short card wherever a ride starts: the route, its profile, and a Change button. It replaces the old "Where to?" dropdown.</p>
+      <h2>What was decided</h2>
+      <ul>
+        <li>The default is to carry on the journey under way. With no journey, it's Somewhere random. Saved routes follow, with race courses tagged.</li>
+        <li>Option B of the three first mockups: one full-width card with the route's profile and a Change button that opens a chooser.</li>
+        <li>A saved route can carry on from where you stopped or start from the beginning. Carry on is the default for everything, race courses included.</li>
+        <li>ERG steps keep their watts and the route is scenery; free ride steps and Road mode ride the route's real grade.</li>
+      </ul>
+      <p>Screenshots from the prototype, with simulated devices:</p>
+      <div class="shots">
+        <figure><img src="shots/6-workout-dialog.jpg" alt="" loading="lazy"><figcaption>The route card in a workout dialog: the route, its profile, and Change.</figcaption></figure>
+        <figure><img src="shots/1-ride-random.jpg" alt="" loading="lazy"><figcaption>The Ride page with no journey under way: Somewhere random by default.</figcaption></figure>
+        <figure><img src="shots/3-ride-journey.jpg" alt="" loading="lazy"><figcaption>With a journey under way, the card carries it on.</figcaption></figure>
+        <figure><img src="shots/4-chooser-journey.jpg" alt="" loading="lazy"><figcaption>Change opens the chooser: your journey, somewhere random, then your saved routes, race courses tagged.</figcaption></figure>
+        <figure><img src="shots/7-free-ride.jpg" alt="" loading="lazy"><figcaption>The same card on the free ride screen.</figcaption></figure>
+        <figure class="phone-shot"><img src="shots/8-phone.jpg" alt="" loading="lazy"><figcaption>On a phone.</figcaption></figure>
+      </div>
+      <div class="cta-row"><a class="btn btn-secondary" href="mockups.html">The three first mockups</a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
