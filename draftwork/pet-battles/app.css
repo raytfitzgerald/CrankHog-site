@@ -129,3 +129,15 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 #mbuild .mb-n{font-family:Saira,sans-serif;font-weight:700;width:20px;color:#5b6b82}
 #mbuild .bankchip{display:inline-block;font-family:Saira,sans-serif;font-weight:700;font-size:13px;background:#fff3cc;border:1px solid #a8770f;color:#6b4a00;border-radius:6px;padding:1px 8px;margin:2px 4px 0 0}
 #movedex .addbtn{margin-top:8px}
+
+.earnrow{margin:6px 0 2px}
+.earn{display:inline-block;font-family:Saira,sans-serif;font-weight:700;font-size:12px;letter-spacing:.02em;border-radius:6px;padding:1px 7px;border:1px solid}
+.e-felt{background:#e3f3e8;border-color:#2c8a4a;color:#1d5c31}
+.e-effort{background:#e2effc;border-color:#2a6fb0;color:#174a7a}
+.e-noerg{background:#fde8e7;border-color:#b23b37;color:#7d2321}
+.e-out{background:#f1eadf;border-color:#8a6a3a;color:#5a4220}
+.e-fun{background:#efe9fb;border-color:#7656b8;color:#4b3383}
+#modes .mrisk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+#modes .mrisk div{border:1px solid var(--line,#c9d6e6);border-radius:12px;padding:12px 14px;background:var(--panel,#fff)}
+#modes .mrisk b{display:block;margin-bottom:4px}
+#modes table td,#modes table th{padding:6px 10px;text-align:left}
