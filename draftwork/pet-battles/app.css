@@ -61,3 +61,22 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 .app .chip svg{fill:none;stroke:currentColor;stroke-width:2.5}
 .mv .chip{align-self:flex-start}
 .main [style*="display:grid"]{align-items:start}
+/* your field */
+.app.fieldapp{width:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border-radius:12px;margin-top:18px}
+@media (max-width:900px){.app.fieldapp{grid-template-columns:1fr}}
+.fstage{position:relative;background:#111d36}
+.fstage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;outline:none;cursor:pointer}
+.fieldapp.live .fstage canvas{box-shadow:0 0 0 2px var(--acc) inset}
+.fctl{display:flex;gap:16px;align-items:center;padding:10px 14px;border-top:1px solid var(--ln);background:var(--p1)}
+.fhint{color:var(--dim);font-size:13px}
+.dpad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,30px);gap:3px;flex:none}
+.dpad button{background:var(--p2);color:var(--ink);border:1px solid var(--ln2);border-radius:6px;font:600 12px "Atkinson Hyperlegible Next",sans-serif;padding:0;touch-action:none}
+.dpad [data-dir=ArrowUp]{grid-column:2}.dpad [data-dir=ArrowLeft]{grid-column:1;grid-row:2}.dpad [data-act]{grid-column:2;grid-row:2;font-size:11px}.dpad [data-dir=ArrowRight]{grid-column:3;grid-row:2}.dpad [data-dir=ArrowDown]{grid-column:2;grid-row:3}
+.fpanel{background:var(--p1);border-left:1px solid var(--ln);padding:18px;overflow:auto;max-height:640px}
+@media (max-width:900px){.fpanel{border-left:0;border-top:1px solid var(--ln)}}
+.fbtn{background:var(--p2);color:var(--ink);border:1px solid var(--ln2);border-radius:6px;padding:6px 12px;font:600 13px "Atkinson Hyperlegible Next",sans-serif;cursor:pointer}
+.fbtn.on{background:var(--acc);color:#111d36;border-color:var(--acc)}
+.fpanel .bar{background:#0b1428}
+.lookgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.lookgrid .card{padding:12px;text-align:center}.lookgrid canvas{display:block;margin:0 auto 8px;image-rendering:pixelated}
+@media (max-width:700px){.lookgrid{grid-template-columns:repeat(2,1fr)}}

@@ -80,6 +80,8 @@ const CALLS = [
   ['Tiers', 'Five Cats by team power with the 90 % squeeze in ranked (mocked). Tighter squeeze for more upsets, or looser for more say from levels?'],
   ['Recovery', 'An hour of easy riding heals a pet fully, easy minutes counting double (proposed). Faster or slower, and should a rest day with good sleep heal a little?'],
   ['Getting pets', 'Starters, feats and wild pets for battles with the minutes ladder left alone (my pick), or pull the first four ladder pets closer too?'],
+  ['Catching', 'Encounters past 10 km, about one ride in four, 24 hours to battle, Hog balls 100 Hogbucks (five for 400, ten held at most). Pets riders already have stay theirs. Change any number?'],
+  ['Looks', 'A free collar in any colour, the rest 120 to 200 Hogbucks or earned. Or all free?'],
   ['Win bonus', 'Hogbucks for a ranked win on top of the minutes, or rating only?'],
   ['Pen workouts', 'Ship the five schools, three rank camps and the trials as CrankHog workouts in the library, or have the coach slot them into plans too?'],
   ['Heart-rate only riders', 'Riders without power could fight in Zone asks with longer windows, later. In or out for now?'],
