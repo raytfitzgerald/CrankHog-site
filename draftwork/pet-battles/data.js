@@ -29,7 +29,7 @@ const SKILLS = [
   ['Breakaway', 'Lights out', 'Beat your own 90-day best 15 s power.', '15 s flat out, 90 % of that best', '130 power, always goes first.', 'sprint'],
   ['Breakthrough', 'New you', 'A new 20-minute best in W/kg, over your 90-day best.', '60 s at your new best W/kg', 'Your next two hits count double.', 'sprint'],
   ['Second wind', 'Three hours', 'One ride of 3 hours or more.', '2:00 at 75–85 %', 'Every pet on your team gets 40 % of its Legs back.', 'diesel'],
-  ['Wall of legs', '1,000 m up', '1,000 m of climbing in one ride.', '60 s at 105 %, under 70 rpm', 'Blocks every hit for 2 rounds.', 'climb'],
+  ['Wall of legs', '1,000 m up', '1,000 m of climbing in one ride, counted only while the trainer follows the road or outdoors. Or, in any mode: 40 minutes at 88 to 105 % under 75 rpm in one ride.', '60 s at 105 %, under 70 rpm', 'Blocks every hit for 2 rounds.', 'climb'],
   ['Cadence storm', 'Spin to win', 'Hold 120 rpm or more for 60 s.', '3 × 10 s at 125 rpm', 'Three hits of 40.', 'spin'],
   ['Night shift', 'Ten after dark', '10 rides that start after 9 pm.', '60 s at 88–95 %', "Foe can't score better than Clean for 2 rounds.", 'spin'],
   ['Tusk call', 'Hogfather escaped', 'Escape the Hogfather in a boar chase.', '30 s at 120 %', 'A wild boar charges: 100 power, Climb.', 'climb'],
