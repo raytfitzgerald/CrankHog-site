@@ -86,7 +86,7 @@ canvas{image-rendering:pixelated;display:block}
   <p class="lede">Two riders' pets face off in turns. Every move is a short effort on the bike, scored against the rider's own FTP, so a 2.6 W/kg rider and a 4.0 W/kg rider start level. Riding feats unlock power skills, riding minutes level pets up, and pets evolve when their rider does something hard. A bout is a real 25 minute interval session that two people build together, one move at a time.</p>
 </header>
 <nav class="top"><div class="wrap scroll">
-  <a href="#bout">The bout</a><a href="#fair">Fair fight</a><a href="#arena">The arena</a><a href="#types">Types and moves</a><a href="#skills">Power skills</a><a href="#pets">The pets</a><a href="#unlocks">Getting pets</a><a href="#roster">New ladder</a><a href="#feats">Feat pets</a><a href="#catch">Catching</a><a href="#field">Your field</a><a href="#grow">Evolution</a><a href="#levels">Levels 1 to 100</a><a href="#workouts">Pen workouts</a><a href="#ranked">Ranked and tiers</a><a href="#stakes">Rating</a><a href="#recovery">Recovery</a><a href="#screens">Screens</a><a href="#match">Matchmaking</a><a href="#cheat">Anti-cheat</a><a href="#build">Build order</a><a href="#decide">Your calls</a>
+  <a href="#bout">The bout</a><a href="#fair">Fair fight</a><a href="#arena">The arena</a><a href="#types">Types and moves</a><a href="#skills">Power skills</a><a href="#pets">The pets</a><a href="#movedex">Move dex</a><a href="#unlocks">Getting pets</a><a href="#roster">New ladder</a><a href="#feats">Feat pets</a><a href="#catch">Catching</a><a href="#field">Your field</a><a href="#grow">Evolution</a><a href="#levels">Levels 1 to 100</a><a href="#workouts">Pen workouts</a><a href="#ranked">Ranked and tiers</a><a href="#stakes">Rating</a><a href="#recovery">Recovery</a><a href="#screens">Screens</a><a href="#match">Matchmaking</a><a href="#cheat">Anti-cheat</a><a href="#build">Build order</a><a href="#decide">Your calls</a>
 </div></nav>
 
 <div class="wrap" style="padding-bottom:40px">
@@ -207,6 +207,23 @@ canvas{image-rendering:pixelated;display:block}
   <div id="oldsingles" style="display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"></div>
 </div></section>
 
+<section id="movedex" class="alt"><div class="wrap">
+  <div class="eb">The move dex</div>
+  <h2><span id="movecount"></span> moves, every one written by hand</h2>
+  <p class="lede">A pet knows four moves at a time and swaps them in the Pen. Every move is a real riding effort you have to do to use it on the bike, and the same effort banks a charge for off the bike. There are <span id="movesig"></span>. Every pet has four signatures. Most moves are honest Strikes, Guards and Tricks. Some are Mysteries that roll on landing, and some are Duds that do nothing at all, beautifully, because a pet should be allowed to just wave at a cow.</p>
+  <div class="rgrid" id="movekinds" style="grid-template-columns:repeat(5,1fr);margin-top:18px"></div>
+  <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center">
+    <input id="moveq" type="search" placeholder="Search moves, pets or efforts" style="flex:1;min-width:220px">
+    <select id="movet"><option value="all">Every type</option><option value="sprint">Sprint</option><option value="climb">Climb</option><option value="diesel">Diesel</option><option value="spin">Spin</option></select>
+    <select id="movek"><option value="all">Every kind</option><option>Strike</option><option>Guard</option><option>Trick</option><option>Mystery</option><option>Dud</option></select>
+    <select id="movef"><option value="all">All moves</option><option value="pool">Any pet of the type</option><option value="sig">Signature moves</option></select>
+    <button class="fbtn" id="moveroll">Roll a random move</button>
+    <span class="faint" id="movestat"></span>
+  </div>
+  <div id="moverolled" style="margin-top:12px;max-width:520px"></div>
+  <div class="rgrid" id="movelist" style="margin-top:14px"></div>
+  <button class="fbtn" id="movemore" style="margin-top:14px">Show more</button>
+</div></section>
 <section id="unlocks"><div class="wrap">
   <div class="eb">Getting pets</div>
   <h2>Riding time against pet unlocks</h2>
@@ -460,4 +477,4 @@ canvas{image-rendering:pixelated;display:block}
 </div></section>
 
 <footer class="wrap" style="padding:30px 20px 60px;color:var(--faint);font-size:14px">CrankHog design exploration. Pets, names and art are original; the genre's mechanics (turns, types, evolution) are common to many games.</footer>
-<script src="sprites.js"></script><script src="data.js"></script><script src="acc.js"></script><script src="arena.js"></script><script src="roster.js"></script><script src="feats.js"></script><script src="main.js"></script><script src="field.js"></script><script>ARENA.live(document.querySelector(".arenaapp"));rosterView();featView()</script></body></html>
+<script src="sprites.js"></script><script src="data.js"></script><script src="acc.js"></script><script src="arena.js"></script><script src="roster.js"></script><script src="feats.js"></script><script src="moves.js"></script><script src="mv-sprint.js"></script><script src="mv-climb.js"></script><script src="mv-diesel.js"></script><script src="mv-spin.js"></script><script src="mv-more.js"></script><script src="mv-sig1.js"></script><script src="mv-sig2.js"></script><script src="mv-sig3.js"></script><script src="mv-sig4.js"></script><script src="mv-sig5.js"></script><script src="main.js"></script><script src="field.js"></script><script>ARENA.live(document.querySelector(".arenaapp"));rosterView();featView();movesView()</script></body></html>

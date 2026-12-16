@@ -113,3 +113,11 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 @media (max-width:800px){.cmp2{grid-template-columns:1fr}}
 .cmp2 ul{margin:8px 0 0;padding-left:18px}.cmp2 li{margin:6px 0}
 .cmp2 .card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}.cmp2 h4{margin:4px 0 0;font-size:18px}
+
+#movedex input,#movedex select{background:var(--panel,#fff);color:inherit;border:1px solid var(--line,#c9d6e6);border-radius:8px;padding:8px 10px;font:inherit}
+#movedex .rcard.sig{border-color:#a8770f}
+.mk{font-family:Saira,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:4px;color:#111d36}
+.mk-Strike{background:#ff8a88}.mk-Guard{background:#77c3ff}.mk-Trick{background:#c7a2f0}.mk-Mystery{background:#f2c23a}.mk-Dud{background:#c9d6e6}
+@media (max-width:800px){#movekinds{grid-template-columns:repeat(2,1fr)!important}}
+
+#movelist{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
