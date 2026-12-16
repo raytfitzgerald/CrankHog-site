@@ -121,3 +121,11 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 @media (max-width:800px){#movekinds{grid-template-columns:repeat(2,1fr)!important}}
 
 #movelist{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+
+#mbuild{display:block;width:auto;min-height:0;background:var(--panel,#fff);border:1px solid var(--line,#c9d6e6);border-radius:14px;padding:16px 18px}
+#mbuild .mb-head{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+#mbuild .mb-list{display:flex;flex-direction:column;gap:6px}
+#mbuild .mb-item{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line,#c9d6e6);border-radius:10px;padding:6px 10px}
+#mbuild .mb-n{font-family:Saira,sans-serif;font-weight:700;width:20px;color:#5b6b82}
+#mbuild .bankchip{display:inline-block;font-family:Saira,sans-serif;font-weight:700;font-size:13px;background:#fff3cc;border:1px solid #a8770f;color:#6b4a00;border-radius:6px;padding:1px 8px;margin:2px 4px 0 0}
+#movedex .addbtn{margin-top:8px}

@@ -212,6 +212,25 @@ canvas{image-rendering:pixelated;display:block}
   <h2><span id="movecount"></span> moves, every one written by hand</h2>
   <p class="lede">A pet knows four moves at a time and swaps them in the Pen. Every move is a real riding effort you have to do to use it on the bike, and the same effort banks a charge for off the bike. There are <span id="movesig"></span>. Every pet has four signatures. Most moves are honest Strikes, Guards and Tricks. Some are Mysteries that roll on landing, and some are Duds that do nothing at all, beautifully, because a pet should be allowed to just wave at a cow.</p>
   <div class="rgrid" id="movekinds" style="grid-template-columns:repeat(5,1fr);margin-top:18px"></div>
+  <div class="app light" id="mbuild" style="margin-top:26px">
+    <div class="mb-head"><div><div class="eb">Workout builder · Moves</div><h3 style="margin:2px 0 0">Build a charge workout</h3></div><span class="sp"></span><span class="faint" style="font-size:13px"><span class="mb-count"></span> moves can go in a workout. The rest only charge on a real ride.</span></div>
+    <p style="margin:6px 0 12px">Pick the moves you want to charge, put them in order, and CrankHog makes the workout: warm-up, each move's effort with rest between, cool-down. Ride it in the Pen or anywhere, and every effort you nail banks a charge of that move.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="faint" style="font-size:13px">Start from</span>
+      <button class="fbtn" data-preset="Root|Grind down|Dig in|Switchback">Gristle's four</button>
+      <button class="fbtn" data-preset="Snap|Jump|Double kick|Rattle">Zap's four</button>
+      <button class="fbtn" data-preset="Steady drip|Long pull|Draft|Tempo wall">Gary's four</button>
+      <button class="fbtn" data-preset="Whirl|Cyclone|Spin-up|Smooth operator">Links's four</button>
+      <button class="fbtn" data-preset="Honk|Wing slap|Chase off|Steal the sandwich">The goose's signatures</button>
+      <button class="fbtn" id="mbclear">Clear</button></div>
+    <div class="mb-list"></div>
+    <div class="row" style="gap:18px;flex-wrap:wrap;margin:12px 0;align-items:center">
+      <label class="row" style="gap:8px;align-items:center">Rest between moves <input type="range" id="mbrest" min="30" max="300" step="15" value="120"> <b class="d" id="mbrestv"></b> <span class="faint" style="font-size:12px">at 50 %</span></label>
+      <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="mbwarm" checked> 10 min warm-up</label>
+      <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="mbcool" checked> 5 min cool-down</label>
+      <span class="sp"></span><button class="fbtn on" id="mbzwo">Download .zwo</button></div>
+    <div class="mb-chart"></div>
+    <div class="mb-sum" style="margin-top:10px"></div>
+  </div>
   <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center">
     <input id="moveq" type="search" placeholder="Search moves, pets or efforts" style="flex:1;min-width:220px">
     <select id="movet"><option value="all">Every type</option><option value="sprint">Sprint</option><option value="climb">Climb</option><option value="diesel">Diesel</option><option value="spin">Spin</option></select>
@@ -477,4 +496,4 @@ canvas{image-rendering:pixelated;display:block}
 </div></section>
 
 <footer class="wrap" style="padding:30px 20px 60px;color:var(--faint);font-size:14px">CrankHog design exploration. Pets, names and art are original; the genre's mechanics (turns, types, evolution) are common to many games.</footer>
-<script src="sprites.js"></script><script src="data.js"></script><script src="acc.js"></script><script src="arena.js"></script><script src="roster.js"></script><script src="feats.js"></script><script src="moves.js"></script><script src="mv-sprint.js"></script><script src="mv-climb.js"></script><script src="mv-diesel.js"></script><script src="mv-spin.js"></script><script src="mv-more.js"></script><script src="mv-sig1.js"></script><script src="mv-sig2.js"></script><script src="mv-sig3.js"></script><script src="mv-sig4.js"></script><script src="mv-sig5.js"></script><script src="main.js"></script><script src="field.js"></script><script>ARENA.live(document.querySelector(".arenaapp"));rosterView();featView();movesView()</script></body></html>
+<script src="sprites.js"></script><script src="data.js"></script><script src="acc.js"></script><script src="arena.js"></script><script src="roster.js"></script><script src="feats.js"></script><script src="moves.js"></script><script src="builder.js"></script><script src="mv-sprint.js"></script><script src="mv-climb.js"></script><script src="mv-diesel.js"></script><script src="mv-spin.js"></script><script src="mv-more.js"></script><script src="mv-sig1.js"></script><script src="mv-sig2.js"></script><script src="mv-sig3.js"></script><script src="mv-sig4.js"></script><script src="mv-sig5.js"></script><script src="main.js"></script><script src="field.js"></script><script>ARENA.live(document.querySelector(".arenaapp"));rosterView();featView();movesView();builderView()</script></body></html>
