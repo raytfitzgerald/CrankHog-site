@@ -82,7 +82,7 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 @media (max-width:700px){.lookgrid{grid-template-columns:repeat(2,1fr)}}
 /* the arena */
 .app.arenaapp{width:auto;min-height:0;display:block;border-radius:12px;margin-top:18px;outline:none}
-.arenaapp canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.arenaapp canvas{display:block;width:min(100%,calc(68vh * 16 / 9));height:auto;margin:0 auto;image-rendering:pixelated;background:#05070f}
 .abar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--ln);background:var(--p1)}
 .apets{display:flex;flex-wrap:wrap;gap:6px}
 .amoves{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 14px;background:var(--p1)}
@@ -90,7 +90,11 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 .amv{text-align:left;cursor:pointer;color:var(--ink);font:inherit}
 .amv:hover{border-color:var(--acc)}
 .amv.askill{border-color:#a8770f;background:linear-gradient(180deg,#2a2614,var(--p2))}
-.arenaapp.busy .amv{opacity:.5;pointer-events:none}
+.arenaapp.busy .amv{opacity:.6}
+.amv.queued{opacity:1!important;border-color:#f2c23a;box-shadow:0 0 0 2px #f2c23a inset}
+.amv.queued::after{content:'Up next';display:block;margin-top:6px;font-size:12px;font-weight:700;color:#f2c23a}
+.athemebtns{display:flex;flex-wrap:wrap;gap:6px}
+.athemes .ablurb{flex-basis:100%}
 /* the new ladder */
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:10px}
 .rcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}

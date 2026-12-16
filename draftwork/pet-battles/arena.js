@@ -6,62 +6,42 @@ const ARENA = (() => {
   const ME = { x: 92, y: 158, rx: 34, ry: 9, h: 62 }, FOE = { x: 234, y: 112, rx: 24, ry: 6, h: 40 }
   let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
 
-  /* ---------- the stadium, drawn once at art size ---------- */
-  const CROWD = []
-  function stadium() {
+  /* ---------- an arena's backdrop, drawn once at art size ---------- */
+  const PAD = ['#5d6a86', '#46516b', '#39435c', '#0d1120']
+  const BUILT = {}
+  function stadium(id = 'pen') {
+    if (BUILT[id]) return BUILT[id]
+    const th = ARENA_THEMES.find((t) => t.id === id) || ARENA_THEMES[0]
     const c = document.createElement('canvas'); c.width = AW; c.height = AH; const g = c.getContext('2d'); seed = 11
-    const r = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h) }
-    ;['#070b18', '#0a1022', '#0d142c', '#111a36', '#151f40'].forEach((f, i) => r(0, i * 8, AW, 40, f))
-    for (let i = 0; i < 60; i++) r(Math.floor(rnd() * AW), Math.floor(rnd() * 26), 1, 1, rnd() < 0.3 ? '#9fb3d8' : '#4b5a80')
-    // the bowl: four tiers of stands
-    const tiers = [[24, 12, '#141c33'], [36, 12, '#18213b'], [48, 12, '#1b2643'], [60, 14, '#1f2a4a']]
-    tiers.forEach(([y, h, f], t) => { r(0, y, AW, h, f); r(0, y + h - 1, AW, 1, '#0c1224')
-      for (let x = 2 + (t % 2) * 2; x < AW - 2; x += 4) { if (rnd() < 0.08) continue
-        const shirt = rnd() < 0.18 ? ['#1e59cd', '#e0383b', '#eff4fa', '#77c3ff', '#f2c23a'][Math.floor(rnd() * 5)] : ['#2b3550', '#33405f', '#3c2f4a', '#2f3b3a', '#45324a', '#283a52'][Math.floor(rnd() * 6)]
-        const skin = ['#c58c6a', '#8a5a3c', '#e8b38a', '#5b3a26', '#d9a07a'][Math.floor(rnd() * 5)]
-        CROWD.push({ x, y: y + 3, shirt, skin, ph: rnd() * 6.28, hype: rnd() }) } })
-    // scoreboard
-    r(112, 2, 96, 30, '#05070f'); r(113, 3, 94, 28, '#0b1430'); r(112, 32, 4, 30, '#2a3352'); r(204, 32, 4, 30, '#2a3352')
-    // floodlight towers
-    ;[[10, 1], [304, -1]].forEach(([x]) => { r(x + 2, 12, 3, 74, '#262f48'); r(x + 3, 12, 1, 74, '#323d5c')
-      for (let i = 0; i < 9; i++) r(x + 1, 16 + i * 8, 5, 1, '#1b2238')
-      r(x - 5, 2, 17, 11, '#1c2338'); for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) r(x - 4 + i * 4, 3 + j * 3, 3, 2, '#fff6d6') })
-    // front wall (the LED ribbon goes on it)
-    r(0, 74, AW, 12, '#05070f'); r(0, 74, AW, 1, '#3a4664'); r(0, 85, AW, 1, '#3a4664')
-    // the floor: banked track round a dark infield
-    for (let y = 86; y < AH; y++) for (let x = 0; x < AW; x++) {
-      const ex = (x - 160) / 176, ey = (y - 140) / 56, e = ex * ex + ey * ey, ix = (x - 160) / 138, iy = (y - 140) / 40, ie = ix * ix + iy * iy
-      let f
-      if (ie < 1) { const stripe = Math.floor((x + (y - 86) * 1.6) / 14) % 2; f = stripe ? '#14241f' : '#17291f' }
-      else if (e < 1) { f = '#2a2f3c'; const d = Math.sqrt(ie); if (d < 1.035) f = '#77c3ff'; else if (d < 1.06) f = '#eff4fa'; else if (d < 1.085) f = '#e0383b'; else if (d < 1.11) f = '#1e59cd'; else if ((x + y) % 9 === 0) f = '#323848' }
-      else f = '#20252f'
-      r(x, y, 1, 1, f) }
-    // the type wheel painted on the infield
-    for (let a = 0; a < 4; a++) { const col = Object.values(TC)[a]; g.globalAlpha = 0.22; g.fillStyle = col; g.beginPath(); g.moveTo(160, 132); g.ellipse(160, 132, 46, 13, 0, a * Math.PI / 2, (a + 1) * Math.PI / 2); g.fill() }
-    g.globalAlpha = 1; g.fillStyle = '#13211b'; g.beginPath(); g.ellipse(160, 132, 30, 8, 0, 0, 7); g.fill(); g.globalAlpha = 0.5; g.fillStyle = '#77c3ff'
-    g.font = '700 8px Saira, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('THE PEN', 160, 132); g.globalAlpha = 1
-    // platforms
+    const crowd = []
+    const H = { rnd, r: (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h) },
+      ell: (x, y, rx, ry, f) => { g.fillStyle = f; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill() },
+      crowd: (x, y, shirt, skin) => crowd.push({ x, y, shirt, skin, ph: rnd() * 6.28, hype: rnd() }),
+      wheel: (bg, fg, label) => { for (let k = 0; k < 4; k++) { g.globalAlpha = 0.22; g.fillStyle = Object.values(TC)[k]; g.beginPath(); g.moveTo(160, 132); g.ellipse(160, 132, 46, 13, 0, k * Math.PI / 2, (k + 1) * Math.PI / 2); g.fill() }
+        g.globalAlpha = 1; g.fillStyle = bg; g.beginPath(); g.ellipse(160, 132, 30, 8, 0, 0, 7); g.fill(); g.globalAlpha = 0.55; g.fillStyle = fg
+        g.font = `700 ${label.length > 9 ? 6 : 8}px Saira, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, 160, 132); g.globalAlpha = 1 },
+      dome: (col) => { g.strokeStyle = col; g.globalAlpha = 0.5; g.lineWidth = 1; for (let i = 0; i <= 10; i++) { const x = (i / 10) * AW; g.beginPath(); g.moveTo(x, 86); g.quadraticCurveTo(160 + (x - 160) * 0.3, -30, 160, -10); g.stroke() }
+        for (let j = 0; j < 4; j++) { g.beginPath(); g.ellipse(160, 86, 170 - j * 30, 70 - j * 22, 0, Math.PI, 2 * Math.PI); g.stroke() } g.globalAlpha = 1 } }
+    th.bg(H)
+    const pad = th.pad || PAD
     ;[ME, FOE].forEach((p) => { const k = p === ME ? 1 : 0.7
-      g.fillStyle = '#0d1120'; g.beginPath(); g.ellipse(p.x, p.y + 6 * k, p.rx + 2, p.ry + 2, 0, 0, 7); g.fill()
-      g.fillStyle = '#39435c'; g.fillRect(p.x - p.rx, p.y, p.rx * 2, 6 * k); g.fillStyle = '#2a3247'; for (let i = -p.rx; i < p.rx; i += 6) g.fillRect(p.x + i, p.y, 1, 6 * k)
-      g.fillStyle = '#4c5873'; g.beginPath(); g.ellipse(p.x, p.y + 6 * k, p.rx, p.ry, 0, 0, Math.PI); g.fill()
-      g.fillStyle = '#5d6a86'; g.beginPath(); g.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, 7); g.fill()
-      g.fillStyle = '#46516b'; g.beginPath(); g.ellipse(p.x, p.y, p.rx * 0.8, p.ry * 0.8, 0, 0, 7); g.fill() })
-    // pyro cannons on the wall
-    ;[40, 110, 210, 280].forEach((x) => { r(x - 3, 80, 7, 6, '#2a2f3c'); r(x - 2, 78, 5, 2, '#11141c'); r(x - 2, 81, 5, 1, '#e0383b') })
-    return c
+      g.fillStyle = pad[3]; g.beginPath(); g.ellipse(p.x, p.y + 6 * k, p.rx + 2, p.ry + 2, 0, 0, 7); g.fill()
+      g.fillStyle = pad[2]; g.fillRect(p.x - p.rx, p.y, p.rx * 2, 6 * k); g.fillStyle = pad[3]; for (let i = -p.rx; i < p.rx; i += 6) g.fillRect(p.x + i, p.y, 1, 6 * k)
+      g.fillStyle = pad[1]; g.beginPath(); g.ellipse(p.x, p.y + 6 * k, p.rx, p.ry, 0, 0, Math.PI); g.fill()
+      g.fillStyle = pad[0]; g.beginPath(); g.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, 7); g.fill()
+      g.fillStyle = pad[1]; g.beginPath(); g.ellipse(p.x, p.y, p.rx * 0.8, p.ry * 0.8, 0, 0, 7); g.fill() })
+    return (BUILT[id] = { c, crowd, th })
   }
 
   const ribbon = (txt) => { const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '700 8px Saira, sans-serif'; const w = Math.ceil(g.measureText(txt).width) + 40; c.width = w; c.height = 10
     g.font = '700 8px Saira, sans-serif'; g.textBaseline = 'middle'; g.fillStyle = '#f2c23a'; g.fillText(txt, 0, 5.5); return c }
 
   /* ---------- a still for the screen mockups ---------- */
-  let STILL
   function still(cv) {
-    STILL = STILL || stadium(); const W = 640, ratio = (+cv.dataset.h) / Math.max(1, cv.parentElement.clientWidth || 1000), H = Math.max(60, Math.round(W * ratio))
+    const ST = stadium(cv.dataset.theme || 'pen').c; const W = 640, ratio = (+cv.dataset.h) / Math.max(1, cv.parentElement.clientWidth || 1000), H = Math.max(60, Math.round(W * ratio))
     cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false
     const sh = Math.min(AH, (AW * H) / W), y0 = Math.max(0, (AH - sh) * 0.62)
-    g.drawImage(STILL, 0, y0, AW, sh, 0, 0, W, H)
+    g.drawImage(ST, 0, y0, AW, sh, 0, 0, W, H)
     g.globalCompositeOperation = 'lighter'; const k = W / AW
     ;[[13, 1], [307, -1]].forEach(([x, d]) => { const gr = g.createLinearGradient(0, (7 - y0) * k, 0, (AH - y0) * k); gr.addColorStop(0, 'rgba(255,246,214,.22)'); gr.addColorStop(1, 'rgba(255,246,214,0)'); g.fillStyle = gr
       g.beginPath(); g.moveTo(x * k, (7 - y0) * k); g.lineTo((x + d * 150) * k, (AH - y0) * k); g.lineTo((x + d * 70) * k, (AH - y0) * k); g.fill() })
@@ -72,7 +52,8 @@ const ARENA = (() => {
   function live(root) {
     const cv = root.querySelector('canvas'), ctx = cv.getContext('2d'), S = 3; cv.width = AW * S; cv.height = AH * S
     const layer = document.createElement('canvas'); layer.width = cv.width; layer.height = cv.height
-    const BG = stadium(); CROWD.length && 0
+    let ARN = stadium('pen'), BG = ARN.c, CROWD = ARN.crowd, th = ARN.th
+    let queued = null, visible = true
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     const ROSTER = {
       razorback: { n: 'Gristle', sp: 'Razorback', t: 'climb', lv: 36, skill: ['Threshold blast', 'climb'] },
@@ -114,8 +95,8 @@ const ARENA = (() => {
     const parts = [], fx = [], texts = []
     let shake = 0, flashA = 0, flashC = '#fff', dark = 0, bars = 0, banner = null, hype = 0, pyroT = -9, ribbonX = 0
     const bump = (a) => { if (!reduce) shake = Math.max(shake, a) }
-    const flash = (c, a) => { if (!reduce) { flashC = c; flashA = a } }
-    const P = (x, y, o = {}) => parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: o.g || 0, life: o.life || 0.6, t: 0, s: o.s || 2, c: o.c || '#fff', drag: o.drag || 0.96, glow: o.glow, shrink: o.shrink !== false })
+    const flash = (c, a) => { if (!reduce) { flashC = c; flashA = Math.min(0.22, a) } }
+    const P = (x, y, o = {}) => parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: (o.g || 0) * (th.lowg ? 0.3 : 1), life: o.life || 0.6, t: 0, s: o.s || 2, c: o.c || '#fff', drag: o.drag || 0.96, glow: o.glow, shrink: o.shrink !== false })
     const burst = (x, y, n, col, sp = 80, o = {}) => { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = sp * (0.3 + Math.random()); P(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * (o.flat || 1) - (o.up || 0), g: o.g || 0, life: 0.3 + Math.random() * (o.life || 0.6), s: o.s || 1 + Math.floor(Math.random() * 3), c: Array.isArray(col) ? col[i % col.length] : col, glow: o.glow }) } }
     const FX = (dur, draw, front = true) => new Promise((res) => fx.push({ t0: clock, dur, draw, front, res }))
     const say = (txt, x, y, col = '#fff', size = 12, o = {}) => texts.push({ txt, x, y, col, size, t0: clock, dur: o.dur || 1.1, rise: o.rise ?? 14, pop: o.pop ?? true, stroke: o.stroke || '#05070f' })
@@ -250,7 +231,7 @@ const ARENA = (() => {
         if (me.wall) say('Blocked half', me.at.x, me.at.y - me.at.h - 20, '#a8f0b8', 9)
         await MOVESET[fm](foe, me); me.guard = 0; me.wall = null
       }
-      busy = false; root.classList.remove('busy')
+      busy = false; root.classList.remove('busy'); setTimeout(drain, 50)
     }
 
     /* ---------- drawing ---------- */
@@ -287,22 +268,22 @@ const ARENA = (() => {
       ctx.setTransform(1, 0, 0, 1, sx, sy); ctx.imageSmoothingEnabled = false
       ctx.drawImage(BG, 0, 0, AW * S, AH * S)
       // crowd
-      CROWD.forEach((c) => { const up = !reduce && Math.sin(T * (4 + c.hype * 6) + c.ph) > 1 - hype * 1.4 - 0.08 ? 1 : 0
+      if (th.crowd) CROWD.forEach((c) => { const up = !reduce && Math.sin(T * (4 + c.hype * 6) + c.ph) > 1 - hype * 1.4 - 0.08 ? 1 : 0
         ctx.fillStyle = c.shirt; ctx.fillRect(c.x * S, (c.y + 3 - up) * S, 3 * S, 4 * S); ctx.fillStyle = c.skin; ctx.fillRect((c.x + 0.5) * S, (c.y + 1 - up) * S, 2 * S, 2 * S)
         if (up && c.hype > 0.5) { ctx.fillRect((c.x - 1) * S, (c.y - 1) * S, S, 3 * S); ctx.fillRect((c.x + 3) * S, (c.y - 1) * S, S, 3 * S) } })
       // camera flashes
-      const nflash = reduce ? 0 : Math.floor(1 + hype * 10); ctx.fillStyle = '#fff'; for (let i = 0; i < nflash; i++) if (Math.random() < 0.3) { const fx2 = Math.random() * AW, fy = 26 + Math.random() * 46; ctx.globalAlpha = 0.9; ctx.fillRect(fx2 * S, fy * S, S, S); ctx.globalAlpha = 0.25; ctx.fillRect((fx2 - 1) * S, (fy - 1) * S, 3 * S, 3 * S) } ctx.globalAlpha = 1
+      const nflash = reduce || !th.crowd ? 0 : Math.floor(hype * 8); ctx.fillStyle = '#fff'; for (let i = 0; i < nflash; i++) if (Math.random() < 0.15) { const fx2 = Math.random() * AW, fy = 26 + Math.random() * 46; ctx.globalAlpha = 0.9; ctx.fillRect(fx2 * S, fy * S, S, S); ctx.globalAlpha = 0.25; ctx.fillRect((fx2 - 1) * S, (fy - 1) * S, 3 * S, 3 * S) } ctx.globalAlpha = 1
       // scoreboard
-      ctx.save(); ctx.beginPath(); ctx.rect(114 * S, 4 * S, 92 * S, 26 * S); ctx.clip(); ctx.fillStyle = '#0b1430'; ctx.fillRect(114 * S, 4 * S, 92 * S, 26 * S)
+      if (th.board) { ctx.save(); ctx.beginPath(); ctx.rect(114 * S, 4 * S, 92 * S, 26 * S); ctx.clip(); ctx.fillStyle = '#0b1430'; ctx.fillRect(114 * S, 4 * S, 92 * S, 26 * S)
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = TC[me.t]; ctx.font = `700 ${7 * S}px Saira, sans-serif`; ctx.fillText(me.n.toUpperCase(), 136 * S, 11 * S); ctx.fillStyle = TC[foe.t]; ctx.fillText(foe.n.toUpperCase(), 184 * S, 11 * S)
       ctx.fillStyle = '#eff4fa'; ctx.fillText('VS', 160 * S, 11 * S); ctx.font = `700 ${9 * S}px Saira, sans-serif`; ctx.fillStyle = '#f2c23a'; ctx.fillText(`${Math.round(me.shown)}  ·  ${Math.round(foe.shown)}`, 160 * S, 22 * S)
-      ctx.globalAlpha = 0.12; ctx.fillStyle = '#000'; for (let y = 4; y < 30; y += 1) ctx.fillRect(114 * S, y * S + S - 1, 92 * S, 1); ctx.restore(); ctx.globalAlpha = 1; ctx.textAlign = 'left'
+      ctx.globalAlpha = 0.12; ctx.fillStyle = '#000'; for (let y = 4; y < 30; y += 1) ctx.fillRect(114 * S, y * S + S - 1, 92 * S, 1); ctx.restore(); ctx.globalAlpha = 1; ctx.textAlign = 'left' }
       // LED ribbon
-      ribbonX = (ribbonX + real * 30) % rib.width; ctx.save(); ctx.beginPath(); ctx.rect(0, 76 * S, AW * S, 9 * S); ctx.clip(); for (let x = -ribbonX; x < AW; x += rib.width) ctx.drawImage(rib, x * S, 75.5 * S, rib.width * S, 10 * S)
-      ctx.globalAlpha = 0.35; ctx.fillStyle = '#05070f'; for (let x = 0; x < AW * S; x += S) ctx.fillRect(x, 76 * S, 1, 9 * S); ctx.restore(); ctx.globalAlpha = 1
+      if (th.ribbon) { ribbonX = (ribbonX + real * 30) % rib.width; ctx.save(); ctx.beginPath(); ctx.rect(0, 76 * S, AW * S, 9 * S); ctx.clip(); for (let x = -ribbonX; x < AW; x += rib.width) ctx.drawImage(rib, x * S, 75.5 * S, rib.width * S, 10 * S)
+      ctx.globalAlpha = 0.35; ctx.fillStyle = '#05070f'; for (let x = 0; x < AW * S; x += S) ctx.fillRect(x, 76 * S, 1, 9 * S); ctx.restore(); ctx.globalAlpha = 1 }
       // floodlight beams
       ctx.globalCompositeOperation = 'lighter'
-      ;[[13, 1], [307, -1]].forEach(([x, d], i) => { const sw = reduce ? 0 : Math.sin(T * 0.5 + i * 2) * 18; const gr = ctx.createLinearGradient(0, 7 * S, 0, AH * S); gr.addColorStop(0, 'rgba(255,246,214,.26)'); gr.addColorStop(1, 'rgba(255,246,214,0)'); ctx.fillStyle = gr
+      if (th.beams) [[13, 1], [307, -1]].forEach(([x, d], i) => { const sw = reduce ? 0 : Math.sin(T * 0.5 + i * 2) * 18; const gr = ctx.createLinearGradient(0, 7 * S, 0, AH * S); gr.addColorStop(0, 'rgba(255,246,214,.26)'); gr.addColorStop(1, 'rgba(255,246,214,0)'); ctx.fillStyle = gr
         ctx.beginPath(); ctx.moveTo((x - 6) * S, 7 * S); ctx.lineTo((x + 6) * S, 7 * S); ctx.lineTo((x + d * 160 + sw) * S, AH * S); ctx.lineTo((x + d * 80 + sw) * S, AH * S); ctx.fill()
         glow(ctx, x, 7, 14, 'rgba(255,246,214,.9)', 0.8) })
       // pad glows
@@ -310,9 +291,11 @@ const ARENA = (() => {
         glow(ctx, p.x, p.y, p.rx * 1.2, TC[q.t], 0.25 * pulse) })
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
       // pyro
-      if (clock - pyroT < 1.4 && !reduce) [40, 110, 210, 280].forEach((x) => { for (let i = 0; i < 3; i++) P(x + (Math.random() - 0.5) * 3, 78, { vy: -120 - Math.random() * 90, vx: (Math.random() - 0.5) * 20, c: ['#fff6d6', '#fdc357', '#e88826', '#e0383b'][Math.floor(Math.random() * 4)], life: 0.5, s: 3, glow: true, drag: 0.97 }) })
+      if (clock - pyroT < 1.4 && !reduce && th.pyro) [40, 110, 210, 280].forEach((x) => { for (let i = 0; i < 3; i++) P(x + (Math.random() - 0.5) * 3, 78, { vy: -120 - Math.random() * 90, vx: (Math.random() - 0.5) * 20, c: ['#fff6d6', '#fdc357', '#e88826', '#e0383b'][Math.floor(Math.random() * 4)], life: 0.5, s: 3, glow: true, drag: 0.97 }) })
       // darkening for power skills
       if (api.dark > 0) { ctx.fillStyle = `rgba(3,5,12,${api.dark})`; ctx.fillRect(-20, -20, cv.width + 40, cv.height + 40) }
+      // the arena's own life
+      D.T = T; D.hype = hype; if (th.back) { ctx.save(); th.back(D); ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over' }
       // behind fx
       fx.forEach((f) => { if (f.front) return; ctx.save(); f.draw(ctx, Math.min(1, (clock - f.t0) / f.dur)); ctx.restore() })
       // pets (foe behind)
@@ -327,8 +310,7 @@ const ARENA = (() => {
       for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; if (p.t > p.life) { parts.splice(i, 1); continue } p.vx *= Math.pow(p.drag, dt * 60); p.vy = p.vy * Math.pow(p.drag, dt * 60) + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt
         const k = 1 - p.t / p.life, s = Math.max(1, Math.round(p.s * (p.shrink ? 0.4 + 0.6 * k : 1))); if (p.glow) ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, k * 1.6); ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x) * S, Math.round(p.y) * S, s * S, s * S); ctx.globalCompositeOperation = 'source-over' }
       ctx.globalAlpha = 1
-      // ground fog
-      if (!reduce) { ctx.globalAlpha = 0.07; ctx.fillStyle = '#c9d6e6'; for (let i = 0; i < 6; i++) { const x = ((T * (6 + i * 2) + i * 70) % 400) - 40; ctx.beginPath(); ctx.ellipse(x * S, (150 + (i % 3) * 10) * S, 50 * S, 5 * S, 0, 0, 7); ctx.fill() } ctx.globalAlpha = 1 }
+      if (th.front) { ctx.save(); th.front(D); ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over' }
       // plates
       plate(foe, 6, 4, 100, false); plate(me, 202, 142, 110, true)
       // texts
@@ -344,8 +326,19 @@ const ARENA = (() => {
       if (mode === 'bike') hud()
       // screen flash
       if (flashA > 0.01) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = flashA; ctx.fillStyle = flashC; ctx.fillRect(0, 0, cv.width, cv.height); ctx.globalAlpha = 1 }
-      requestAnimationFrame(frame) }
+      if (visible) requestAnimationFrame(frame); else running = false }
+    let running = true
     const api = { dark: 0, bars: 0 }
+    const D = { T: 0, hype: 0, reduce, P: (x, y, o) => P(x, y, o),
+      r: (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x) * S, Math.round(y) * S, w * S, h * S) },
+      a: (v) => { ctx.globalAlpha = v }, lighter: () => { ctx.globalCompositeOperation = 'lighter' }, normal: () => { ctx.globalCompositeOperation = 'source-over' },
+      ell: (x, y, rx, ry, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x * S, y * S, rx * S, ry * S, 0, 0, 7); ctx.fill() },
+      glow: (x, y, r, c, al) => glow(ctx, x, y, r, c, al),
+      poly: (pts, c) => { ctx.fillStyle = c; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x * S, y * S) : ctx.moveTo(x * S, y * S))); ctx.fill() },
+      zap: (x1, y1, x2, y2, c) => bolt(ctx, x1, y1, x2, y2, c, 2, 16),
+      text: (t, x, y, c, size) => { ctx.font = `700 ${size * S}px Saira, sans-serif`; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillStyle = c; ctx.fillText(t, x * S, y * S) } }
+    function setTheme(id) { ARN = stadium(id); BG = ARN.c; CROWD = ARN.crowd; th = ARN.th; parts.length = 0; D.bolt = null
+      root.querySelectorAll('[data-arena]').forEach((b) => b.classList.toggle('on', b.dataset.arena === id)); const bl = root.querySelector('.ablurb'); if (bl) bl.textContent = th.blurb }
     function hud() { const x = 6, y = 138, w = 112, live = sensor ? Math.round(watts + (Math.random() - 0.5) * 6) : null, low = live !== null && live < FLOOR
       ctx.save(); ctx.fillStyle = 'rgba(11,20,40,.9)'; ctx.strokeStyle = low ? '#e0383b' : '#32425a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x * S, y * S, w * S, 36 * S, 8); ctx.fill(); ctx.stroke()
       ctx.textBaseline = 'top'; ctx.font = `700 ${4.5 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#9aadc4'; ctx.fillText('YOUR POWER · FTP 250 W', (x + 6) * S, (y + 3) * S)
@@ -377,7 +370,9 @@ const ARENA = (() => {
         + `<button class="mv amv askill" data-move="${r.skill[0]}" ${dis(r.skill[0])}><span class="k">5</span><b>${r.skill[0]}</b><span class="eb" style="color:#f2c23a">Power skill</span><span class="faint" style="font-size:12px">The full show</span>${foot(r.skill[0])}</button>`
       box.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('click', () => use(b.dataset.move)))
       pets.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { if (busy || ko || effort) return; pick = b.dataset.pick; setup(mode === 'bike' ? foe : undefined) })) }
-    const use = (n) => (mode === 'bike' ? ride(n) : spend(n))
+    const use = (n) => { if (busy || effort || ko) { queued = queued === n ? null : n; mark(); return } (mode === 'bike' ? ride(n) : spend(n)) }
+    const mark = () => box.querySelectorAll('[data-move]').forEach((b) => b.classList.toggle('queued', b.dataset.move === queued))
+    const drain = () => { if (!queued || busy || effort || ko) return; const n = queued; queued = null; mark(); use(n) }
     const ctl = root.querySelector('.abike')
     function controls() { if (!ctl) return; ctl.style.display = mode === 'bike' ? '' : 'none'
       ctl.querySelector('[data-sit]').textContent = sitUp ? 'Back on the pedals' : 'Sit up (drop under 125 W)'; ctl.querySelector('[data-sit]').classList.toggle('on', sitUp)
@@ -388,8 +383,15 @@ const ARENA = (() => {
     root.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { if (busy || ko || effort) return; mode = b.dataset.mode; cd = null; sitUp = false; out.clear(); if (mode === 'bike' && !TEAM.includes(pick)) pick = TEAM[0]; setup(); controls() }))
     root.querySelectorAll('[data-speed]').forEach((b) => b.addEventListener('click', () => { speed = +b.dataset.speed; root.querySelectorAll('[data-speed]').forEach((q) => q.classList.toggle('on', q === b)) }))
     root.addEventListener('keydown', (e) => { const n = +e.key; if (n >= 1 && n <= 5) { const b = box.querySelectorAll('[data-move]')[n - 1]; if (b && !b.disabled) { use(b.dataset.move); e.preventDefault() } } })
-    setup(); controls(); requestAnimationFrame(frame)
+    const tb = root.querySelector('.athemebtns'); if (tb) tb.innerHTML = ARENA_THEMES.map((t) => `<button class="fbtn" data-arena="${t.id}">${t.name}</button>`).join('')
+    root.querySelectorAll('[data-arena]').forEach((b) => b.addEventListener('click', () => { if (busy || effort || ko) return; setTheme(b.dataset.arena) }))
+    const rs = root.querySelector('[data-reset]'); if (rs) rs.addEventListener('click', () => { if (busy || ko) return; effort = null; queued = null; cd = null; sitUp = false; out.clear(); if (mode === 'bike') pick = TEAM[0]; setup(); controls() })
+    const wake = () => { if (visible && !running) { running = true; last = performance.now(); requestAnimationFrame(frame) } }
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting && !document.hidden; wake() }).observe(cv)
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden && visible; if (!document.hidden) { const b = cv.getBoundingClientRect(); visible = b.bottom > 0 && b.top < innerHeight } wake() })
+    setTheme('pen'); setup(); controls(); requestAnimationFrame(frame)
     return { play }
   }
   return { still, live, stadium }
 })()
+window.ARENA = ARENA
