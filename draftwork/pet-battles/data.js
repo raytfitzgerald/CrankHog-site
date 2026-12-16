@@ -63,6 +63,8 @@ const OLD_SINGLES = [
   ['ghost', 'Friendly ghost', 'diesel', '23,000 min', ['Ghost rider', 'ten rides after dark']],
   ['ufo', 'UFO', 'spin', '33,333 min', ['Mothership', 'twenty at threshold']],
   ['phoenix', 'Phoenix', 'sprint', '150,000 min', ['None: it is reborn after every bout it loses', '']],
+  ['shark', 'Tralalero', 'diesel', 'secret', ['Stays secret', '']],
+  ['croc', 'Bombardiro', 'sprint', 'secret', ['Stays secret', '']],
 ]
 
 const RANKS = [['Neo-pro', '< 1,100'], ['Domestique', '1,100'], ['Rouleur', '1,300'], ['Puncheur', '1,500'], ['Capitano', '1,700'], ['Patron', '1,900+']]
