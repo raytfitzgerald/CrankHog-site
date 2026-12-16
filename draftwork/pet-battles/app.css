@@ -104,3 +104,12 @@ width:1200px;min-height:640px;background:var(--bg);color:var(--ink);font:14px/1.
 .unl{font-size:13px;margin-top:4px;line-height:1.35}
 .rar{font-family:Saira,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:4px;margin-right:4px;color:#111d36}
 .r-c{background:#c9d6e6}.r-u{background:#6add88}.r-r{background:#77c3ff}.r-e{background:#c7a2f0}.r-l{background:#f2c23a}
+
+.amv .ask,.amv .bank{display:block;margin-top:6px;font-size:12px;color:#f2c23a}
+.amv .bank.none{color:var(--ink-dim,#9aadc4)}
+.amv[disabled]{opacity:.45;cursor:not-allowed}
+.fbtn.gone{opacity:.45;text-decoration:line-through}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media (max-width:800px){.cmp2{grid-template-columns:1fr}}
+.cmp2 ul{margin:8px 0 0;padding-left:18px}.cmp2 li{margin:6px 0}
+.cmp2 .card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}.cmp2 h4{margin:4px 0 0;font-size:18px}
