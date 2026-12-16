@@ -281,7 +281,7 @@ const ARENA = (() => {
       if (mode === 'bike') { const tgt = effort ? effort.w : sitUp ? 72 : 200 + 14 * Math.sin(T * 0.7); watts += (tgt - watts) * Math.min(1, real * 3)
         if (effort && T - effort.t0 >= effort.dur) { const mv = effort.move; effort = null; controls(); play(mv) }
         const live = sensor ? watts : null
-        if (!ko && !effort && live !== null && live < FLOOR) { if (!cd) cd = { left: 15 }; cd.left -= real; if (cd.left <= 0 && !busy) knockOut() } else if (live === null) { /* missing is not zero: the clock holds */ } else cd = null }
+        if (!ko && !effort && live !== null && live < FLOOR) { if (!cd) cd = { acc: 0 }; const d = Math.min(me.legs, 2 * real); me.legs -= d; cd.acc += real; if (cd.acc >= 1) { cd.acc -= 1; say('-2 %', me.at.x + 18, me.at.y - me.at.h - 4, '#ff8a88', 9, { dur: 0.9 }) } if (me.legs <= 0 && !busy) knockOut() } else if (live === null) { /* missing is not zero: the drain holds */ } else cd = null }
       shake *= Math.pow(0.02, dt); flashA *= Math.pow(0.004, dt); hype *= Math.pow(0.6, dt)
       const sx = (Math.random() - 0.5) * shake * S, sy = (Math.random() - 0.5) * shake * S
       ctx.setTransform(1, 0, 0, 1, sx, sy); ctx.imageSmoothingEnabled = false
@@ -350,7 +350,7 @@ const ARENA = (() => {
       ctx.save(); ctx.fillStyle = 'rgba(11,20,40,.9)'; ctx.strokeStyle = low ? '#e0383b' : '#32425a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x * S, y * S, w * S, 36 * S, 8); ctx.fill(); ctx.stroke()
       ctx.textBaseline = 'top'; ctx.font = `700 ${4.5 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#9aadc4'; ctx.fillText('YOUR POWER · FTP 250 W', (x + 6) * S, (y + 3) * S)
       ctx.font = `700 ${13 * S}px Saira, sans-serif`; ctx.fillStyle = live === null ? '#9aadc4' : low ? '#ff8a88' : '#eff4fa'; ctx.fillText(live === null ? '--' : `${live}`, (x + 6) * S, (y + 8) * S)
-      ctx.font = `600 ${5 * S}px Saira, sans-serif`; ctx.fillStyle = '#9aadc4'; ctx.fillText(live === null ? 'sensor lost · clock holds' : `W  ·  ${Math.round(live / FTP * 100)} %`, (x + (live === null ? 26 : 34)) * S, (y + 14) * S)
+      ctx.font = `600 ${5 * S}px Saira, sans-serif`; ctx.fillStyle = '#9aadc4'; ctx.fillText(live === null ? 'sensor lost · drain held' : `W  ·  ${Math.round(live / FTP * 100)} %`, (x + (live === null ? 26 : 34)) * S, (y + 14) * S)
       const bx = x + 6, bw = w - 12, by = y + 25, k = live === null ? 0 : Math.min(1, live / (FTP * 1.6))
       ctx.fillStyle = '#0b1428'; ctx.fillRect(bx * S, by * S, bw * S, 4 * S); ctx.fillStyle = low ? '#e0383b' : effort ? '#f2c23a' : '#6add88'; ctx.fillRect(bx * S, by * S, bw * k * S, 4 * S)
       const fx3 = bx + bw * (FLOOR / (FTP * 1.6)); ctx.fillStyle = '#ff8a88'; ctx.fillRect(fx3 * S, (by - 2) * S, S, 8 * S)
@@ -360,11 +360,11 @@ const ARENA = (() => {
         ctx.font = `600 ${4.2 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#eff4fa'; ctx.fillText(effort.label, (x + 6) * S, (y - 14) * S)
         ctx.fillStyle = '#0b1428'; ctx.fillRect((x + 6) * S, (y - 8) * S, (w - 12) * S, 2 * S); ctx.fillStyle = '#f2c23a'; ctx.fillRect((x + 6) * S, (y - 8) * S, (w - 12) * p * S, 2 * S) }
       ctx.restore()
-      if (cd) { const n = Math.max(0, Math.ceil(cd.left)), pulse = reduce ? 0.6 : 0.5 + 0.5 * Math.abs(Math.sin(T * 4)), held = live === null
+      if (cd) { const n = Math.max(0, Math.ceil(me.legs / 2)), pulse = reduce ? 0.6 : 0.5 + 0.5 * Math.abs(Math.sin(T * 4)), held = live === null
         ctx.save(); if (!held) { const g = ctx.createRadialGradient(cv.width / 2, cv.height / 2, cv.height * 0.35, cv.width / 2, cv.height / 2, cv.width * 0.7); g.addColorStop(0, 'rgba(224,56,59,0)'); g.addColorStop(1, `rgba(224,56,59,${0.45 * pulse})`); ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height) }
-        ctx.fillStyle = 'rgba(5,7,15,.82)'; ctx.strokeStyle = held ? '#9aadc4' : '#e0383b'; ctx.lineWidth = 2 * S / 2; ctx.beginPath(); ctx.roundRect(110 * S, 34 * S, 100 * S, 40 * S, 10); ctx.fill(); ctx.stroke()
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${22 * S}px Saira, sans-serif`; ctx.fillStyle = held ? '#9aadc4' : '#ff8a88'; ctx.fillText(String(n), 160 * S, 50 * S)
-        ctx.font = `700 ${4.6 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#eff4fa'; ctx.fillText(held ? 'Power sensor lost, the clock holds' : `Over 125 W or ${me.n} runs out of legs`, 160 * S, 67 * S); ctx.restore() } }
+        ctx.fillStyle = 'rgba(5,7,15,.82)'; ctx.strokeStyle = held ? '#9aadc4' : '#e0383b'; ctx.lineWidth = S; ctx.beginPath(); ctx.roundRect(104 * S, 34 * S, 112 * S, 40 * S, 10); ctx.fill(); ctx.stroke()
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${13 * S}px Saira, sans-serif`; ctx.fillStyle = held ? '#9aadc4' : '#ff8a88'; ctx.fillText(held ? 'HELD' : '-2 % A SECOND', 160 * S, 48 * S)
+        ctx.font = `700 ${4.6 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#eff4fa'; ctx.fillText(held ? 'Power sensor lost, Legs stop draining' : `Under 125 W. ${me.n} is out of legs in ${n} s`, 160 * S, 63 * S); ctx.restore() } }
 
     /* ---------- controls ---------- */
     const box = root.querySelector('.amoves'), pets = root.querySelector('.apets')
