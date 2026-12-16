@@ -423,6 +423,7 @@ $('#calls').innerHTML = CALLS.map(([t, d]) => `<div class="card"><h3>${t}</h3><p
 
 /* scenes, in the Pixel Road's manner */
 function scene(cv) {
+  if ((cv.dataset.scene === 'arena' || cv.dataset.scene === 'night') && window.ARENA) return ARENA.still(cv)
   const W = 240, H = Math.round((W * +cv.dataset.h) / Math.max(1, cv.parentElement.clientWidth || 1000))
   cv.width = W; cv.height = Math.max(40, H); const x = cv.getContext('2d'), h = cv.height
   const kind = cv.dataset.scene, night = kind === 'night'
