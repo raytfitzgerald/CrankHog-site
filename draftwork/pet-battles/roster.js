@@ -240,7 +240,7 @@ const PETART = (() => {
   const cache = {}
   const of = (p) => (cache[p.id] = cache[p.id] || draw(p))
   function paint(root = document) {
-    root.querySelectorAll('canvas[data-npet]').forEach((cv) => { const p = ROSTER.find((q) => q.id === cv.dataset.npet); if (!p) return; const src = of(p), z = +(cv.dataset.z || 3)
+    root.querySelectorAll('canvas[data-npet]').forEach((cv) => { const p = ROSTER.find((q) => q.id === cv.dataset.npet) || (typeof FEATS !== 'undefined' ? FEATS : []).find((q) => q.id === cv.dataset.npet); if (!p) return; const src = of(p), z = +(cv.dataset.z || 3)
       cv.width = 32 * z; cv.height = 32 * z; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(src, 0, 0, 32 * z, 32 * z)
       if ('sil' in cv.dataset) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#2b3a52'; g.fillRect(0, 0, cv.width, cv.height) } })
   }
