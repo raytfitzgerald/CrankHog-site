@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft work · CrankHog</title>
+  <meta name="description" content="Designs and mockups for CrankHog that are still in progress.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .drafts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin-top: 2rem; }
+    .draft-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .draft-card h2 { margin: 0; font-size: 1.6rem; }
+    .draft-card p { margin: 0; }
+    .draft-card .cta-row { margin: auto 0 0; padding-top: 0.75rem; }
+    .status { align-self: flex-start; font-size: 0.8125rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line-strong); }
+    .shots { display: grid; gap: 24px; margin-top: 1.5rem; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .shots figcaption { color: var(--ink-dim); margin-top: 0.5rem; }
+    .phone-shot img { max-width: 390px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../assets/brand/crankhog-wordmark.svg">
+          <img src="../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="wrap">
+      <p class="eyebrow">Draft work</p>
+      <h1>Ideas in progress</h1>
+      <p class="lede">Designs and mockups for CrankHog that aren't in the app yet, or are only just going in. Nothing here is promised, and the numbers are proposals. This page isn't linked from the rest of the site.</p>
+      <div class="drafts">
+        <article class="draft-card">
+          <span class="status">Exploring</span>
+          <h2>Pet battles</h2>
+          <p>Riders' pets face off in bouts driven by real riding: every move is an effort scaled to your own FTP, so a new rider and a racer fight on even terms. Types, moves, power skills, new pets and evolutions, levels 1 to 100, Pen workouts, ranked tiers, rating, recovery, and every screen mocked up.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="pet-battles/">Open the design</a>
+            <a class="btn btn-secondary" href="pet-battles/pet-power-by-level.xlsx" download>Power by level (spreadsheet)</a>
+          </div>
+        </article>
+        <article class="draft-card">
+          <span class="status">Being built</span>
+          <h2>Choosing your route before a ride</h2>
+          <p>A route card in the workout dialogs, the Ride page and the free ride: carry on your journey, somewhere random, or one of your saved routes, with its profile at a glance. Three options were mocked; option B is being built.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="route-picker/">See the chosen design</a>
+            <a class="btn btn-secondary" href="route-picker/mockups.html">The three first mockups</a>
+          </div>
+        </article>
+      </div>
+      <p class="fine" style="margin-top:2rem">December 2026. Mockups use made-up riders and numbers.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
