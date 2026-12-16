@@ -86,7 +86,24 @@ const ARENA = (() => {
     const sprite = (k) => { const c = document.createElement('canvas'); c.dataset.pet = k; c.dataset.scale = PX.K; PX.draw(c); return c }
     const mk = (k, at, side, info) => ({ k, img: sprite(k), at, side, ox: 0, oy: 0, rot: 0, sc: 1, flash: 0, alpha: 1, legs: 100, shown: 100, lag: 100, n: info[0], sp: info[1], t: info[2], lv: info[3] || 33, guard: 0 })
     let me, foe, pick = 'razorback'
-    const setup = () => { const r = ROSTER[pick]; me = mk(pick, ME, 1, [r.n, r.sp, r.t, r.lv]); const fk = FOES[pick]; foe = mk(fk, FOE, -1, [...FOEINFO[fk], 31]); busy = false; buttons() }
+    const setup = (keepFoe) => { const r = ROSTER[pick]; me = mk(pick, ME, 1, [r.n, r.sp, r.t, r.lv]); if (keepFoe) foe = keepFoe; else { const fk = FOES[pick]; foe = mk(fk, FOE, -1, [...FOEINFO[fk], 31]) } busy = false; buttons() }
+    // on the bike or off it
+    const FTP = 250, FLOOR = FTP * 0.5, TEAM = ['razorback', 'squall', 'turbosnail'], out = new Set()
+    let mode = 'bike', watts = 200, sitUp = false, sensor = true, effort = null, cd = null, ko = false
+    const charges = {}; MOVES.forEach((m, i) => { charges[m[0]] = [3, 1, 0, 2, 1][i % 5] }); Object.values(ROSTER).forEach((r, i) => { charges[r.skill[0]] = i % 2 })
+    const skillAsk = (n) => (SKILLS.find((x) => x[0] === n) || [])[3] || '2:00 at 100 %'
+    const askOf = (n) => { const m = MOVES.find((x) => x[0] === n); return m ? [m[5], m[6] || 88] : [skillAsk(n), 104] }
+    function ride(move) { if (busy || effort || ko) return; const [label, pct] = askOf(move); effort = { move, label, w: FTP * pct / 100, t0: T, dur: 2.6 }; sitUp = false; cd = null; controls() }
+    function spend(move) { if (busy || !charges[move]) return; charges[move]--; buttons(); play(move) }
+    async function knockOut() {
+      ko = true; cd = null; busy = true; root.classList.add('busy'); const was = me.n
+      flash('#e0383b', 0.3); bump(3); me.legs = 0; say('Out of legs', me.at.x, me.at.y - me.at.h - 14, '#ff8a88', 12, { dur: 1.8 })
+      await tween(me, 'alpha', 0, 800); out.add(pick); await wait(400)
+      const next = TEAM.find((k) => !out.has(k))
+      if (!next) { say('Bout lost', 160, 96, '#ff8a88', 22, { dur: 3.2, rise: 0 }); say('All three pets ran out of legs', 160, 114, '#eff4fa', 8, { dur: 3.2, rise: 0 }); await wait(3200); out.clear(); pick = TEAM[0]; sitUp = false; ko = false; setup(); controls(); root.classList.remove('busy'); return }
+      const keep = foe; pick = next; setup(keep); me.alpha = 0; busy = true
+      say(`${was} is out. Go, ${me.n}`, 160, 96, '#eff4fa', 10, { dur: 1.8, rise: 0 }); await tween(me, 'alpha', 1, 500)
+      ko = false; busy = false; root.classList.remove('busy'); controls() }
 
     // clock and tweens
     let clock = 0, speed = 1; const waits = [], tws = []
@@ -261,6 +278,10 @@ const ARENA = (() => {
       for (let i = waits.length - 1; i >= 0; i--) if (clock >= waits[i][0]) { const r = waits[i][1]; waits.splice(i, 1); r() }
       for (let i = tws.length - 1; i >= 0; i--) { const w = tws[i], k = Math.min(1, (clock - w.t0) / w.d); w.o[w.k] = w.from + (w.to - w.from) * w.ease(k); if (k >= 1) { tws.splice(i, 1); w.res() } }
       ;[me, foe].forEach((p) => { p.shown += (p.legs - p.shown) * Math.min(1, dt * 10); p.lag += (p.shown - p.lag) * Math.min(1, dt * (p.lag > p.shown + 1 ? 1.6 : 20)) })
+      if (mode === 'bike') { const tgt = effort ? effort.w : sitUp ? 72 : 200 + 14 * Math.sin(T * 0.7); watts += (tgt - watts) * Math.min(1, real * 3)
+        if (effort && T - effort.t0 >= effort.dur) { const mv = effort.move; effort = null; controls(); play(mv) }
+        const live = sensor ? watts : null
+        if (!ko && !effort && live !== null && live < FLOOR) { if (!cd) cd = { left: 15 }; cd.left -= real; if (cd.left <= 0 && !busy) knockOut() } else if (live === null) { /* missing is not zero: the clock holds */ } else cd = null }
       shake *= Math.pow(0.02, dt); flashA *= Math.pow(0.004, dt); hype *= Math.pow(0.6, dt)
       const sx = (Math.random() - 0.5) * shake * S, sy = (Math.random() - 0.5) * shake * S
       ctx.setTransform(1, 0, 0, 1, sx, sy); ctx.imageSmoothingEnabled = false
@@ -320,22 +341,54 @@ const ARENA = (() => {
         ctx.fillStyle = TC[banner.type]; ctx.fillRect(-110 * S, -12 * S, 220 * S, 24 * S); ctx.fillStyle = '#05070f'; ctx.fillRect(-110 * S, 8 * S, 220 * S, 4 * S)
         ctx.font = `800 ${16 * S}px Saira, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#05070f'; ctx.fillText(banner.txt.toUpperCase(), 1.5 * S, -0.5 * S); ctx.fillStyle = '#fff'; ctx.fillText(banner.txt.toUpperCase(), 0, -2 * S)
         ctx.font = `700 ${5 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#eff4fa'; ctx.fillText('POWER SKILL', 0, -17 * S); ctx.restore() }
+      if (mode === 'bike') hud()
       // screen flash
       if (flashA > 0.01) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = flashA; ctx.fillStyle = flashC; ctx.fillRect(0, 0, cv.width, cv.height); ctx.globalAlpha = 1 }
       requestAnimationFrame(frame) }
     const api = { dark: 0, bars: 0 }
+    function hud() { const x = 6, y = 138, w = 112, live = sensor ? Math.round(watts + (Math.random() - 0.5) * 6) : null, low = live !== null && live < FLOOR
+      ctx.save(); ctx.fillStyle = 'rgba(11,20,40,.9)'; ctx.strokeStyle = low ? '#e0383b' : '#32425a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x * S, y * S, w * S, 36 * S, 8); ctx.fill(); ctx.stroke()
+      ctx.textBaseline = 'top'; ctx.font = `700 ${4.5 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#9aadc4'; ctx.fillText('YOUR POWER · FTP 250 W', (x + 6) * S, (y + 3) * S)
+      ctx.font = `700 ${13 * S}px Saira, sans-serif`; ctx.fillStyle = live === null ? '#9aadc4' : low ? '#ff8a88' : '#eff4fa'; ctx.fillText(live === null ? '--' : `${live}`, (x + 6) * S, (y + 8) * S)
+      ctx.font = `600 ${5 * S}px Saira, sans-serif`; ctx.fillStyle = '#9aadc4'; ctx.fillText(live === null ? 'sensor lost · clock holds' : `W  ·  ${Math.round(live / FTP * 100)} %`, (x + (live === null ? 26 : 34)) * S, (y + 14) * S)
+      const bx = x + 6, bw = w - 12, by = y + 25, k = live === null ? 0 : Math.min(1, live / (FTP * 1.6))
+      ctx.fillStyle = '#0b1428'; ctx.fillRect(bx * S, by * S, bw * S, 4 * S); ctx.fillStyle = low ? '#e0383b' : effort ? '#f2c23a' : '#6add88'; ctx.fillRect(bx * S, by * S, bw * k * S, 4 * S)
+      const fx3 = bx + bw * (FLOOR / (FTP * 1.6)); ctx.fillStyle = '#ff8a88'; ctx.fillRect(fx3 * S, (by - 2) * S, S, 8 * S)
+      ctx.font = `600 ${3.6 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#ff8a88'; ctx.fillText('floor 125 W', (fx3 - 9) * S, (by + 5.5) * S)
+      if (effort) { const p = Math.min(1, (T - effort.t0) / effort.dur); ctx.fillStyle = 'rgba(11,20,40,.92)'; ctx.strokeStyle = '#a8770f'; ctx.beginPath(); ctx.roundRect(x * S, (y - 22) * S, w * S, 18 * S, 8); ctx.fill(); ctx.stroke()
+        ctx.font = `700 ${5 * S}px Saira, sans-serif`; ctx.fillStyle = '#f2c23a'; ctx.fillText(`RIDE IT: ${effort.move.toUpperCase()}`, (x + 6) * S, (y - 20) * S)
+        ctx.font = `600 ${4.2 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#eff4fa'; ctx.fillText(effort.label, (x + 6) * S, (y - 14) * S)
+        ctx.fillStyle = '#0b1428'; ctx.fillRect((x + 6) * S, (y - 8) * S, (w - 12) * S, 2 * S); ctx.fillStyle = '#f2c23a'; ctx.fillRect((x + 6) * S, (y - 8) * S, (w - 12) * p * S, 2 * S) }
+      ctx.restore()
+      if (cd) { const n = Math.max(0, Math.ceil(cd.left)), pulse = reduce ? 0.6 : 0.5 + 0.5 * Math.abs(Math.sin(T * 4)), held = live === null
+        ctx.save(); if (!held) { const g = ctx.createRadialGradient(cv.width / 2, cv.height / 2, cv.height * 0.35, cv.width / 2, cv.height / 2, cv.width * 0.7); g.addColorStop(0, 'rgba(224,56,59,0)'); g.addColorStop(1, `rgba(224,56,59,${0.45 * pulse})`); ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height) }
+        ctx.fillStyle = 'rgba(5,7,15,.82)'; ctx.strokeStyle = held ? '#9aadc4' : '#e0383b'; ctx.lineWidth = 2 * S / 2; ctx.beginPath(); ctx.roundRect(110 * S, 34 * S, 100 * S, 40 * S, 10); ctx.fill(); ctx.stroke()
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${22 * S}px Saira, sans-serif`; ctx.fillStyle = held ? '#9aadc4' : '#ff8a88'; ctx.fillText(String(n), 160 * S, 50 * S)
+        ctx.font = `700 ${4.6 * S}px "Atkinson Hyperlegible Next", sans-serif`; ctx.fillStyle = '#eff4fa'; ctx.fillText(held ? 'Power sensor lost, the clock holds' : `Over 125 W or ${me.n} runs out of legs`, 160 * S, 67 * S); ctx.restore() } }
 
     /* ---------- controls ---------- */
     const box = root.querySelector('.amoves'), pets = root.querySelector('.apets')
     function buttons() { const r = ROSTER[pick]
-      pets.innerHTML = Object.entries(ROSTER).map(([k, v]) => `<button class="fbtn ${k === pick ? 'on' : ''}" data-pick="${k}">${v.n} · ${TYPES[v.t]}</button>`).join('')
-      box.innerHTML = MOVES.filter((m) => m[1] === r.t).map((m, i) => `<button class="mv amv" data-move="${m[0]}"><span class="k">${i + 1}</span><b>${m[0]}</b>${chip(m[1])}<span class="faint" style="font-size:12px">${m[2]}${m[4] ? ` · ${m[4]} power` : ''}</span></button>`).join('')
-        + `<button class="mv amv askill" data-move="${r.skill[0]}"><span class="k">5</span><b>${r.skill[0]}</b><span class="eb" style="color:#f2c23a">Power skill</span><span class="faint" style="font-size:12px">The full show</span></button>`
-      box.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('click', () => play(b.dataset.move)))
-      pets.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { if (busy) return; pick = b.dataset.pick; setup() })) }
+      const list = mode === 'bike' ? TEAM : Object.keys(ROSTER)
+      pets.innerHTML = list.map((k) => { const v = ROSTER[k], gone = mode === 'bike' && out.has(k); return `<button class="fbtn ${k === pick ? 'on' : ''} ${gone ? 'gone' : ''}" data-pick="${k}" ${gone ? 'disabled' : ''}>${v.n} · ${gone ? 'out of legs' : TYPES[v.t]}</button>` }).join('')
+      const foot = (n) => { if (mode === 'bike') return `<span class="ask">Ride it: ${askOf(n)[0]}</span>`; const c = charges[n] || 0; return c ? `<span class="bank">${c} banked</span>` : `<span class="bank none">Ride it to bank one</span>` }
+      const dis = (n) => mode === 'off' && !charges[n] ? 'disabled' : ''
+      box.innerHTML = MOVES.filter((m) => m[1] === r.t).map((m, i) => `<button class="mv amv" data-move="${m[0]}" ${dis(m[0])}><span class="k">${i + 1}</span><b>${m[0]}</b>${chip(m[1])}<span class="faint" style="font-size:12px">${m[2]}${m[4] ? ` · ${m[4]} power` : ''}</span>${foot(m[0])}</button>`).join('')
+        + `<button class="mv amv askill" data-move="${r.skill[0]}" ${dis(r.skill[0])}><span class="k">5</span><b>${r.skill[0]}</b><span class="eb" style="color:#f2c23a">Power skill</span><span class="faint" style="font-size:12px">The full show</span>${foot(r.skill[0])}</button>`
+      box.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('click', () => use(b.dataset.move)))
+      pets.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { if (busy || ko || effort) return; pick = b.dataset.pick; setup(mode === 'bike' ? foe : undefined) })) }
+    const use = (n) => (mode === 'bike' ? ride(n) : spend(n))
+    const ctl = root.querySelector('.abike')
+    function controls() { if (!ctl) return; ctl.style.display = mode === 'bike' ? '' : 'none'
+      ctl.querySelector('[data-sit]').textContent = sitUp ? 'Back on the pedals' : 'Sit up (drop under 125 W)'; ctl.querySelector('[data-sit]').classList.toggle('on', sitUp)
+      ctl.querySelector('[data-sensor]').textContent = sensor ? 'Drop the power sensor' : 'Sensor back'; ctl.querySelector('[data-sensor]').classList.toggle('on', !sensor)
+      root.querySelectorAll('[data-mode]').forEach((q) => q.classList.toggle('on', q.dataset.mode === mode))
+      const note = root.querySelector('.amodenote'); if (note) note.textContent = mode === 'bike' ? 'On the bike: press a move, then ride its effort to fire it (sped up here). Stay over 50 % of FTP between moves.' : 'Off the bike: moves cost a banked charge, earned by riding that effort on any ride. No power needed.' }
+    if (ctl) { ctl.querySelector('[data-sit]').addEventListener('click', () => { if (ko) return; sitUp = !sitUp; controls() }); ctl.querySelector('[data-sensor]').addEventListener('click', () => { sensor = !sensor; controls() }) }
+    root.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { if (busy || ko || effort) return; mode = b.dataset.mode; cd = null; sitUp = false; out.clear(); if (mode === 'bike' && !TEAM.includes(pick)) pick = TEAM[0]; setup(); controls() }))
     root.querySelectorAll('[data-speed]').forEach((b) => b.addEventListener('click', () => { speed = +b.dataset.speed; root.querySelectorAll('[data-speed]').forEach((q) => q.classList.toggle('on', q === b)) }))
-    root.addEventListener('keydown', (e) => { const n = +e.key; if (n >= 1 && n <= 5) { const b = box.querySelectorAll('[data-move]')[n - 1]; if (b) { play(b.dataset.move); e.preventDefault() } } })
-    setup(); requestAnimationFrame(frame)
+    root.addEventListener('keydown', (e) => { const n = +e.key; if (n >= 1 && n <= 5) { const b = box.querySelectorAll('[data-move]')[n - 1]; if (b && !b.disabled) { use(b.dataset.move); e.preventDefault() } } })
+    setup(); controls(); requestAnimationFrame(frame)
     return { play }
   }
   return { still, live, stadium }

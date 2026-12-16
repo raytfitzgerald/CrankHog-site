@@ -137,11 +137,35 @@ canvas{image-rendering:pixelated;display:block}
 <section id="arena" class="alt"><div class="wrap">
   <div class="eb">The arena</div>
   <h2>The Pen, under the lights</h2>
-  <p class="lede">Bouts happen in a night stadium: floodlights, a crowd that gets louder as the hits get bigger, an LED ribbon, pyro on the wall. Every move has its own animation, and power skills get the full show. Pick a pet and press a move (or keys 1 to 5). The foe answers. In the app the damage comes from how clean your effort was; here it's rolled.</p>
+  <p class="lede">Bouts happen in a night stadium: floodlights, a crowd that gets louder as the hits get bigger, an LED ribbon, pyro on the wall. Every move has its own animation, and power skills get the full show. Two ways in: on the bike, where you ride each move's effort to fire it and must stay over half your FTP, and off the bike, where you spend moves you banked on earlier rides. Pick a pet and press a move (or keys 1 to 5). The foe answers. In the app the damage comes from how clean your effort was; here it's rolled.</p>
   <div class="app arenaapp" tabindex="0">
     <canvas aria-label="A pet bout in the Pen"></canvas>
+    <div class="abar"><button class="fbtn on" data-mode="bike">On the bike</button><button class="fbtn" data-mode="off">Off the bike</button><span class="amodenote faint" style="font-size:13px"></span></div>
+    <div class="abar abike"><span class="faint" style="font-size:13px">Try it</span><button class="fbtn" data-sit>Sit up</button><button class="fbtn" data-sensor>Drop the power sensor</button><span class="faint" style="font-size:13px">Under 125 W starts a 15 second clock. At zero your pet is out of legs; lose all three and the bout is lost.</span></div>
     <div class="abar"><span class="faint" style="font-size:13px">Your pet</span><div class="apets"></div><span class="sp"></span><span class="faint" style="font-size:13px">Speed</span><button class="fbtn on" data-speed="1">Normal</button><button class="fbtn" data-speed="0.35">Slow-mo</button></div>
     <div class="amoves"></div>
+  </div>
+
+  <h3 style="margin-top:34px">Two ways to battle</h3>
+  <div class="cmp2">
+    <div class="card"><div class="eb" style="color:var(--acc)">On the bike</div><h4>Your legs fire the moves</h4>
+      <ul>
+        <li>Happens on the trainer, in a Pen workout. Pick a move and ride its effort right then (Snap is 8 s at 150 %). How clean you ride it sets the damage.</li>
+        <li>Every move you know is open. Power skills still need their feat earned first.</li>
+        <li><b>The floor:</b> between moves, stay over 50 % of FTP. Drop under it and a red 15 second clock starts. At zero your pet is out of legs and the next comes in. Lose all three and the bout is lost.</li>
+        <li><b>The floor is off</b> during the first 3 minutes, during Draft and Second wind (the point is to spin easy), and over 95 % of max heart rate. A dropped power sensor holds the clock, because missing isn't zero.</li>
+        <li>Pausing for more than 60 s forfeits a ranked bout. In unranked, the bout just waits.</li>
+        <li>Ranked. Your rating only ever comes from riding.</li>
+      </ul></div>
+    <div class="card"><div class="eb" style="color:var(--acc)">Off the bike</div><h4>Spend moves you've banked</h4>
+      <ul>
+        <li>Happens anywhere, phone or Mac, sofa included. Same arena, same animations, in turns.</li>
+        <li>Every move costs a charge. You bank a charge by riding that move's effort on any ride, workout or outdoors (8 s at 150 % banks a Snap). Hold at most 3 of each, so you can't grind a winter's worth.</li>
+        <li>A banked move hits as clean as you rode it. A sloppy Snap stays a sloppy Snap.</li>
+        <li>Power skills bank one charge each time you hit the feat again.</li>
+        <li>No floor and no clock. Your pets' Legs still only come back by riding.</li>
+        <li>Unranked, or a casual ladder of its own. It gives you a reason to open the app between rides, and the reason to bank is to ride.</li>
+      </ul></div>
   </div>
 </div></section>
 
