@@ -22,13 +22,22 @@
   <ul class="road">
     <li><span class="st done">Done</span> 1. Battle rules in the app's core: types, stats by level, Clean, Grit, moves, the charge bank, bouts, the floor drain, XP, rating</li>
     <li><span class="st done">Done</span> 2. Banking moves from your real rides, after each ride</li>
-    <li><span class="st now">Now</span> 3. Head-to-head bouts off the bike with friends (turn by turn, through the cloud)</li>
-    <li><span class="st next">Later</span> 4. Catching: a pet turns up on a ride, battle it within 24 hours</li>
+    <li><span class="st done">Done</span> 3. Head-to-head bouts off the bike with friends (turn by turn, through the cloud)</li>
+    <li><span class="st now">Next</span> 4. Catching: a pet turns up on a ride, battle it within 24 hours</li>
     <li><span class="st next">Later</span> 5. Live bouts on the bike (the engine for Loin's boss fights)</li>
   </ul>
 </div>
 
 <!-- BATTLES ENTRIES: newest first -->
+<div class="card" id="u-2026-12-17-h2h">
+  <span class="st done">Done</span><span class="dim">17 Dec 2026</span>
+  <h3>Step 3: bouts with friends, turn by turn</h3>
+  <p>Ask a friend for a bout with your three pets. They take it with theirs (or turn it down), and you each pick a turn whenever you like. Neither of you sees the other's pick until both are in. Each side has 24 hours a turn; miss it and whoever went wins. Off the bike every move spends a banked charge and plays at Clean 1.00, so it's your bank and your choices that count, not how fast you tap.</p>
+  <p>Under the hood: the database keeps only the pets (ids and levels), the turns and the clock. Each phone works out the stats from its own list and replays the bout from the turns. Nothing in a bout is random, so both phones always agree, and the bout only counts once both report the same winner. The database code is written and tested on a scratch Postgres, but it isn't on the live database yet; that happens when pet battles ship. The screens inside the app come next.</p>
+  <p><b>Try it:</b> play both phones, Ray and Sam. Try "Skip 24 hours" after only one of you has gone.</p>
+  <p><a class="btn pri" href="battles-3/">Open the demo</a></p>
+  <p class="dim">For you to judge: Push on (the free move every pet has) is a Diesel move, so it hits Climb pets harder. Should it have no type at all?</p>
+</div>
 <div class="card" id="u-2026-12-17-bank">
   <span class="st done">Done</span><span class="dim">17 Dec 2026</span>
   <h3>Step 2: your real rides bank moves</h3>
