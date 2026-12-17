@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet battles demo 2 · Live updates · CrankHog</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../shared.css">
+<style>
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.rides{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.rd{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;font-size:.85rem}
+.rd:hover{border-color:var(--accent)}
+canvas{width:100%;height:220px;border-radius:12px;background:var(--panel-2);display:block}
+.bank{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.mv{padding:8px 10px;border-radius:10px;background:var(--panel-2);font-size:.85rem;display:flex;flex-direction:column;gap:2px}
+.pips{letter-spacing:2px;font-size:1rem}.pips .on{color:var(--good)}.pips .off{color:var(--ink-faint)}
+.mv.new{box-shadow:0 0 0 2px var(--good) inset}
+.card-line{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-right:8px}
+#msg{min-height:1.4em}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">Pet battles, step 2: banking moves from your rides</span></div>
+<main class="lu">
+<h1>Banking moves from your rides</h1>
+<p class="dim">In the app (branch <code>pet-battles</code>), every real ride is now read when it's saved: each move whose effort you rode at Clean 0.85 or better banks a charge, up to 3 a move. Simulated rides and riders with no FTP of their own bank nothing. The bank syncs to your account, a ride banks once whichever device saved it, and the saved ride's card gets a "Moves banked" line. This page runs the same code on made-up rides.</p>
+
+<div class="row">
+  <label>Your FTP <input id="ftp" type="number" min="100" max="500" value="250" style="width:5em"> W</label>
+  <label>Sloppiness <input id="slop" type="range" min="0" max="25" value="6"> <b id="slopv">6</b> %</label>
+  <label><input id="erg" type="checkbox"> Ridden in ERG (Clean capped at 1.00)</label>
+</div>
+
+<h2>1. Ride something</h2>
+<div class="rides" id="rides"></div>
+<p id="msg"></p>
+<canvas id="chart" width="1800" height="440"></canvas>
+<div class="card-line" id="cardline" hidden><span class="eyebrow">Moves banked</span><span id="cardtext" class="dim"></span></div>
+<div class="row"><button class="btn" id="again">Same ride, synced from another device</button><button class="btn" id="reset">Empty the bank</button></div>
+
+<h2>2. Your bank</h2>
+<p class="dim">Green ring: banked by the last ride. Each move shows what riding it takes.</p>
+<div class="bank" id="bank"></div>
+</main>
+<script src="battles.js?v=2"></script>
+<script src="demo.js?v=1"></script>
+<script src="/draftwork/notes.js"></script>
+</body>
+</html>
