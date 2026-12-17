@@ -20,16 +20,19 @@ var Battles = (() => {
   // entry.ts
   var entry_exports = {};
   __export(entry_exports, {
+    BANKABLE: () => BANKABLE,
     BATTLE_TYPES: () => BATTLE_TYPES,
     BEATS: () => BEATS,
     CLEAN_BONUS_AT: () => CLEAN_BONUS_AT,
     DAMAGE_SCALE: () => DAMAGE_SCALE,
+    EMPTY_BANK_RECORD: () => EMPTY_BANK_RECORD,
     ERG_MAX_CLEAN: () => ERG_MAX_CLEAN,
     FLOOR_DRAIN_A_SECOND: () => FLOOR_DRAIN_A_SECOND,
     FLOOR_SHARE: () => FLOOR_SHARE,
     GRIT_A_ROUND: () => GRIT_A_ROUND,
     HARDEST_UNLOCK_MIN: () => HARDEST_UNLOCK_MIN,
     K: () => K,
+    KEPT_RIDES: () => KEPT_RIDES,
     MAX_CHARGES: () => MAX_CHARGES,
     MAX_CLEAN: () => MAX_CLEAN,
     MAX_GRIT: () => MAX_GRIT,
@@ -51,6 +54,7 @@ var Battles = (() => {
     activePet: () => activePet,
     askSeconds: () => askSeconds,
     bankRide: () => bankRide,
+    bankSavedRide: () => bankSavedRide,
     battleFtp: () => battleFtp,
     canUse: () => canUse,
     charges: () => charges,
@@ -71,6 +75,8 @@ var Battles = (() => {
     petForBout: () => petForBout,
     playRound: () => playRound,
     ratingSwing: () => ratingSwing,
+    readBankRecord: () => readBankRecord,
+    samplesOf: () => samplesOf,
     spend: () => spend,
     statAt: () => statAt,
     statTotal: () => statTotal,
@@ -110,12 +116,14 @@ var Battles = (() => {
     let inBand = 0;
     let over = 0;
     let overN = 0;
+    let ergN = 0;
     for (const p of move.ask) {
       for (let i = 0; i < p.s; i++, t++) {
         seen++;
         const s = samples[t];
         if (!s || s.watts === null || !Number.isFinite(s.watts)) continue;
         read++;
+        if (s.erg) ergN++;
         if (partInBand(p, s, battleFtp2)) inBand++;
         if (p.hi !== null) {
           over += s.watts / watts(p.hi, battleFtp2) - 1;
@@ -126,7 +134,7 @@ var Battles = (() => {
     }
     if (seen === 0 || battleFtp2 <= 0 || read / seen < MIN_COVERAGE) return { judged: false, clean: MIN_CLEAN, inBand: 0, overcooked: false };
     const share = inBand / read;
-    return { judged: true, clean: cleanFromInBand(share, opts.erg), inBand: share, overcooked: overN > 0 && over / overN > OVERCOOKED_OVER };
+    return { judged: true, clean: cleanFromInBand(share, opts.erg || ergN * 2 > read), inBand: share, overcooked: overN > 0 && over / overN > OVERCOOKED_OVER };
   }
   function battleFtp(...candidates) {
     let best = null;
@@ -168,6 +176,77 @@ var Battles = (() => {
   }
   function askSeconds(move) {
     return move.ask.reduce((a, p) => a + p.s + (p.restS ?? 0), 0);
+  }
+
+  // ../CrankHog/src/core/battles/bank.ts
+  var MAX_CHARGES = 3;
+  var PASS_CLEAN = 0.85;
+  var charges = (bank, moveId) => Math.max(0, Math.min(MAX_CHARGES, bank[moveId] ?? 0));
+  function effortsIn(move, ride, ftp, opts = {}) {
+    const len = askSeconds(move);
+    const first = move.ask[0];
+    const out = [];
+    if (!first || len <= 0 || ftp <= 0) return out;
+    const floor = first.lo * ftp / 100;
+    for (let t = 0; t + len <= ride.length; t++) {
+      const w = ride[t]?.watts;
+      if (w === null || w === void 0 || w < floor) continue;
+      const j = judgeAsk(move, ride.slice(t, t + len), ftp, opts);
+      if (j.judged && j.clean >= PASS_CLEAN) {
+        out.push({ moveId: move.id, atS: t, clean: j.clean });
+        t += len - 1;
+      }
+    }
+    return out;
+  }
+  function bankRide(bank, ride, ftp, moveIds, opts = {}) {
+    const next = { ...bank };
+    const banked = [];
+    for (const id of moveIds) {
+      const move = moveById(id);
+      if (!move || move.free) continue;
+      const room = MAX_CHARGES - charges(next, id);
+      if (room <= 0) continue;
+      const found = effortsIn(move, ride, ftp, opts).slice(0, room);
+      if (found.length) next[id] = charges(next, id) + found.length;
+      banked.push(...found);
+    }
+    return { bank: next, banked };
+  }
+  function spend(bank, moveId) {
+    if (moveById(moveId)?.free) return bank;
+    const n = charges(bank, moveId);
+    return n > 0 ? { ...bank, [moveId]: n - 1 } : null;
+  }
+  function samplesOf(records) {
+    return records.map((r) => ({ watts: r.power, rpm: r.cadence, erg: r.targetW !== null }));
+  }
+  var BANKABLE = MOVES.filter((m2) => !m2.free).map((m2) => m2.id);
+  var KEPT_RIDES = 60;
+  var EMPTY_BANK_RECORD = { charges: {}, rides: {} };
+  var isBanked = (b) => typeof b === "object" && b !== null && typeof b.moveId === "string" && Number.isFinite(b.atS) && Number.isFinite(b.clean);
+  function readBankRecord(value) {
+    if (typeof value !== "object" || value === null) return EMPTY_BANK_RECORD;
+    const v = value;
+    const chargesOut = {};
+    if (typeof v.charges === "object" && v.charges !== null) {
+      for (const [id, n] of Object.entries(v.charges)) {
+        if (moveById(id) && typeof n === "number" && Number.isFinite(n)) chargesOut[id] = Math.max(0, Math.min(MAX_CHARGES, Math.floor(n)));
+      }
+    }
+    const rides = {};
+    if (typeof v.rides === "object" && v.rides !== null) {
+      for (const [id, list] of Object.entries(v.rides)) if (Array.isArray(list)) rides[id] = list.filter(isBanked);
+    }
+    return { charges: chargesOut, rides };
+  }
+  function bankSavedRide(record, rideId, ride, ftp) {
+    if (rideId in record.rides) return { record, banked: null };
+    const { bank, banked } = bankRide(record.charges, ride, ftp, BANKABLE);
+    const ids = [...Object.keys(record.rides), rideId].slice(-KEPT_RIDES);
+    const rides = {};
+    for (const id of ids) rides[id] = id === rideId ? banked : record.rides[id] ?? [];
+    return { record: { charges: bank, rides }, banked };
   }
 
   // ../CrankHog/src/core/battles/stats.ts
@@ -260,7 +339,7 @@ var Battles = (() => {
     log.push({ k: "in", side, pet: s.pets[i].id });
     return true;
   }
-  function playRound(bout, actA, actB) {
+  function playRound(bout, actA, actB, opts = {}) {
     if (bout.winner) return { bout, log: [] };
     const log = [];
     const live = { a: thaw(bout.a), b: thaw(bout.b) };
@@ -370,6 +449,16 @@ var Battles = (() => {
         log.push({ k: "effect", side, effect: e });
       }
     }
+    for (const x of opts.extra ?? []) {
+      const foeId = other(x.side);
+      const target = live[foeId].pets[live[foeId].active];
+      if (target.legs <= 0) continue;
+      const eff = effectiveness(x.type, target.type);
+      const full = live[foeId].mods.blockAll > 0 ? 0 : strikeDamage(x.power, x.punch, effGuard(freeze(live[foeId])), eff, 1);
+      const damage = Math.round(full * (1 - Math.min(1, Math.max(0, x.deflected ?? 0))));
+      log.push({ k: "extra", side: x.side, name: x.name, target: target.id, damage, eff });
+      hurt(live, foeId, damage, log);
+    }
     for (const side of ["a", "b"]) {
       const s = live[side];
       s.grit = Math.min(MAX_GRIT, s.grit + GRIT_A_ROUND + (acts[side] && cleanOf[side] >= CLEAN_BONUS_AT ? 1 : 0));
@@ -405,45 +494,12 @@ var Battles = (() => {
     return { ...bout, [side]: { ...s, active: index, mods: { ...NO_MODS, gritTax: s.mods.gritTax } } };
   }
 
-  // ../CrankHog/src/core/battles/bank.ts
-  var MAX_CHARGES = 3;
-  var PASS_CLEAN = 0.85;
-  var charges = (bank, moveId) => Math.max(0, Math.min(MAX_CHARGES, bank[moveId] ?? 0));
-  function effortsIn(move, ride, ftp, opts = {}) {
-    const len = askSeconds(move);
-    const first = move.ask[0];
-    const out = [];
-    if (!first || len <= 0 || ftp <= 0) return out;
-    const floor = first.lo * ftp / 100;
-    for (let t = 0; t + len <= ride.length; t++) {
-      const w = ride[t]?.watts;
-      if (w === null || w === void 0 || w < floor) continue;
-      const j = judgeAsk(move, ride.slice(t, t + len), ftp, opts);
-      if (j.judged && j.clean >= PASS_CLEAN) {
-        out.push({ moveId: move.id, atS: t, clean: j.clean });
-        t += len - 1;
-      }
-    }
-    return out;
-  }
-  function bankRide(bank, ride, ftp, moveIds, opts = {}) {
-    const next = { ...bank };
-    const banked = [];
-    for (const id of moveIds) {
-      const move = moveById(id);
-      if (!move || move.free) continue;
-      const room = MAX_CHARGES - charges(next, id);
-      if (room <= 0) continue;
-      const found = effortsIn(move, ride, ftp, opts).slice(0, room);
-      if (found.length) next[id] = charges(next, id) + found.length;
-      banked.push(...found);
-    }
-    return { bank: next, banked };
-  }
-  function spend(bank, moveId) {
-    if (moveById(moveId)?.free) return bank;
-    const n = charges(bank, moveId);
-    return n > 0 ? { ...bank, [moveId]: n - 1 } : null;
+  // ../CrankHog/src/core/battles/rating.ts
+  var START_RATING = 1200;
+  var K = 32;
+  var expected = (mine, theirs) => 1 / (1 + 10 ** ((theirs - mine) / 400));
+  function ratingSwing(winner, loser, weight = 1) {
+    return Math.max(1, Math.round(K * weight * (1 - expected(winner, loser))));
   }
 
   // ../CrankHog/src/core/battles/xp.ts
@@ -458,14 +514,6 @@ var Battles = (() => {
     if (L < MAX_LEVEL && xp >= xpForLevel(L + 1)) return L + 1;
     if (xp < xpForLevel(L)) return Math.max(1, L - 1);
     return Math.min(MAX_LEVEL, L);
-  }
-
-  // ../CrankHog/src/core/battles/rating.ts
-  var START_RATING = 1200;
-  var K = 32;
-  var expected = (mine, theirs) => 1 / (1 + 10 ** ((theirs - mine) / 400));
-  function ratingSwing(winner, loser, weight = 1) {
-    return Math.max(1, Math.round(K * weight * (1 - expected(winner, loser))));
   }
   return __toCommonJS(entry_exports);
 })();
