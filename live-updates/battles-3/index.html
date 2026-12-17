@@ -32,14 +32,14 @@
 <div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">Pet battles, step 3: bouts with friends, turn by turn</span></div>
 <main class="lu">
 <h1>Bouts with friends, turn by turn</h1>
-<p class="dim">Two phones, one bout. You play both: Ray on the left, Sam on the right. Each picks a turn whenever they like. Neither sees the other's pick until both are in, then both phones play the round. Each has 24 hours a turn; past that, whoever went wins. Every move off the bike spends a banked charge and plays at Clean 1.00. The rules are the app's own code. The "database" at the bottom is a stand-in that follows the same rules as the real one on the branch.</p>
-<div class="row"><label><input type="checkbox" id="ranked"> Ranked (everyone at level 50)</label><button class="btn" id="skip">Skip 24 hours</button><button class="btn" id="reset">Start over</button></div>
+<p class="dim">Two phones, one bout. You play both: Ray on the left, Sam on the right. Each picks a turn whenever they like. Neither sees the other's pick until both are in, then both phones play the round. Whoever asks picks the clock: a minute, an hour or a day a turn. Past it, whoever went wins. Every move off the bike spends a banked charge and plays at Clean 1.00. The rules are the app's own code. The "database" at the bottom is a stand-in that follows the same rules as the real one on the branch.</p>
+<div class="row"><label>Clock <select id="clock"><option value="60">Quick: 1 minute a turn</option><option value="3600">Same day: 1 hour a turn</option><option value="86400" selected>Relaxed: 24 hours a turn</option></select></label><label><input type="checkbox" id="ranked"> Ranked (everyone at level 50)</label><button class="btn" id="skip">Run the clock out</button><button class="btn" id="reset">Start over</button></div>
 <div class="phones"><div class="phone" id="p-ray"></div><div class="phone" id="p-sam"></div></div>
 <h2>What the database holds</h2>
 <div class="server" id="server"></div>
 </main>
-<script src="battles.js?v=3"></script>
-<script src="demo.js?v=1"></script>
+<script src="battles.js?v=4"></script>
+<script src="demo.js?v=2"></script>
 <script src="/draftwork/notes.js"></script>
 </body>
 </html>

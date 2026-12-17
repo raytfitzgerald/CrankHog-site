@@ -25,6 +25,7 @@ var Battles = (() => {
     BEATS: () => BEATS,
     CLEAN_BONUS_AT: () => CLEAN_BONUS_AT,
     DAMAGE_SCALE: () => DAMAGE_SCALE,
+    DEFAULT_CLOCK: () => DEFAULT_CLOCK,
     EMPTY_BANK_RECORD: () => EMPTY_BANK_RECORD,
     ERG_MAX_CLEAN: () => ERG_MAX_CLEAN,
     FLOOR_DRAIN_A_SECOND: () => FLOOR_DRAIN_A_SECOND,
@@ -53,7 +54,7 @@ var Battles = (() => {
     STAT_KEYS: () => STAT_KEYS,
     SUPER: () => SUPER,
     TEAM_SIZE: () => TEAM_SIZE,
-    TURN_HOURS: () => TURN_HOURS,
+    TURN_CLOCKS: () => TURN_CLOCKS,
     XP_CURVE: () => XP_CURVE,
     activePet: () => activePet,
     askSeconds: () => askSeconds,
@@ -548,7 +549,9 @@ var Battles = (() => {
 
   // ../CrankHog/src/core/battles/match.ts
   var OFF_BIKE_CLEAN = 1;
-  var TURN_HOURS = 24;
+  var TURN_CLOCKS = { quick: 60, sameDay: 3600, relaxed: 86400 };
+  var DEFAULT_CLOCK = "relaxed";
+  var CLOCK_SECONDS = Object.values(TURN_CLOCKS);
   var MAX_ROUNDS = 60;
   function teamProblem(team) {
     if (team.length !== 3) return "Pick three pets.";
@@ -644,6 +647,7 @@ var Battles = (() => {
         aTeam,
         bTeam: readTeam(r.b_team),
         ranked: r.ranked === true,
+        turnS: typeof r.turn_s === "number" && CLOCK_SECONDS.includes(r.turn_s) ? r.turn_s : TURN_CLOCKS.relaxed,
         status,
         round: typeof r.round === "number" ? r.round : 1,
         dueAt: typeof r.due_at === "string" ? Date.parse(r.due_at) : 0,
