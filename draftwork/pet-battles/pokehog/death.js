@@ -87,11 +87,11 @@ function lightPass(g,t){const [c,l]=cv();l.fillStyle='#343a52';l.fillRect(0,0,W,
  g.save();g.globalCompositeOperation='multiply';g.drawImage(c,0,0);g.restore();
  fire(g,262,98,t);rect(g,149,38,3,4,'#3a3020');ell(g,150,44,3,3,'#ffe0a0');rect(g,150,44,1,1,'#ffffff')}
 
-function loinAtPost(g,t){ // the post, Loin tied to it facing the door, a rider behind holding his head up
+function loinAtPost(g,t,jx=0,jy=0){ // the post, Loin tied to it facing the door, a rider behind holding his head up
  rect(g,158,38,6,88,'#4a3222');rect(g,158,38,1,88,'#6e4c36');
  g.drawImage(R_BACK,149,64); // behind him
  const shake=RM?0:(Math.sin(t*23)>.6?1:0);
- shadow(g,161,126,10,3);g.drawImage(LOIN,148+shake,92);
+ shadow(g,161,126,10,3);g.drawImage(LOIN,148+shake+jx,92+jy);
  for(const y of [104,112,118]){rect(g,148,y,26,2,'#8a6a3a');rect(g,148,y,26,1,'#b8955a')}
  rect(g,158,90,6,4,'#131826'); // the fist in his bristles
 }
@@ -170,9 +170,71 @@ function drawYard(g,t,st,since){g.drawImage(YARD,0,0);
   if(st.gloves){const k=Math.min(4,Math.floor(since*1.6));for(let i=0;i<k;i++)rect(g,166+i*3,104,2,3,'#d8d0c0')}}
  lightAt(g,t,{});
  if(st.lights!=null)lanterns(g,Math.min(1,since/5)*st.lights,t)}
-function drawBarn(g,t,st){g.drawImage(BG,0,0);
+
+/* ================= action beats ================= */
+const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const lerp=(a,b,k)=>a+(b-a)*k;
+function actor(g,img,x,y,rot=0,sc=1){if(!rot&&sc===1){g.drawImage(img,x|0,y|0);return}g.save();g.translate(x+img.width/2,y+img.height/2);g.rotate(rot);g.scale(sc,sc);g.drawImage(img,-img.width/2,-img.height/2);g.restore()}
+function club(g,hx,hy,ang,len=16){g.save();g.translate(hx,hy);g.rotate(ang);rect(g,-1,-len,3,len,'#a87a4a');rect(g,-1,-len,1,len,'#d8a868');rect(g,-2,-len,5,5,'#7a5434');g.restore()}
+function blade(g,hx,hy,ang){g.save();g.translate(hx,hy);g.rotate(ang);rect(g,-1,0,3,5,'#3a2a22');rect(g,-1,-18,3,18,'#c9ccd4');rect(g,0,-18,1,18,'#f4f6fa');g.restore()}
+function spray(g,x,y,since,ti,n=16,seed=1,dir=0){const dt=since-ti;if(dt<0)return;for(let i=0;i<n;i++){const a=dir+(hash(i,seed,1)-.5)*2.4,sp=20+hash(i,seed,2)*50,life=Math.min(dt,.45);
+ const px=x+Math.cos(a)*sp*life,py=y+Math.sin(a)*sp*life*.6+(dt<.45?0:0);rect(g,px|0,py|0,dt<.45?2:1+(i%2),dt<.45?2:1,i%3?BLOOD2:BLOOD)}}
+function pop(g,word,x,y,since,ti,col='#fff3e0'){const dt=since-ti;if(dt<0||dt>.9)return;const k=Math.min(1,dt/.12);g.save();g.globalAlpha=dt<.6?1:1-(dt-.6)/.3;g.font=font(dt<.12?6+k*4|0:10);g.textAlign='center';g.textBaseline='middle';
+ g.fillStyle='#05070c';for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1],[2,2]])g.fillText(word,x+dx,y-dt*10+dy);g.fillStyle=col;g.fillText(word,x,y-dt*10);g.restore()}
+function hitFx(since,list){let sh=0,fl=0;for(const ti of list){const d=since-ti;if(d>=0&&d<.3){sh=Math.max(sh,4*(1-d/.3));fl=Math.max(fl,.55*(1-d/.3))}}return {sh,fl}}
+const ACT={
+ ribs:{hits:[1.1,2.3],draw(g,t,s){
+  const k1=seg(s,0,.6),x=lerp(214,176,ease(k1));
+  const sw=(ti)=>{const d=s-ti;return d<-.35?-.4:d<0?lerp(-.4,-2.2,(d+.35)/.35):d<.25?lerp(1.2,-.4,d/.25):-.4};
+  const ang=s<1.7?sw(1.1):sw(2.3);
+  const j=(ti)=>{const d=s-ti;return d>=0&&d<.35?Math.round(-4*(1-d/.35)):0};
+  loinAtPost(g,t,j(1.1)+j(2.3),0);
+  actor(g,R_MASK,x,84);club(g,x+2,100,ang);
+  spray(g,160,104,s,1.1,10,3,Math.PI);spray(g,160,104,s,2.3,14,4,Math.PI);
+  pop(g,'CRACK',150,82,s,1.1);pop(g,'CRACK',150,82,s,2.3)}},
+ headbutt:{hits:[1.0],draw(g,t,s){
+  const lunge=s<1?ease(seg(s,.4,1)):1-ease(seg(s,1,1.5));
+  const tx=lerp(40,52,lunge),bk=seg(s,1,1.6),bx=lerp(72,104,ease(bk)),by=lerp(76,58,ease(bk))-Math.sin(bk*Math.PI)*8;
+  actor(g,R_MASK,14,80);actor(g,R_MASK,20,110);actor(g,R_MASK,66,106);
+  actor(g,R_MASK,bx,by,bk*2.4);if(bk>=1)ell(g,bx+14,by+30,5,2,BLOOD);
+  actor(g,TUSK,tx,92);spray(g,74,88,s,1.0,14,5,-.6);pop(g,'THUD',80,72,s,1.0);
+  block(g,98,124,false);loinAtPost(g,t)}},
+ arm:{hits:[1.2],draw(g,t,s){
+  actor(g,R_MASK,14,80);actor(g,R_MASK,20,110);actor(g,R_MASK,100,56,2.4);
+  const grab=ease(seg(s,0,.8)),cx=lerp(66,52,grab),cy=lerp(106,100,grab);
+  const twist=seg(s,.9,1.2),fall=seg(s,1.2,1.9);
+  if(fall<=0){actor(g,R_MASK,cx,cy,twist*.6)}else{g.save();g.translate(lerp(cx,30,fall)+12,lerp(cy,118,fall)+18);g.rotate(lerp(.6,-1.35,fall));g.drawImage(R_ARM,-12,-18);g.restore()}
+  if(fall>=1)ell(g,34,134,6,2,BLOOD);
+  const laugh=s>2.1&&!RM?Math.round(Math.sin(s*28)):0;actor(g,TUSK,40,92+laugh);
+  spray(g,58,104,s,1.2,16,6,1.6);pop(g,'SNAP',58,94,s,1.2);pop(g,'HA',52,80,s,2.2,'#ffd68c');pop(g,'HA HA',70,70,s,2.8,'#ffd68c');
+  block(g,98,124,false);loinAtPost(g,t)}},
+ club:{hits:[.9,1.5,2.0],draw(g,t,s){
+  g.save();g.translate(30,118);g.rotate(-1.35);g.drawImage(R_ARM,-12,-18);g.restore();ell(g,34,134,6,2,BLOOD);actor(g,R_MASK,100,56,2.4);
+  const knees=seg(s,1.5,1.8)*7,drag=ease(seg(s,2.6,4.2));
+  const tx=lerp(40,84,drag),ty=lerp(92+knees,90,drag);
+  const ax=lerp(14,56,drag),ay=lerp(80,78,drag),dx=lerp(20,112,drag),dy=lerp(108,76,drag);
+  const swing=(ti)=>{const d=s-ti;return d<-.3?-.3:d<0?lerp(-.3,-2.4,(d+.3)/.3):d<.2?lerp(.9,-.3,d/.2):-.3};
+  actor(g,R_MASK,ax,ay);if(drag<=0)club(g,ax+18,ay+16,swing(.9)+.3*(s>1.2?swing(2.0)+.3:0)+1.2);
+  actor(g,R_MASK,dx,dy);if(drag<=0)club(g,dx+18,dy+14,swing(1.5)+1.4);
+  actor(g,TUSK,tx,ty);
+  spray(g,52,96,s,.9,14,7,-.3);spray(g,52,98,s,1.5,18,8,.4);spray(g,52,96,s,2.0,12,9,0);
+  pop(g,'CRACK',58,84,s,.9);pop(g,'CRACK',60,86,s,1.5);pop(g,'THUD',56,84,s,2.0);
+  actor(g,R_MASK,122,98);block(g,98,124,drag>=1);loinAtPost(g,t)}},
+ knife:{hits:[2.9],draw(g,t,s){
+  actor(g,R_MASK,56,78);actor(g,TUSK,84,90);actor(g,R_MASK,122,98);block(g,98,124,true);
+  g.save();g.translate(30,118);g.rotate(-1.35);g.drawImage(R_ARM,-12,-18);g.restore();ell(g,34,134,6,2,BLOOD);
+  const step=ease(seg(s,1.2,1.8)),kx=lerp(112,100,step),ky=lerp(76,66,step);
+  actor(g,R_KNIFE,kx,ky);const raise=seg(s,1.8,2.6),strike=seg(s,2.75,2.9);blade(g,kx+20,ky+14,lerp(lerp(0,-2.2,raise),.9,strike));
+  spray(g,96,98,s,2.9,26,10,Math.PI*.6);
+  loinAtPost(g,t)}}};
+function drawBarn(g,t,st){const A=st.act&&ACT[st.act];const fx=A?hitFx(st.since,A.hits):{sh:0,fl:0};
+ g.save();if(fx.sh&&!RM)g.translate(Math.round((Math.random()-.5)*fx.sh*2),Math.round((Math.random()-.5)*fx.sh*2));g.drawImage(BG,0,0);
  const hooks=st.tusk==='hook'?[128,192,224]:[96,128,192,224];for(const x of hooks)hook(g,x,8);
  tub(g,262,98,t);
+ if(A){A.draw(g,t,st.since);g.drawImage(R_BACK,150,116);rect(g,146,134,24,4,'#3a271a');lightPass(g,t);g.restore();
+  if(fx.fl){g.fillStyle=`rgba(200,20,30,${fx.fl})`;g.fillRect(0,0,W,H)}
+  if(st.act==='knife'&&st.since>2.95){const k=Math.min(1,(st.since-2.95)/.15);g.fillStyle=`rgba(0,0,0,${k})`;g.fillRect(0,0,W,H)}return}
  if(st.tusk==='drag'||st.tusk==='block'){const jolt=RM?0:Math.round(Math.sin(t*7));g.drawImage(R_MASK,56+jolt,78);g.drawImage(R_MASK,112-jolt,76);g.drawImage(TUSK,84+jolt,90);g.drawImage(R_MASK,122,98);
   if(st.tusk==='block')block(g,98,124,true);else{block(g,98,124,false);g.drawImage(R_MASK,70,102)}
   if(st.arm){g.save();g.translate(40,128);g.rotate(-1.35);g.drawImage(R_ARM,-12,-18);g.restore();ell(g,44,134,5,2,BLOOD)}}
@@ -180,7 +242,7 @@ function drawBarn(g,t,st){g.drawImage(BG,0,0);
  else{block(g,98,124,false);g.drawImage(R_MASK,60,74);g.drawImage(R_MASK,214,60)}
  if(st.loin==='post')loinAtPost(g,t);
  g.drawImage(R_BACK,150,116);rect(g,146,134,24,4,'#3a271a');
- if(st.fire!==false)lightPass(g,t);else{lightPass(g,t)}}
+ lightPass(g,t);g.restore()}
 function HOOK_BODY(g,t,since){block(g,92,112,true);
  const k=RM?1:Math.min(1,since/9);ell(g,96,96,8+k*10,3+k*4,BLOOD3);ell(g,96,95,6+k*8,2+k*3,BLOOD);ell(g,93,94,3+k*3,1+k,BLOOD2);rect(g,96,75,1+k*60|0,2,BLOOD);
  rect(g,95,38,2,10,'#8a8f98');g.save();g.translate(96,50);g.scale(1.3,1.3);g.rotate(Math.PI+(RM?0:Math.sin(t*.9)*.03));g.drawImage(TUSK_DEAD,-13,-32);g.restore();
@@ -202,16 +264,18 @@ const STEPS=[
  {s:'yard',riders:1,gloves:1,tuskUp:1,who:'Leader',n:'It is paid. I\u2019m not here for the debt. I\u2019m here for the receipt.'},
  {s:'yard',riders:1,gloves:1,tuskUp:1,n:'Nobody says anything. Marjoram doesn\u2019t look at the bike against the barn door.'},
  {s:'barn',n:'They light the fire under the scalding tub first. That\u2019s how Loin knows.',cut:1},
- {s:'barn',loin:'post',n:'They tie him to the post under the hooks, facing the door. They break two of his ribs so he won\u2019t pull at the rope.'},
+ {s:'barn',loin:'post',n:'They tie him to the post under the hooks, facing the door.'},
+ {s:'barn',act:'ribs',n:'They break two of his ribs so he won\u2019t pull at the rope.'},
  {s:'barn',loin:'post',who:'Rider',n:'You\u2019re going to watch.'},
  {s:'barn',loin:'post',who:'Leader',n:'Where does your mother keep her papers?'},
  {s:'barn',loin:'post',who:'Loin',n:'I don\u2019t know. I swear I don\u2019t fucking know. Please.'},
  {s:'barn',loin:'post',who:'Leader',n:'That\u2019s a shame.'},
- {s:'barn',loin:'post',tusk:'drag',n:'They take Tusker first, because he fights. It takes four of them.'},
- {s:'barn',loin:'post',tusk:'drag',arm:1,n:'He breaks one rider\u2019s arm on the way to the block, and laughs about it, bleeding.'},
+ {s:'barn',act:'headbutt',n:'They take Tusker first, because he fights. It takes four of them.'},
+ {s:'barn',act:'arm',n:'He breaks one rider\u2019s arm on the way to the block, and laughs about it, bleeding.'},
+ {s:'barn',act:'club',n:'They beat him to his knees with their clubs and drag him to the block.'},
  {s:'barn',loin:'post',tusk:'block',arm:1,who:'Tusker',n:'Look at me, son. Not at them. Look at me.'},
  {s:'barn',loin:'post',tusk:'block',arm:1,who:'Tusker',n:'The lane. The bend at the bottom. You go into it like you\u2019re not scared of it, and you never were.'},
- {s:'barn',loin:'post',tusk:'block',arm:1,who:'Tusker',n:'Best descender of the three of you. I never said so. I should have said\u2014'},
+ {s:'barn',act:'knife',who:'Tusker',n:'Best descender of the three of you. I never said so. I should have said\u2014'},
  {s:'barn',loin:'post',tusk:'hook',lb:['He means to finish the sentence and doesn\u2019t.','']},
  {s:'barn',loin:'post',tusk:'hook',lb:['They hang him from the first hook.','The sound the knife makes, Loin will never stop hearing.']},
  {s:'barn',loin:'post',tusk:'hook',who:'Leader',n:'Where is the receipt?'},
@@ -237,7 +301,7 @@ if(pc){const pg=pc.getContext('2d');let i=0,at=performance.now()/1000,running=fa
  document.getElementById('play-back')?.addEventListener('click',()=>{go(-1);pc.focus()});
  document.getElementById('play-next')?.addEventListener('click',()=>{if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1,true);pc.focus()});
  document.getElementById('play-restart')?.addEventListener('click',()=>{i=0;at=performance.now()/1000;cnt();pc.focus()});
- cnt();window.__play={go,get i(){return i}};}
+ cnt();window.__play={go,get i(){return i},steps:STEPS};}
 const shots=[['cv-tusk1',BLOCK],['cv-tusk2',HOOK]].map(([id,s])=>{const el=document.getElementById(id);return el&&{el,g:el.getContext('2d'),s}}).filter(Boolean);
 let on=false;
 function frame(t){if(window.__playFrame)window.__playFrame(t);for(const o of shots){o.g.imageSmoothingEnabled=false;o.s.draw(o.g,t)}}
