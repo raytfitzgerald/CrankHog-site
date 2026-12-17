@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving pictures · CrankHog</title>
+  <meta name="description" content="Draft: short looping clips of the app in place of the site's still screenshots.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .pair { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 1.5rem 0 3rem; }
+    @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }
+    .pair figure { margin: 0; }
+    .pair video, .pair img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+    .pair figcaption { color: var(--ink-dim); margin-top: 0.5rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../../assets/brand/crankhog-wordmark.svg">
+          <img src="../../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../">Draft work</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main id="main" style="padding: 3rem 0">
+    <div class="wrap">
+      <p class="eyebrow"><a href="../">Draft work</a></p>
+      <h1>Moving pictures</h1>
+      <p class="lede">The site's feature screenshots as short clips that loop by themselves, muted, the way they'd sit on the home page. Three to start, each beside the picture it would replace.</p>
+      <h2>The Pixel Road, full window</h2>
+      <div class="pair">
+        <figure><video src="clips/pixel-road.mp4" poster="clips/pixel-road.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Pixel Road filling the window: you, the Drill Sergeant and Sir Loin riding through the mountains during a workout"></video><figcaption><b>Moving</b>: a workout in the full window, the road scrolling, the riders pedalling, the numbers ticking.</figcaption></figure>
+        <figure><img loading="lazy" src="../../assets/img/pixel-road-full.png" alt="The current screenshot"><figcaption><b>On the site now</b></figcaption></figure>
+      </div>
+      <h2>A workout mid-ride</h2>
+      <div class="pair">
+        <figure><video src="clips/ride-panel.mp4" poster="clips/ride-panel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A workout on the ride screen: the Pixel Road in the panel and the live tiles under it"></video><figcaption><b>Moving</b>: the ride screen with the Pixel Road in the panel and the tiles under it.</figcaption></figure>
+        <figure><img loading="lazy" src="../../assets/img/workout.png" alt="The current screenshot"><figcaption><b>On the site now</b></figcaption></figure>
+      </div>
+      <h2>The builder</h2>
+      <div class="pair">
+        <figure><video src="clips/builder.mp4" poster="clips/builder.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The builder: a workout named, then blocks clicked in one after another while TSS and the chart grow"></video><figcaption><b>Moving</b>: naming a workout and clicking blocks in, the chart and TSS growing as they land.</figcaption></figure>
+        <figure><img loading="lazy" src="../../assets/img/builder.png" alt="The current screenshot"><figcaption><b>On the site now</b></figcaption></figure>
+      </div>
+      <h2>How they're made, and what's next</h2>
+      <ul>
+        <li>Recorded from the web app in demo mode (a simulated trainer), so nothing in them is a real ride, at 1280 wide, 30 frames a second, 0.3 to 1.5 MB each. On the site they'd load only when scrolled to, play muted and looped, and show the still under Reduce Motion.</li>
+        <li>The rest of the pictures (3D, the real map, Home's velodrome with a week of rides, the wardrobe in the polka dot kit, Community, watching a friend) need the same made-up riders and data the stills were taken with, so they're best recorded on your Mac from the screenshot script. That's the next step if you like these.</li>
+      </ul>
+      <p class="fine" style="margin-top:2rem">December 2026. Simulated rides; made-up numbers.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/draftwork/notes.js"></script></body>
+</html>
