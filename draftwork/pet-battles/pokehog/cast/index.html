@@ -21,6 +21,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .cap,figcaption{font-size:13px;opacity:.75;margin-top:4px}
 .faces{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.faces figure{margin:0}
 .face{width:120px;height:120px}
+#loin-stages{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:14px 0 8px}.stage{margin:0;text-align:center}.st-walk{width:96px;height:120px;border-radius:6px;border:2px solid #111d36;display:block;margin:0 auto 6px}.stage .face{width:120px;height:120px}.stage figcaption{font-size:13px;margin-top:6px;text-align:left}@media (max-width:900px){#loin-stages{grid-template-columns:repeat(3,1fr)}}
 .notes-ask{border-left:4px solid #be222a;padding:6px 12px;margin:16px 0}
 @media (max-width:560px){#cast-grid{grid-template-columns:1fr}.walk{width:100%;height:auto}}
 </style>
@@ -31,12 +32,15 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 <h1>The Act I cast</h1>
 <p>Everyone in Chapters 1 to 4, drawn the way the game will draw them at 320 × 180 (the richer level, option B). Each card shows their sprite walking all four ways, and their portrait for the dialogue box at twice the resolution, in three moods. Everything here is drawn in code, so a change is quick.</p>
 <p class="notes-ask"><strong>For Ray:</strong> okay each one, or say what to change (colours, clothes, size, a face). A sticky note on the card or a line in the thread both work. Nothing from Act I's night is on this page; the masked riders are here as they look, not what they do.</p>
+<h2>Loin through the story</h2>
+<p>He gets bigger and more jacked every act, all the way to the title screen. Same face, same pink, the tusks growing in; what he wears tells you where he is in the story.</p>
+<div id="loin-stages"></div>
 <h2>An ordinary morning at Lowfield</h2>
 <p>The whole family in the yard, wandering, with the light through the trees. Loin's bike leans by the barn door with the crate on the back; the mouse is in it.</p>
 <canvas id="cv-yard" width="320" height="180" aria-label="The Lowfield yard in the morning, the family wandering about."></canvas>
 <div id="cast-grid"></div>
 </div>
-<script src="cast.js?v=2"></script>
+<script src="cast.js?v=3"></script>
 <script>window.__castStart()</script>
 <script src="/draftwork/notes.js"></script>
 </body>
