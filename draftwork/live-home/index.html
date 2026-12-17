@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A live home page · CrankHog</title>
+  <meta name="description" content="Draft: crankhog.app's hero as a live scene, with everyone riding CrankHog right now and a coach on the verge.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .live { position: relative; margin: 3rem 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0b1428; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5); }
+    .live canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    .live-tag {
+      position: absolute; left: 14px; top: 12px; display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.45rem 0.9rem 0.45rem 0.7rem; border-radius: 999px; background: rgb(11 20 40 / 0.78); border: 1px solid #32425a; color: #eff4fa;
+      font-family: var(--font-display); font-size: clamp(0.95rem, 2.2vw, 1.35rem); font-weight: 700; letter-spacing: 0.01em;
+    }
+    .live-tag .dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: #9aadc4; }
+    .live.is-live .live-tag .dot { background: #6add88; box-shadow: 0 0 0 0 rgb(106 221 136 / 0.7); animation: beat 1.6s infinite; }
+    .live-tag b { font-size: 1.35em; font-variant-numeric: tabular-nums; }
+    .live-tag span { font-weight: 500; color: #bdccde; }
+    @keyframes beat { 70% { box-shadow: 0 0 0 0.6em rgb(106 221 136 / 0); } 100% { box-shadow: 0 0 0 0 rgb(106 221 136 / 0); } }
+    .coach-bubble {
+      position: absolute; max-width: min(320px, 70%); padding: 0.5rem 0.75rem; border-radius: 10px;
+      background: #fcfeff; color: #111d36; border: 3px solid #111d36;
+      font-family: var(--font-display); font-weight: 800; font-size: clamp(0.8rem, 1.9vw, 1.15rem); line-height: 1.15; letter-spacing: 0.01em;
+      opacity: 0; transform: translateY(6px) scale(0.96); transition: opacity 0.18s, transform 0.18s; pointer-events: none;
+    }
+    .coach-bubble.on { opacity: 1; transform: none; }
+    .coach-bubble::after { content: ""; position: absolute; left: 50%; bottom: -11px; width: 14px; height: 14px; background: #fcfeff; border: 3px solid #111d36; border-top: 0; border-left: 0; transform: translateX(-50%) rotate(45deg); left: var(--tail, 50%); }
+    .pulse { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+    @media (max-width: 759px) { .pulse li:last-child { grid-column: span 2; } }
+    @media (min-width: 760px) { .pulse { grid-template-columns: repeat(5, 1fr); } }
+    .pulse li { background: var(--panel); padding: 0.9rem 1rem; display: flex; flex-direction: column; }
+    .pulse .num { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+    .pulse .unit { color: var(--ink-dim); font-size: 0.9rem; margin-top: 0.3rem; }
+    .live.is-offline .pulse { display: none; }
+    .notes-list li { margin: 0.4rem 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../../assets/brand/crankhog-wordmark.svg">
+          <img src="../../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../">Draft work</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Indoor cycling for macOS, your phone and your browser</p>
+        <h1>You already bought the bike. Stop paying rent to ride it.</h1>
+        <p class="lede">The home page's hero as it would be: the screenshot under the buttons becomes a live road with everyone riding CrankHog right now on it, and a coach on the verge with a megaphone.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/raytfitzgerald/CrankHog/releases">Download for Mac</a>
+          <a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open in your browser</a>
+        </div>
+
+        <figure class="live" data-live aria-label="Live: riders on CrankHog right now">
+          <canvas aria-hidden="true"></canvas>
+          <p class="live-tag"><i class="dot"></i><b data-n="riding">–</b> <span data-riding-word>riders out right now</span></p>
+          <p class="coach-bubble" aria-live="polite"></p>
+          <ul class="pulse">
+            <li><span class="num" data-n="riding">–</span><span class="unit">riding now</span></li>
+            <li><span class="num" data-n="on">–</span><span class="unit">on CrankHog now</span></li>
+            <li><span class="num" data-n="rides">–</span><span class="unit">rides today</span></li>
+            <li><span class="num" data-n="hours">–</span><span class="unit">hours today</span></li>
+            <li><span class="num" data-n="week">–</span><span class="unit">riders this week</span></li>
+          </ul>
+        </figure>
+      </div>
+    </section>
+
+    <section class="legal">
+      <div class="wrap">
+        <h2>What's live, and what isn't</h2>
+        <ul class="notes-list">
+          <li><b>The numbers are real.</b> They come from CrankHog's database every minute: riders whose "Riding now" is on and who share their rides, riders with the app open, and rides shared today (UTC). Counts only: no names, faces, places or watts of anyone.</li>
+          <li><b>One rider on the road per person riding now</b>, up to 12, each in a made-up kit. They roll in from the left when someone starts and ride off to the right when they stop. Sir Loin is always out.</li>
+          <li><b>The coach</b> marches the verge, stops to shout through the megaphone every few seconds, and works the live numbers into it ("One of you is riding. The rest of you, I can see you.").</li>
+          <li><b>Why not your actual friends?</b> Nobody is signed in on the website, so it can't know who your friends are. Friends riding now is already in the app on Home; the site shows the whole community instead.</li>
+          <li>Try it busy: <a href="?demo=7">7 riding (made-up numbers)</a>, <a href="?demo=12">12 riding</a>, <a href="?demo=0">nobody riding</a>, <a href="./">live</a>. With Reduce Motion on, the road holds still and the coach still talks.</li>
+        </ul>
+        <p class="fine" style="margin-top:2rem">December 2026. Live numbers, except where a link above says made up.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="scene.js"></script>
+<script src="/draftwork/notes.js"></script></body>
+</html>
