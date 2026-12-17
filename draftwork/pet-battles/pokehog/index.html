@@ -36,7 +36,7 @@
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#ask">From the ask</a><a href="#menu">pokeHog in the menu</a><a href="#art">Art direction</a><a href="#engine">Emulator or engine</a><a href="#game">The game</a><a href="#story">Ray's story, chapter by chapter</a><a href="#cutscenes">Cutscenes</a><a href="#battles">Battles are workouts</a><a href="#export">FIT and Strava</a><a href="#remote">Phone remote</a><a href="#fit">How it fits CrankHog</a><a href="#phases">Phases</a><a href="#ray">Questions for Ray</a><a href="#risks">Risks</a>
+<a href="#ask">From the ask</a><a href="#menu">pokeHog in the menu</a><a href="#art">Art direction</a><a href="#engine">Emulator or engine</a><a href="#game">The game</a><a href="#story">Ray's story, chapter by chapter</a><a href="#cutscenes">Cutscenes</a><a href="#tusker">Tusker (18+)</a><a href="#battles">Battles are workouts</a><a href="#export">FIT and Strava</a><a href="#remote">Phone remote</a><a href="#fit">How it fits CrankHog</a><a href="#phases">Phases</a><a href="#ray">Questions for Ray</a><a href="#risks">Risks</a>
 </nav>
 
 <section class="band" id="ask">
@@ -226,6 +226,13 @@
 <div><div class="screen"><canvas id="cv-lane" width="320" height="180" aria-label="Mockup: Midsummer night. The family sit in the lamplit yard; twelve lights come slowly up the lane from the bridge."></canvas></div><p class="cap">Chapter 4. The last calm frame before the barn. What follows is shown only as Ray decides (below).</p></div>
 <div><div class="screen"><canvas id="cv-mask" width="320" height="180" aria-label="Mockup: Gloamwood at night. Loin from behind; the Hogfather in an iron mask rides beside him; lamp moths light the road."></canvas></div><p class="cap">Chapter 7. The Hogfather on Loin's wheel in Gloamwood, and four words in a voice he can't place.</p></div>
 <div><div class="screen"><canvas id="cv-stone" width="320" height="180" aria-label="Mockup: a waystone in the fog of the Reach with Pip on top and one name freshly carved: Barnaby."></canvas></div><p class="cap">Chapter 17. A waystone on the First Road, and one name carved recently.</p></div>
+</div>
+<h3 id="tusker">Midsummer, shown: Tusker (18+, for Ray to okay)</h3>
+<p>How brutal the top-down view can get, drawn from Chapter 4 as written: the barn at night, Loin tied to the post under the hooks with a rider holding his head up, the leader on his stool, the fire under the tub. Two beats of Tusker's death: at the block, still fighting and talking to his son, then on the first hook. Stills with a little motion (the lantern, the fire, the blood spreading into the floor gutter), at the player's pace, no skip, the camera always coming back to Loin. Marjoram and Hester would be drawn the same way, and only once you okay this one.</p>
+<div class="card" id="tusk-gate" style="border-color:var(--bad)"><p style="margin:0 0 10px"><b>18+.</b> A parent's death shown as butchery: blood, a hook, a knife, a tortured child watching. Nothing is drawn until you press the button.</p><button id="tusk-yes" style="font:700 15px 'Atkinson Hyperlegible',sans-serif;padding:10px 16px;border-radius:10px;border:0;background:var(--bad);color:#fff;cursor:pointer">I'm 18 or over, show it</button></div>
+<div class="two" id="tusk-scenes" hidden>
+<div><div class="screen"><canvas id="cv-tusk1" width="320" height="180" aria-label="Mockup, 18+: the barn at night from above. Masked riders force Tusker to the bloodied block; one rider lies on the floor holding a broken arm. Loin is tied to the post, bleeding from the mouth. Tusker says: Look at me, son. Not at them. Look at me."></canvas></div><p class="cap">Beat 1, the block. Four riders drag him in; the one whose arm he broke is on the floor. His line is from your draft.</p></div>
+<div><div class="screen"><canvas id="cv-tusk2" width="320" height="180" aria-label="Mockup, 18+: Tusker hangs head down from the first hook, his blood pooling and running into the floor gutter. A rider stands beside him with a long bloodied knife. Loin is tied to the post in the lamplight."></canvas></div><p class="cap">Beat 2, the first hook. The knife stays off screen at the cut itself; what's left after is shown in full. Ray: harder or softer than this?</p></div>
 </div>
 <div class="two">
 <div>
@@ -485,6 +492,7 @@ z.object({
 </section>
 
 <script src="pokehog.js"></script>
+<script src="death.js"></script>
 <script src="/draftwork/notes.js"></script>
 </body>
 </html>
