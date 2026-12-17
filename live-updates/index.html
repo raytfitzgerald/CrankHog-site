@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live updates · CrankHog</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="topbar"><a href="/">CrankHog</a><a href="/draftwork/">Draft work</a><span class="dim">Live updates: what's built, with demos to try</span></div>
+<main class="lu">
+<h1>Live updates</h1>
+<p class="dim">Pet battles (Hoggeymon when it ships) and Campaign mode, as they're built. Newest first. Every demo runs the app's own code, not a mockup. Code lives on the app's <a href="https://github.com/raytfitzgerald/CrankHog/tree/pet-battles"><code>pet-battles</code></a> branch.</p>
+
+<h2 id="battles">Pet battles</h2>
+<div class="card">
+  <h3>The road</h3>
+  <ul class="road">
+    <li><span class="st done">Done</span> 1. Battle rules in the app's core: types, stats by level, Clean, Grit, moves, the charge bank, bouts, the floor drain, XP, rating</li>
+    <li><span class="st next">Next</span> 2. Banking moves from your real rides, after each ride</li>
+    <li><span class="st next">Later</span> 3. Head-to-head bouts off the bike with friends (turn by turn, through the cloud)</li>
+    <li><span class="st next">Later</span> 4. Catching: a pet turns up on a ride, battle it within 24 hours</li>
+    <li><span class="st next">Later</span> 5. Live bouts on the bike (the engine for Loin's boss fights)</li>
+  </ul>
+</div>
+
+<!-- BATTLES ENTRIES: newest first -->
+<div class="card" id="u-2026-12-17-core">
+  <span class="st done">Done</span><span class="dim">17 Dec 2026</span>
+  <h3>Step 1: the battle rules, playable</h3>
+  <p>The rules every bout runs on are now real, tested code in the app (<code>src/core/battles</code>, 21 tests): the four types and what beats what, stats that start where the pet's unlock puts them and double by level 100, Clean from how much of an effort was in band (ERG capped at 1.00, missing readings skipped, not counted as zero), Grit, the 16 core moves and 5 power skills, the charge bank (3 a move, banked by riding the effort at Clean 0.85 or better), whole bouts round by round, the 2 % a second floor drain, the Level 50 rule, XP to level 100 in about 1,045 hours, and the rating swing.</p>
+  <p><b>Try it:</b> pick three pets, "ride" a workout to bank charges, then fight Sam off the bike. Flip on "Live" to choose how cleanly you rode each move, and try sitting up under the floor.</p>
+  <p><a class="btn pri" href="battles-1/">Open the demo</a></p>
+  <p class="dim">For you to judge: does a bout feel the right length (about 8 to 15 rounds at even levels)? Does a type advantage matter enough? Damage and Grit numbers are easy to tune.</p>
+</div>
+
+<h2 id="campaign">Campaign mode</h2>
+<!-- CAMPAIGN ENTRIES: the Campaign thread adds its own cards below this line, newest first. -->
+<div class="card">
+  <span class="st done">Done</span><span class="dim">17 Dec 2026</span>
+  <h3>Chapter-by-chapter fight list</h3>
+  <p>Every fight in the story: beast or man, which pets you gain or lose, and boss strength.</p>
+  <p><a class="btn" href="/draftwork/pet-battles/campaign/">Open it</a></p>
+</div>
+</main>
+<script src="/draftwork/notes.js"></script>
+</body>
+</html>
