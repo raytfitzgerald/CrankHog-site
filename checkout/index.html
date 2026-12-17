@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · CrankHog</title>
+  <meta name="description" content="Checkout for AI set up for you in CrankHog, through Paddle.">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://crankhog.app/checkout/">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icon.png">
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../assets/brand/crankhog-wordmark.svg">
+          <img src="../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Paddle's checkout for AI set up for you (the app's supabase/functions/billing makes the transaction; this page
+       is Paddle's default payment link, so it gets ?_ptxn=… and Paddle.js opens that checkout). Paddle.com sells it,
+       as the merchant of record. Nothing here is CrankHog's to keep: the page sends nothing anywhere but Paddle. -->
+  <main id="main" class="legal join">
+    <div class="wrap">
+      <p class="eyebrow">AI set up for you</p>
+      <h1>Checkout</h1>
+      <p class="lede" data-state="opening">Opening Paddle's checkout…</p>
+      <p class="lede" data-state="none" hidden>There's no checkout to open here. Start from CrankHog: Settings → AI → <strong>Set it up for me</strong>.</p>
+      <p class="lede" data-state="off" hidden>Checkout isn't open yet. Try again soon.</p>
+      <p>The checkout shows the price, plus any tax where you live: it pays for running the AI. CrankHog itself stays free. Cancel any time. Paddle.com is our online reseller and the Merchant of Record for all our orders. The plans and their prices are in the <a href="../terms/#ai-for-you">terms</a>; see also the <a href="../privacy/#ai-for-you">privacy policy</a>.</p>
+    </div>
+  </main>
+
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <script>
+    // Paddle → Developer tools → Authentication → client-side token: test_… for the sandbox, live_… once live.
+    // Client-side tokens are meant to be public: they can only open checkouts.
+    const PADDLE_TOKEN = 'live_4c8cf7faab574497498174656eb'
+    const show = (state) => document.querySelectorAll('[data-state]').forEach((el) => (el.hidden = el.dataset.state !== state))
+    if (!new URLSearchParams(location.search).get('_ptxn')) show('none')
+    else if (!PADDLE_TOKEN || typeof Paddle === 'undefined') show('off')
+    else {
+      if (PADDLE_TOKEN.startsWith('test_')) Paddle.Environment.set('sandbox')
+      Paddle.Initialize({
+        token: PADDLE_TOKEN,
+        checkout: { settings: { displayMode: 'overlay', theme: matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark', successUrl: 'https://crankhog.app/checkout/thanks/' } },
+      })
+    }
+  </script>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../terms/#refunds">Refunds</a> · <a href="../ai/">AI set up for you</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
