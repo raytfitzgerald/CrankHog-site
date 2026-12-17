@@ -11,10 +11,13 @@
 <link rel="stylesheet" href="pokehog.css?v=3">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>.pbtn{font:700 15px "Atkinson Hyperlegible",sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}</style>
+<style>.titlescr{position:relative;background:#000;display:flex;justify-content:center}.titlescr img{width:100%;max-width:1672px;height:auto;display:block}.titlescr .ps{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:700 clamp(14px,2.2vw,28px) "Saira Condensed","Saira",sans-serif;letter-spacing:.35em;color:#e8fbff;text-shadow:0 0 12px #5ff2ff,0 2px 0 #000;animation:psb 1.4s steps(2) infinite}@media (prefers-reduced-motion:reduce){.titlescr .ps{animation:none}}@keyframes psb{50%{opacity:0}}</style>
 </head>
 <body>
 
 <div class="dwbar"><a href="/draftwork/">&larr; Draft work</a><a href="../">Pet battles</a><a href="../story/">Story mode: Hogfather's Debt (18+)</a><span class="by">Jackson's campaign plan and mockups, draft</span></div>
+
+<section class="titlescr" aria-label="Title screen"><img src="title.jpg" alt="Title screen: CrankHog, Hogfather's Debt. A bloodied Sir Loin holds the legendary blade in front of a burning barn under a red moon." width="1672" height="941"><a class="ps" href="#tusker" style="text-decoration:none">PRESS START</a></section>
 
 <header class="band hero">
 <div class="wrap herogrid">
