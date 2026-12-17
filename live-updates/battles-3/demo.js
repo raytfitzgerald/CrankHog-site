@@ -26,12 +26,12 @@
   const team = (p) => p.team.map((id) => ({ id, level: p.level }))
   const db = {
     ask(me, friend, t, ranked) {
-      bout = { id: 'b1', a: me, b: friend, a_team: t, b_team: null, ranked, status: 'asked', round: 1, due_at: now + 7 * 864e5, winner: null, ended: null, a_says: null, b_says: null }
+      bout = { id: 'b1', a: me, b: friend, a_team: t, b_team: null, ranked, turn_s: +$('#clock').value, status: 'asked', round: 1, due_at: now + 7 * 864e5, winner: null, ended: null, a_says: null, b_says: null }
       events.push(`${NAME[me]} asked ${NAME[friend]} for a bout`)
     },
     answer(me, t) {
       if (bout.b !== me || bout.status !== 'asked') throw new Error("That bout isn't waiting on you.")
-      Object.assign(bout, t ? { b_team: t, status: 'on', due_at: now + 864e5 } : { status: 'declined' })
+      Object.assign(bout, t ? { b_team: t, status: 'on', due_at: now + bout.turn_s * 1000 } : { status: 'declined' })
       events.push(t ? `${NAME[me]} took the bout` : `${NAME[me]} turned it down`)
     },
     turn(me, round, t) {
@@ -42,7 +42,7 @@
       if (turns.some((x) => x.round === round && x.side === side)) throw new Error("You've already gone this round.")
       turns.push({ round, side, turn: t })
       events.push(`round ${round}: ${NAME[me]}'s turn is in (hidden)`)
-      if (turns.filter((x) => x.round === round).length === 2) { bout.round++; bout.due_at = now + 864e5; events.push(`round ${round}: both in, both turns shown, round ${bout.round} starts`) }
+      if (turns.filter((x) => x.round === round).length === 2) { bout.round++; bout.due_at = now + bout.turn_s * 1000; events.push(`round ${round}: both in, both turns shown, round ${bout.round} starts`) }
     },
     result(me, winner) {
       if (bout.status !== 'on') return bout.status
@@ -115,12 +115,12 @@
       html += `<div class="status wait">Waiting on ${them} to answer.</div>`
     } else {
       const b = view.bout, mine = b[view.side], theirs = b[view.side === 'a' ? 'b' : 'a']
-      const due = Math.max(0, Math.round((row.dueAt - now) / 36e5))
+      const left = Math.max(0, (row.dueAt - now) / 1000), due = left >= 3600 ? `${Math.round(left / 3600)} h` : left >= 60 ? `${Math.round(left / 60)} min` : `${Math.round(left)} s`
       const st = row.status === 'over' ? (row.winner === view.side ? `You won${row.ended === 'timeout' ? ` (${them} ran out of time)` : ''}.` : `${them} won${row.ended === 'timeout' ? ' (you ran out of time)' : ''}.`)
         : row.status === 'disputed' ? 'The two phones disagree: it counts for nobody.'
         : view.next === 'report' ? 'Telling the database who won...'
-        : view.next === 'go' ? `Round ${row.round}: your turn${row.theirsIn ? `. ${them} has gone` : ''}. ${due} h left.`
-        : `Round ${row.round}: waiting on ${them}. ${due} h left.`
+        : view.next === 'go' ? `Round ${row.round}: your turn${row.theirsIn ? `. ${them} has gone` : ''}. ${due} left.`
+        : `Round ${row.round}: waiting on ${them}. ${due} left.`
       html += `<div class="status ${view.next === 'go' ? 'go' : 'wait'}">${st}</div>
         ${plate(B.activePet(theirs), theirs.grit, `${them}'s`)}${plate(B.activePet(mine), mine.grit, 'Your')}`
       if (view.next === 'go') {
@@ -168,7 +168,7 @@
     $('#server').textContent = (bout ? `pet_bouts: status ${bout.status}, round ${bout.round}, due ${new Date(bout.due_at).toISOString().slice(0, 16).replace('T', ' ')} UTC${bout.winner ? `, winner ${bout.winner} (${bout.ended})` : ''}\n` : 'pet_bouts: empty\n') +
       (pending.length ? `pet_bout_turns this round:\n${pending.join('\n')}\n` : '') + '\n' + events.slice(-12).join('\n')
   }
-  $('#skip').onclick = () => { now += 864e5 + 60000; db.timeout(); draw() }
+  $('#skip').onclick = () => { now += (bout ? (bout.status === 'asked' ? 7 * 864e5 : bout.turn_s * 1000) : 0) + 1000; db.timeout(); draw() }
   $('#reset').onclick = reset
   reset()
 })()
