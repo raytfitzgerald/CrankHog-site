@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>pokeHog: the Act I cast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pokehog.css?v=3">
+<style>
+.wrapd{max-width:1100px;margin:0 auto;padding:24px 18px 100px}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+#cv-yard{width:100%;max-width:960px;aspect-ratio:16/9;display:block;border-radius:8px;border:2px solid #111d36}
+#cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:18px;margin-top:18px}
+.who{border:1px solid rgba(127,140,160,.35);border-radius:12px;padding:14px 16px;background:rgba(127,140,160,.06)}
+.who h3{margin:0 0 4px;font-family:'Saira Condensed',sans-serif;font-size:24px}
+.who .role{margin:0 0 10px;font-size:15px}
+.walk{width:288px;height:120px;border-radius:6px;border:2px solid #111d36}
+.cap,figcaption{font-size:13px;opacity:.75;margin-top:4px}
+.faces{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.faces figure{margin:0}
+.face{width:120px;height:120px}
+.notes-ask{border-left:4px solid #be222a;padding:6px 12px;margin:16px 0}
+@media (max-width:560px){#cast-grid{grid-template-columns:1fr}.walk{width:100%;height:auto}}
+</style>
+</head>
+<body>
+<div style="background:#1e59cd;color:#fcfeff;padding:8px 16px;font-size:14px;text-align:center">Draft, not a plan of record. <a href="../../../" style="color:inherit">All draft work</a> · <a href="../" style="color:inherit">pokeHog plan</a> · <a href="/live-updates/" style="color:inherit">Live updates</a></div>
+<div class="wrapd">
+<h1>The Act I cast</h1>
+<p>Everyone in Chapters 1 to 4, drawn the way the game will draw them at 320 × 180 (the richer level, option B). Each card shows their sprite walking all four ways, and their portrait for the dialogue box at twice the resolution, in three moods. Everything here is drawn in code, so a change is quick.</p>
+<p class="notes-ask"><strong>For Ray:</strong> okay each one, or say what to change (colours, clothes, size, a face). A sticky note on the card or a line in the thread both work. Nothing from Act I's night is on this page; the masked riders are here as they look, not what they do.</p>
+<h2>An ordinary morning at Lowfield</h2>
+<p>The whole family in the yard, wandering, with the light through the trees. Loin's bike leans by the barn door with the crate on the back; the mouse is in it.</p>
+<canvas id="cv-yard" width="320" height="180" aria-label="The Lowfield yard in the morning, the family wandering about."></canvas>
+<div id="cast-grid"></div>
+</div>
+<script src="cast.js?v=1"></script>
+<script>window.__castStart()</script>
+<script src="/draftwork/notes.js"></script>
+</body>
+</html>
