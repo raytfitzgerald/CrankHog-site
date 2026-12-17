@@ -1,0 +1,519 @@
+var Battles = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // entry.ts
+  var entry_exports = {};
+  __export(entry_exports, {
+    BANKABLE: () => BANKABLE,
+    BATTLE_TYPES: () => BATTLE_TYPES,
+    BEATS: () => BEATS,
+    CLEAN_BONUS_AT: () => CLEAN_BONUS_AT,
+    DAMAGE_SCALE: () => DAMAGE_SCALE,
+    EMPTY_BANK_RECORD: () => EMPTY_BANK_RECORD,
+    ERG_MAX_CLEAN: () => ERG_MAX_CLEAN,
+    FLOOR_DRAIN_A_SECOND: () => FLOOR_DRAIN_A_SECOND,
+    FLOOR_SHARE: () => FLOOR_SHARE,
+    GRIT_A_ROUND: () => GRIT_A_ROUND,
+    HARDEST_UNLOCK_MIN: () => HARDEST_UNLOCK_MIN,
+    K: () => K,
+    KEPT_RIDES: () => KEPT_RIDES,
+    MAX_CHARGES: () => MAX_CHARGES,
+    MAX_CLEAN: () => MAX_CLEAN,
+    MAX_GRIT: () => MAX_GRIT,
+    MAX_LEVEL: () => MAX_LEVEL,
+    MIN_CLEAN: () => MIN_CLEAN,
+    MIN_COVERAGE: () => MIN_COVERAGE,
+    MOVES: () => MOVES,
+    OVERCOOKED_OVER: () => OVERCOOKED_OVER,
+    PASS_CLEAN: () => PASS_CLEAN,
+    PUSH_ON: () => PUSH_ON,
+    RANKED_LEVEL: () => RANKED_LEVEL,
+    RESISTED: () => RESISTED,
+    START_GRIT: () => START_GRIT,
+    START_RATING: () => START_RATING,
+    STAT_KEYS: () => STAT_KEYS,
+    SUPER: () => SUPER,
+    TEAM_SIZE: () => TEAM_SIZE,
+    XP_CURVE: () => XP_CURVE,
+    activePet: () => activePet,
+    askSeconds: () => askSeconds,
+    bankRide: () => bankRide,
+    bankSavedRide: () => bankSavedRide,
+    battleFtp: () => battleFtp,
+    canUse: () => canUse,
+    charges: () => charges,
+    clampLevel: () => clampLevel,
+    cleanFromInBand: () => cleanFromInBand,
+    costOf: () => costOf,
+    drainFloor: () => drainFloor,
+    effectiveness: () => effectiveness,
+    effortsIn: () => effortsIn,
+    expected: () => expected,
+    floorWatts: () => floorWatts,
+    judgeAsk: () => judgeAsk,
+    levelForXp: () => levelForXp,
+    levelOneShare: () => levelOneShare,
+    moveById: () => moveById,
+    newBout: () => newBout,
+    other: () => other,
+    petForBout: () => petForBout,
+    playRound: () => playRound,
+    ratingSwing: () => ratingSwing,
+    readBankRecord: () => readBankRecord,
+    samplesOf: () => samplesOf,
+    spend: () => spend,
+    statAt: () => statAt,
+    statTotal: () => statTotal,
+    statsAt: () => statsAt,
+    strikeDamage: () => strikeDamage,
+    swapIn: () => swapIn,
+    xpForLevel: () => xpForLevel
+  });
+
+  // ../CrankHog/src/core/battles/clean.ts
+  var MIN_CLEAN = 0.5;
+  var MAX_CLEAN = 1.15;
+  var ERG_MAX_CLEAN = 1;
+  var MIN_COVERAGE = 0.6;
+  var OVERCOOKED_OVER = 0.1;
+  var CLEAN_BONUS_AT = 1.05;
+  var watts = (pct, ftp) => pct * ftp / 100;
+  function cleanFromInBand(inBand, erg = false) {
+    const f = Math.min(1, Math.max(0, inBand));
+    const c = MIN_CLEAN + (MAX_CLEAN - MIN_CLEAN) * f ** 1.5;
+    return Math.round(Math.min(erg ? ERG_MAX_CLEAN : MAX_CLEAN, c) * 100) / 100;
+  }
+  function partInBand(p, s, ftp) {
+    const w = s.watts;
+    if (w < watts(p.lo, ftp)) return false;
+    if (p.hi !== null && w > watts(p.hi, ftp)) return false;
+    const rpm = s.rpm;
+    if (rpm === null || rpm === void 0) return true;
+    if (p.rpmMin !== void 0 && rpm < p.rpmMin) return false;
+    if (p.rpmMax !== void 0 && rpm > p.rpmMax) return false;
+    return true;
+  }
+  function judgeAsk(move, samples, battleFtp2, opts = {}) {
+    let t = 0;
+    let seen = 0;
+    let read = 0;
+    let inBand = 0;
+    let over = 0;
+    let overN = 0;
+    let ergN = 0;
+    for (const p of move.ask) {
+      for (let i = 0; i < p.s; i++, t++) {
+        seen++;
+        const s = samples[t];
+        if (!s || s.watts === null || !Number.isFinite(s.watts)) continue;
+        read++;
+        if (s.erg) ergN++;
+        if (partInBand(p, s, battleFtp2)) inBand++;
+        if (p.hi !== null) {
+          over += s.watts / watts(p.hi, battleFtp2) - 1;
+          overN++;
+        }
+      }
+      t += p.restS ?? 0;
+    }
+    if (seen === 0 || battleFtp2 <= 0 || read / seen < MIN_COVERAGE) return { judged: false, clean: MIN_CLEAN, inBand: 0, overcooked: false };
+    const share = inBand / read;
+    return { judged: true, clean: cleanFromInBand(share, opts.erg || ergN * 2 > read), inBand: share, overcooked: overN > 0 && over / overN > OVERCOOKED_OVER };
+  }
+  function battleFtp(...candidates) {
+    let best = null;
+    for (const c of candidates) if (typeof c === "number" && Number.isFinite(c) && c > 0 && (best === null || c > best)) best = c;
+    return best === null ? null : Math.round(best);
+  }
+
+  // ../CrankHog/src/core/battles/moves.ts
+  var m = (id, name, type, kind, power, grit, ask, effects, does) => ({ id, name, type, kind, power, grit, ask, effects, does });
+  var PUSH_ON = "push-on";
+  var MOVES = [
+    { ...m(PUSH_ON, "Push on", "diesel", "strike", 25, 0, [{ s: 30, lo: 75, hi: 90 }], ["hit"], "A light hit any pet can make, with no charge."), free: true },
+    m("snap", "Snap", "sprint", "strike", 40, 2, [{ s: 8, lo: 150, hi: null }], ["hit"], "Quick hit."),
+    m("jump", "Jump", "sprint", "strike", 65, 4, [{ s: 15, lo: 130, hi: null }], ["hit"], "Solid hit."),
+    m("double-kick", "Double kick", "sprint", "strike", 45, 6, [{ s: 8, lo: 150, hi: null, restS: 20 }, { s: 8, lo: 150, hi: null }], ["hit", "twoHits"], "Two hits."),
+    m("rattle", "Rattle", "sprint", "trick", 0, 3, [{ s: 12, lo: 140, hi: null }], ["foeGritUp2"], "Foe's next move costs 2 more Grit."),
+    m("root", "Root", "climb", "strike", 55, 3, [{ s: 40, lo: 105, hi: 115, rpmMax: 75 }], ["hit"], "Steady hit."),
+    m("grind-down", "Grind down", "climb", "strike", 80, 5, [{ s: 60, lo: 100, hi: 108, rpmMax: 70 }], ["hit", "foeGuardDown"], "Hit, and the foe's Guard down a step."),
+    m("dig-in", "Dig in", "climb", "guard", 0, 3, [{ s: 45, lo: 95, hi: 105, rpmMax: 75 }], ["blockHalf"], "Blocks half of this round."),
+    m("switchback", "Switchback", "climb", "trick", 0, 3, [{ s: 10, lo: 120, hi: null, restS: 0 }, { s: 10, lo: 85, hi: 95, restS: 0 }, { s: 10, lo: 120, hi: null, restS: 0 }, { s: 10, lo: 85, hi: 95, restS: 0 }, { s: 10, lo: 120, hi: null, restS: 0 }, { s: 10, lo: 85, hi: 95 }], ["foeSnapDown"], "The foe's Snap down for 2 rounds."),
+    m("steady-drip", "Steady drip", "diesel", "strike", 35, 1, [{ s: 60, lo: 85, hi: 92 }], ["hit", "gritBack1"], "Light hit, 1 Grit back."),
+    m("long-pull", "Long pull", "diesel", "strike", 75, 5, [{ s: 60, lo: 92, hi: 98 }], ["hit", "ignoresGuard"], "Hit that goes through a guard."),
+    m("draft", "Draft", "diesel", "guard", 0, 0, [{ s: 60, lo: 55, hi: 70 }], ["halfDamage", "gritBack2"], "Half damage this round, 2 Grit back."),
+    m("tempo-wall", "Tempo wall", "diesel", "guard", 0, 3, [{ s: 60, lo: 80, hi: 90 }], ["reflectQuarter"], "Sends back a quarter of the hit."),
+    m("whirl", "Whirl", "spin", "strike", 45, 2, [{ s: 30, lo: 75, hi: 90, rpmMin: 105 }], ["hit"], "Hit."),
+    m("cyclone", "Cyclone", "spin", "strike", 75, 5, [{ s: 45, lo: 85, hi: 95, rpmMin: 110 }], ["hit", "goesFirst"], "Hit, goes first."),
+    m("spin-up", "Spin-up", "spin", "trick", 0, 2, [{ s: 8, lo: 60, hi: null, rpmMin: 120, restS: 20 }, { s: 8, lo: 60, hi: null, rpmMin: 120, restS: 20 }, { s: 8, lo: 60, hi: null, rpmMin: 120 }], ["snapUp"], "Snap up for 2 rounds."),
+    m("smooth-operator", "Smooth operator", "spin", "guard", 0, 3, [{ s: 60, lo: 85, hi: 95, rpmMin: 95, rpmMax: 100 }], ["guardUp"], "Guard up for 2 rounds."),
+    // Power skills: earned by a riding feat, cost 8 Grit.
+    m("threshold-blast", "Threshold blast", "climb", "skill", 150, 8, [{ s: 120, lo: 100, hi: 105 }], ["hit", "ignoresGuard"], "150 power, goes through a guard."),
+    m("breakaway", "Breakaway", "sprint", "skill", 130, 8, [{ s: 15, lo: 160, hi: null }], ["hit", "goesFirst"], "130 power, always goes first."),
+    m("breakthrough", "Breakthrough", "sprint", "skill", 0, 8, [{ s: 60, lo: 110, hi: null }], ["nextTwoDouble"], "Your next two hits count double."),
+    m("second-wind", "Second wind", "diesel", "skill", 0, 8, [{ s: 120, lo: 75, hi: 85 }], ["teamHeal40"], "Every pet on your team gets 40 % of its Legs back."),
+    m("wall-of-legs", "Wall of legs", "climb", "skill", 0, 8, [{ s: 60, lo: 105, hi: null, rpmMax: 70 }], ["blockAll2"], "Blocks every hit for 2 rounds.")
+  ];
+  var BY_ID = new Map(MOVES.map((x) => [x.id, x]));
+  function moveById(id) {
+    return BY_ID.get(id);
+  }
+  function askSeconds(move) {
+    return move.ask.reduce((a, p) => a + p.s + (p.restS ?? 0), 0);
+  }
+
+  // ../CrankHog/src/core/battles/bank.ts
+  var MAX_CHARGES = 3;
+  var PASS_CLEAN = 0.85;
+  var charges = (bank, moveId) => Math.max(0, Math.min(MAX_CHARGES, bank[moveId] ?? 0));
+  function effortsIn(move, ride, ftp, opts = {}) {
+    const len = askSeconds(move);
+    const first = move.ask[0];
+    const out = [];
+    if (!first || len <= 0 || ftp <= 0) return out;
+    const floor = first.lo * ftp / 100;
+    for (let t = 0; t + len <= ride.length; t++) {
+      const w = ride[t]?.watts;
+      if (w === null || w === void 0 || w < floor) continue;
+      const j = judgeAsk(move, ride.slice(t, t + len), ftp, opts);
+      if (j.judged && j.clean >= PASS_CLEAN) {
+        out.push({ moveId: move.id, atS: t, clean: j.clean });
+        t += len - 1;
+      }
+    }
+    return out;
+  }
+  function bankRide(bank, ride, ftp, moveIds, opts = {}) {
+    const next = { ...bank };
+    const banked = [];
+    for (const id of moveIds) {
+      const move = moveById(id);
+      if (!move || move.free) continue;
+      const room = MAX_CHARGES - charges(next, id);
+      if (room <= 0) continue;
+      const found = effortsIn(move, ride, ftp, opts).slice(0, room);
+      if (found.length) next[id] = charges(next, id) + found.length;
+      banked.push(...found);
+    }
+    return { bank: next, banked };
+  }
+  function spend(bank, moveId) {
+    if (moveById(moveId)?.free) return bank;
+    const n = charges(bank, moveId);
+    return n > 0 ? { ...bank, [moveId]: n - 1 } : null;
+  }
+  function samplesOf(records) {
+    return records.map((r) => ({ watts: r.power, rpm: r.cadence, erg: r.targetW !== null }));
+  }
+  var BANKABLE = MOVES.filter((m2) => !m2.free).map((m2) => m2.id);
+  var KEPT_RIDES = 60;
+  var EMPTY_BANK_RECORD = { charges: {}, rides: {} };
+  var isBanked = (b) => typeof b === "object" && b !== null && typeof b.moveId === "string" && Number.isFinite(b.atS) && Number.isFinite(b.clean);
+  function readBankRecord(value) {
+    if (typeof value !== "object" || value === null) return EMPTY_BANK_RECORD;
+    const v = value;
+    const chargesOut = {};
+    if (typeof v.charges === "object" && v.charges !== null) {
+      for (const [id, n] of Object.entries(v.charges)) {
+        if (moveById(id) && typeof n === "number" && Number.isFinite(n)) chargesOut[id] = Math.max(0, Math.min(MAX_CHARGES, Math.floor(n)));
+      }
+    }
+    const rides = {};
+    if (typeof v.rides === "object" && v.rides !== null) {
+      for (const [id, list] of Object.entries(v.rides)) if (Array.isArray(list)) rides[id] = list.filter(isBanked);
+    }
+    return { charges: chargesOut, rides };
+  }
+  function bankSavedRide(record, rideId, ride, ftp) {
+    if (rideId in record.rides) return { record, banked: null };
+    const { bank, banked } = bankRide(record.charges, ride, ftp, BANKABLE);
+    const ids = [...Object.keys(record.rides), rideId].slice(-KEPT_RIDES);
+    const rides = {};
+    for (const id of ids) rides[id] = id === rideId ? banked : record.rides[id] ?? [];
+    return { record: { charges: bank, rides }, banked };
+  }
+
+  // ../CrankHog/src/core/battles/stats.ts
+  var MAX_LEVEL = 100;
+  var HARDEST_UNLOCK_MIN = 15e4;
+  var RANKED_LEVEL = 50;
+  var STAT_KEYS = ["legs", "punch", "guard", "snap"];
+  function levelOneShare(unlockMin) {
+    const m2 = Math.max(0, Number.isFinite(unlockMin) ? unlockMin : 0);
+    return Math.min(1, 0.07 + 0.6 * Math.sqrt(m2 / HARDEST_UNLOCK_MIN));
+  }
+  function clampLevel(level) {
+    if (!Number.isFinite(level)) return 1;
+    return Math.min(MAX_LEVEL, Math.max(1, Math.floor(level)));
+  }
+  function statAt(base, level, unlockMin) {
+    const share = levelOneShare(unlockMin);
+    const L = clampLevel(level);
+    return Math.round(2 * base * (share + (1 - share) * (L - 1) / (MAX_LEVEL - 1)));
+  }
+  function statsAt(base, level, unlockMin) {
+    return {
+      legs: statAt(base.legs, level, unlockMin),
+      punch: statAt(base.punch, level, unlockMin),
+      guard: statAt(base.guard, level, unlockMin),
+      snap: statAt(base.snap, level, unlockMin)
+    };
+  }
+  var statTotal = (s) => s.legs + s.punch + s.guard + s.snap;
+
+  // ../CrankHog/src/core/battles/types.ts
+  var BATTLE_TYPES = ["sprint", "climb", "diesel", "spin"];
+  var BEATS = { sprint: "diesel", diesel: "climb", climb: "spin", spin: "sprint" };
+  var SUPER = 1.5;
+  var RESISTED = 0.67;
+  function effectiveness(move, target) {
+    if (BEATS[move] === target) return SUPER;
+    if (BEATS[target] === move) return RESISTED;
+    return 1;
+  }
+
+  // ../CrankHog/src/core/battles/bout.ts
+  var TEAM_SIZE = 3;
+  var START_GRIT = 4;
+  var MAX_GRIT = 10;
+  var GRIT_A_ROUND = 2;
+  var DAMAGE_SCALE = 0.6;
+  var FLOOR_DRAIN_A_SECOND = 0.02;
+  var FLOOR_SHARE = 0.5;
+  var NO_MODS = { guardUp: 0, snapUp: 0, snapDown: 0, guardDown: 0, gritTax: 0, doubleHits: 0, blockAll: 0 };
+  function petForBout(def, opts = {}) {
+    const level = opts.level ?? (opts.levelCap !== void 0 ? Math.min(def.level, opts.levelCap) : def.level);
+    const stats = statsAt(def.base, level, def.unlockMin);
+    return { id: def.id, name: def.name, type: def.type, level, stats, legs: stats.legs, moves: [...def.moves.filter((id) => id !== PUSH_ON).slice(0, 5), PUSH_ON] };
+  }
+  function newBout(a, b) {
+    if (!a.length || !b.length) throw new Error("A bout needs a pet on each side");
+    const side = (pets) => ({ pets: pets.slice(0, TEAM_SIZE), active: 0, grit: START_GRIT, mods: NO_MODS });
+    return { a: side(a), b: side(b), round: 1, winner: null };
+  }
+  var other = (s) => s === "a" ? "b" : "a";
+  var activePet = (side) => side.pets[side.active];
+  var costOf = (side, move) => move.grit + side.mods.gritTax;
+  function canUse(side, moveId) {
+    const move = moveById(moveId);
+    return !!move && activePet(side).moves.includes(moveId) && side.grit >= costOf(side, move);
+  }
+  var effSnap = (s) => activePet(s).stats.snap * (s.mods.snapUp > 0 ? 1.5 : 1) * (s.mods.snapDown > 0 ? 0.67 : 1);
+  var effGuard = (s) => activePet(s).stats.guard * (s.mods.guardUp > 0 ? 1.5 : 1) * 0.85 ** s.mods.guardDown;
+  function strikeDamage(power, punch, guard, eff, clean) {
+    if (power <= 0) return 0;
+    return Math.max(1, Math.round(DAMAGE_SCALE * (power / 100) * punch * Math.sqrt(punch / Math.max(1, guard)) * eff * clean));
+  }
+  var thaw = (s) => ({ pets: s.pets.map((p) => ({ ...p })), active: s.active, grit: s.grit, mods: { ...s.mods } });
+  var freeze = (s) => ({ pets: s.pets, active: s.active, grit: s.grit, mods: { ...s.mods } });
+  function hurt(live, side, damage, log) {
+    const s = live[side];
+    const p = s.pets[s.active];
+    const legs = Math.max(0, p.legs - damage);
+    s.pets[s.active] = { ...p, legs };
+    if (legs === 0) log.push({ k: "bonk", side, pet: p.id });
+  }
+  function nextIn(live, side, log) {
+    const s = live[side];
+    if (s.pets[s.active].legs > 0) return true;
+    const i = s.pets.findIndex((p) => p.legs > 0);
+    if (i < 0) return false;
+    s.active = i;
+    s.mods = { ...NO_MODS, gritTax: s.mods.gritTax };
+    log.push({ k: "in", side, pet: s.pets[i].id });
+    return true;
+  }
+  function playRound(bout, actA, actB, opts = {}) {
+    if (bout.winner) return { bout, log: [] };
+    const log = [];
+    const live = { a: thaw(bout.a), b: thaw(bout.b) };
+    const acts = { a: null, b: null };
+    const cleanOf = { a: 0, b: 0 };
+    const said = { a: null, b: null };
+    for (const side of ["a", "b"]) {
+      const act = side === "a" ? actA : actB;
+      const s = freeze(live[side]);
+      const pet = activePet(s);
+      if (!act) continue;
+      const move = moveById(act.moveId);
+      if (!move || !pet.moves.includes(move.id)) {
+        log.push({ k: "rest", side, pet: pet.id, why: "unknown" });
+        continue;
+      }
+      if (!canUse(s, move.id)) {
+        log.push({ k: "rest", side, pet: pet.id, why: "grit" });
+        continue;
+      }
+      const clean = Math.min(1.15, Math.max(MIN_CLEAN, Number.isFinite(act.clean) ? act.clean : MIN_CLEAN));
+      live[side].grit -= costOf(s, move);
+      live[side].mods.gritTax = act.overcooked ? 1 : 0;
+      acts[side] = { move, clean, overcooked: !!act.overcooked };
+      cleanOf[side] = clean;
+      said[side] = { k: "move", side, pet: pet.id, move: move.id, clean };
+    }
+    const guard = { a: { half: false, blockHalf: false, reflect: false }, b: { half: false, blockHalf: false, reflect: false } };
+    for (const side of ["a", "b"]) {
+      const act = acts[side];
+      if (!act) continue;
+      for (const e of act.move.effects) {
+        if (e === "halfDamage") guard[side].half = true;
+        if (e === "blockHalf") guard[side].blockHalf = true;
+        if (e === "reflectQuarter") guard[side].reflect = true;
+        if (e === "gritBack2") live[side].grit += 2;
+        if (e === "guardUp") live[side].mods.guardUp = 3;
+        if (e === "blockAll2") live[side].mods.blockAll = 3;
+      }
+    }
+    const first = (() => {
+      const fa = acts.a?.move.effects.includes("goesFirst") ?? false;
+      const fb = acts.b?.move.effects.includes("goesFirst") ?? false;
+      if (fa !== fb) return fa ? "a" : "b";
+      const sa = effSnap(freeze(live.a));
+      const sb = effSnap(freeze(live.b));
+      if (sa !== sb) return sb > sa ? "b" : "a";
+      return bout.round % 2 === 1 ? "a" : "b";
+    })();
+    for (const side of [first, other(first)]) {
+      const act = acts[side];
+      if (!act) continue;
+      const me = live[side];
+      if (me.pets[me.active].legs <= 0) continue;
+      if (said[side]) log.push(said[side]);
+      const foeId = other(side);
+      const foe = live[foeId];
+      const { move, clean } = act;
+      const fx = move.effects;
+      if (move.power > 0) {
+        const hits = fx.includes("twoHits") ? 2 : 1;
+        for (let h = 0; h < hits; h++) {
+          const target = foe.pets[foe.active];
+          if (target.legs <= 0) break;
+          const atk = me.pets[me.active];
+          const pierce = fx.includes("ignoresGuard");
+          const eff = effectiveness(move.type, target.type);
+          let dmg = strikeDamage(move.power, atk.stats.punch, pierce ? atk.stats.punch : effGuard(freeze(foe)), eff, clean);
+          if (me.mods.doubleHits > 0) {
+            dmg *= 2;
+            me.mods.doubleHits--;
+          }
+          let blocked = false;
+          if (foe.mods.blockAll > 0) {
+            dmg = 0;
+            blocked = true;
+          } else if (!pierce && (guard[foeId].half || guard[foeId].blockHalf)) {
+            dmg = Math.round(dmg / 2);
+            blocked = true;
+          }
+          log.push({ k: "hit", side, target: target.id, damage: dmg, eff, blocked });
+          hurt(live, foeId, dmg, log);
+          if (!pierce && guard[foeId].reflect && dmg > 0) {
+            const back = Math.round(dmg / 4);
+            log.push({ k: "reflect", side: foeId, target: atk.id, damage: back });
+            hurt(live, side, back, log);
+          }
+        }
+      }
+      for (const e of fx) {
+        if (e === "gritBack1") live[side].grit += 1;
+        else if (e === "foeGritUp2") foe.mods.gritTax += 2;
+        else if (e === "foeGuardDown") foe.mods.guardDown = Math.min(3, foe.mods.guardDown + 1);
+        else if (e === "foeSnapDown") foe.mods.snapDown = 3;
+        else if (e === "snapUp") me.mods.snapUp = 3;
+        else if (e === "nextTwoDouble") me.mods.doubleHits = 2;
+        else if (e === "teamHeal40") {
+          let healed = 0;
+          me.pets = me.pets.map((p) => {
+            if (p.legs <= 0) return p;
+            const legs = Math.min(p.stats.legs, p.legs + Math.round(p.stats.legs * 0.4));
+            healed += legs - p.legs;
+            return { ...p, legs };
+          });
+          log.push({ k: "heal", side, amount: healed });
+        } else continue;
+        log.push({ k: "effect", side, effect: e });
+      }
+    }
+    for (const x of opts.extra ?? []) {
+      const foeId = other(x.side);
+      const target = live[foeId].pets[live[foeId].active];
+      if (target.legs <= 0) continue;
+      const eff = effectiveness(x.type, target.type);
+      const full = live[foeId].mods.blockAll > 0 ? 0 : strikeDamage(x.power, x.punch, effGuard(freeze(live[foeId])), eff, 1);
+      const damage = Math.round(full * (1 - Math.min(1, Math.max(0, x.deflected ?? 0))));
+      log.push({ k: "extra", side: x.side, name: x.name, target: target.id, damage, eff });
+      hurt(live, foeId, damage, log);
+    }
+    for (const side of ["a", "b"]) {
+      const s = live[side];
+      s.grit = Math.min(MAX_GRIT, s.grit + GRIT_A_ROUND + (acts[side] && cleanOf[side] >= CLEAN_BONUS_AT ? 1 : 0));
+      for (const k of ["guardUp", "snapUp", "snapDown", "blockAll"]) s.mods[k] = Math.max(0, s.mods[k] - 1);
+    }
+    let winner = null;
+    const aLeft = nextIn(live, "a", log);
+    const bLeft = nextIn(live, "b", log);
+    if (!aLeft || !bLeft) {
+      winner = aLeft ? "a" : bLeft ? "b" : first;
+      log.push({ k: "win", side: winner });
+    }
+    return { bout: { a: freeze(live.a), b: freeze(live.b), round: bout.round + 1, winner }, log };
+  }
+  function drainFloor(bout, side, seconds) {
+    if (bout.winner || !(seconds > 0)) return { bout, log: [] };
+    const log = [];
+    const live = { a: thaw(bout.a), b: thaw(bout.b) };
+    const pet = live[side].pets[live[side].active];
+    hurt(live, side, Math.round(pet.stats.legs * FLOOR_DRAIN_A_SECOND * seconds), log);
+    let winner = null;
+    if (!nextIn(live, side, log)) {
+      winner = other(side);
+      log.push({ k: "win", side: winner });
+    }
+    return { bout: { ...bout, a: freeze(live.a), b: freeze(live.b), winner }, log };
+  }
+  var floorWatts = (ftp) => Math.round(ftp * FLOOR_SHARE);
+  function swapIn(bout, side, index) {
+    const s = bout[side];
+    const p = s.pets[index];
+    if (!p || p.legs <= 0 || index === s.active || bout.winner) return bout;
+    return { ...bout, [side]: { ...s, active: index, mods: { ...NO_MODS, gritTax: s.mods.gritTax } } };
+  }
+
+  // ../CrankHog/src/core/battles/rating.ts
+  var START_RATING = 1200;
+  var K = 32;
+  var expected = (mine, theirs) => 1 / (1 + 10 ** ((theirs - mine) / 400));
+  function ratingSwing(winner, loser, weight = 1) {
+    return Math.max(1, Math.round(K * weight * (1 - expected(winner, loser))));
+  }
+
+  // ../CrankHog/src/core/battles/xp.ts
+  var XP_CURVE = 6.4;
+  function xpForLevel(level) {
+    const L = clampLevel(level);
+    return Math.round(XP_CURVE * (L - 1) ** 2);
+  }
+  function levelForXp(xp) {
+    if (!Number.isFinite(xp) || xp <= 0) return 1;
+    const L = Math.floor(Math.sqrt(xp / XP_CURVE)) + 1;
+    if (L < MAX_LEVEL && xp >= xpForLevel(L + 1)) return L + 1;
+    if (xp < xpForLevel(L)) return Math.max(1, L - 1);
+    return Math.min(MAX_LEVEL, L);
+  }
+  return __toCommonJS(entry_exports);
+})();
