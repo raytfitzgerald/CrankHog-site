@@ -27,6 +27,7 @@ const BLOOD='#8a0f16',BLOOD2='#b5161f',BLOOD3='#4a070b';
 function pig(o){const [c,g]=cv(26,32);const hide=o.hide,sh=o.shade;
  rect(g,8,24,4,5,o.pants);rect(g,14,24,4,5,o.pants);rect(g,7,28,5,2,'#2a2a3a');rect(g,14,28,5,2,'#2a2a3a');
  ell(g,13,21,8,5,o.shirt);ell(g,4,21,2,3,hide);ell(g,22,21,2,3,hide);
+ if(o.apron){rect(g,9,18,9,8,'#e8e2d2');rect(g,9,18,9,1,'#c8bfa8')}
  poly(g,[[4,8],[5,0],[11,5]],hide);poly(g,[[15,5],[21,0],[22,8]],hide);
  ell(g,13,12,9,8,hide);rect(g,6,3,2,3,sh);rect(g,19,3,2,3,sh);
  atop(g,()=>{ell(g,18,16,8,6,'rgba(60,20,50,.25)');ell(g,15,25,8,3,'rgba(17,29,54,.3)');ell(g,9,8,4,2,'rgba(255,255,255,.25)')});
@@ -131,9 +132,115 @@ const HOOK={draw(g,t){g.drawImage(BG,0,0);for(const x of [128,192,224])hook(g,x,
  lightPass(g,t);
  letterbox(g,'Ch 4 \u00b7 Midsummer \u00b7 18+','He means to finish the sentence and doesn\u2019t.','The sound the knife makes, Loin will never stop hearing.')}};
 
+
+/* ================= the playable cutscene ================= */
+const MARJ=pig({hide:'#d9a06a',shade:'#b07a40',shirt:'#7a5aa8',pants:'#4a3a5a',apron:true});
+const BARNABY=pig({hide:'#b98f6c',shade:'#8f6a4c',shirt:'#3b6ea8',pants:'#2e3448'});
+const HESTER=pig({hide:'#e3c09a',shade:'#bf9a74',shirt:'#efe9dc',pants:'#efe9dc',shut:true});
+const LOIN_OK=pig({hide:'#e9a2ab',shade:'#c8818d',shirt:'#d7b24a',pants:'#3b4a6b'});
+const TUSK_OK=pig({hide:'#a88a76',shade:'#7f6656',shirt:'#5d7044',pants:'#3a3a44',whiskers:true});
+function yardBg(){const [c,g]=cv();
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const h=hash(x,y,4);let col=h<.5?'#2f5a34':'#356a3a';if(h>.97)col='#4a8a4a';
+  const yard=((x-150)/120)**2+((y-92)/44)**2<1;if(yard)col=h<.12?'#7a5a3c':'#8a6844';
+  const lx=210+Math.sin(y/14)*16+(y-110)*.5;if(y>110&&Math.abs(x-lx)<6+(y-110)*.08)col=h<.2?'#6e5034':'#7e5e3e';g.fillStyle=col;g.fillRect(x,y,1,1)}
+ // the house, top left
+ rect(g,20,4,110,40,'#cfc2a4');for(let y=8;y<44;y+=5)for(let x=20+((y/5)&1)*5;x<130;x+=10)rect(g,x,y,1,4,'#b9ab8c');rect(g,16,0,118,6,'#8f3424');
+ for(const wx of [34,104]){rect(g,wx,18,14,11,'#6e4a2c');rect(g,wx+1,19,12,9,'#f2b84a');rect(g,wx+7,19,1,9,'#6e4a2c')}
+ rect(g,66,22,14,22,'#5a3a22');rect(g,67,23,12,21,'#f2c879');
+ // the barn, top right, the bike against its door
+ rect(g,196,0,112,44,'#8a2c22');for(let x=198;x<308;x+=4)rect(g,x,0,1,44,'#6e2219');rect(g,236,14,34,30,'#3a1a14');rect(g,236,14,34,2,'#e8e0d0');
+ rect(g,272,32,18,2,'#2a2a30');ell(g,274,38,4,4,'#1a1a20');ell(g,288,38,4,4,'#1a1a20');rect(g,284,28,8,7,'#9a6a48');
+ // chairs and the lamp
+ for(const [x,y] of [[96,74],[118,70],[140,72],[164,72],[186,76]]){rect(g,x,y,10,8,'#6e4a2c');rect(g,x,y,10,2,'#8a5a34')}
+ rect(g,150,58,2,12,'#3a3020');
+ return c}
+const YARD=yardBg();
+function lightAt(g,t,{lamp=true,fire=false,base='#2c3350'}){const [c,l]=cv();l.fillStyle=base;l.fillRect(0,0,W,H);l.globalCompositeOperation='lighter';
+ if(lamp){const f=RM?1:1+Math.sin(t*11)*.04;const lg=l.createRadialGradient(151,58,3,150,80,90*f);lg.addColorStop(0,'rgba(255,214,150,1)');lg.addColorStop(.6,'rgba(160,110,70,.5)');lg.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=lg;l.fillRect(0,0,W,H)}
+ const hw=l.createRadialGradient(72,40,2,72,40,50);hw.addColorStop(0,'rgba(242,184,74,.6)');hw.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=hw;l.fillRect(0,0,W,H);
+ g.save();g.globalCompositeOperation='multiply';g.drawImage(c,0,0);g.restore();
+ if(lamp){ell(g,151,58,2,2,'#ffe0a0')}}
+function lanterns(g,k,t){for(let i=0;i<12;i++){const p=Math.min(1,Math.max(0,k*1.8-i*.07));const y=184-p*(76-i*5);const lx=210+Math.sin(y/14)*16+(y-110)*.5+((i%2)?4:-4);if(y>182)continue;
+  g.save();g.globalCompositeOperation='lighter';const gl=g.createRadialGradient(lx,y,0,lx,y,8);gl.addColorStop(0,'rgba(255,245,220,.9)');gl.addColorStop(1,'rgba(255,245,220,0)');g.fillStyle=gl;g.fillRect(lx-8,y-8,16,16);g.restore();rect(g,lx|0,y|0,2,1,'#fff')}}
+function drawYard(g,t,st,since){g.drawImage(YARD,0,0);
+ const fam=[[BARNABY,94,48],[MARJ,116,44],[TUSK_OK,138,46],[LOIN_OK,162,46],[HESTER,186,52,.75]];
+ fam.forEach(([s,x,y,k=1],i)=>{let yy=y;if(st.tuskUp&&s===TUSK_OK)yy=y+8;shadow(g,x+13*k,yy+31*k,8*k,2);g.drawImage(s,x,yy,26*k,32*k)});
+ if(st.riders){const pos=[[150,90,1],[118,96],[184,96],[92,100],[212,100],[132,104],[168,104],[66,104],[238,104],[104,106],[198,106],[150,108]];
+  pos.forEach(([x,y,lead])=>{shadow(g,x+12,y+34,9,3);g.drawImage(lead?R_BACK:R_MASK,x,y)});
+  if(st.gloves){const k=Math.min(4,Math.floor(since*1.6));for(let i=0;i<k;i++)rect(g,166+i*3,104,2,3,'#d8d0c0')}}
+ lightAt(g,t,{});
+ if(st.lights!=null)lanterns(g,Math.min(1,since/5)*st.lights,t)}
+function drawBarn(g,t,st){g.drawImage(BG,0,0);
+ const hooks=st.tusk==='hook'?[128,192,224]:[96,128,192,224];for(const x of hooks)hook(g,x,8);
+ tub(g,262,98,t);
+ if(st.tusk==='drag'||st.tusk==='block'){const jolt=RM?0:Math.round(Math.sin(t*7));g.drawImage(R_MASK,56+jolt,78);g.drawImage(R_MASK,112-jolt,76);g.drawImage(TUSK,84+jolt,90);g.drawImage(R_MASK,122,98);
+  if(st.tusk==='block')block(g,98,124,true);else{block(g,98,124,false);g.drawImage(R_MASK,70,102)}
+  if(st.arm){g.save();g.translate(40,128);g.rotate(-1.35);g.drawImage(R_ARM,-12,-18);g.restore();ell(g,44,134,5,2,BLOOD)}}
+ else if(st.tusk==='hook'){HOOK_BODY(g,t,st.since)}
+ else{block(g,98,124,false);g.drawImage(R_MASK,60,74);g.drawImage(R_MASK,214,60)}
+ if(st.loin==='post')loinAtPost(g,t);
+ g.drawImage(R_BACK,150,116);rect(g,146,134,24,4,'#3a271a');
+ if(st.fire!==false)lightPass(g,t);else{lightPass(g,t)}}
+function HOOK_BODY(g,t,since){block(g,92,112,true);
+ const k=RM?1:Math.min(1,since/9);ell(g,96,96,8+k*10,3+k*4,BLOOD3);ell(g,96,95,6+k*8,2+k*3,BLOOD);ell(g,93,94,3+k*3,1+k,BLOOD2);rect(g,96,75,1+k*60|0,2,BLOOD);
+ rect(g,95,38,2,10,'#8a8f98');g.save();g.translate(96,50);g.scale(1.3,1.3);g.rotate(Math.PI+(RM?0:Math.sin(t*.9)*.03));g.drawImage(TUSK_DEAD,-13,-32);g.restore();
+ for(let i=0;i<14;i++){const a=hash(i,7,1)*6.28,d=10+hash(i,8,1)*18;rect(g,96+Math.cos(a)*d*1.4|0,100+Math.sin(a)*d*.6|0,1+(i%2),1,i%3?BLOOD:BLOOD2)}
+ for(let i=0;i<3;i++){const p=RM?.5:((t*1.6+i/3)%1);rect(g,95+(i%2),92+p*4|0,1,2,BLOOD2)}
+ g.drawImage(R_KNIFE,112,62);g.drawImage(R_MASK,58,70)}
+function wrapText(g,s,w){g.font=font(7);const out=[];let line='';for(const word of s.split(' ')){const tryL=line?line+' '+word:word;if(g.measureText(tryL).width>w&&line){out.push(line);line=word}else line=tryL}if(line)out.push(line);return out}
+const SPK={Tusker:'#5d7044',Loin:'#c8818d',Leader:'#2a2d36',Rider:'#2a2d36',Marjoram:'#7a5aa8'};
+const STEPS=[
+ {s:'yard',n:'Midsummer night. The shortest night of the year, and the Lowfield family is sitting up in the yard for it.'},
+ {s:'yard',who:'Tusker',n:'Bad luck to sleep through midsummer. Everyone knows that. Hester. Hester? Oh, for fuck\u2019s sake.'},
+ {s:'yard',who:'Marjoram',n:'Leave her. She rode further than you today.'},
+ {s:'yard',lights:1,n:'Then the lights come up the lane.'},
+ {s:'yard',lights:1,n:'Twelve of them. No hurry.'},
+ {s:'yard',riders:1,n:'Twelve riders in black, in the Hogfather\u2019s iron masks. No colours. No banners.'},
+ {s:'yard',riders:1,gloves:1,n:'Their leader gets off his bike and takes his gloves off, one finger at a time.'},
+ {s:'yard',riders:1,gloves:1,who:'Leader',n:'The Family has come to collect.'},
+ {s:'yard',riders:1,gloves:1,tuskUp:1,who:'Tusker',n:'The fuck you have. That debt\u2019s paid. Get off my yard.'},
+ {s:'yard',riders:1,gloves:1,tuskUp:1,who:'Leader',n:'It is paid. I\u2019m not here for the debt. I\u2019m here for the receipt.'},
+ {s:'yard',riders:1,gloves:1,tuskUp:1,n:'Nobody says anything. Marjoram doesn\u2019t look at the bike against the barn door.'},
+ {s:'barn',n:'They light the fire under the scalding tub first. That\u2019s how Loin knows.',cut:1},
+ {s:'barn',loin:'post',n:'They tie him to the post under the hooks, facing the door. They break two of his ribs so he won\u2019t pull at the rope.'},
+ {s:'barn',loin:'post',who:'Rider',n:'You\u2019re going to watch.'},
+ {s:'barn',loin:'post',who:'Leader',n:'Where does your mother keep her papers?'},
+ {s:'barn',loin:'post',who:'Loin',n:'I don\u2019t know. I swear I don\u2019t fucking know. Please.'},
+ {s:'barn',loin:'post',who:'Leader',n:'That\u2019s a shame.'},
+ {s:'barn',loin:'post',tusk:'drag',n:'They take Tusker first, because he fights. It takes four of them.'},
+ {s:'barn',loin:'post',tusk:'drag',arm:1,n:'He breaks one rider\u2019s arm on the way to the block, and laughs about it, bleeding.'},
+ {s:'barn',loin:'post',tusk:'block',arm:1,who:'Tusker',n:'Look at me, son. Not at them. Look at me.'},
+ {s:'barn',loin:'post',tusk:'block',arm:1,who:'Tusker',n:'The lane. The bend at the bottom. You go into it like you\u2019re not scared of it, and you never were.'},
+ {s:'barn',loin:'post',tusk:'block',arm:1,who:'Tusker',n:'Best descender of the three of you. I never said so. I should have said\u2014'},
+ {s:'barn',loin:'post',tusk:'hook',lb:['He means to finish the sentence and doesn\u2019t.','']},
+ {s:'barn',loin:'post',tusk:'hook',lb:['They hang him from the first hook.','The sound the knife makes, Loin will never stop hearing.']},
+ {s:'barn',loin:'post',tusk:'hook',who:'Leader',n:'Where is the receipt?'},
+ {s:'end',lb:['To be continued: Marjoram, then Hester.','Drawn once Ray okays this one.']}];
+const pc=document.getElementById('cv-play');
+if(pc){const pg=pc.getContext('2d');let i=0,at=performance.now()/1000,running=false;
+ const shown=()=>{const st=STEPS[i];if(!st.n)return Infinity;return (performance.now()/1000-at)*38};
+ function go(d){const st=STEPS[i];if(d>0&&st.n&&shown()<st.n.length){at=-1e9;return}i=Math.max(0,Math.min(STEPS.length-1,i+d));at=performance.now()/1000;cnt()}
+ function cnt(){const el=document.getElementById('play-count');if(el)el.textContent=`${i+1} / ${STEPS.length}`}
+ function draw(t){const st=STEPS[i],since=performance.now()/1000-at;pg.imageSmoothingEnabled=false;
+  if(st.s==='yard')drawYard(pg,t,st,since);else if(st.s==='barn')drawBarn(pg,t,{...st,since});else{rect(pg,0,0,W,H,'#05070d')}
+  if(st.cut&&since<.6){pg.fillStyle=`rgba(0,0,0,${1-since/.6})`;pg.fillRect(0,0,W,H)}
+  txt(pg,'Ch 4 \u00b7 Midsummer \u00b7 18+',6,4,'#9aadc4',5);
+  if(st.lb){letterbox(pg,'Ch 4 \u00b7 Midsummer \u00b7 18+',st.lb[0],st.lb[1]);if(st.s==='end'){txt(pg,'Click to start again',W/2,70,'#77c3ff',6,'center')}return}
+  const lines=wrapText(pg,st.n,292),n=Math.floor(RM?1e9:shown());let left=n;const y=134;
+  if(st.who){panel(pg,4,y,312,44,'rgba(248,246,236,.97)','#111d36','rgba(255,255,255,.9)');panel(pg,10,y-7,st.who.length*6+12,12,SPK[st.who]||'#2a2d36','#111d36');txt(pg,st.who,16,y-4,'#fff',6)}
+  else panel(pg,4,y,312,44,'rgba(11,14,24,.94)','#4c5d75');
+  lines.slice(0,3).forEach((s,k)=>{const part=s.slice(0,Math.max(0,left));left-=s.length+1;txt(pg,part,12,y+8+k*11,st.who?NIGHT:'#eff4fa',7)});
+  if(n>=st.n.length&&Math.floor(t*2)%2===0)poly(pg,[[302,y+36],[310,y+36],[306,y+41]],st.who?NIGHT:'#eff4fa')}
+ window.__playFrame=draw;
+ pc.addEventListener('click',()=>{if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1)});
+ pc.addEventListener('keydown',e=>{if([' ','Enter','ArrowRight'].includes(e.key)){e.preventDefault();if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+ document.getElementById('play-back')?.addEventListener('click',()=>{go(-1);pc.focus()});
+ document.getElementById('play-next')?.addEventListener('click',()=>{if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1);pc.focus()});
+ document.getElementById('play-restart')?.addEventListener('click',()=>{i=0;at=performance.now()/1000;cnt();pc.focus()});
+ cnt();window.__play={go,get i(){return i}};}
 const shots=[['cv-tusk1',BLOCK],['cv-tusk2',HOOK]].map(([id,s])=>{const el=document.getElementById(id);return el&&{el,g:el.getContext('2d'),s}}).filter(Boolean);
 let on=false;
-function frame(t){for(const o of shots){o.g.imageSmoothingEnabled=false;o.s.draw(o.g,t)}}
+function frame(t){if(window.__playFrame)window.__playFrame(t);for(const o of shots){o.g.imageSmoothingEnabled=false;o.s.draw(o.g,t)}}
 function start(){if(on)return;on=true;frame(9);if(RM)return;let last=0;const loop=ts=>{if(ts-last>80){last=ts;frame(ts/1000)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 // 18+: nothing is drawn until the reader says yes here (or already did on the story page).
 const gate=document.getElementById('tusk-gate'),wrap=document.getElementById('tusk-scenes');

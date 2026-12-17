@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Saira+Condensed:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="pokehog.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.pbtn{font:700 15px "Atkinson Hyperlegible",sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}</style>
 </head>
 <body>
 
@@ -230,9 +231,16 @@
 <h3 id="tusker">Midsummer, shown: Tusker (18+, for Ray to okay)</h3>
 <p>How brutal the top-down view can get, drawn from Chapter 4 as written: the barn at night, Loin tied to the post under the hooks with a rider holding his head up, the leader on his stool, the fire under the tub. Two beats of Tusker's death: at the block, still fighting and talking to his son, then on the first hook. Stills with a little motion (the lantern, the fire, the blood spreading into the floor gutter), at the player's pace, no skip, the camera always coming back to Loin. Marjoram and Hester would be drawn the same way, and only once you okay this one.</p>
 <div class="card" id="tusk-gate" style="border-color:var(--bad)"><p style="margin:0 0 10px"><b>18+.</b> A parent's death shown as butchery: blood, a hook, a knife, a tortured child watching. Nothing is drawn until you press the button.</p><button id="tusk-yes" style="font:700 15px 'Atkinson Hyperlegible',sans-serif;padding:10px 16px;border-radius:10px;border:0;background:var(--bad);color:#fff;cursor:pointer">I'm 18 or over, show it</button></div>
-<div class="two" id="tusk-scenes" hidden>
+<div id="tusk-scenes" hidden>
+<h3 style="margin-top:.6em">Play it</h3>
+<p>The whole scene as the player gets it: the yard, the lights on the lane, the barn, Tusker. Click the picture, or press Space, Enter or &rarr;, to move on; &larr; goes back. Text types out like the game's would; a click while it types shows the whole line.</p>
+<div class="screen" style="max-width:960px"><canvas id="cv-play" tabindex="0" width="320" height="180" style="cursor:pointer" aria-label="Playable mockup of the Midsummer scene, 18+. Click or press Space to advance."></canvas></div>
+<div style="display:flex;gap:10px;align-items:center;margin:10px 0 24px"><button id="play-back" class="pbtn">&larr; Back</button><button id="play-next" class="pbtn">Next &rarr;</button><button id="play-restart" class="pbtn">Start again</button><span id="play-count" class="cap" style="margin:0"></span></div>
+<h3>The two stills</h3>
+<div class="two">
 <div><div class="screen"><canvas id="cv-tusk1" width="320" height="180" aria-label="Mockup, 18+: the barn at night from above. Masked riders force Tusker to the bloodied block; one rider lies on the floor holding a broken arm. Loin is tied to the post, bleeding from the mouth. Tusker says: Look at me, son. Not at them. Look at me."></canvas></div><p class="cap">Beat 1, the block. Four riders drag him in; the one whose arm he broke is on the floor. His line is from your draft.</p></div>
 <div><div class="screen"><canvas id="cv-tusk2" width="320" height="180" aria-label="Mockup, 18+: Tusker hangs head down from the first hook, his blood pooling and running into the floor gutter. A rider stands beside him with a long bloodied knife. Loin is tied to the post in the lamplight."></canvas></div><p class="cap">Beat 2, the first hook. The knife stays off screen at the cut itself; what's left after is shown in full. Ray: harder or softer than this?</p></div>
+</div>
 </div>
 <div class="two">
 <div>
