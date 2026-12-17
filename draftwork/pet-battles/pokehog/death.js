@@ -300,7 +300,7 @@ if(pc){const pg=pc.getContext('2d');let i=0,at=performance.now()/1000,running=fa
  pc.addEventListener('keydown',e=>{if([' ','Enter','ArrowRight'].includes(e.key)){e.preventDefault();if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
  document.getElementById('play-back')?.addEventListener('click',()=>{go(-1);pc.focus()});
  document.getElementById('play-next')?.addEventListener('click',()=>{if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1,true);pc.focus()});
- document.getElementById('play-restart')?.addEventListener('click',()=>{i=0;at=performance.now()/1000;cnt();pc.focus()});
+ const firstAct=STEPS.findIndex(x=>x.act)-1;document.getElementById('play-fight')?.addEventListener('click',()=>{i=Math.max(0,firstAct);at=performance.now()/1000;cnt();pc.focus()});document.getElementById('play-replay')?.addEventListener('click',()=>{at=performance.now()/1000;pc.focus()});document.getElementById('play-restart')?.addEventListener('click',()=>{i=0;at=performance.now()/1000;cnt();pc.focus()});
  cnt();window.__play={go,get i(){return i},steps:STEPS};}
 const shots=[['cv-tusk1',BLOCK],['cv-tusk2',HOOK]].map(([id,s])=>{const el=document.getElementById(id);return el&&{el,g:el.getContext('2d'),s}}).filter(Boolean);
 let on=false;
