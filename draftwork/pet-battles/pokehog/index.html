@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>pokeHog campaign plan (draft) · CrankHog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Saira+Condensed:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pokehog.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="dwbar"><a href="/draftwork/">&larr; Draft work</a><a href="../">Pet battles</a><a href="../story/">Story mode: Hogfather's Debt (18+)</a><span class="by">Jackson's campaign plan and mockups, draft</span></div>
+
+<header class="band hero">
+<div class="wrap herogrid">
+<div>
+<span class="tag">Proposal for Ray and Jackson to approve · nothing built yet</span>
+<h1>pokeHog: Hogfather's Debt, a campaign you ride</h1>
+<p>pokeHog is an original top-down pixel RPG inside CrankHog, with its own entry in the app's menu, in the style of the handheld creature games of the early 2000s. You walk Ray's valley, catch and train pets, and every trainer and lieutenant fight is a real workout set by your own FTP. It is a faithful adaptation of Ray's draft: his six acts and 27 chapters in his order, with cutscenes for the big moments and only a few wild pets, because the pets come from the story. The phone on your bars is the game pad.</p>
+<div class="decide">
+<div><b>Native engine, no emulator</b><span>A TypeScript game in <code>src/core/campaign</code>, drawn at 320 × 180, a widescreen take on a GBA screen. No ROMs at all.</span></div>
+<div><b>Battles are workouts</b><span>Every fight becomes a live ride plan, so the trainer only ever obeys the ride runner.</span></div>
+<div><b>Ray's story and rules</b><span>Hogfather's Debt for the plot, the pet-battle draft for moves, Legs, Grit and Clean.</span></div>
+<div><b>The phone is the pad</b><span>A new <code>pad</code> ride command and a game layout on the phone remote.</span></div>
+</div>
+</div>
+<div>
+<div class="screen"><canvas id="cv-battle" width="320" height="180" aria-label="Mockup: a battle on the bike. Your field mouse faces Brannock's razorback on the Bramblecross bridge, with the effort band for the move Whirl along the bottom."></canvas></div>
+<p class="cap">Mockup, Chapter 5. Your field mouse against Brannock's razorback on the Bramblecross bridge. The move Whirl asks for 30 s at 105 rpm or more and 75 to 90 % of FTP; the bar is your power in that band right now. Rider and numbers are made up.</p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#ask">From the ask</a><a href="#menu">pokeHog in the menu</a><a href="#art">Art direction</a><a href="#engine">Emulator or engine</a><a href="#game">The game</a><a href="#story">Ray's story, chapter by chapter</a><a href="#cutscenes">Cutscenes</a><a href="#battles">Battles are workouts</a><a href="#export">FIT and Strava</a><a href="#remote">Phone remote</a><a href="#fit">How it fits CrankHog</a><a href="#phases">Phases</a><a href="#ray">Questions for Ray</a><a href="#risks">Risks</a>
+</nav>
+
+<section class="band" id="ask">
+<div class="wrap two">
+<div>
+<h2>What Jackson asked for, and what this plan does with it</h2>
+<p>Jackson asked for a campaign that follows Ray's story, feels like FireRed, runs on a native GBA emulator inside CrankHog, lets you catch and train pets, turns trainer and gym battles into workouts of the right difficulty, and is driven from the phone remote.</p>
+<p>Four of those six go in as asked. Two change, for the same reason: CrankHog is a public MIT repo, and the FireRed ROM, its art, music, maps, characters and screens belong to Nintendo and Game Freak. We can't ship the ROM, build on it, or copy its look, and a GBA emulator with nothing of ours to run would only be a front end for other people's ROMs. So the plan uses nothing from the uploaded ROM and doesn't plan around it.</p>
+<p>What a genre gives anyone is fair to use: a tile world seen from above, towns joined by routes, a party of three, turn-based fights, catching wild creatures, a gym-style boss holding each region. Everything we draw, name and score is our own, in the Pixel Road's palettes and the pet-battle draft's rules.</p>
+</div>
+<div class="card">
+<div class="tablew"><table class="stack">
+<thead><tr><th>Asked</th><th>In the plan</th></tr></thead>
+<tbody>
+<tr><td>Story from Hogfather's Debt</td><td><span class="yes">As asked.</span> 6 acts, 27 chapters, the bosses and the choices the game remembers, in Ray's order.</td></tr>
+<tr><td>A faithful adaptation, act by act</td><td><span class="yes">As asked.</span> Every chapter below is Ray's, with his rides, bosses and pets. Nothing added to the main line.</td></tr>
+<tr><td>Not too many wild encounters</td><td><span class="yes">As asked.</span> No random encounters. Pets come from the story, plus a few wild ones at fixed spots you ride to on purpose.</td></tr>
+<tr><td>Cutscenes for the big moments</td><td><span class="yes">As asked.</span> Fifteen scenes off the bike, at the player's pace. Three mocked up below.</td></tr>
+<tr><td>Called pokeHog, in the menu</td><td><span class="yes">As asked.</span> Its own entry in the sidebar, after the Trough. Ray should check the name (see the risks).</td></tr>
+<tr><td>Better graphics</td><td><span class="yes">As asked.</span> 320 × 180, shaded and outlined sprites, lighting, parallax and animation. Still all original.</td></tr>
+<tr><td>Playable while riding</td><td><span class="yes">As asked.</span> Routes are rides; fights are efforts; towns are free off the bike.</td></tr>
+<tr><td>Catch and train pets</td><td><span class="yes">As asked.</span> Ray's Hog balls, team of three, XP from minutes ridden together. Most pets join through the story.</td></tr>
+<tr><td>Battles as workouts</td><td><span class="yes">As asked.</span> Set pieces are a few efforts, riders on the road a short bout, lieutenants a full boss workout.</td></tr>
+<tr><td>Sessions export as .fit, save as workouts, post to Strava</td><td><span class="yes">As asked.</span> Through the ride path CrankHog already has: one FIT file per session, laps per round, the fight saved in Workouts, the Strava queue.</td></tr>
+<tr><td>Phone remote control</td><td><span class="yes">As asked.</span> D-pad, A, B, Start, Select, beside the Shift buttons from fork PR 14.</td></tr>
+<tr><td>Feels like FireRed</td><td><span class="meh">Changed.</span> The genre's feel at GBA resolution, with original art, music and screens.</td></tr>
+<tr><td>Native GBA emulator</td><td><span class="meh">Changed.</span> Compared below; we recommend a native engine instead.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="menu">
+<div class="wrap">
+<h2>pokeHog gets its own entry in the CrankHog menu</h2>
+<p>pokeHog sits in the sidebar's top group with Home and the Trough, so it's one click from anywhere, the way the Trough is. It opens on the title screen; Continue picks up the chapter you're on. Starting a road or a fight from there opens the Ride page with pokeHog in the panel.</p>
+<div class="navwrap">
+<nav class="navm" aria-label="Mockup of the CrankHog sidebar">
+<div class="brand">CrankHog</div>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M4 9h16l-2 11H6z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Trough</a>
+<a href="#" class="on new"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13.5h.01"/></svg>pokeHog<span class="badge">Ch 5</span></a>
+<div class="grp">Plan</div>
+<a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 4-7 5 9"/></svg>Workouts</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16V8M12 16V4M18 16v-6"/></svg>Builder</a>
+<a href="#"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/></svg>Routes</a>
+<div class="grp">Progress</div>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>History</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Fitness</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Coach</a>
+<div class="grp">People</div>
+<a href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4 4 0 0 1 6 0"/></svg>Community</a>
+<div class="grp">Setup</div>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Devices</a>
+<a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</a>
+</nav>
+<div>
+<div class="screen"><canvas id="cv-title" width="320" height="180" aria-label="Mockup: the pokeHog title screen. A sunset over the valley, Loin on the ridge in silhouette, Pip circling, and a menu: Continue, New game, Your pets."></canvas></div>
+<p class="cap">Mockup of what the menu entry opens: the pokeHog title screen, with Continue on the chapter you're on. The badge in the sidebar shows that chapter.</p>
+<pre>// src/renderer/src/app/nav.ts, one more item in NAV
+{ to: '/pokehog', label: 'pokeHog', icon: Gamepad2, group: 'top' },  // after the Trough</pre>
+<ul>
+<li>Shown in every build with a cloud project or without, behind a development flag until Ray ships it. Left out of the iPhone build while the story is 18+, like the parody coaches.</li>
+<li>The route is <code>/pokehog</code>, loaded on demand. The 18+ question comes the first time it opens, before the title screen.</li>
+<li>In the ride panel, pokeHog is a view of its own setting (<code>pokehog.rideView</code>), not a new value of <code>journeys.view</code>, so older builds never meet a value they don't know.</li>
+<li>Code keeps the plain name <code>campaign</code> (<code>src/core/campaign</code>, <code>campaign.save</code>), so if the name changes, only the label and the title screen do.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="art">
+<div class="wrap two">
+<div>
+<h2>Art direction: a clear step up, still all our own</h2>
+<p>The first draft of this plan drew flat 240 × 160 mockups. pokeHog aims higher: the best of late handheld pixel art, at a size that fills CrankHog's ride panel. Every mockup on this page is drawn by its own code to that standard, so what Ray approves is what gets built.</p>
+<ul>
+<li><b>320 × 180, scaled by whole numbers.</b> The GBA's pixel size at 16:9, the same shape as the Pixel Road, with the art standing on the bottom edge.</li>
+<li><b>Sprites in three tones and a Night outline,</b> lit from the top left, with idle, walk, ride and fight frames. Faces big enough to act.</li>
+<li><b>Light and weather.</b> Morning soft light on Lowfield, lamplight and moon at night, fog in the Reach, each region its own palette and time of day.</li>
+<li><b>Depth.</b> Parallax skies and hills behind fights and roads, drop shadows, water that moves, smoke, leaves, birds.</li>
+<li><b>Fights that hit.</b> Animated moves (Whirl's wind, a Snap's flash), screen shake on a big hit, numbers that float, a power gauge that fills with your legs.</li>
+<li><b>Cutscenes</b> as painted stills with a little motion, letterboxed, in the story's own colours.</li>
+<li><b>One pink.</b> Loin is the only pink thing on screen, as on the Pixel Road, so his family get their own hides. Hog balls are never red and white.</li>
+</ul>
+<p class="cap">Who draws the final tile sets and cast is a question for Ray below. The plan can start from code-drawn art like these mockups, as the Pixel Road did.</p>
+</div>
+<div>
+<div class="screen"><canvas id="cv-cast" width="320" height="180" aria-label="Mockup: a cast sheet with Loin, Marjoram, Brannock, Pip, the field mouse and the razorback, with the palette swatches."></canvas></div>
+<p class="cap">Cast sheet: Loin, Marjoram, Brannock, Pip, the field mouse and Brannock's razorback, with the palette they share.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="engine">
+<div class="wrap">
+<h2>A native engine beats an emulator here</h2>
+<p>If we were to keep an emulator, the only lawful thing it could run is a homebrew GBA game we write ourselves. So the real choice is where our game's code lives: in TypeScript inside CrankHog, or in an ARM ROM inside an emulator inside CrankHog.</p>
+<div class="tablew"><table class="stack">
+<thead><tr><th>Question</th><th>A. Native TypeScript engine</th><th>B. Homebrew ROM on an embedded GBA core</th></tr></thead>
+<tbody>
+<tr><td>Talking to the ride</td><td><span class="yes">Direct.</span> The game is a <code>RidePlan</code>; power, cadence, HR and FTP arrive every tick.</td><td><span class="no">Hard.</span> Ride data has to be poked into emulated RAM every frame and results read back from it. A custom bridge we'd own forever.</td></tr>
+<tr><td>Trainer control</td><td><span class="yes">One path.</span> The battle sets <code>desired</code>; the existing controller drives ERG, Level and Slope.</td><td><span class="meh">Indirect.</span> Same in the end, but through the RAM bridge, with frame timing to match.</td></tr>
+<tr><td>Testing</td><td><span class="yes">Pure core,</span> vitest like the rest of <code>src/core</code>.</td><td><span class="no">Two worlds.</span> Tests in C or C++ on the ROM, plus bridge tests in TS.</td></tr>
+<tr><td>Reusing what CrankHog has</td><td><span class="yes">Yes:</span> pet art, avatars, wardrobe, Pixel Road palettes and font, coach voices, Hogbucks, sync.</td><td><span class="no">Redrawn</span> for the GBA's 15-bit colour and sprite limits, and kept in step by hand.</td></tr>
+<tr><td>Saves and sync</td><td><span class="yes">A kv record</span> that syncs like any rider data.</td><td><span class="meh">Battery save blobs</span> that sync but can't be merged or read by the rest of the app.</td></tr>
+<tr><td>Screen</td><td><span class="yes">320 × 180,</span> the GBA's pixel size at 16:9, so it fills the ride panel like the Pixel Road.</td><td><span class="meh">240 × 160 only.</span></td></tr>
+<tr><td>Build</td><td><span class="yes">Nothing new.</span></td><td><span class="no">A second toolchain</span> (devkitARM, or Butano on top) in CI, plus a WebAssembly build of the core.</td></tr>
+<tr><td>Feel</td><td><span class="meh">As GBA as we make it:</span> 8 × 8 tiles in 16 × 16 blocks, small palettes, a pixel font, chiptune.</td><td><span class="yes">The real thing,</span> down to the hardware's limits.</td></tr>
+<tr><td>Licence</td><td><span class="yes">All ours, MIT.</span></td><td><span class="meh">Workable with care,</span> see below.</td></tr>
+</tbody></table></div>
+<div class="pick"><b>Recommendation: A.</b> CrankHog's whole value in this mode is the link between legs and game, and a native engine puts that link in one pure, tested place. An emulator would give a more authentic screen at the cost of a second language, a second build, a RAM bridge and art drawn twice. We keep the GBA look as a set of drawing rules instead (resolution, tile grid, palette size, sprite sizes, font), so the feel survives.</div>
+<h3>Licensing notes, if Ray still wants B</h3>
+<div class="two">
+<div>
+<p><b>CrankHog is MIT</b>, and its notes say never to commit code copied from GPL or AGPL projects. That rules out the common GBA cores we know of that are GPL: VBA-M and gpSP (GPL-2.0) and NanoBoyAdvance (GPL-3.0).</p>
+<p><b>mGBA is MPL-2.0,</b> a file-level licence. It can sit inside an MIT app as long as its own files stay MPL, keep their notices, and their source (with any changes we make to them) is available. It would live in its own folder with its licence, as ONNX Runtime does under <code>licenses/</code>. It has an Emscripten build for the browser.</p>
+</div>
+<div>
+<p><b>No BIOS.</b> Nintendo's GBA BIOS is copyrighted. mGBA's built-in replacement BIOS would have to do.</p>
+<p><b>No commercial ROMs, ever.</b> Not bundled, not downloaded for riders, and no "load your own ROM" button: that turns CrankHog into an emulator front end and invites trouble for Ray's repo.</p>
+<p><b>Our ROM's toolchain:</b> GPL compilers don't license what they compile, and Butano is zlib. All art, music and text would be ours.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="game">
+<div class="wrap">
+<h2>The game: towns on foot, roads on the bike</h2>
+<p>Ray's rule leads: the story never moves without riding, and every road between towns is a ride of a set length at your own effort, so a 150 W rider and a 350 W rider get there in the same number of rides. Off the bike you can walk any town, talk, trade, heal and set your team. On the bike the road plays out under you.</p>
+<div class="two">
+<div>
+<div class="screen"><canvas id="cv-town" width="320" height="180" aria-label="Mockup: the Lowfield farm from above, with the house, barn, bean field, hedge, pigeon loft, river and bridge. Marjoram talks to Loin in a dialogue box."></canvas></div>
+<p class="cap">Off the bike. Lowfield, Chapter 1: the house, the barn, the beans, the pigeon loft and the bridge. Arrows or the phone's D-pad walk; A talks. Loin is the only pink thing on screen, as on the Pixel Road, so his family get their own hides.</p>
+</div>
+<div>
+<div class="screen"><canvas id="cv-route" width="320" height="180" aria-label="Mockup: Loin rides up the Bramblecross road between hedges; Brannock waits on the bridge with an exclamation mark over him."></canvas></div>
+<p class="cap">On the bike. The Bramblecross road as a 40-minute ride. Loin moves up the road with ride time, not watts. Brannock steps out at the bridge, and the fight is your next interval.</p>
+</div>
+</div>
+
+<h3>The valley is the world map</h3>
+<div class="two">
+<div class="mapbox" id="mapbox">
+<div class="screen"><canvas id="cv-map" width="320" height="180" aria-label="Mockup: the Tarne valley from the sea in the south to the mountains in the north, with ten regions and the First Road looping round."></canvas></div>
+</div>
+<div>
+<p>Ten regions from Ray's draft, south to north, each its own tile set and palette, each ridden differently. The six held by a lieutenant are the gyms: beat the boss workout and the road north opens. The dotted gold loop is the First Road, the hidden thread that turns up in pieces everywhere.</p>
+<div class="tablew"><table class="stack">
+<thead><tr><th>Region</th><th>Ridden as</th><th>Held by</th><th>Its few wild pets lean</th></tr></thead>
+<tbody id="regions"></tbody>
+</table></div>
+</div>
+</div>
+
+<h3>Catching and training</h3>
+<div class="two">
+<div>
+<p><b>Pets come from the story.</b> Ray's draft already names who joins and when: the field mouse that moves into the crate (Spin), Pip, Gristle who chooses to come, a lamp moth if Pip vouches, the salt crab and Fenn's Squall, the thirty-one pets out of the Halden kennels. Those are most of the team, and each one arrives in a scene, not a roll of the dice. Story losses happen to the story's version only; the rider's own pet stays on the roster, as Ray wrote.</p>
+<p><b>A few wild pets, on purpose.</b> No random encounters and no grass to grind. Each region has two or three wild pets at fixed spots, marked on the map once you've heard about them (the crab's shell on the Pan's edge, the lost moths outside Gloamwood). You ride there when you want to, fight a short bout and throw a Hog ball. A story ride never stops for one.</p>
+</div>
+<div>
+<p><b>Training is riding.</b> The pet-battle draft's rules carry over unchanged: a team of three, 1 XP a minute ridden together once Legs are full, levels 1 to 100, moves learned in Pen workouts, a second evolution that needs a riding feat. Legs come back only by riding, fastest easy. A campaign team and a Pen team are the same pets, so the story feeds the Pen and the Pen feeds the story.</p>
+<p><b>Inns heal faster, never fully.</b> Nell Ashby's coaching inns are the story's healers, and they work the way Ray's recovery rule does: an easy ride from the inn heals double. No free full heal, because then nobody would ride easy.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="story">
+<div class="wrap">
+<h2>Ray's story, chapter by chapter</h2>
+<p>pokeHog follows Hogfather's Debt as written: six acts, 27 chapters, in Ray's order, with his rides, bosses, pets and choices. The game never moves the story without riding, and it never adds a fight Ray didn't write to the main line. Side quests stay side quests, picked up from people around the valley. Open an act to see its chapters. The full text is on the <a href="../story/">story mode page</a>.</p>
+<div id="acts"></div>
+<p class="cap">Chapter text is a one-line summary of Ray's draft. Where the draft gives a workout it's quoted; where it gives a count of rides, so does this. About 120 rides to the end, as Ray estimates.</p>
+</div>
+</section>
+
+<section class="band alt" id="cutscenes">
+<div class="wrap">
+<h2>Cutscenes for the moments that carry the story</h2>
+<p>The big turns are told as cutscenes off the bike: painted stills with a little motion, sound and a few lines, at the pace the player chooses, the way Ray's draft describes Midsummer. A cutscene never plays during an effort. If a ride ends on one, it waits until you stop pedalling. Once seen, any scene can be watched again from the pokeHog page.</p>
+<div class="cuts">
+<div><div class="screen"><canvas id="cv-lane" width="320" height="180" aria-label="Mockup: Midsummer night. The family sit in the lamplit yard; twelve lights come slowly up the lane from the bridge."></canvas></div><p class="cap">Chapter 4. The last calm frame before the barn. What follows is shown only as Ray decides (below).</p></div>
+<div><div class="screen"><canvas id="cv-mask" width="320" height="180" aria-label="Mockup: Gloamwood at night. Loin from behind; the Hogfather in an iron mask rides beside him; lamp moths light the road."></canvas></div><p class="cap">Chapter 7. The Hogfather on Loin's wheel in Gloamwood, and four words in a voice he can't place.</p></div>
+<div><div class="screen"><canvas id="cv-stone" width="320" height="180" aria-label="Mockup: a waystone in the fog of the Reach with Pip on top and one name freshly carved: Barnaby."></canvas></div><p class="cap">Chapter 17. A waystone on the First Road, and one name carved recently.</p></div>
+</div>
+<div class="two">
+<div>
+<div class="tablew"><table class="stack">
+<thead><tr><th>Ch</th><th>Cutscene</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>The packet in the crate</td></tr>
+<tr><td>4</td><td>Midsummer, the morning after, and the road out</td></tr>
+<tr><td>5</td><td>Gristle, a mile up the road</td></tr>
+<tr><td>6</td><td>Supper with Agathe, and the two crosses</td></tr>
+<tr><td>7</td><td>"Breathe out on climbs."</td></tr>
+<tr><td>9</td><td>Pip lands on a masked rider's shoulder</td></tr>
+<tr><td>10</td><td>The knighting, gloves off one finger at a time</td></tr>
+<tr><td>14 and 15</td><td>The march turns; the stripping</td></tr>
+<tr><td>16</td><td>Pip's confession</td></tr>
+<tr><td>17</td><td>The waystone</td></tr>
+<tr><td>19</td><td>Gristle and thirty-one others</td></tr>
+<tr><td>22</td><td>Corran Hale tells him everything</td></tr>
+<tr><td>23 and 24</td><td>The unmasking; the mask goes back on</td></tr>
+<tr><td>26</td><td>The relay comes into Halden</td></tr>
+<tr><td>27</td><td>The waystone, and the ending the player chooses</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<p><b>Midsummer follows Ray's rules exactly.</b> A warning before Chapter 4 starts, the scene off the bike as stills, sound and a few lines at the player's pace, the camera always coming back to Loin, and his shorter version that keeps every death and every line but holds on Loin's face. No skip, as he wrote. Hester stays heard, not seen, unless Ray changes it. The mockup here stops at the lights on the lane.</p>
+<p><b>Every other scene can be skipped</b> after the first time, and none of them leaks into the rest of the app.</p>
+<p><b>Short story beats on the bike</b> (Barnaby's "well ridden", Isolde naming Fury) are lines in the panel during easy riding, never a scene that takes over the screen.</p>
+<p><b>Voices are optional.</b> Text first; the coach voices can read lines later if Ray wants them.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="battles">
+<div class="wrap">
+<h2>Every battle is a workout, and harder fights are harder training</h2>
+<p>A fight is Ray's bout, ridden live. Each round you pick a move while soft pedalling, ride the effort that move asks for, then recover while it lands. How cleanly you ride it decides how hard it hits: <code>damage = power × rank × Punch ÷ Guard × type × Clean</code>. Everything is a share of your own battle FTP (the highest of set FTP, the 90-day estimate and eFTP), so going harder than the band earns nothing.</p>
+<div class="round" aria-label="One round">
+<div style="flex:15;background:var(--easy)">Pick · 15 s easy</div>
+<div style="flex:40;background:var(--spin)">Ride the move · 8 to 60 s</div>
+<div style="flex:30;background:var(--easy)">Recover and watch · 30 s</div>
+</div>
+<p class="cap" style="margin-bottom:22px">One round. Between moves, Ray's floor applies: stay over 50 % of FTP or the pet in the ring loses Legs, except in the first 3 minutes, in Draft, over 95 % of max heart rate, or with the power sensor gone.</p>
+
+<h3>The ride screen during a fight</h3>
+<div class="ridegrid">
+<div><canvas id="cv-ride" class="px" width="320" height="180" aria-label="The battle mockup shown in the ride screen's panel"></canvas></div>
+<div class="tiles">
+<div class="tile on"><small>Power · band 176–212 W</small><strong>198</strong> <em>W</em></div>
+<div class="tile on"><small>Cadence · 105 or more</small><strong>108</strong> <em>rpm</em></div>
+<div class="tile"><small>Heart rate</small><strong>154</strong> <em>bpm</em></div>
+<div class="tile on"><small>Clean so far</small><strong>1.06</strong> <em>steady</em></div>
+<div class="tile span"><small>Round 4 of 14 · Whirl · 0:22 left</small>
+<div class="tl" id="bouttl"></div></div>
+</div>
+</div>
+<p class="cap">Mockup of the ride screen in a fight: the game in the panel where the Pixel Road usually sits, CrankHog's own tiles beside it in the app's theme. Battle FTP 235 W, made up.</p>
+
+<h3>Three sizes of fight</h3>
+<div class="legend"><span style="--c:var(--sprint)">Sprint</span><span style="--c:var(--climb)">Climb</span><span style="--c:var(--diesel)">Diesel</span><span style="--c:var(--spin)">Spin</span><span style="--c:var(--easy)">Easy, pick and recover</span><span>Dashed line: FTP</span></div>
+<div class="tiers" id="tiers"></div>
+
+<h3>Every lieutenant is a written boss workout</h3>
+<p>Ray's boss list stands as written. The plan adds what each one does to the trainer and which pet type gets the edge, so a hard boss is also a hard, specific session.</p>
+<div class="tablew"><table class="stack">
+<thead><tr><th>Ch</th><th>Boss</th><th>The workout</th><th>Trainer</th><th>Type that beats theirs</th></tr></thead>
+<tbody id="bosses"></tbody>
+</table></div>
+
+<h3>How a move reaches the trainer</h3>
+<p>The game never talks to the trainer. A battle is a <code>RidePlan</code> like a workout or a route: each tick it says what it wants in <code>desired</code>, the target band in <code>targetRangeW</code>, the cadence ask in <code>cadence</code>, and the round in <code>segmentLabel</code>. The trainer controller does the rest, one protocol at a time, as it does now.</p>
+<div class="tablew"><table class="stack">
+<thead><tr><th>Move type</th><th>ERG</th><th>Level or Slope</th><th>Road (a felt scene)</th><th>Judged on</th></tr></thead>
+<tbody>
+<tr><td><span class="chip c-sprint">Sprint</span> 8 to 20 s at 130 to 160 %</td><td>Hands over to Level for the move (ERG can't ramp in time), back to ERG after</td><td>Rider jumps in their own gear</td><td>Flat or the road's grade</td><td>Time over the band's floor</td></tr>
+<tr><td><span class="chip c-climb">Climb</span> 40 to 60 s at 100 to 115 %, under 75 rpm</td><td>Target in the band; cadence shown, not judged</td><td>Slope rises to the grade that asks for the band at your speed (<code>gradeForWatts</code>), so low cadence comes by itself</td><td>The road's grade</td><td>Power, plus cadence outside ERG</td></tr>
+<tr><td><span class="chip c-diesel">Diesel</span> 60 s at 80 to 98 %</td><td>Target in the band</td><td>Flat, steady</td><td>The road's grade</td><td>Power and smoothness</td></tr>
+<tr><td><span class="chip c-spin">Spin</span> 105 rpm or more at 75 to 95 %</td><td>Target in the band; cadence shown</td><td>Virtual gears drop four, so spinning is easy to find</td><td>Flat</td><td>Cadence, plus power in the band</td></tr>
+</tbody></table></div>
+<p>Under ERG, Clean is capped at 1.00 because the trainer holds the band for you; free modes can reach Ray's 1.15 Perfect. Each rider's mode shows on the fight card.</p>
+
+<h3>Fury, choices and safety</h3>
+<div class="two">
+<div>
+<p><b>Fury</b> is Ray's Act II mechanic and the one new rule on top of bouts. Riding a band's top by more than 10 % fills it. Full Fury makes the next hit land 30 % harder, then costs 2 Grit a round until it drains, which it does only with clean riding. Merrow's final fight is built to punish it.</p>
+<p><b>Choices</b> after each lieutenant (hand over, free, finish) are a list kept with the save, never a score. They change who turns up later, as Ray wrote: someone who finished every lieutenant rides most of the relay alone.</p>
+</div>
+<div>
+<p><b>Safety first, always.</b> The coach's distress detector, shields and the interval rescue keep working in a fight. Distress or a safety line pauses the fight and drops the trainer to easy. A sensor dropout holds the scene and never loses it (missing is not zero). Simulated or time-warped rides never count.</p>
+<p><b>Nothing to press at full gas.</b> Input is only asked for during pick and recover. Miss the pick window and your coach picks for you, so a rider who can't let go of the bars still plays.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="export">
+<div class="wrap">
+<h2>Every game session saves as a ride, a FIT file and a Strava post</h2>
+<p>A road or a fight in pokeHog is a CrankHog ride underneath, so it goes down the same path every ride already takes: the recorder, <code>finalizeRide</code>, the FIT encoder (<code>src/core/fit/activity.ts</code>) and the Strava upload queue. No second exporter. What the game adds is names, laps and a workout file.</p>
+<div class="two">
+<div>
+<div class="tablew"><table class="stack">
+<thead><tr><th>What</th><th>How a pokeHog session does it</th></tr></thead>
+<tbody>
+<tr><td>Recording</td><td>The same one-second records of moving time, from the same sensors. Power, heart rate, cadence, speed and distance; missing stays missing, never 0.</td></tr>
+<tr><td>Saved ride</td><td>In History like any other, with <code>kind</code> <code>workout</code> (so older builds read it) and a new optional <code>campaign</code> field: chapter, scene id and the result. Name: "pokeHog · Ch 5 · Brannock".</td></tr>
+<tr><td>Laps</td><td>One lap per round or boss phase, named from <code>segmentLabel</code> ("Round 4 · Whirl", "The ditch"), as workout steps are now. Strava and Garmin show them as laps.</td></tr>
+<tr><td>FIT file</td><td>Written by <code>encodeFitActivity</code>, saved in the export folder and synced with the rest. Same file name rule, same developer fields.</td></tr>
+<tr><td>Saved workout</td><td>Each fight's plan goes into Workouts, tagged <code>pokehog</code>, so it can be ridden again outside the game, downloaded as .zwo or sent to Garmin.</td></tr>
+<tr><td>Strava</td><td>The existing upload queue and its rules (auto-upload on, over a minute, not simulated), with the same <code>freegaz-&lt;rideId&gt;</code> external id so a ride never posts twice. On the web, the account path from <code>web-uploads.ts</code>.</td></tr>
+<tr><td>Fitness, Hogbucks, FTP</td><td>Counted like any real ride: PMC load, Hogbucks by heart-rate zones, an FTP test only where the story sets one.</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<div class="card" style="padding:16px">
+<div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7">Mockup of the Strava post</div>
+<p style="font:600 22px/1.2 'Saira Condensed',sans-serif;margin:6px 0">pokeHog · Ch 5 · Brannock</p>
+<p style="margin:0 0 10px">Won 4 rounds to 2 with the field mouse. Clean 1.04. Gristle joined.<br><span class="dim">Ridden in CrankHog</span></p>
+<div style="display:flex;gap:22px;font:600 20px/1 'Saira Condensed',sans-serif"><div>42:10<br><small class="dim" style="font:12px sans-serif">Time</small></div><div>211 W<br><small class="dim" style="font:12px sans-serif">Avg power</small></div><div>14<br><small class="dim" style="font:12px sans-serif">Laps</small></div></div>
+</div>
+<ul>
+<li><b>Only the ride time is recorded.</b> Walking, talking and cutscenes are off the bike and never in the file; a story beat during an easy stretch is just riding.</li>
+<li><b>The post stays clean.</b> The name and description carry the chapter, the boss and the result, never story text. Ray's 18+ rule that nothing leaks applies to Strava too, and a setting can leave the description off.</li>
+<li><b>Simulated or time-warped game sessions</b> are flagged and never go to Strava, PMC or FTP, as now.</li>
+<li><b>A session that's mostly picking and walking</b> with under a minute of riding isn't sent to Strava, by the existing minimum.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="remote">
+<div class="wrap two">
+<div>
+<h2>The phone on the bars is the game pad</h2>
+<p>The phone remote already sends every input as a <code>RideCommand</code>, checked by zod in main and handled by one dispatcher in the page. Fork PR 14 added <code>shift</code> for a Zwift Click stand-in and is growing a layout the rider can arrange. The campaign adds one command and two layouts.</p>
+<pre>// src/shared/live.ts, one more member of RideCommandSchema
+z.object({
+  type: z.literal('pad'),
+  button: z.enum(['up', 'down', 'left', 'right',
+                  'a', 'b', 'start', 'select']),
+  // held d-pad: the page repeats 'up' every 150 ms while pressed
+}),</pre>
+<p>The live frame gains a small <code>LiveCampaign</code> (the phase, and in a pick window the four moves with their asks), so the phone can show big move buttons instead of making you cursor through a menu.</p>
+<div class="tablew"><table class="stack">
+<thead><tr><th>Input</th><th>Walking</th><th>Picking a move</th></tr></thead>
+<tbody>
+<tr><td>Phone pad</td><td>D-pad walks, A talks, B runs</td><td>Tap a move button, or D-pad and A</td></tr>
+<tr><td>Zwift Click</td><td>Unused (it shifts gears)</td><td>+ next move, − previous, both together to lock</td></tr>
+<tr><td>Keyboard</td><td>Arrows or WASD, Space, Esc</td><td>1 to 5, Enter</td></tr>
+<tr><td>Nothing</td><td>The road walks itself</td><td>Coach picks after 15 s</td></tr>
+</tbody></table></div>
+<p class="cap">The remote server is Mac only today. The web app gets the keyboard and on-screen buttons; the phone remote there is an open question below.</p>
+</div>
+<div>
+<div class="phones">
+<div class="phone"><div class="scr">
+<div class="strip">Walking · Lowfield<b>Bramblecross road</b>A ride of 40 min starts the road</div>
+<div class="ctrl" style="margin-top:20px">
+<div class="pad"><button class="u" data-p="up" aria-label="Up">▲</button><button class="l" data-p="left" aria-label="Left">◀</button><button class="r" data-p="right" aria-label="Right">▶</button><button class="d" data-p="down" aria-label="Down">▼</button></div>
+<div class="ab"><button class="b" data-p="b">B</button><button data-p="a">A</button></div>
+</div>
+<div class="sm"><button data-p="select">Select</button><button data-p="start">Start</button></div>
+<div class="shift" style="margin-top:auto"><button data-p="shift −" aria-label="Shift easier">−</button><span>Gear 12 of 24</span><button data-p="shift +" aria-label="Shift harder">+</button></div>
+<div class="flash" id="flash1" aria-live="polite"></div>
+</div></div>
+<div class="phone"><div class="scr">
+<div class="strip">Round 4 · pick in 0:09<b>Your move</b>Brannock's razorback, Legs 62 %</div>
+<div class="moves" id="mvs"></div>
+<div class="strip">Grit <b id="grit">●●●●●○○○○○</b></div>
+<div class="flash" id="flash2" aria-live="polite"></div>
+</div></div>
+</div>
+<p class="cap" style="text-align:center">Mockups of the two layouts. The buttons work on this page, to show what each one sends.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="fit">
+<div class="wrap">
+<h2>How it fits CrankHog's rules</h2>
+<p>Written against the repo's CLAUDE.md and BRAND.md at upstream <code>d519f6e</code>. The pet-battle engine is Ray's draft and isn't in the app yet, so the plan builds it once, in core, for the Pen and the campaign to share.</p>
+<div class="mods">
+<div><code>src/core/pet-battles/</code><br>Moves, types, Legs, Grit, Clean, damage, levels, recovery. Pure and tested; the Pen and the campaign both read it.</div>
+<div><code>src/core/campaign/world/</code><br>Tile maps, collision, warps, NPC placement and the few fixed wild spots, per region. Data, not code.</div>
+<div><code>src/core/campaign/story/</code><br>Ray's 27 chapters as data: scenes, cutscenes, lines, rides, bosses, story pets, choices and what each choice unlocks later.</div>
+<div><code>src/core/campaign/engine.ts</code><br>The state machine: walking, talking, riding a road, fighting, a cutscene. Steps on input and ride ticks; no clock of its own.</div>
+<div><code>src/core/campaign/battle-plan.ts</code><br>A <code>RidePlan</code> made from a fight: pick, ride, recover; Level hand-off for sprints; the floor; Fury.</div>
+<div><code>src/core/campaign/road-plan.ts</code><br>A <code>RidePlan</code> for a road: time at the rider's effort, the chapter's set pieces, felt scenes on the trainer's grade.</div>
+<div><code>src/core/campaign/gfx/</code><br>A pure rasteriser at 320 × 180 into a pixel buffer, like <code>pixel-road/raster.ts</code>. Tiles, sprites, text, the battle scene.</div>
+<div><code>src/renderer/src/features/campaign/</code><br>The pokeHog page off the bike (its own menu entry), the ride panel's pokeHog view and its full window, and the cutscene player, blitting the core's frames.</div>
+<div><code>src/shared/live.ts</code> · <code>src/main/remote/</code><br>The <code>pad</code> command, the phone's game layouts and <code>LiveCampaign</code> on the live frame.</div>
+</div>
+<div class="tablew" style="margin-top:18px"><table class="stack">
+<thead><tr><th>Repo rule</th><th>What the campaign does</th></tr></thead>
+<tbody>
+<tr><td><code>src/core</code> is pure</td><td>World, story, engine, battles and drawing are pure TS. The renderer only draws frames and forwards input.</td></tr>
+<tr><td>IPC through the contract</td><td>No new channel for the game itself. The <code>pad</code> command rides the existing <code>ride.command</code>, already zod-checked in main.</td></tr>
+<tr><td>One control protocol per device</td><td>The battle is a plan; the existing <code>TrainerController</code> keeps sole charge of the trainer. Dares and boar chases are paused during a fight, as Ray's draft says.</td></tr>
+<tr><td>Saves sync, old builds don't break</td><td>The save is a kv record of its own, <code>campaign.save</code>, synced to the rider's account and ignored by older builds. Pets live where the Pen keeps them. No persisted key is ever renamed.</td></tr>
+<tr><td>New settings classified</td><td>Text speed, auto-pick, fights in ERG or free, felt scenes on or off: rider settings in <code>settings-sync.ts</code>, with a <code>RIDER_SETTINGS_VERSION</code> bump.</td></tr>
+<tr><td>A ride is still a ride</td><td>Every road and fight saves as a normal ride with its workout written out, so History, fitness, Strava and Hogbucks treat it like any other.</td></tr>
+<tr><td>BRAND.md</td><td>A new section, "Story mode", like the Pixel Road's: its own palettes, original art outlined in Night, Sir Loin the only pink, never red-and-white Hog balls. The rest of the app stays in theme tokens.</td></tr>
+<tr><td>Nothing leaks</td><td>Ray's rule: no story lines in the coach, the Pixel Road, What's new or the shop. The 18+ gate and warnings come from his draft.</td></tr>
+<tr><td>Usage stats</td><td>Events for a chapter finished and a fight finished (ids and yes/no only) in <code>usage-events.ts</code>, docs/CLOUD.md and the privacy page.</td></tr>
+<tr><td>Loaded on demand</td><td>The campaign is a lazy chunk, wrapped in <code>FailsQuietly</code> on the ride screen so a failed fetch never costs a ride.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="phases">
+<div class="wrap">
+<h2>Phases: a playable slice first, then the acts in order</h2>
+<p>Each phase ends in something Ray can ride, behind a development flag until he says it ships. Sizes are rough, in pull requests to upstream.</p>
+<div id="phaselist"></div>
+</div>
+</section>
+
+<section class="band alt" id="ray">
+<div class="wrap">
+<h2>Questions for Ray before we start</h2>
+<ul class="qs">
+<li><b>Is this story mode, or something beside it?</b> The plan treats the campaign as the game your draft describes, with the top-down RPG as how it's shown. If you pictured story mode drawn on the Pixel Road and the 3D world instead, the engine changes a lot and the rest doesn't.</li>
+<li><b>Bosses as pet battles, workouts, or both?</b> Your draft leaves it open. The plan says both: a lieutenant's fight is a pet battle whose rounds follow that lieutenant's written workout, with set pieces (the hairpins, the tide) ridden as plain efforts.</li>
+<li><b>Wild pets.</b> Jackson wants few wild encounters, and the plan has none at random: pets come from your chapters, plus two or three wild ones per region at fixed spots. Your catching rules keep fights off the bike; the plan lets those few be fought on the bike when you ride to them. Fine, or off the bike only?</li>
+<li><b>The cutscene list.</b> Fifteen scenes, listed above. Any you'd add, cut, or want shown differently, beyond Midsummer, which follows your rules as written?</li>
+<li><b>The look.</b> 320 × 180 with shading, outlines, light and parallax, as mocked up here. Happy with that bar, or keep it plainer and closer to a GBA's limits?</li>
+<li><b>The pet-battle engine.</b> Build your Pen draft's rules in core first, as the shared base, before any campaign screen? That's the plan's order.</li>
+<li><b>Phone remote off the Mac.</b> The remote server lives in main. Worth a web or iPhone version for the campaign, or keyboard, Click and on-screen buttons there?</li>
+<li><b>iPhone build.</b> Your draft already asks whether to leave the 18+ story out of the iPhone build. The plan assumes out, like the parody coaches, until you say otherwise.</li>
+<li><b>Art and music.</b> Who draws the tile sets, the cast and the boss portraits, and who writes the chiptune? The plan can start with code-drawn art, as the Pixel Road did.</li>
+<li><b>Length.</b> About 120 rides to the end. Ship Act I alone as soon as it's good, or hold for a whole act's worth more?</li>
+<li><b>Name.</b> Jackson's name for the mode is pokeHog, with Hogfather's Debt as the story's title on its start screen. "pokeHog" echoes Pokémon, a name its owner guards closely. Keep it, or pick another before anything ships? (See the risks.)</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="risks">
+<div class="wrap">
+<h2>Risks, and what we do about each</h2>
+<div class="tablew"><table class="stack risk">
+<thead><tr><th>Risk</th><th>Why it matters</th><th>What we do</th></tr></thead>
+<tbody>
+<tr><td>Looking like the game it's inspired by</td><td>Trade dress and character likeness are where fan projects get taken down, and this is Ray's public repo.</td><td>Original names, sprites, tiles, music and screen layouts. Nothing traced or sampled. A richer look makes this easier, not harder: the more of our own style, the less it reads as a copy. A review pass with Ray before each act's art lands.</td></tr>
+<tr><td>The name pokeHog</td><td>It echoes Pokémon, a trademark its owner enforces hard, on a creature-catching game in a public app. Even a parody name can draw a complaint or a store rejection.</td><td>Ray decides before anything ships. A trademark search first. The name lives only in the menu label and the title screen, with code under <code>campaign</code>, so a rename is a few strings. A fallback ready: Hogfather's Debt.</td></tr>
+<tr><td>Scope</td><td>27 chapters, ten regions, 18 bosses, dozens of characters. Bigger than anything in CrankHog so far.</td><td>Engine and Act I first, then one act at a time. Content is data, so later acts are mostly writing and drawing.</td></tr>
+<tr><td>The Pen engine isn't built</td><td>Battles depend on Ray's bout rules, which are still a draft.</td><td>Phase 1 builds them in core with tests, shared with the Pen, before any fight is drawn.</td></tr>
+<tr><td>Pressing buttons mid-effort</td><td>Taking a hand off the bars at 150 % is unsafe and miserable.</td><td>Inputs only in easy windows, big phone buttons, Click mapping, coach auto-pick.</td></tr>
+<tr><td>ERG lag on short moves</td><td>Trainers take seconds to reach a target, ruining sprints.</td><td>Ray's hand-off: moves under 30 s go to Level for the move. Clean capped at 1.00 in ERG.</td></tr>
+<tr><td>Grinding</td><td>Riders could farm easy fights instead of training.</td><td>XP is minutes ridden, not fights won; no random encounters; Legs heal only by riding.</td></tr>
+<tr><td>Mature content</td><td>Ray's draft is 18+, with App Store and guardrail questions he already raised.</td><td>His age gate and warnings as written, left out of the iPhone build until he decides, and nothing leaks into the rest of the app.</td></tr>
+<tr><td>Performance on the ride screen</td><td>A second game renderer beside the Pixel Road and 3D.</td><td>Only one view draws at a time; 320 × 180 is small, and still scenes are drawn once and cached; frames pace like <code>pixelFrameDue</code>.</td></tr>
+<tr><td>Saves across devices</td><td>A Mac and a browser riding the same chapter could fight over the save.</td><td>Last writer wins per chapter, with choices merged as a list that only grows, and the save stamped by the ride that made it.</td></tr>
+</tbody></table></div>
+<footer>pokeHog plan, version 2, by Jackson. Written from Ray's drafts "Hogfather's Debt: story mode draft" and "Pet battles: design and mockups" in CrankHog-site, and CrankHog at upstream d519f6e. Mockups are drawn by this page's own code; every rider, number and name in them is made up or from Ray's draft.</footer>
+</div>
+</section>
+
+<script src="pokehog.js"></script>
+<script src="/draftwork/notes.js"></script>
+</body>
+</html>
