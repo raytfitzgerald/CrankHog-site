@@ -218,8 +218,8 @@ const STEPS=[
  {s:'end',lb:['To be continued: Marjoram, then Hester.','Drawn once Ray okays this one.']}];
 const pc=document.getElementById('cv-play');
 if(pc){const pg=pc.getContext('2d');let i=0,at=performance.now()/1000,running=false;
- const shown=()=>{const st=STEPS[i];if(!st.n)return Infinity;return (performance.now()/1000-at)*38};
- function go(d){const st=STEPS[i];if(d>0&&st.n&&shown()<st.n.length){at=-1e9;return}i=Math.max(0,Math.min(STEPS.length-1,i+d));at=performance.now()/1000;cnt()}
+ const shown=()=>{const st=STEPS[i];if(!st.n)return Infinity;return (performance.now()/1000-at)*70};
+ function go(d,force){const st=STEPS[i];if(d>0&&!force&&st.n&&shown()<st.n.length){at=-1e9;return}i=Math.max(0,Math.min(STEPS.length-1,i+d));at=performance.now()/1000;cnt()}
  function cnt(){const el=document.getElementById('play-count');if(el)el.textContent=`${i+1} / ${STEPS.length}`}
  function draw(t){const st=STEPS[i],since=performance.now()/1000-at;pg.imageSmoothingEnabled=false;
   if(st.s==='yard')drawYard(pg,t,st,since);else if(st.s==='barn')drawBarn(pg,t,{...st,since});else{rect(pg,0,0,W,H,'#05070d')}
@@ -235,7 +235,7 @@ if(pc){const pg=pc.getContext('2d');let i=0,at=performance.now()/1000,running=fa
  pc.addEventListener('click',()=>{if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1)});
  pc.addEventListener('keydown',e=>{if([' ','Enter','ArrowRight'].includes(e.key)){e.preventDefault();if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
  document.getElementById('play-back')?.addEventListener('click',()=>{go(-1);pc.focus()});
- document.getElementById('play-next')?.addEventListener('click',()=>{if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1);pc.focus()});
+ document.getElementById('play-next')?.addEventListener('click',()=>{if(i===STEPS.length-1){i=0;at=performance.now()/1000;cnt()}else go(1,true);pc.focus()});
  document.getElementById('play-restart')?.addEventListener('click',()=>{i=0;at=performance.now()/1000;cnt();pc.focus()});
  cnt();window.__play={go,get i(){return i}};}
 const shots=[['cv-tusk1',BLOCK],['cv-tusk2',HOOK]].map(([id,s])=>{const el=document.getElementById(id);return el&&{el,g:el.getContext('2d'),s}}).filter(Boolean);
