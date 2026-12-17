@@ -38,7 +38,7 @@ const C={
   hide:'#8a7464',sh:'#66544a',dk:'#4a3c34',snout:'#9a8474',shirt:'#24242c',shirt2:'#14141a',pants:'#2a2a30',tusk:5,scar:true,studs:'#d8b84a',band:'#d8b84a',size:1.22,heavy:true},
  collector:{name:'The collector',role:'A Family rider with a ledger. Crosses a line out of his book at the Lowfield gate and leaves with his hat in his hand.',
   hide:'#b8a8a0',sh:'#948078',dk:'#6e5c56',snout:'#c8b8b0',shirt:'#24242c',shirt2:'#14141a',pants:'#2a2a30',tusk:1,hat:'brim',hatC:'#1a1a20',band:'#d8b84a',ledger:true,thin:true,size:1.02},
- leader:{name:'The masked leader',role:'Comes up the lane on midsummer night. Speaks very softly. Takes his gloves off one finger at a time.',mask:true,lead:true,size:1.08,pants:'#0c0f18'},
+ leader:{name:'The masked leader',role:'The main villain. Comes up the lane on midsummer night. Speaks very softly. Takes his gloves off one finger at a time. Perfectly turned out under the mask: a long coat with a crimson lining, a polished steel mask etched in gold with the Hogfather\'s mark, and pale gloves he never seems to wear.',mask:true,lead:true,size:1.08,pants:'#0c0f18'},
  rider:{name:'A masked rider',role:'Twelve of them, in black, in the Hogfather\'s iron masks. No colours, no banners, no hurry.',mask:true,size:1.04,pants:'#0c0f18'},
 };
 const ANIMALS={
@@ -109,7 +109,24 @@ function hairHat(K,o,dir,hy){const {r,e,d,t,p}=K;
  if(o.hat==='cap'){e(12,hy-5,7,2.6,o.hatC);r(6,hy-5,12,1,'#f4efe4');if(dir===0)r(7,hy-3,10,1.5,shade(o.hatC));if(dir===1)r(3,hy-4,5,1.5,shade(o.hatC))}
  if(o.hat==='flat'){e(12,hy-5,7.5,2.4,o.hatC);d(12,hy-6,6,1.5,shade(o.hatC),.5);if(dir===0)r(6,hy-4,12,1.2,shade(o.hatC));if(dir===1)r(4,hy-4,5,1.2,shade(o.hatC))}
  if(o.hat==='brim'){e(12,hy-5,9,2,o.hatC);e(12,hy-7,5,2.6,o.hatC);r(7,hy-6,10,1,o.band)}}
-function maskBody(K,o,dir,step,bob){const {r,e,d,p}=K;
+/* the leader: the main villain. Perfectly turned out under the mask: a long charcoal greatcoat with a crimson lining,
+   a high collar, silver buttons, pale gloves held in one hand, and a polished steel mask etched in gold. */
+const LS={coat:'#2c3040',coatD:'#1e2130',coatL:'#464c60',red:'#9a1a24',redD:'#6a0f16',steel:'#cdd3dd',steelD:'#9aa2b0',steelL:'#f4f8ff',gold:'#d8b84a',glove:'#d8d0c0',hair:'#14141c'};
+function leaderBody(K,dir,step,bob){const {r,e,t,p}=K;const y=bob*.5;
+ if(dir===1){t([[8,15+y],[15,15+y],[18,29],[5,29]],LS.coat);t([[13,15+y],[15,15+y],[18,29],[14,29]],LS.coatD);t([[6,26],[9,26],[9,29],[5,29]],LS.red);
+  r(8,13+y,7,3,LS.coat);r(8,13+y,7,1,LS.coatL);r(9+step*.4,20+y,2,5,LS.coatD);r(9+step*.4,24+y,2,2,LS.glove);r(8+step*.4,26+y,1,3,LS.glove);r(10+step*.4,26+y,1,3,LS.glove);
+  e(12,9+y,6,6,LS.hair);r(5,5+y,8,10,LS.steel);r(5,5+y,8,1,LS.steelL);r(10,6+y,3,9,LS.steelD);r(5,8+y,4,1,'#000');r(5,7+y,7,1,LS.gold);r(3,10+y,3,3,LS.steel);r(3,12+y,3,1,LS.steelD);p(6,5+y,LS.gold);return}
+ t([[6,15+y],[18,15+y],[21,29],[3,29]],LS.coat);t([[14,15+y],[18,15+y],[21,29],[14,29]],LS.coatD);t([[6,15+y],[7,15+y],[5,29],[3,29]],LS.coatL);
+ if(dir===2){r(6,13+y,12,3,LS.coat);r(6,13+y,12,1,LS.coatL);r(11.5,16+y,1,13,LS.coatD);e(12,9+y,7,6.5,LS.hair);r(5,8+y,14,1,LS.steelD);p(12,8+y,LS.gold);return}
+ t([[11,17+y],[13,17+y],[15,29],[9,29]],LS.red);t([[12,17+y],[13,17+y],[15,29],[12,29]],LS.redD);
+ r(6,12+y,12,4,LS.coat);r(6,12+y,12,1,LS.coatL);r(10,14+y,4,3,'#e8e2d2');for(const yy of [18,21,24])p(10,yy+y,'#d8dee8');
+ // gloves held in the right hand, swinging a little
+ r(17,19+y-step*.5,2,3,LS.coatD);r(17,22+y-step*.5,2,2,LS.glove);r(16,24+y-step*.5,1,3,LS.glove);r(18,24+y-step*.5,1,4,LS.glove);r(5,19+y+step*.5,2,4,LS.coatD);
+ e(12,9+y,7,6.5,LS.hair);
+ r(7,3+y,10,11,LS.steel);r(13,3+y,4,11,LS.steelD);r(7,3+y,10,1,LS.steelL);r(7,3+y,1,11,LS.steelL);
+ r(7,6+y,10,1,LS.gold);p(12,4+y,LS.gold);p(11,5+y,LS.gold);p(13,5+y,LS.gold);
+ r(8,8+y,3,1,'#000');r(13,8+y,3,1,'#000');r(11.5,9+y,1,4,LS.steelD);r(8,12+y,8,1,LS.steelD);p(8,3+y,'#fff')}
+function maskBody(K,o,dir,step,bob){const {r,e,d,p}=K;if(o.lead){leaderBody(K,dir,step,bob);return}
  K.s(12,22+bob,8,6,'#1a2132','#131826','#0c0f18',.2);
  if(o.lead){r(5,22+bob,14,1,'#2a2216');p(12,22+bob,'#8a7a4a')}
  // gloves: the leader's are always in his hand
@@ -161,6 +178,7 @@ const MOODS={loin:['Happy','Cheeky','Scared'],tusker:['Telling a story','Laughin
 function portrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d,tt=K.t,p}=K;const o=C[id]||{};
  const talk=RM?0:Math.floor(t*6)%3,blink=!RM&&(Math.floor(t*10)%37===0);
  r(0,0,40,40,o.mask?'#141a28':'#2e4a3a');d(20,14,26,18,o.mask?'#1c2436':'#3e6a4a',.5);d(20,40,26,10,o.mask?'#0e1220':'#2a3a2e',.5);
+ if(o.mask&&o.lead){leaderFace(g,K,m,t);frame(g,n);return c}
  if(o.mask){const lead=o.lead;
   e(20,40,17,9,'#131826');if(lead){r(5,36,30,1,'#2a2216');e(30,37,4,2.4,'#2a2a30');r(27,33+(m===1?-2:0),6,3,'#2a2a30')}
   e(20,21,13,14,'#161b28');d(26,26,8,9,'#0e121d',.5);
@@ -218,6 +236,28 @@ function portrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d
  // daylight from the top left
  const lg=g.createRadialGradient(8,8,1,8,8,70);lg.addColorStop(0,'rgba(255,240,200,.22)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(0,0,n,n);
  frame(g,n);return c}
+function leaderFace(g,K,m,t){const {r,e,p}=K;const tilt=m===2?1:0;
+ r(0,0,40,40,'#120c14');K.d(20,16,24,18,'#2a1a24',.5);
+ // coat, collar, cravat, the crimson lining
+ e(20,41,19,9,LS.coat);K.t([[14,33],[20,40],[26,33],[27,40],[13,40]],LS.red);K.t([[20,40],[26,33],[27,40]],LS.redD);
+ K.t([[5,30],[14,29],[17,40],[3,40]],LS.coatL);K.t([[35,30],[26,29],[23,40],[37,40]],LS.coatD);
+ r(17,30,6,5,'#e8e2d2');r(18,33,4,1,'#c8bfa8');r(19.5,35,1,1,LS.gold);
+ // dark hair swept back behind the mask
+ e(20+tilt,18,14,15,LS.hair);e(14+tilt,9,6,3,'#22222c');
+ // the mask: polished steel, gold etched brow and the mark
+ const x=tilt;K.t([[9+x,5],[31+x,5],[31+x,26],[26+x,32],[14+x,32],[9+x,26]],LS.steel);K.t([[22+x,5],[31+x,5],[31+x,26],[26+x,32],[22+x,32]],LS.steelD);
+ r(9+x,5,22,1,LS.steelL);r(9+x,5,1,21,LS.steelL);r(10+x,6,1,6,'#ffffff');
+ r(10+x,12,20,1,LS.gold);r(11+x,13,18,.6,'#a88a2a');
+ // the Hogfather's mark: a ring with two tusks
+ g.strokeStyle=LS.gold;g.lineWidth=1;g.beginPath();g.arc((20+x)*2,16,3.2,0,7);g.stroke();r(17.6+x,9.4,.6,2,LS.gold);r(21.8+x,9.4,.6,2,LS.gold);
+ // narrow eye slits; a glint only when he's being soft
+ r(12+x,16,6,1.2,'#000');r(22+x,16,6,1.2,'#000');if(m===0){r(14+x,16.2,1,.8,'#ff6a5a');r(24+x,16.2,1,.8,'#ff6a5a')}
+ r(19.4+x,17,1.2,8,LS.steelD);r(20.6+x,17,.6,8,LS.steelL);for(let i=0;i<5;i++)r(15+x+i*2.2,27,1,1.4,'#20242c');
+ for(const [a,b] of [[10,7],[30,7],[10,25],[30,25]])r(a+x,b,1,1,LS.gold);
+ if(m===1){ // gloves off, one finger at a time
+  r(3,30,12,10,LS.coatD);r(4,24,9,8,LS.glove);r(4,24,9,1,'#f4efe4');for(const [a,h] of [[4,5],[6.5,6],[9,6],[11.5,4]])r(a,24-h,1.8,h,LS.glove);r(9,13,1.8,5,'#b8b0a0');r(9,12,2.4,1.5,'#d8d0c0')}
+ if(m===2){for(let i=0;i<40;i++)for(let j=0;j<40;j++){const v=Math.max(Math.abs(i-20),Math.abs(j-20))/20;if(v>.78&&BAYER[((j*2)&3)*4+((i*2)&3)]<(v-.78)*5)r(i,j,1,1,'#05070c')}}
+ const lg=g.createRadialGradient(20,10,1,20,10,70);lg.addColorStop(0,'rgba(255,230,190,.18)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(0,0,80,80)}
 function animalPortrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d,p}=K;const blink=!RM&&(Math.floor(t*10)%41===0);
  r(0,0,40,40,'#2e4a3a');d(20,14,26,18,'#3e6a4a',.5);d(20,40,26,10,'#2a3a2e',.5);
  if(id==='pip'){const tilt=m===1?2:0;e(20,36,14,8,'#8a92a0');e(20,30,9,5,'#5aa88a');d(22,30,8,4,'#9a6ab0',.5);
