@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet battles demo 3 · Live updates · CrankHog</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../shared.css">
+<style>
+.phones{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));align-items:start}
+.phone{border:2px solid var(--line-strong);border-radius:28px;padding:14px;background:var(--bg)}
+.phone h3{margin:0 0 6px}
+.status{font-weight:700;margin:6px 0 10px;min-height:1.3em}.status.go{color:var(--good)}.status.wait{color:var(--ink-dim)}
+.plate{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--panel-2);margin:6px 0;font-size:.85rem}
+.plate img{height:38px;image-rendering:pixelated}
+.hp{height:8px;border-radius:6px;background:var(--panel-3);overflow:hidden;margin:4px 0 2px;width:180px;max-width:100%}.hp i{display:block;height:100%}
+.moves{display:grid;gap:6px;grid-template-columns:1fr 1fr;margin:8px 0}
+.mv,.sw{text-align:left;padding:7px 9px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;font-size:.8rem}
+.mv:disabled,.sw:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.log{max-height:180px;overflow:auto;font-size:.8rem;padding:8px 10px;border-radius:10px;background:var(--panel-2);white-space:pre-wrap}
+.pick{display:grid;gap:5px;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));margin:6px 0}
+.pk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;font-size:.75rem;color:var(--ink)}
+.pk.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}.pk img{height:30px;image-rendering:pixelated}
+.server{font-family:ui-monospace,monospace;font-size:.78rem;white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:var(--panel-2);max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">Pet battles, step 3: bouts with friends, turn by turn</span></div>
+<main class="lu">
+<h1>Bouts with friends, turn by turn</h1>
+<p class="dim">Two phones, one bout. You play both: Ray on the left, Sam on the right. Each picks a turn whenever they like. Neither sees the other's pick until both are in, then both phones play the round. Each has 24 hours a turn; past that, whoever went wins. Every move off the bike spends a banked charge and plays at Clean 1.00. The rules are the app's own code. The "database" at the bottom is a stand-in that follows the same rules as the real one on the branch.</p>
+<div class="row"><label><input type="checkbox" id="ranked"> Ranked (everyone at level 50)</label><button class="btn" id="skip">Skip 24 hours</button><button class="btn" id="reset">Start over</button></div>
+<div class="phones"><div class="phone" id="p-ray"></div><div class="phone" id="p-sam"></div></div>
+<h2>What the database holds</h2>
+<div class="server" id="server"></div>
+</main>
+<script src="battles.js?v=3"></script>
+<script src="demo.js?v=1"></script>
+<script src="/draftwork/notes.js"></script>
+</body>
+</html>
