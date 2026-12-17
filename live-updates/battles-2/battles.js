@@ -37,11 +37,14 @@ var Battles = (() => {
     MAX_CLEAN: () => MAX_CLEAN,
     MAX_GRIT: () => MAX_GRIT,
     MAX_LEVEL: () => MAX_LEVEL,
+    MAX_ROUNDS: () => MAX_ROUNDS,
     MIN_CLEAN: () => MIN_CLEAN,
     MIN_COVERAGE: () => MIN_COVERAGE,
     MOVES: () => MOVES,
+    OFF_BIKE_CLEAN: () => OFF_BIKE_CLEAN,
     OVERCOOKED_OVER: () => OVERCOOKED_OVER,
     PASS_CLEAN: () => PASS_CLEAN,
+    PET_KINDS: () => PET_KINDS,
     PUSH_ON: () => PUSH_ON,
     RANKED_LEVEL: () => RANKED_LEVEL,
     RESISTED: () => RESISTED,
@@ -50,12 +53,14 @@ var Battles = (() => {
     STAT_KEYS: () => STAT_KEYS,
     SUPER: () => SUPER,
     TEAM_SIZE: () => TEAM_SIZE,
+    TURN_HOURS: () => TURN_HOURS,
     XP_CURVE: () => XP_CURVE,
     activePet: () => activePet,
     askSeconds: () => askSeconds,
     bankRide: () => bankRide,
     bankSavedRide: () => bankSavedRide,
     battleFtp: () => battleFtp,
+    boutView: () => boutView,
     canUse: () => canUse,
     charges: () => charges,
     clampLevel: () => clampLevel,
@@ -70,19 +75,30 @@ var Battles = (() => {
     levelForXp: () => levelForXp,
     levelOneShare: () => levelOneShare,
     moveById: () => moveById,
+    movesForType: () => movesForType,
     newBout: () => newBout,
+    onPoints: () => onPoints,
     other: () => other,
+    petDef: () => petDef,
     petForBout: () => petForBout,
+    petKind: () => petKind,
     playRound: () => playRound,
+    playTurns: () => playTurns,
     ratingSwing: () => ratingSwing,
     readBankRecord: () => readBankRecord,
+    readBoutRows: () => readBoutRows,
+    readTurn: () => readTurn,
+    replay: () => replay,
     samplesOf: () => samplesOf,
     spend: () => spend,
+    startMatch: () => startMatch,
     statAt: () => statAt,
     statTotal: () => statTotal,
     statsAt: () => statsAt,
     strikeDamage: () => strikeDamage,
     swapIn: () => swapIn,
+    teamProblem: () => teamProblem,
+    turnProblem: () => turnProblem,
     xpForLevel: () => xpForLevel
   });
 
@@ -143,7 +159,7 @@ var Battles = (() => {
   }
 
   // ../CrankHog/src/core/battles/moves.ts
-  var m = (id, name, type, kind, power, grit, ask, effects, does) => ({ id, name, type, kind, power, grit, ask, effects, does });
+  var m = (id, name, type, kind2, power, grit, ask, effects, does) => ({ id, name, type, kind: kind2, power, grit, ask, effects, does });
   var PUSH_ON = "push-on";
   var MOVES = [
     { ...m(PUSH_ON, "Push on", "diesel", "strike", 25, 0, [{ s: 30, lo: 75, hi: 90 }], ["hit"], "A light hit any pet can make, with no charge."), free: true },
@@ -492,6 +508,162 @@ var Battles = (() => {
     const p = s.pets[index];
     if (!p || p.legs <= 0 || index === s.active || bout.winner) return bout;
     return { ...bout, [side]: { ...s, active: index, mods: { ...NO_MODS, gritTax: s.mods.gritTax } } };
+  }
+
+  // ../CrankHog/src/core/battles/pets.ts
+  var kind = (id, name, type, [legs, punch, guard, snap], unlockMin) => ({
+    id,
+    name,
+    type,
+    base: { legs, punch, guard, snap },
+    unlockMin
+  });
+  var PET_KINDS = [
+    kind("pet.elder", "Elder dragon", "climb", [150, 145, 130, 115], 1e5),
+    kind("pet.phoenix", "Phoenix", "sprint", [125, 140, 105, 150], 15e4),
+    kind("pet.dragon", "Dragon", "climb", [130, 125, 115, 100], 6e4),
+    kind("pet.geese", "Goose gang", "sprint", [110, 125, 95, 125], 48e3),
+    kind("pet.ufo", "UFO", "spin", [105, 115, 110, 120], 33333),
+    kind("pet.ghost", "Friendly ghost", "diesel", [115, 95, 115, 105], 23e3),
+    kind("pet.drone", "Paparazzi drone", "spin", [95, 105, 100, 130], 16e3),
+    kind("pet.ducks", "Duck family", "diesel", [120, 95, 110, 100], 14e3),
+    kind("pet.drake", "Drake", "climb", [105, 110, 95, 95], 45e3),
+    kind("pet.crab", "Crab", "climb", [110, 95, 125, 75], 5500),
+    kind("pet.dog", "Sausage dog", "sprint", [90, 115, 85, 115], 2750),
+    kind("pet.goose", "The goose", "sprint", [90, 110, 80, 110], 7500),
+    kind("pet.pigeon", "Pigeon", "spin", [85, 85, 80, 110], 500),
+    kind("pet.hatchling", "Hatchling", "climb", [75, 80, 70, 75], 3e4)
+  ];
+  var petKind = (id) => PET_KINDS.find((k) => k.id === id);
+  var SKILL = { climb: "threshold-blast", sprint: "breakaway", diesel: "second-wind", spin: "wall-of-legs" };
+  var movesForType = (type) => [
+    ...MOVES.filter((m2) => m2.type === type && m2.kind !== "skill" && !m2.free).map((m2) => m2.id),
+    SKILL[type]
+  ];
+  function petDef(id, level) {
+    const k = petKind(id);
+    if (!k) return null;
+    return { ...k, level, moves: movesForType(k.type) };
+  }
+
+  // ../CrankHog/src/core/battles/match.ts
+  var OFF_BIKE_CLEAN = 1;
+  var TURN_HOURS = 24;
+  var MAX_ROUNDS = 60;
+  function teamProblem(team) {
+    if (team.length !== 3) return "Pick three pets.";
+    for (const p of team) if (!petDef(p.id, 1)) return "One of these pets is from a newer version of CrankHog.";
+    return null;
+  }
+  function startMatch(setup) {
+    const pets = (team) => team.slice(0, 3).map((p) => {
+      const def = petDef(p.id, clampLevel(p.level));
+      if (!def) throw new Error(`Unknown pet ${p.id}`);
+      return petForBout(def, setup.ranked ? { level: RANKED_LEVEL } : {});
+    });
+    return newBout(pets(setup.a), pets(setup.b));
+  }
+  function turnProblem(bout, side, turn, bank) {
+    if (bout.winner) return "The bout is over.";
+    const s = bout[side];
+    if (turn.kind === "rest") return null;
+    if (turn.kind === "swap") {
+      const p = s.pets[turn.to];
+      if (!p) return "No pet there.";
+      if (turn.to === s.active) return "Already in.";
+      return p.legs > 0 ? null : `${p.name} is bonked.`;
+    }
+    const move = moveById(turn.moveId);
+    if (!move || !activePet(s).moves.includes(turn.moveId)) return `${activePet(s).name} doesn't know that.`;
+    if (!canUse(s, turn.moveId)) return "Not enough Grit.";
+    if (bank && !move.free && charges(bank, turn.moveId) <= 0) return "No charge banked. Ride it to bank one.";
+    return null;
+  }
+  function playTurns(bout, ta, tb) {
+    let b = bout;
+    const act = (side, t) => {
+      if (!t || turnProblem(b, side, t)) return null;
+      if (t.kind === "swap") {
+        b = swapIn(b, side, t.to);
+        return null;
+      }
+      return t.kind === "move" ? { moveId: t.moveId, clean: OFF_BIKE_CLEAN } : null;
+    };
+    const aAct = act("a", ta);
+    const bAct = act("b", tb);
+    const played = playRound(b, aAct, bAct);
+    if (played.bout.winner || played.bout.round <= MAX_ROUNDS) return played;
+    return { bout: { ...played.bout, winner: onPoints(played.bout) }, log: played.log };
+  }
+  function onPoints(bout) {
+    const left = (side) => {
+      const pets = bout[side].pets;
+      return pets.reduce((a, p) => a + Math.max(0, p.legs), 0) / Math.max(1, pets.reduce((a, p) => a + p.stats.legs, 0));
+    };
+    return left("a") > left("b") ? "a" : "b";
+  }
+  function replay(setup, rounds) {
+    let bout = startMatch(setup);
+    const logs = [];
+    for (const [ta, tb] of rounds) {
+      if (bout.winner) break;
+      const r = playTurns(bout, ta, tb);
+      bout = r.bout;
+      logs.push(r.log);
+    }
+    return { bout, logs };
+  }
+  function readTurn(value) {
+    if (typeof value !== "object" || value === null) return null;
+    const v = value;
+    if (v.kind === "rest") return { kind: "rest" };
+    if (v.kind === "move" && typeof v.moveId === "string") return { kind: "move", moveId: v.moveId };
+    if (v.kind === "swap" && Number.isInteger(v.to)) return { kind: "swap", to: v.to };
+    return null;
+  }
+  var STATUSES = ["asked", "on", "over", "declined", "disputed", "gone"];
+  function readTeam(v) {
+    if (!Array.isArray(v)) return null;
+    const team = v.flatMap((p) => {
+      const x = p;
+      return typeof x?.id === "string" && typeof x.level === "number" ? [{ id: x.id, level: x.level }] : [];
+    });
+    return team.length === v.length ? team : null;
+  }
+  function readBoutRows(value) {
+    if (!Array.isArray(value)) return [];
+    return value.flatMap((r) => {
+      const aTeam = readTeam(r?.a_team);
+      const status = STATUSES.find((s) => s === r?.status);
+      if (!r || typeof r.id !== "string" || typeof r.a !== "string" || typeof r.b !== "string" || !aTeam || !status) return [];
+      const rounds = Array.isArray(r.rounds) ? r.rounds.map((x) => Array.isArray(x) ? [readTurn(x[0]), readTurn(x[1])] : [null, null]) : [];
+      return [{
+        id: r.id,
+        a: r.a,
+        b: r.b,
+        aTeam,
+        bTeam: readTeam(r.b_team),
+        ranked: r.ranked === true,
+        status,
+        round: typeof r.round === "number" ? r.round : 1,
+        dueAt: typeof r.due_at === "string" ? Date.parse(r.due_at) : 0,
+        winner: r.winner === "a" || r.winner === "b" ? r.winner : null,
+        ended: r.ended === "won" || r.ended === "timeout" ? r.ended : null,
+        rounds,
+        mine: readTurn(r.mine),
+        theirsIn: r.theirs_in === true
+      }];
+    });
+  }
+  function boutView(row, me) {
+    const side = row.a === me ? "a" : row.b === me ? "b" : null;
+    if (!side) return null;
+    if (row.status === "asked") return { side, bout: null, logs: [], next: side === "b" ? "answer" : "wait" };
+    if (!row.bTeam || teamProblem(row.aTeam) || teamProblem(row.bTeam)) return { side, bout: null, logs: [], next: row.status === "on" ? "wait" : "done" };
+    const { bout, logs } = replay({ a: row.aTeam, b: row.bTeam, ranked: row.ranked }, row.rounds);
+    if (row.status !== "on") return { side, bout, logs, next: "done" };
+    if (bout.winner) return { side, bout, logs, next: "report" };
+    return { side, bout, logs, next: row.mine ? "wait" : "go" };
   }
 
   // ../CrankHog/src/core/battles/rating.ts
