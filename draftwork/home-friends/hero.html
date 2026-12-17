@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Home hero with friends · mockup</title>
+<style>
+@font-face { font-family: Saira; src: url("../../assets/fonts/saira.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; }
+@font-face { font-family: Atkinson; src: url("../../assets/fonts/atkinson.woff2") format("woff2"); font-weight: 200 800; }
+:root {
+  --bg:#111d36; --panel:#182740; --panel-2:#1f2f49; --panel-3:#293a54; --line:#32425a; --line-strong:#4c5d75;
+  --ink:#eff4fa; --ink-dim:#bdccde; --ink-faint:#9aadc4; --accent:#77c3ff; --on-accent:#111d36; --good:#6add88;
+  --stayer:#1e59cd; --sprinter:#e0383b; --azure:#77c3ff; --night:#111d36; --board:#ebf1f7;
+  --hog:#e9a2ab; --hog-shade:#c8818d; --tusk:#f4f1e6; --gold:#f2c23a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Atkinson, system-ui, sans-serif; padding: 28px; }
+.display { font-family: Saira, sans-serif; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink-faint); }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 24px; padding: 32px; max-width: 1180px; margin: 0 auto; overflow: hidden; }
+h1 { font-family: Saira, sans-serif; font-stretch: 80%; font-weight: 700; font-size: 48px; line-height: 1.1; margin: 8px 0 0; }
+.sub { color: var(--ink-dim); margin: 8px 0 0; }
+.buttons { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; font-weight: 700; font-size: 16px; border: 1px solid var(--line-strong); color: var(--ink); background: var(--panel); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn .eyebrow { font-size: 11px; }
+.reason { font-size: 12px; color: var(--ink-faint); margin: 8px 0 0; }
+.count { margin-top: 16px; font-size: 14px; }
+.count ul, .now ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.count ul { display: grid; grid-template-columns: auto auto auto; gap: 4px 12px; width: fit-content; align-items: baseline; }
+.count li { display: contents; }
+.pri { font-family: Saira, sans-serif; font-weight: 700; color: var(--accent); }
+.days { text-align: right; color: var(--ink-dim); font-family: Saira, sans-serif; }
+.right { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 560px; margin: 0 auto; }
+.bubble { align-self: stretch; margin: 0 24px 6px; border: 1px solid var(--line-strong); background: var(--panel-2); border-radius: 10px; padding: 10px 14px; position: relative; }
+.bubble b { font-size: 15px; } .bubble div { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
+.bubble:after { content: ""; position: absolute; bottom: -7px; right: 26%; width: 12px; height: 12px; background: var(--panel-2); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); transform: rotate(45deg); }
+svg.track { width: 100%; height: auto; display: block; overflow: visible; }
+.chip text { font-family: Atkinson, sans-serif; }
+
+/* Riding now */
+.now { margin-top: 18px; font-size: 14px; max-width: 460px; }
+.now .eyebrow { display: flex; align-items: center; gap: 8px; }
+.live { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(106,221,136,.6); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(106,221,136,0); } 100% { box-shadow: 0 0 0 0 rgba(106,221,136,0); } }
+.row { display: grid; grid-template-columns: 30px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 5px 0; }
+.row .who { min-width: 0; }
+.row .who b { font-weight: 700; }
+.row .what { color: var(--ink-faint); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.watch { font-size: 13px; font-weight: 700; color: var(--accent); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 10px; background: var(--panel-2); display: inline-flex; gap: 6px; align-items: center; }
+.watch svg { width: 14px; height: 14px; }
+.face { width: 30px; height: 30px; position: relative; }
+.face svg { width: 100%; height: 100%; display: block; }
+.face .dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--good); border: 2px solid var(--panel); }
+.bar { height: 4px; border-radius: 2px; background: var(--panel-3); margin-top: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.strip { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.stack { display: flex; }
+.stack .face { width: 36px; height: 36px; margin-left: -8px; }
+.stack .face:first-child { margin-left: 0; }
+.stack .face svg { border-radius: 50%; box-shadow: 0 0 0 2px var(--panel); }
+.strip p { margin: 0; flex: 1; min-width: 0; }
+.strip p span { display: block; color: var(--ink-faint); font-size: 12.5px; }
+.cards { display: flex; gap: 8px; margin-top: 8px; }
+.card { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
+.card .top { display: flex; gap: 8px; align-items: center; }
+.card .face { width: 26px; height: 26px; flex: none; }
+.card b { font-size: 13.5px; }
+.card .what { color: var(--ink-faint); font-size: 12px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .watts { font-family: Saira, sans-serif; font-stretch: 80%; font-weight: 700; font-size: 20px; }
+.card .watts small { font-size: 12px; color: var(--ink-faint); font-weight: 600; }
+.card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+.more { font-size: 12px; color: var(--accent); text-decoration: underline; margin-top: 4px; display: inline-block; }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div>
+    <div class="eyebrow">Wednesday evening, Ray</div>
+    <h1>Keep the wheels turning.</h1>
+    <p class="sub" id="sub">2 rides on the track this week, and 5 friends out there with you.</p>
+    <div class="buttons">
+      <span class="btn primary"><svg width="14" height="14" viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z" fill="currentColor"/></svg> Start riding</span>
+      <span class="btn"><span class="eyebrow">Suggested</span> Sweet Spot 3×12 →</span>
+    </div>
+    <p class="reason">Balanced load: sweet spot gives the most fitness for the fatigue.</p>
+    <div class="count">
+      <div class="eyebrow">Countdown</div>
+      <ul>
+        <li><span class="pri">A</span><b>IRONMAN 70.3 Dallas-Little Elm</b><span class="days">88 days</span></li>
+        <li><span class="pri">A</span><b>Athletic Brewing IRONMAN Lake Placid</b><span class="days">221 days</span></li>
+      </ul>
+    </div>
+    <div id="now"></div>
+  </div>
+  <div class="right">
+    <div class="bubble"><b>Five of your friends rode this week. You've got two.</b><div>Coach Gruff</div></div>
+    <svg class="track" id="track" viewBox="154 282 716 460" role="img" aria-label="The velodrome"></svg>
+  </div>
+</section>
+
+<script>
+const q = new URLSearchParams(location.search)
+const LABEL = q.get('label') || 'miles'   // miles | minutes | rides | live | hover
+const NOW = q.get('now') || 'list'        // list | strip | cards | none
+const STILL = q.has('still')
+
+const CX1 = 384, CX2 = 640, CY = 512, STRAIGHT = CX2 - CX1
+const oval = r => `M${CX1} ${CY - r} L${CX2} ${CY - r} A${r} ${r} 0 0 1 ${CX2} ${CY + r} L${CX1} ${CY + r} A${r} ${r} 0 0 1 ${CX1} ${CY - r} Z`
+function lanePoint(t, r) {
+  const arc = Math.PI * r, total = 2 * STRAIGHT + 2 * arc
+  let s = (((1 - t) % 1) + 1) % 1 * total
+  if (s < STRAIGHT) return { x: CX1 + s, y: CY - r }
+  s -= STRAIGHT
+  if (s < arc) { const a = -Math.PI / 2 + s / r; return { x: CX2 + r * Math.cos(a), y: CY + r * Math.sin(a) } }
+  s -= arc
+  if (s < STRAIGHT) return { x: CX2 - s, y: CY + r }
+  s -= STRAIGHT
+  const a = Math.PI / 2 + s / r; return { x: CX1 + r * Math.cos(a), y: CY + r * Math.sin(a) }
+}
+
+// Made-up friends. skin, hair, helmet colour; numbers for this week.
+const FRIENDS = [
+  { id: 'jo',   name: 'Jo',   full: 'Jo Park',      skin: '#f1c7a1', hair: '#2b1d14', helmet: '#6add88', mi: 64, min: 210, rides: 4, riding: true,  watts: 238, what: 'Sweet Spot 3×12', at: '24 min in', pct: .42 },
+  { id: 'sam',  name: 'Sam',  full: 'Sam Ortiz',    skin: '#c98e62', hair: '#121212', helmet: '#fdc357', mi: 41, min: 150, rides: 3, riding: true,  watts: 182, what: 'Alpe du Hog, journey', at: '1 h 05', pct: .7 },
+  { id: 'will', name: 'Will', full: 'Will Becker',  skin: '#f4d3b8', hair: '#c98a3a', helmet: '#ff8a88', mi: 28, min: 95,  rides: 2, riding: true,  watts: 151, what: 'Free ride', at: '12 min in', pct: null },
+  { id: 'ana',  name: 'Ana',  full: 'Ana Lima',     skin: '#8d5a3b', hair: '#1c120c', helmet: '#c79bff', mi: 87, min: 0,   rides: 3, riding: false },
+  { id: 'dev',  name: 'Dev',  full: 'Dev Rao',      skin: '#b57d55', hair: '#0e0e0e', helmet: '#77c3ff', mi: 19, min: 70,  rides: 1, riding: false },
+]
+const RIDES = [ { id: 'me1', lapS: 8.8 }, { id: 'me2', lapS: 10.4 } ]
+
+const svgNS = 'http://www.w3.org/2000/svg'
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e }
+
+function faceSvg(f, r = 12) {
+  // a round head, their hair, eyes and smile, under a helmet in their kit colour
+  return `<circle r="12" fill="${f.skin}"/>
+    <path d="M-11.5 -1 Q-12 -9 -4 -10.5 L4 -10.5 Q12 -9 11.5 -1 Q8 -6 0 -6 Q-8 -6 -11.5 -1 Z" fill="${f.hair}"/>
+    <path d="M-13 -3 A13 13 0 0 1 13 -3 L10 -3 Q0 -7.5 -10 -3 Z" fill="${f.helmet}"/>
+    <path d="M-6 -11 L-3 -3.5 M0 -12.5 L0 -4.5 M6 -11 L3 -3.5" stroke="#111d36" stroke-width="0.9" opacity=".45"/>
+    <circle cx="-4" cy="1.5" r="1.3" fill="#111d36"/><circle cx="4" cy="1.5" r="1.3" fill="#111d36"/>
+    <path d="M-4 5.5 Q0 8.5 4 5.5" fill="none" stroke="#111d36" stroke-width="1.2" stroke-linecap="round"/>`
+}
+function meSvg() {
+  // the rider's own head: their photo in the app; here a placeholder in the accent ring
+  return `<circle r="12" fill="#1f2f49"/><path d="M-13 -2 A13 13 0 0 1 13 -2 Z" fill="#77c3ff"/>
+    <text y="7" text-anchor="middle" font-size="11" font-weight="700" fill="#eff4fa" font-family="Saira" font-stretch="80%">RF</text>
+    <circle r="12" fill="none" stroke="#77c3ff" stroke-width="1.6"/>`
+}
+const HOG = `<path d="M-11 -2 C-11 -8 -7.2 -11.2 -2.4 -11.2 C1.4 -11.2 3.8 -9 4.6 -6 C5.2 -3.6 6.2 -1.8 8 -1.1 L9.6 -0.3 A3.6 3.6 0 0 1 9.6 6.3 L7.6 6.7 C6.6 8.5 4.2 9.9 -0.4 10 C-6.6 10.1 -11 6.2 -11 -2 Z" fill="var(--hog)" stroke="var(--night)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M-3.6 8.4 Q0.4 9.8 4.4 7.2" fill="none" stroke="var(--night)" stroke-width="0.9" opacity=".55"/>
+  <ellipse cx="10.2" cy="3" rx="1.5" ry="2.5" fill="var(--hog-shade)" stroke="var(--night)" stroke-width="1"/>
+  <ellipse cx="10.5" cy="2" rx="0.42" ry="0.7" fill="var(--night)"/><ellipse cx="10.5" cy="4" rx="0.42" ry="0.7" fill="var(--night)"/>
+  <path d="M4.2 6.8 L6.2 5.8 Q7.6 2.6 7.2 -1.2 Q5.4 2.6 4.2 6.8 Z" fill="var(--tusk)" stroke="var(--night)" stroke-width="0.9"/>
+  <path d="M5.6 6.8 L8 5.4 Q9.4 2 9.1 -3.4 L7.9 -1.7 L8.3 -0.3 Q6.8 1.4 5.6 6.8 Z" fill="var(--tusk)" stroke="var(--night)" stroke-width="1"/>
+  <path d="M-11.2 -2.2 C-11.2 -9.2 -7.4 -12.4 -2.4 -12.4 C1.8 -12.4 4.8 -10 5.6 -6.4 L7.4 -6.9 L7 -4.6 L5.2 -5 L-11 -0.6 Z" fill="var(--accent)" stroke="var(--night)" stroke-width="1.2"/>
+  <path d="M-11.4 -1 L5.6 -5.6 L5.6 -7.1 L-11.4 -2.5 Z" fill="var(--sprinter)"/>
+  <path d="M-2 -1.5 A1.55 1.55 0 0 0 1.1 -1.5 Z" fill="var(--night)"/><circle cx="0.3" cy="-0.9" r="0.42" fill="var(--board)"/>
+  <circle cx="-0.45" cy="-1.1" r="3.05" stroke="var(--night)" stroke-width=".85" fill="none"/>
+  <path d="M-5.4 -9.6 L-12.8 -11.4 Q-12.8 -4.8 -7.4 -3.6 Q-4.8 -5.2 -5.4 -9.6 Z" fill="var(--hog-shade)" stroke="var(--night)" stroke-width="1.2"/>`
+
+// ---- the track
+const svg = document.getElementById('track')
+el('path', { d: `M${CX1} 413 L${CX2} 413 A99 99 0 0 1 ${CX2} 611 L${CX1} 611 A99 99 0 0 1 ${CX1} 413 Z`, fill: 'var(--stayer)' }, svg)
+el('path', { d: oval(203), fill: 'none', stroke: 'var(--line-strong)', 'stroke-width': 3 }, svg)
+el('path', { d: oval(150), fill: 'none', stroke: 'var(--board)', 'stroke-width': 104 }, svg)
+el('path', { d: oval(114), fill: 'none', stroke: 'var(--azure)', 'stroke-width': 20 }, svg)
+el('path', { d: oval(136), fill: 'none', stroke: 'var(--night)', 'stroke-width': 6 }, svg)
+el('path', { d: oval(156), fill: 'none', stroke: 'var(--sprinter)', 'stroke-width': 9 }, svg)
+el('path', { d: oval(182), fill: 'none', stroke: 'var(--stayer)', 'stroke-width': 9 }, svg)
+el('line', { x1: 512, y1: CY - 204, x2: 512, y2: CY - 96, stroke: 'var(--night)', 'stroke-width': 5 }, svg)
+
+// a pixel coach on the infield (generic, made up)
+const coach = el('g', { transform: 'translate(600 520) scale(5)' }, svg)
+coach.innerHTML = `<rect x="-3" y="-14" width="6" height="6" fill="#c98e62"/><rect x="-3" y="-15" width="6" height="2" fill="#2b1d14"/>
+  <rect x="-1" y="-12" width="1" height="1" fill="#111d36"/><rect x="1" y="-12" width="1" height="1" fill="#111d36"/>
+  <rect x="-4" y="-8" width="8" height="8" fill="#e0383b"/><rect x="-1" y="-8" width="2" height="8" fill="#ebf1f7"/>
+  <rect x="-6" y="-8" width="2" height="6" fill="#e0383b"/><rect x="4" y="-8" width="2" height="2" fill="#e0383b"/><rect x="6" y="-10" width="2" height="2" fill="#c98e62"/>
+  <rect x="-4" y="0" width="3" height="8" fill="#111d36"/><rect x="1" y="0" width="3" height="8" fill="#111d36"/>
+  <rect x="-5" y="8" width="4" height="1" fill="#ebf1f7"/><rect x="1" y="8" width="4" height="1" fill="#ebf1f7"/>`
+
+// friends ride the inner lanes, you and Sir Loin as before
+const LANES = [128, 150, 172]
+const riders = []
+RIDES.forEach((r, i) => riders.push({ ...r, kind: 'me', lane: LANES[i % 3], t: i * 0.5 + 0.12 }))
+FRIENDS.forEach((f, i) => riders.push({ ...f, kind: 'friend', lane: [128, 150, 128, 150, 128][i], lapS: f.riding ? 9 + i * 0.4 : 11 + i * 0.5, t: 0.08 + i * 0.19 }))
+riders.push({ id: 'hog', kind: 'hog', lane: 172, lapS: 8.5, t: 0.55, scale: 1.3 })
+
+function label(f) {
+  switch (LABEL) {
+    case 'miles': return { a: f.name, b: `${f.mi} mi` }
+    case 'minutes': return f.min ? { a: f.name, b: `${f.min} min` } : { a: f.name, b: 'outdoors' }
+    case 'rides': return { a: f.name, b: `${f.rides} ${f.rides === 1 ? 'ride' : 'rides'}` }
+    case 'live': return f.riding ? { a: f.name, b: `${f.watts} W`, live: true } : { a: f.name, b: `${f.mi} mi`, dim: true }
+    case 'hover': return f.id === 'jo' ? { a: f.full, b: `${f.rides} rides · ${f.mi} mi · ${f.min} min on the trainer` } : null
+  }
+}
+
+const layer = el('g', {}, svg)
+const tags = el('g', {}, svg)
+riders.forEach(r => {
+  const g = el('g', {}, layer)
+  const s = r.scale || 1
+  if (r.kind === 'friend' && r.riding && (LABEL === 'live')) {
+    r.ring = el('circle', { r: 31, fill: 'none', stroke: 'var(--good)', 'stroke-width': 4, opacity: .9 }, g)
+  }
+  const ringColour = r.kind === 'friend' ? 'var(--panel-3)' : 'var(--night)'
+  el('circle', { r: (r.kind === 'friend' ? 22 : 26) * s, fill: 'var(--board)', stroke: ringColour, 'stroke-width': 4 }, g)
+  const head = el('g', { transform: `scale(${(r.kind === 'friend' ? 1.5 : 1.8) * s})` }, g)
+  head.innerHTML = r.kind === 'hog' ? HOG : r.kind === 'me' ? meSvg() : faceSvg(r)
+  r.g = g
+  if (r.kind === 'friend') {
+    const L = label(r)
+    if (L) {
+      const t = el('g', { class: 'chip' }, tags)
+      const full = L.b ? `${L.a} · ${L.b}` : L.a
+      const w = full.length * 7.6 + 18
+      el('rect', { x: -w / 2, y: -15, width: w, height: 26, rx: 13, fill: L.dim ? 'var(--panel-2)' : 'var(--panel)', stroke: L.live ? 'var(--good)' : 'var(--line-strong)', 'stroke-width': 2, opacity: .96 }, t)
+      if (L.live) el('circle', { cx: -w / 2 + 12, cy: -2, r: 4, fill: 'var(--good)' }, t)
+      const tx = el('text', { x: L.live ? 6 : 0, y: 3, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--ink)', 'font-weight': 700 }, t)
+      tx.innerHTML = `${L.a}<tspan fill="${L.dim ? 'var(--ink-faint)' : 'var(--ink-dim)'}" font-weight="400"> · ${L.b}</tspan>`
+      if (LABEL === 'hover') { tx.setAttribute('font-size', 13) }
+      // size the pill to the words
+      const bb = tx.getBBox(), rect = t.querySelector('rect'), pad = L.live ? 26 : 18
+      const ww = bb.width + pad
+      rect.setAttribute('width', ww); rect.setAttribute('x', -ww / 2)
+      tx.setAttribute('x', L.live ? 5 : 0)
+      const dot = t.querySelector('circle'); if (dot) dot.setAttribute('cx', -ww / 2 + 11)
+      r.tagW = ww
+      r.tag = t
+    }
+  }
+})
+
+function place() {
+  riders.forEach(r => {
+    const p = lanePoint(r.t, r.lane)
+    r.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`)
+    if (r.tag) { const x = Math.min(870 - r.tagW / 2 - 2, Math.max(154 + r.tagW / 2 + 2, p.x)); r.tag.setAttribute('transform', `translate(${x.toFixed(1)} ${(p.y - 40).toFixed(1)})`) }
+  })
+}
+place()
+if (!STILL) {
+  let last = null
+  const step = now => { const dt = last === null ? 0 : (now - last) / 1000; last = now; riders.forEach(r => r.t = (r.t + dt / r.lapS) % 1); place(); requestAnimationFrame(step) }
+  requestAnimationFrame(step)
+}
+
+// ---- Riding now, under the countdown
+const live = FRIENDS.filter(f => f.riding)
+const faceTag = (f, dot = true) => `<span class="face"><svg viewBox="-14 -14 28 28">${faceSvg(f)}</svg>${dot ? '<span class="dot"></span>' : ''}</span>`
+const eye = `<svg viewBox="0 0 16 16"><path d="M1 8 Q8 1 15 8 Q8 15 1 8 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.4" fill="currentColor"/></svg>`
+const nowEl = document.getElementById('now')
+if (NOW === 'list') {
+  nowEl.innerHTML = `<div class="now"><div class="eyebrow"><span class="live"></span>Riding now</div><ul>${live.map(f => `
+    <li class="row">${faceTag(f)}<div class="who"><b>${f.full}</b><div class="what">${f.what} · ${f.at}</div>${f.pct !== null ? `<div class="bar"><i style="width:${f.pct * 100}%"></i></div>` : ''}</div><span class="watch">${eye} Watch</span></li>`).join('')}
+  </ul></div>`
+} else if (NOW === 'strip') {
+  nowEl.innerHTML = `<div class="now"><div class="eyebrow"><span class="live"></span>Riding now</div><div class="strip">
+    <span class="stack">${live.map(f => faceTag(f, false)).join('')}</span>
+    <p><b>Jo, Sam and Will</b><span>Jo on Sweet Spot 3×12, Sam on the Alpe du Hog</span></p>
+    <span class="watch">${eye} Watch</span></div></div>`
+} else if (NOW === 'cards') {
+  nowEl.innerHTML = `<div class="now" style="max-width:540px"><div class="eyebrow"><span class="live"></span>Riding now</div><div class="cards">${live.map(f => `
+    <div class="card"><div class="top">${faceTag(f)}<b>${f.name}</b></div><div class="what">${f.what}</div>
+    <div class="foot"><span class="watts">${f.watts}<small> W</small></span><span class="watch">${eye} Watch</span></div></div>`).join('')}</div></div>`
+}
+if (q.get('sub')) document.getElementById('sub').textContent = q.get('sub')
+</script>
+</body>
+</html>
