@@ -18,7 +18,8 @@
     @font-face { font-family: "Atkinson Hyperlegible"; src: url("../../assets/fonts/atkinson.woff2") format("woff2"); }
     @font-face { font-family: "Saira Condensed"; src: url("../../assets/fonts/saira.woff2") format("woff2"); font-stretch: 75%; }
     .legal .wrap { max-width: 1360px; }
-    .pair { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); margin-top: 1.5rem; }
+    .pair { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 600px), 640px)); margin-top: 1.5rem; }
+    .pair.zoom { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
     .pair figure { margin: 0; }
     .pair canvas { display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line); background: #000; }
     .pair.zoom canvas { max-width: none; }
@@ -55,23 +56,26 @@
     <div class="wrap">
       <p class="eyebrow"><a href="../">Draft work</a></p>
       <h1>pokeHog: today vs sharper</h1>
-      <p class="lede">The same yard, drawn live by the game's own art code (the approved cast and tiles), at two resolutions. Both are shown the same size, 640 by 360, with the same dialogue box. Nothing in the game has changed: this page only draws a picture.</p>
+      <p class="lede">The same yard, drawn live by the game's own art code (the approved cast and tiles), at three resolutions. Both are shown the same size, 640 by 360, with the same dialogue box. Nothing in the game has changed: this page only draws a picture.</p>
       <div class="pair">
         <figure><canvas id="today" width="640" height="360"></canvas><figcaption><b>Today: 320 x 180.</b> Each art pixel is 2 x 2 screen pixels (4 x 4 on a Retina screen). The dialogue box is already drawn at double resolution, which is why it looks crisper than the yard behind it.</figcaption></figure>
+        <figure><canvas id="mid" width="960" height="540"></canvas><figcaption><b>Middle step: 480 x 270.</b> One and a half times today's grid. Its pixels come out about the size of the Pixel Road's in the ride panel. Outlines and faces get finer, but less than at 640 x 360.</figcaption></figure>
         <figure><canvas id="sharp" width="640" height="360"></canvas><figcaption><b>Sharper: 640 x 360.</b> Every sprite, tile and the bike drawn on a grid twice as fine: thinner outlines, rounder heads and bodies, finer grass and path. The world now matches the dialogue box.</figcaption></figure>
       </div>
       <h2>Up close</h2>
       <p>The family in the middle of the yard, blown up three times so the pixels are easy to see.</p>
       <div class="pair zoom">
         <figure><canvas id="today-zoom" width="780" height="480"></canvas><figcaption><b>Today</b></figcaption></figure>
+        <figure><canvas id="mid-zoom" width="780" height="480"></canvas><figcaption><b>Middle step</b></figcaption></figure>
         <figure><canvas id="sharp-zoom" width="780" height="480"></canvas><figcaption><b>Sharper</b></figcaption></figure>
       </div>
       <h2>Beside the Pixel Road riders</h2>
-      <p>Each figure below is shown at the size it appears on screen: the Pixel Road at the ride panel's usual 1.5 screen pixels per art pixel on a laptop (the full-window view is bigger still), pokeHog at 2 today and 1 at the sharper size. The riders look finer mostly because their pixels are smaller on screen than pokeHog's are today.</p>
+      <p>Each figure below is shown at the size it appears on screen: the Pixel Road at the ride panel's usual 1.5 screen pixels per art pixel on a laptop (the full-window view is bigger still), pokeHog at 2 today, about 1.33 at the middle step and 1 at the sharper size. The riders look finer mostly because their pixels are smaller on screen than pokeHog's are today.</p>
       <div class="refs">
         <figure><canvas data-road="rider"></canvas><figcaption>Pixel Road rider</figcaption></figure>
         <figure><canvas data-road="hog"></canvas><figcaption>Sir Loin on the Pixel Road</figcaption></figure>
         <figure><canvas id="loin-today"></canvas><figcaption>pokeHog Loin today</figcaption></figure>
+        <figure><canvas id="loin-mid"></canvas><figcaption>pokeHog Loin, middle step</figcaption></figure>
         <figure><canvas id="loin-sharp"></canvas><figcaption>pokeHog Loin sharper</figcaption></figure>
       </div>
       <h2>What going sharper would mean</h2>
@@ -79,7 +83,7 @@
         <li>The pictures above are the existing art redrawn by code on the finer grid, with no hand touch-ups. Some tiny details (freckles, the glint in an eye) come out smaller than they should, and would want a pass by hand.</li>
         <li>The cast's drawing kit already supports a finer grid (the portraits use it), so the characters convert cheaply. The tiles and the bike were written for 16-pixel tiles and need the same treatment.</li>
         <li>Maps, walking and saves don't change: the world keeps its 16-pixel tiles, they are just drawn with four times as many pixels each.</li>
-        <li>A middle step, 480 x 270, would match the Pixel Road's pixel size more closely if 640 x 360 feels too fine.</li>
+        <li>The middle step is the closest match to the Pixel Road. Its one catch: 480 x 270 doesn't go into a 640-wide window a whole number of times, so the game would show it at 960 x 540 (two screen pixels for each art pixel) or let it fill the window instead.</li>
       </ul>
     </div>
   </main>
