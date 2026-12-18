@@ -340,6 +340,28 @@ function card(id){const isA=!!ANIMALS[id],o=isA?ANIMALS[id]:C[id];const host=doc
   [0,1,2,3].forEach((d,i)=>{const dir=d===3?1:d;const s=get(dir,dir===0&&f===0?idle:f);const x=Math.max(0,Math.min(96-s.width,i*24-(s.width-24)/2)),y=42-s.height;
    wg.save();if(d===3){wg.translate(x+s.width,0);wg.scale(-1,1);wg.drawImage(s,0,y)}else wg.drawImage(s,x,y);wg.restore()})});
  el.querySelectorAll('.face').forEach(fc=>{const m=+fc.dataset.m,fg=fc.getContext('2d');draws.push(t=>fg.drawImage(isA?animalPortrait(id,m,t):portrait(id,m,t),0,0))})}
+/* Loin's bike, side on: his brother's old red frame, drop bars, a leather saddle, and the crate on the rack */
+function bike(){const [c,g]=cv(36,24);const K=kit(g);const {r,p}=K;
+ const line=(x0,y0,x1,y1,col,w=1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,w)}};
+ const wheel=(cx,cy)=>{for(let a=0;a<64;a++){const t=a/64*Math.PI*2;g.fillStyle='#24242e';g.fillRect(Math.round(cx+Math.cos(t)*6.5),Math.round(cy+Math.sin(t)*6.5),1,1);g.fillStyle='#3a3a46';g.fillRect(Math.round(cx+Math.cos(t)*5.8),Math.round(cy+Math.sin(t)*5.8),1,1);g.fillStyle=t>3.6&&t<5.4?'#e0e4ec':'#9aa0ac';g.fillRect(Math.round(cx+Math.cos(t)*5),Math.round(cy+Math.sin(t)*5),1,1)}
+  for(let k=0;k<6;k++){const t=k/6*Math.PI+.3;line(cx-Math.cos(t)*4.4,cy-Math.sin(t)*4.4,cx+Math.cos(t)*4.4,cy+Math.sin(t)*4.4,'rgba(150,156,168,.55)')}
+  r(cx-1,cy-1,2,2,'#d8dee8');p(cx-1,cy-1,'#ffffff')};
+ wheel(7.5,16.5);wheel(28.5,16.5);
+ const RED='#be222a',RD='#7e141a',RL='#ee6a66';
+ line(17,17.5,7.5,16.5,RD);line(13,8,7.5,16.5,RD); // stays
+ line(17,17.5,26,9.5,RED,2);line(17,17.5,13.5,8,RED);line(13,7.5,25.5,6.5,RED);line(13.5,7,25,6,RL); // down, seat, top tubes
+ r(25,5,2,5,RED);p(25,5,RL); // head tube
+ line(26,10,28.5,16.5,'#5a5e68');line(27,10,29,16,'#8a909c'); // fork
+ line(25.5,5,25.5,3,'#9aa0ac');r(25,3,4,1,'#c0c6d0');line(29,3,30,5,'#c0c6d0');line(30,5,29,7,'#c0c6d0');r(27,7,2,1,'#c0c6d0');r(28,3,2,1,'#3a2a22'); // stem and drops with tape
+ line(13,7.5,12,5,'#b8bcc8');r(9,4,6,1.6,'#6a4024');r(9,4,6,.6,'#9a6a40');r(14,5,1,1,'#4a2a18'); // seatpost and saddle
+ for(let a=0;a<20;a++){const t=a/20*Math.PI*2;g.fillStyle='#8a909c';g.fillRect(Math.round(17+Math.cos(t)*2.3),Math.round(17.5+Math.sin(t)*2.3),1,1)}r(16,16.5,2,2,'#d8dee8');
+ line(17,15.2,7.5,15,'#3a3a46');line(17,19.8,7.5,18,'#3a3a46'); // chain
+ line(17,17.5,19,21,'#c0c6d0');r(18,21,3,1,'#2a2a34'); // crank and pedal
+ line(4,9,13,8.5,'#6a6e78');line(5,9,7,15.5,'#6a6e78'); // rack
+ // the crate: wooden slats, rope, and a mouse's ears over the edge
+ r(1,2,12,7,'#a87a4a');r(1,2,12,1,'#d0a26a');r(1,5,12,.8,'#7a5430');r(1,8,12,1,'#7a5430');r(1,2,1,7,'#c89a6a');r(12,2,1,7,'#6a4628');r(6.5,2,1,7,'#8a6038');
+ line(1,3,12,8,'rgba(232,210,160,.9)');p(4,1,'#b08a6a');p(6,1,'#b08a6a');p(4,0,'#e8b0a8');p(6,0,'#e8b0a8');
+ outline(c);return c}
 /* the yard: everyone at home on an ordinary morning, wandering */
 function yard(){const el=document.getElementById('cv-yard');if(!el)return;const g=el.getContext('2d');g.imageSmoothingEnabled=false;const W=320,H=180;
  const bg=grass(W,H,9);const [bc,bgc]=cv(W,H);bgc.drawImage(bg,0,0);const K=kit(bgc);
@@ -352,7 +374,7 @@ function yard(){const el=document.getElementById('cv-yard');if(!el)return;const 
  for(let x=0;x<W;x+=10){K.r(x,150,2,10,'#8a6a4a')}K.r(0,152,W,1,'#a88a6a');K.r(0,156,W,1,'#a88a6a');
  for(let i=0;i<30;i++){const x=(i*53)%W,y=70+(i*37)%70;if(Math.abs(x-162)<20)continue;K.p(x,y,['#f4efe4','#e8c95a','#e86a7a'][i%3])}
  // the bike with the crate, by the barn door
- K.r(70,58,18,1,'#2a2a3a');K.e(70,62,4,4,'#2a2a3a');K.e(70,62,2.6,2.6,'#5b8a3c');K.e(88,62,4,4,'#2a2a3a');K.e(88,62,2.6,2.6,'#5b8a3c');K.r(72,57,14,1,'#be222a');K.r(64,52,8,6,'#a87a4a');K.r(64,52,8,1,'#c89a6a');
+ K.d(78,67,18,2.4,'rgba(10,20,10,.35)',.6);bgc.drawImage(bike(),61,46);
  const people=[['tusker',40,104],['marjoram',230,86],['barnaby',120,120],['hester',270,120],['loin',180,96],['bracken',100,130],['pip',290,70],['coyle',20,140],['mouse',75,64]];
  const ppl=people.map(([id,x,y],i)=>({id,x,y,hx:x,hy:y,tx:x,ty:y,dir:0,flip:false,wait:i*7,cache:{}}));
  draws.push(t=>{g.drawImage(bc,0,0);const f=Math.floor(t*6)%4;
