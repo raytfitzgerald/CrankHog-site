@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pokeHog, Chapter 1 · Live updates · CrankHog</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../shared.css">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../../assets/fonts/atkinson.woff2") format("woff2");font-weight:200 800}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../../assets/fonts/atkinson-italic.woff2") format("woff2");font-weight:200 800;font-style:italic}
+@font-face{font-family:"Saira Condensed";src:url("../../assets/fonts/saira.woff2") format("woff2");font-weight:100 900;font-stretch:75%}
+.play{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+#game{width:100%;max-width:640px;aspect-ratio:16/9;image-rendering:pixelated;background:#000;border-radius:10px;border:1px solid var(--line-strong);outline:none}
+.dev{flex:1;min-width:250px;max-width:320px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.dev h4{margin:12px 0 6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.dev h4:first-child{margin-top:0}
+.dev .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#jumps{display:flex;flex-direction:column;gap:4px}#jumps .btn{text-align:left;font-size:.85rem;padding:.35rem .6rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.mono{font-family:ui-monospace,monospace;font-size:.78rem;color:var(--ink-dim)}
+.pad{display:none;justify-content:space-between;align-items:center;max-width:640px;margin-top:10px;touch-action:none;user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px}
+.dpad button,#abtn{border-radius:12px;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--ink);font:inherit;font-weight:700;font-size:1.1rem}
+#abtn{width:76px;height:76px;border-radius:50%}
+@media (pointer:coarse){.pad{display:flex}}
+.gate{max-width:640px;padding:22px;border-radius:14px;border:1px solid var(--line-strong);background:var(--panel)}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">pokeHog, Act I, Chapter 1: playable</span></div>
+<main class="lu">
+<h1>pokeHog: Chapter 1, playable</h1>
+<p class="dim">The first playable slice, built from the app's own code on the <code>pet-battles</code> branch. Wake up in the farmhouse, talk to everyone, find Barnaby at the barn and ride the market haul with him. Arrows or WASD to walk (tap to turn, hold to walk), Z, Space or Enter to talk and go on. The haul runs as a stand-in here: leave auto-ride on, or turn it off and hold the band with the power slider (or ↑ and ↓ while riding). Saves stay in this browser.</p>
+<div class="gate" id="gate">
+  <h3>18+</h3>
+  <p>Hogfather's Debt is an 18+ story: cursing, and later on, butchery shown. Chapter 1 is the quiet before it.</p>
+  <p><button class="btn pri" id="enter">I'm 18 or over, play</button></p>
+</div>
+<div id="stage" hidden>
+<div class="play">
+  <div style="flex:2;min-width:300px;max-width:640px">
+    <canvas id="game" tabindex="0"></canvas>
+    <div class="pad">
+      <div class="dpad"><span></span><button data-dir="up">▲</button><span></span><button data-dir="left">◀</button><span></span><button data-dir="right">▶</button><span></span><button data-dir="down">▼</button><span></span></div>
+      <button id="abtn">A</button>
+    </div>
+  </div>
+  <div class="dev">
+    <h4>Game</h4>
+    <div class="row"><button class="btn" id="new">New game</button><button class="btn" id="save">Save</button><button class="btn" id="load">Load</button></div>
+    <div class="mono" id="saved"></div>
+    <h4>Jump to</h4>
+    <div id="jumps"></div>
+    <h4>Story rides</h4>
+    <label><input type="checkbox" id="auto"> Auto-ride</label>
+    <label style="display:block;margin-top:8px">Power <b id="powerv"></b> of FTP<input id="power" type="range" min="0" max="1.5" step="0.01" style="width:100%"></label>
+    <label style="display:block;margin-top:8px">Time <select id="speed"><option value="1">1x</option><option value="10">10x</option><option value="60">60x</option><option value="300">300x</option></select></label>
+    <div class="row" style="margin-top:8px"><button class="btn" id="well">Finish well</button><button class="btn" id="badly">Finish badly</button></div>
+    <h4>Story flags</h4>
+    <div class="mono" id="flags"></div>
+    <div class="mono" id="place"></div>
+  </div>
+</div>
+</div>
+</main>
+<script src="pokehog.js"></script>
+<script>
+document.getElementById('enter').onclick = function () {
+  document.getElementById('gate').hidden = true
+  document.getElementById('stage').hidden = false
+  PokeHog.start()
+  document.getElementById('game').focus()
+}
+</script>
+<script src="/draftwork/notes.js"></script>
+</body>
+</html>
