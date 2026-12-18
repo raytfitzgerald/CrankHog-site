@@ -38,7 +38,7 @@ const C={
   hide:'#8a7464',sh:'#66544a',dk:'#4a3c34',snout:'#9a8474',shirt:'#24242c',shirt2:'#14141a',pants:'#2a2a30',tusk:5,scar:true,studs:'#d8b84a',band:'#d8b84a',size:1.22,heavy:true},
  collector:{name:'The collector',role:'A Family rider with a ledger. Crosses a line out of his book at the Lowfield gate and leaves with his hat in his hand.',
   hide:'#b8a8a0',sh:'#948078',dk:'#6e5c56',snout:'#c8b8b0',shirt:'#24242c',shirt2:'#14141a',pants:'#2a2a30',tusk:1,hat:'brim',hatC:'#1a1a20',band:'#d8b84a',ledger:true,thin:true,size:1.02},
- leader:{name:'The masked leader',role:'The main villain. Comes up the lane on midsummer night. Speaks very softly. Takes his gloves off one finger at a time. Perfectly turned out under the mask: a long coat with a crimson lining, a polished steel mask etched in gold with the Hogfather\'s mark, and pale gloves he never seems to wear.',mask:true,lead:true,size:1.08,pants:'#0c0f18'},
+ leader:{name:'The masked leader',size:1.3,role:'The main villain, a head taller than anyone. Comes up the lane on midsummer night. Speaks very softly. Takes his gloves off one finger at a time. Perfectly turned out under the mask: a long coat with a crimson lining, a polished steel mask etched in gold with the Hogfather\'s mark, and pale gloves he never seems to wear.',mask:true,lead:true,size:1.08,pants:'#0c0f18'},
  rider:{name:'A masked rider',role:'Twelve of them, in black, in the Hogfather\'s iron masks. No colours, no banners, no hurry.',mask:true,size:1.04,pants:'#0c0f18'},
 };
 /* Loin through the story: bigger and more jacked every act (Ray, 17 Dec) */
@@ -59,7 +59,12 @@ const ANIMALS={
 };
 
 /* ---------- overworld sprite: 24 x 30, chibi top-down. dir: 0 down, 1 left, 2 up (right is left mirrored) ---------- */
-function sprite(o,dir,fr){const [c,g]=cv(24,30);const K=kit(g);const {r,e,d,t,p}=K;
+function sprite(o,dir,fr){
+ if(o.lead){ // the main villain stands a head taller than anyone else: drawn on a 1.3x grid
+  const [c,g]=cv(32,40);const K=kit(g,1.3);const step=[0,1,0,-1][fr%4],bob=fr%2?1:0;
+  K.r(8,25,3,4,'#0c0f18');K.r(13,25,3,4,'#0c0f18');K.r(8+(step>0?0:0),28,3,1.6,'#1a1a22');K.r(13,28,3,1.6,'#1a1a22');
+  leaderBody(K,dir,step,bob);outline(c,'#05070c');return c}
+ const [c,g]=cv(24,30);const K=kit(g);const {r,e,d,t,p}=K;
  const step=[0,1,0,-1][fr%4],bob=fr%2?1:0,breathe=0;
  const B=o.bulk||0;const by=(o.tall?-1:0)+(o.hunch?1:0)+(o.size<.9?3:0)-Math.round(B*.4); // base offset: shorter people sit lower
  const W=o.heavy?1:0,TH=o.thin?-1:0;
@@ -199,7 +204,7 @@ const MOODS={loin:['Happy','Cheeky','Scared'],tusker:['Telling a story','Laughin
 function portrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d,tt=K.t,p}=K;const o=C[id]||{};
  const talk=RM?0:Math.floor(t*6)%3,blink=!RM&&(Math.floor(t*10)%37===0);
  r(0,0,40,40,o.mask?'#141a28':'#2e4a3a');d(20,14,26,18,o.mask?'#1c2436':'#3e6a4a',.5);d(20,40,26,10,o.mask?'#0e1220':'#2a3a2e',.5);
- if(o.mask&&o.lead){leaderFace(g,K,m,t);frame(g,n);return c}
+ if(o.mask&&o.lead){g.save();g.translate(-6,-4);g.scale(1.15,1.15);leaderFace(g,K,m,t);g.restore();frame(g,n);return c}
  if(o.mask){const lead=o.lead;
   e(20,40,17,9,'#131826');if(lead){r(5,36,30,1,'#2a2216');e(30,37,4,2.4,'#2a2a30');r(27,33+(m===1?-2:0),6,3,'#2a2a30')}
   e(20,21,13,14,'#161b28');d(26,26,8,9,'#0e121d',.5);
@@ -327,13 +332,13 @@ const draws=[];
 function card(id){const isA=!!ANIMALS[id],o=isA?ANIMALS[id]:C[id];const host=document.getElementById('cast-grid');
  const el=document.createElement('article');el.className='who';el.id='c-'+id;
  const moods=isA?AMOODS[id]:MOODS[id];
- el.innerHTML=`<h3>${o.name}</h3><p class="role">${o.role}</p><div class="row"><div><canvas class="walk" width="96" height="40"></canvas><div class="cap">Walking: down, left, up, right</div></div></div><div class="faces">${moods.map((m,i)=>`<figure><canvas class="face" width="80" height="80" data-m="${i}"></canvas><figcaption>${m}</figcaption></figure>`).join('')}</div>`;
+ el.innerHTML=`<h3>${o.name}</h3><p class="role">${o.role}</p><div class="row"><div><canvas class="walk" width="96" height="46"></canvas><div class="cap">Walking: down, left, up, right</div></div></div><div class="faces">${moods.map((m,i)=>`<figure><canvas class="face" width="80" height="80" data-m="${i}"></canvas><figcaption>${m}</figcaption></figure>`).join('')}</div>`;
  host.appendChild(el);
- const wc=el.querySelector('.walk'),wg=wc.getContext('2d');wg.imageSmoothingEnabled=false;const bg=grass(96,40,ORDER.indexOf(id)+1);
+ const wc=el.querySelector('.walk'),wg=wc.getContext('2d');wg.imageSmoothingEnabled=false;const bg=grass(96,46,ORDER.indexOf(id)+1);
  const cache={};const get=(d,f)=>{const k=d+'.'+f;return cache[k]||(cache[k]=isA?animal(id,d,f):sprite(C[id],d,f))};
  draws.push(t=>{wg.drawImage(bg,0,0);const f=RM?0:Math.floor(t*6)%4;const idle=RM?0:(Math.floor(t*2)%9===0?5:f);
-  [0,1,2,3].forEach((d,i)=>{const dir=d===3?1:d;const s=get(dir,dir===0&&f===0?idle:f);const x=i*24;
-   wg.save();if(d===3){wg.translate(x+24,0);wg.scale(-1,1);wg.drawImage(s,0,6)}else wg.drawImage(s,x,6);wg.restore()})});
+  [0,1,2,3].forEach((d,i)=>{const dir=d===3?1:d;const s=get(dir,dir===0&&f===0?idle:f);const x=Math.max(0,Math.min(96-s.width,i*24-(s.width-24)/2)),y=42-s.height;
+   wg.save();if(d===3){wg.translate(x+s.width,0);wg.scale(-1,1);wg.drawImage(s,0,y)}else wg.drawImage(s,x,y);wg.restore()})});
  el.querySelectorAll('.face').forEach(fc=>{const m=+fc.dataset.m,fg=fc.getContext('2d');draws.push(t=>fg.drawImage(isA?animalPortrait(id,m,t):portrait(id,m,t),0,0))})}
 /* the yard: everyone at home on an ordinary morning, wandering */
 function yard(){const el=document.getElementById('cv-yard');if(!el)return;const g=el.getContext('2d');g.imageSmoothingEnabled=false;const W=320,H=180;
