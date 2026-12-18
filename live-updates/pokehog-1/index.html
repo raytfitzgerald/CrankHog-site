@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pokeHog, Chapter 1 · Live updates · CrankHog</title>
+<title>pokeHog, Act I · Live updates · CrankHog</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
@@ -31,13 +31,13 @@
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">pokeHog, Act I, Chapter 1: playable</span></div>
+<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">pokeHog, Act I, Chapters 1 to 4: playable</span></div>
 <main class="lu">
-<h1>pokeHog: Chapter 1, playable</h1>
-<p class="dim">The first playable slice, built from the app's own code on the <code>pet-battles</code> branch. Wake up in the farmhouse, talk to everyone, look round the barn, find Barnaby, ride the market haul with him to the toll bridge at Bramblecross, look round the bridge and the market, and walk home. Arrows or WASD to walk (tap to turn, hold to walk), Z, Space or Enter to talk and go on. The haul runs as a stand-in here: leave auto-ride on, or turn it off and hold the band with the power slider (or ↑ and ↓ while riding). It saves itself in this browser after every scene.</p>
+<h1>pokeHog: Act I, Chapters 1 to 4, playable</h1>
+<p class="dim">The first playable slice, built from the app's own code on the <code>pet-battles</code> branch. Wake up in the farmhouse, talk to everyone, look round the barn, find Barnaby, ride the market haul with him to the toll bridge at Bramblecross, look round the bridge and the market, and walk home. Then Chapter 2 (the lane, Hester's race, Pip, the badger), Chapter 3 (the Lowfield Fair) and Chapter 4 (midsummer, the morning after, the road out). Arrows or WASD to walk (tap to turn, hold to walk), Z, Space or Enter to talk and go on. The haul runs as a stand-in here: leave auto-ride on, or turn it off and hold the band with the power slider (or ↑ and ↓ while riding). Loin's fights ride each ask the same way; pet fights play on banked charges (all banked here), and Win it and Lose it skip a fight. It saves itself in this browser after every scene.</p>
 <div class="gate" id="gate">
   <h3>18+</h3>
-  <p>Hogfather's Debt is an 18+ story: cursing, and later on, butchery shown. Chapter 1 is the quiet before it.</p>
+  <p>Hogfather's Debt is an 18+ story: cursing, and later on, butchery shown. Chapter 4 is the night the family is killed: it plays in the shorter version, with the camera held on Loin's face. There's no skip.</p>
   <p><button class="btn pri" id="enter">I'm 18 or over, play</button></p>
 </div>
 <div id="stage" hidden>
@@ -60,6 +60,8 @@
     <label style="display:block;margin-top:8px">Power <b id="powerv"></b> of FTP<input id="power" type="range" min="0" max="1.5" step="0.01" style="width:100%"></label>
     <label style="display:block;margin-top:8px">Time <select id="speed"><option value="1">1x</option><option value="10">10x</option><option value="60">60x</option><option value="300">300x</option></select></label>
     <div class="row" style="margin-top:8px"><button class="btn" id="well">Finish well</button><button class="btn" id="badly">Finish badly</button></div>
+    <h4>Fights</h4>
+    <div class="row"><button class="btn" id="win">Win it</button><button class="btn" id="lose">Lose it</button></div>
     <h4>Story flags</h4>
     <div class="mono" id="flags"></div>
     <div class="mono" id="place"></div>
@@ -67,7 +69,7 @@
 </div>
 </div>
 </main>
-<script src="pokehog.js?v=3"></script>
+<script src="pokehog.js?v=4"></script>
 <script>
 document.getElementById('enter').onclick = function () {
   document.getElementById('gate').hidden = true
