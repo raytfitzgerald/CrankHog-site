@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pokeHog: today vs sharper · CrankHog</title>
+  <meta name="description" content="pokeHog drawn at 320 x 180 today, beside the same scene drawn on a grid twice as fine.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("../../assets/fonts/atkinson.woff2") format("woff2"); }
+    @font-face { font-family: "Saira Condensed"; src: url("../../assets/fonts/saira.woff2") format("woff2"); font-stretch: 75%; }
+    .legal .wrap { max-width: 1360px; }
+    .pair { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); margin-top: 1.5rem; }
+    .pair figure { margin: 0; }
+    .pair canvas { display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+    .pair.zoom canvas { max-width: none; }
+    .pair figcaption { margin-top: 0.5rem; color: var(--ink-dim); }
+    .pair figcaption b { color: var(--ink); }
+    .refs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px; margin-top: 1.25rem; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #5b8a3c; }
+    .refs figure { margin: 0; text-align: center; }
+    .refs canvas { image-rendering: pixelated; display: block; margin: 0 auto; }
+    .refs figcaption { margin-top: 0.4rem; color: #f4efe4; font-size: 0.85rem; max-width: 160px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../../assets/brand/crankhog-wordmark.svg">
+          <img src="../../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="wrap">
+      <p class="eyebrow"><a href="../">Draft work</a></p>
+      <h1>pokeHog: today vs sharper</h1>
+      <p class="lede">The same yard, drawn live by the game's own art code (the approved cast and tiles), at two resolutions. Both are shown the same size, 640 by 360, with the same dialogue box. Nothing in the game has changed: this page only draws a picture.</p>
+      <div class="pair">
+        <figure><canvas id="today" width="640" height="360"></canvas><figcaption><b>Today: 320 x 180.</b> Each art pixel is 2 x 2 screen pixels (4 x 4 on a Retina screen). The dialogue box is already drawn at double resolution, which is why it looks crisper than the yard behind it.</figcaption></figure>
+        <figure><canvas id="sharp" width="640" height="360"></canvas><figcaption><b>Sharper: 640 x 360.</b> Every sprite, tile and the bike drawn on a grid twice as fine: thinner outlines, rounder heads and bodies, finer grass and path. The world now matches the dialogue box.</figcaption></figure>
+      </div>
+      <h2>Up close</h2>
+      <p>The family in the middle of the yard, blown up three times so the pixels are easy to see.</p>
+      <div class="pair zoom">
+        <figure><canvas id="today-zoom" width="780" height="480"></canvas><figcaption><b>Today</b></figcaption></figure>
+        <figure><canvas id="sharp-zoom" width="780" height="480"></canvas><figcaption><b>Sharper</b></figcaption></figure>
+      </div>
+      <h2>Beside the Pixel Road riders</h2>
+      <p>Each figure below is shown at the size it appears on screen: the Pixel Road at the ride panel's usual 1.5 screen pixels per art pixel on a laptop (the full-window view is bigger still), pokeHog at 2 today and 1 at the sharper size. The riders look finer mostly because their pixels are smaller on screen than pokeHog's are today.</p>
+      <div class="refs">
+        <figure><canvas data-road="rider"></canvas><figcaption>Pixel Road rider</figcaption></figure>
+        <figure><canvas data-road="hog"></canvas><figcaption>Sir Loin on the Pixel Road</figcaption></figure>
+        <figure><canvas id="loin-today"></canvas><figcaption>pokeHog Loin today</figcaption></figure>
+        <figure><canvas id="loin-sharp"></canvas><figcaption>pokeHog Loin sharper</figcaption></figure>
+      </div>
+      <h2>What going sharper would mean</h2>
+      <ul>
+        <li>The pictures above are the existing art redrawn by code on the finer grid, with no hand touch-ups. Some tiny details (freckles, the glint in an eye) come out smaller than they should, and would want a pass by hand.</li>
+        <li>The cast's drawing kit already supports a finer grid (the portraits use it), so the characters convert cheaply. The tiles and the bike were written for 16-pixel tiles and need the same treatment.</li>
+        <li>Maps, walking and saves don't change: the world keeps its 16-pixel tiles, they are just drawn with four times as many pixels each.</li>
+        <li>A middle step, 480 x 270, would match the Pixel Road's pixel size more closely if 640 x 360 feels too fine.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Community terms</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="mock.js"></script>
+<script src="/draftwork/notes.js"></script></body>
+</html>
