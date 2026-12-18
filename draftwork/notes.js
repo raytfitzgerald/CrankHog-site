@@ -11,16 +11,23 @@
   .dn-fab .dn-n{background:#f2c23a;color:#111d36;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
   body.dn-placing, body.dn-placing *{cursor:crosshair!important}
   .dn-tip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9001;background:#111d36;color:#eff4fa;padding:8px 14px;border-radius:10px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .dn-note{position:absolute;z-index:8000;width:230px;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.28);font:14px/1.4 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:#1b2333;border-top:6px solid}
-  .dn-note.done{opacity:.55}
+  .dn-note{position:absolute;z-index:8000;width:260px;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.28);font:14px/1.4 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:#1b2333;border-top:6px solid}
+  .dn-note.done{filter:saturate(.35)}
+  .dn-note.done .dn-body{color:#5a6478}
+  .dn-peek{display:none;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1b2333}
+  .dn-note.dn-min .dn-peek{display:inline}
+  .dn-note.dn-min .dn-when,.dn-note.dn-min .dn-reply{display:none}
+  .dn-reply{margin:0 8px 8px;padding:6px 8px;background:rgba(255,255,255,.65);border-left:3px solid #2a7bd0;border-radius:6px;font-size:13px;white-space:pre-wrap}
+  .dn-reply b{display:block;font-size:12px;color:#2a7bd0}
+  .dn-reply button{border:0;background:transparent;cursor:pointer;color:#6a7488;font-size:12px;padding:0;margin-top:2px}
   .dn-note.dn-min{width:auto}
   .dn-note.dn-min .dn-body,.dn-note.dn-min .dn-tools{display:none}
-  .dn-head{display:flex;gap:6px;align-items:center;padding:4px 8px;cursor:grab;font-size:12px;color:#4a5468;user-select:none}
+  .dn-head{display:flex;gap:6px;align-items:center;white-space:nowrap;padding:4px 8px;cursor:grab;font-size:12px;color:#4a5468;user-select:none}
   .dn-head b{color:#1b2333}
   .dn-head .sp{flex:1}
   .dn-head button,.dn-tools button{border:0;background:transparent;cursor:pointer;font:inherit;color:#4a5468;padding:2px 4px;border-radius:4px}
   .dn-head button:hover,.dn-tools button:hover{background:rgba(0,0,0,.08)}
-  .dn-body{display:block;width:100%;box-sizing:border-box;min-height:70px;border:0;background:transparent;resize:vertical;padding:4px 10px 8px;font:inherit;color:inherit;outline:none}
+  .dn-body{display:block;width:100%;box-sizing:border-box;min-height:44px;max-height:320px;overflow:auto;border:0;background:transparent;resize:none;padding:4px 10px 8px;font:inherit;color:inherit;outline:none}
   .dn-tools{display:flex;gap:4px;align-items:center;padding:0 6px 6px}
   .dn-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,.2);padding:0!important}
   .dn-panel{position:fixed;right:18px;bottom:70px;z-index:9000;width:320px;max-height:60vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:14px/1.4 system-ui,sans-serif;color:#1b2333;padding:12px}
@@ -42,7 +49,7 @@
     return j }
 
   // where a note sits: a fraction across, and pixels down from the top of its section
-  const anchorOf = (el) => { const s = el && el.closest && el.closest('section[id], [id].dn-anchor'); return s ? s.id : '' }
+  const anchorOf = (el) => { const s = el && el.closest && el.closest('section[id], article[id], [id].dn-anchor'); return s ? s.id : '' }
   const placeOf = (n) => { const a = n.anchor && document.getElementById(n.anchor), r = (a || document.body).getBoundingClientRect(), W = document.documentElement.clientWidth
     return [n.x * W, r.top + scrollY + n.y] }
 
@@ -51,7 +58,7 @@
   let panel = null
 
   function drawFab() {
-    fab.innerHTML = code() ? `<button data-k="list">Notes<span class="dn-n">${notes.filter((n) => !n.done).length}</span></button><button data-k="show">${shown ? 'Hide notes' : 'Show notes'}</button><button data-k="add" class="${placing ? 'on' : ''}">${placing ? 'Click where it goes' : 'Add a note'}</button>`
+    fab.innerHTML = code() ? `<button data-k="list" title="Open notes on this page">Notes<span class="dn-n">${tops().filter((n) => !n.done).length} open</span></button><button data-k="show">${shown ? 'Hide notes' : 'Show notes'}</button><button data-k="add" class="${placing ? 'on' : ''}">${placing ? 'Click where it goes' : 'Add a note'}</button>`
       : '<button data-k="login">Notes</button>'
     fab.querySelectorAll('button').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); act(b.dataset.k) })) }
   function act(k) {
@@ -69,27 +76,37 @@
       const go = async () => { LS('code', panel.querySelector('.dn-code').value.trim()); LS('name', panel.querySelector('.dn-name').value.trim()); err = ''
         try { await load(); panel.remove(); panel = null; drawFab() } catch (e) { LS('code', null); err = e.message === 'wrong passcode' ? 'That passcode is wrong.' : e.message; panel.remove(); panel = null; openPanel() } }
       panel.querySelector('.dn-go').onclick = go; panel.querySelectorAll('input').forEach((i) => (i.onkeydown = (e) => { if (e.key === 'Enter') go() })); panel.querySelector('.dn-code').focus(); return }
-    const list = [...notes].sort((a, b) => (a.done - b.done) || (b.updated_at > a.updated_at ? 1 : -1))
-    panel.innerHTML = `<h4>Notes on this page (${notes.length})</h4>${list.map((n) => `<button class="dn-item" data-id="${n.id}" style="border-color:${COLORS[n.color][1]}"><small>${esc(n.author || 'Someone')} · ${when(n.updated_at)}${n.done ? ' · done' : ''}</small>${esc(n.body.slice(0, 120)) || '<i>Empty</i>'}</button>`).join('') || '<p>No notes yet. Press Add a note and click anywhere.</p>'}
+    const list = [...tops()].sort((a, b) => (a.done - b.done) || (b.updated_at > a.updated_at ? 1 : -1))
+    panel.innerHTML = `<h4>Notes on this page (${list.length})</h4>${list.map((n) => `<button class="dn-item" data-id="${n.id}" style="border-color:${COLORS[n.color][1]}"><small>${esc(n.author || 'Someone')} · ${when(n.updated_at)}${n.done ? ' · resolved' : ''}${repliesTo(n.id).length ? ' · replied' : ''}</small>${esc(n.body.slice(0, 120)) || '<i>Empty</i>'}</button>`).join('') || '<p>No notes yet. Press Add a note and click anywhere.</p>'}
       <p style="font-size:12px;color:#6a7488;margin:8px 0 0">Signed in as ${esc(me() || 'no name')}. <a href="#" class="dn-out">Sign out</a></p>`
-    panel.querySelectorAll('.dn-item').forEach((b) => (b.onclick = () => { const n = notes.find((q) => q.id === b.dataset.id); if (!n) return; if (!shown) act('show'); const [, y] = placeOf(n); scrollTo({ top: y - 120, behavior: 'smooth' }); const el = layer.querySelector(`[data-id="${n.id}"]`); if (el) { el.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 }) } }))
+    panel.querySelectorAll('.dn-item').forEach((b) => (b.onclick = () => { const n = notes.find((q) => q.id === b.dataset.id); if (!n) return; if (!shown) act('show'); const [, y] = placeOf(n); scrollTo({ top: y - 120, behavior: 'smooth' }); const el = layer.querySelector(`[data-id="${n.id}"]`); if (el) { el.classList.remove('dn-min'); opened.add(n.id); el.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 }) } }))
     panel.querySelector('.dn-out').onclick = (e) => { e.preventDefault(); LS('code', null); notes = []; drawNotes(); panel.remove(); panel = null; drawFab() } }
 
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-  const when = (t) => { const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : new Date(t).toLocaleDateString() }
+  const when = (t) => { const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 1 ? 'now' : m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) }
+  // a reply (reply_to set) shows inside the note it answers, never as a note of its own
+  const tops = () => notes.filter((n) => !n.reply_to || !notes.some((q) => q.id === n.reply_to))
+  const repliesTo = (id) => notes.filter((n) => n.reply_to === id)
+  const opened = new Set()
+  const fit = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.min(320, ta.scrollHeight + 2) + 'px' }
 
   const editing = new Set(), timers = {}
   function drawNotes() {
-    const keep = new Set(notes.map((n) => n.id))
+    const keep = new Set(tops().map((n) => n.id))
     layer.querySelectorAll('.dn-note').forEach((el) => { if (!keep.has(el.dataset.id) || !shown) el.remove() })
     if (!shown) return
-    notes.forEach((n) => { let el = layer.querySelector(`[data-id="${n.id}"]`)
+    tops().forEach((n) => { let el = layer.querySelector(`[data-id="${n.id}"]`)
       if (!el) { el = document.createElement('div'); el.className = 'dn-note'; el.dataset.id = n.id
-        el.innerHTML = `<div class="dn-head"><b class="dn-who"></b><span class="dn-when"></span><span class="sp"></span><button data-a="min" title="Fold">–</button><button data-a="done" title="Mark done">Done</button><button data-a="del" title="Delete">Delete</button></div><textarea class="dn-body" placeholder="Write a note"></textarea><div class="dn-tools">${Object.keys(COLORS).map((c) => `<button class="dn-dot" data-c="${c}" style="background:${COLORS[c][0]}" title="${c}"></button>`).join('')}</div>`
+        el.innerHTML = `<div class="dn-head"><b class="dn-who"></b><span class="dn-when"></span><span class="dn-peek"></span><span class="sp"></span><button data-a="min" title="Fold or open">–</button><button data-a="done" title="Mark resolved (it saves as you type; no need to press this)">Resolve</button><button data-a="del" title="Delete">✕</button></div><textarea class="dn-body" placeholder="Write a note (it saves as you type)"></textarea><div class="dn-replies"></div><div class="dn-tools">${Object.keys(COLORS).map((c) => `<button class="dn-dot" data-c="${c}" style="background:${COLORS[c][0]}" title="${c}"></button>`).join('')}</div>`
         layer.appendChild(el); wire(el) }
       const ta = el.querySelector('.dn-body'); if (!editing.has(n.id) && ta.value !== n.body) ta.value = n.body
+      el.querySelector('.dn-peek').textContent = (n.done ? '✓ ' : '') + n.body.split('\n')[0]
+      const reps = repliesTo(n.id), box = el.querySelector('.dn-replies'), html = reps.map((q) => `<div class="dn-reply" data-rid="${q.id}"><b>${esc(q.author || 'Someone')} · ${when(q.updated_at)}</b>${esc(q.body.replace(/^Claude:\s*/, ''))}<br><button data-del="${q.id}">Remove reply</button></div>`).join('')
+      if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; box.querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => { notes = notes.filter((q) => q.id !== b.dataset.del); drawNotes(); try { await rpc('draft_note_delete', { p_id: b.dataset.del }) } catch (e) { tip(e.message) } })) }
+      if (n.done && !opened.has(n.id) && !editing.has(n.id)) el.classList.add('dn-min')
+      if (!el.classList.contains('dn-min')) fit(ta)
       el.querySelector('.dn-who').textContent = n.author || 'Someone'; el.querySelector('.dn-when').textContent = when(n.updated_at)
-      el.querySelector('[data-a="done"]').textContent = n.done ? 'Reopen' : 'Done'
+      el.querySelector('[data-a="done"]').textContent = n.done ? 'Reopen' : 'Resolve'
       el.style.background = COLORS[n.color][0]; el.style.borderTopColor = COLORS[n.color][1]; el.classList.toggle('done', !!n.done)
       if (!el.dataset.drag) { const [x, y] = placeOf(n); el.style.left = Math.min(x, document.documentElement.clientWidth - 240) + 'px'; el.style.top = y + 'px' } }) }
 
@@ -99,11 +116,11 @@
   function wire(el) {
     const N = () => notes.find((q) => q.id === el.dataset.id), ta = el.querySelector('.dn-body')
     ta.onfocus = () => editing.add(el.dataset.id); ta.onblur = () => { editing.delete(el.dataset.id); const n = N(); if (n) save(n, true) }
-    ta.oninput = () => { const n = N(); if (!n) return; n.body = ta.value; if (me()) n.author = me(); save(n) }
+    ta.oninput = () => { fit(ta); const n = N(); if (!n) return; n.body = ta.value; if (me()) n.author = me(); save(n) }
     el.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => { const n = N(); n.color = b.dataset.c; drawNotes(); save(n, true) }))
-    el.querySelector('[data-a="min"]').onclick = () => el.classList.toggle('dn-min')
-    el.querySelector('[data-a="done"]').onclick = () => { const n = N(); n.done = !n.done; drawNotes(); save(n, true) }
-    el.querySelector('[data-a="del"]').onclick = async () => { const n = N(); if (n.body && !confirm('Delete this note for everyone?')) return; notes = notes.filter((q) => q !== n); drawNotes(); drawFab(); try { await rpc('draft_note_delete', { p_id: n.id }) } catch (e) { tip(e.message) } }
+    el.querySelector('[data-a="min"]').onclick = () => { const id = el.dataset.id; if (el.classList.toggle('dn-min')) opened.delete(id); else { opened.add(id); fit(ta) } }
+    el.querySelector('[data-a="done"]').onclick = () => { const n = N(); n.done = !n.done; if (n.done) opened.delete(n.id); else opened.add(n.id); el.classList.toggle('dn-min', n.done); drawNotes(); save(n, true) }
+    el.querySelector('[data-a="del"]').onclick = async () => { const n = N(); if (n.body && !confirm('Delete this note for everyone?')) return; const reps = repliesTo(n.id); notes = notes.filter((q) => q !== n && q.reply_to !== n.id); drawNotes(); drawFab(); try { for (const q of [n, ...reps]) await rpc('draft_note_delete', { p_id: q.id }) } catch (e) { tip(e.message) } }
     // drag by the head
     const head = el.querySelector('.dn-head')
     head.onpointerdown = (e) => { if (e.target.closest('button')) return; e.preventDefault(); head.setPointerCapture(e.pointerId); el.dataset.drag = '1'
