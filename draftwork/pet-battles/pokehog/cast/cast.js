@@ -41,6 +41,29 @@ const C={
  leader:{name:'The masked leader',size:1.3,role:'The main villain, a head taller than anyone. Comes up the lane on midsummer night. Speaks very softly. Takes his gloves off one finger at a time. Perfectly turned out under the mask: a long coat with a crimson lining, a polished steel mask etched in gold with the Hogfather\'s mark, and pale gloves he never seems to wear.',mask:true,lead:true,size:1.08,pants:'#0c0f18'},
  rider:{name:'A masked rider',role:'Twelve of them, in black, in the Hogfather\'s iron masks. No colours, no banners, no hurry.',mask:true,size:1.04,pants:'#0c0f18'},
 };
+const MOODS={loin:['Happy','Cheeky','Scared'],tusker:['Telling a story','Laughing','Furious'],marjoram:['Unimpressed','Fond','Steady'],barnaby:['Serious','Almost a smile','Cold'],hester:['Fierce','Triumphant','Sulking'],coyle:['Kind','Amused','Grieving'],brannock:['Sneer','Threat','Grin'],collector:['Polite','Reading','Ashamed'],leader:['Soft','Gloves off','Listening'],rider:['Still','Turned','Close']};
+/* villagers: Lowfield and the Bramblecross market (Act I). One line each, the first thing they say. */
+const NPCS=[
+ ['wynn','Wynn Thatcher','Lowfield','Thatches every roof in the valley and swears the rain follows him from house to house.','"Mind the ladder. Mind it."',{hide:'#d8b08a',sh:'#b08a64',dk:'#8a6a48',snout:'#e4c0a0',shirt:'#8a6a3a',shirt2:'#6a5028',pants:'#4a4030',tusk:1,hat:'brim',hatC:'#e8c95a',band:'#8a6a3a',item:'sack'}],
+ ['dot','Dot Ferris','Lowfield','Runs the bakery. Up before Marjoram, which nobody else manages.','"If it\'s warm, it\'s not for you."',{hide:'#e8b4a8',sh:'#c8908a',dk:'#a06c68',snout:'#f2c6bc',shirt:'#e8e2d2',shirt2:'#c8bfa8',pants:'#6a5a4a',tusk:0,hair:'bun',hairC:'#6a4a3a',kerchief:'#5a8ac8',apron:true,item:'bread',size:1.04,heavy:true}],
+ ['sorrel','Sorrel','Lowfield','The farrier\'s apprentice. Soot to the elbows, a hammer always in hand.','"Shoes, wheels, gates. Not swords."',{hide:'#9a7a68',sh:'#7a5e4e',dk:'#5a443a',snout:'#ac8c7a',shirt:'#5a4a3a',shirt2:'#3a2e24',pants:'#3a3a44',tusk:2,hair:'short',hairC:'#2a2220',apron:true,apronC:'#6a4a2a',item:'hammer'}],
+ ['pell','Gaffer Pell','Lowfield','Has ridden every Lowfield Fair for sixty years on the same hay bike. Never finished one.','"This is my year."',{hide:'#c8b4a4',sh:'#a8927e',dk:'#7e6a58',snout:'#d8c4b4',shirt:'#6a7a4a',shirt2:'#4a5a34',pants:'#5a4a3a',tusk:3,whisk:true,brows:'#f4efe4',hat:'brim',hatC:'#e8c95a',band:'#be222a',hunch:true,size:.95}],
+ ['briar','Nan Briar','Lowfield','Keeps bees on the hill above the bridge and talks to them more than to people.','"They know when you\'re lying."',{hide:'#e0b898',sh:'#bc9470',dk:'#94704c',snout:'#ecc8a8',shirt:'#e8e2d2',shirt2:'#c8bfa8',pants:'#8a7a5a',tusk:0,hat:'veil',hatC:'#e8e2d2',band:'#8a7a5a',item:'jar',hunch:true}],
+ ['ottery','Miss Ottery','Lowfield','The schoolteacher. Taught all three Lowfield children, and has opinions about each.','"Loin. Sit down. No, the other way."',{hide:'#eac0c4',sh:'#c89aa0',dk:'#a0747c',snout:'#f4ccd0',shirt:'#5a6a8a',shirt2:'#3e4a66',pants:'#3e4a66',tusk:0,hair:'bun',hairC:'#d8d0c8',glasses:true,scarf:'#8a4a6a',item:'book',tall:true,thin:true}],
+ ['rufus','Rufus Crane','Lowfield','The miller. Flour in his whiskers, in his ears, in his tea.','"Grind\'s Thursday. Always was."',{hide:'#e0c8b8',sh:'#bca490',dk:'#948070',snout:'#ecd8c8',shirt:'#c8c0b0',shirt2:'#a8a090',pants:'#7a7266',tusk:2,whisk:true,hat:'cap',hatC:'#e8e2d2',item:'sack',size:1.1,heavy:true,dust:true}],
+ ['bess','Bess Hollin','Lowfield','Keeps the Wheel and Plough. Knows every rider\'s drink and every rider\'s debts.','"Tusker\'s tab? Ask his wife."',{hide:'#d8988a',sh:'#b4746a',dk:'#8a544c',snout:'#e4aca0',shirt:'#8a2a3a',shirt2:'#641e2a',pants:'#3a2a32',tusk:0,hair:'tails',hairC:'#e8c95a',ribbon:'#8a2a3a',apron:true,item:'mug',heavy:true}],
+ ['hob','Hob Danter','Lowfield','Heckles every race in the valley from the same wall. Has never once been on a bike.','"Pedal, you pudding!"',{hide:'#e8a0a0',sh:'#c47c7c',dk:'#9c5a5a',snout:'#d86a6a',shirt:'#6a5a7a',shirt2:'#4a3e58',pants:'#4a4a3a',tusk:1,hat:'flat',hatC:'#4a4a3a',item:'bottle',heavy:true}],
+ ['mags','Mags Tolley','Lowfield','Makes the cheese the fair is raced for. Takes it very seriously.','"Nineteen years. It\'s a good cheese."',{hide:'#d6b28c',sh:'#b28e68',dk:'#8a6a48',snout:'#e2c0a0',shirt:'#e8e2d2',shirt2:'#c8bfa8',pants:'#5a6a4a',tusk:0,hair:'short',hairC:'#8a6a4a',apron:true,apronC:'#5a8ac8',stripes:true,item:'cheese',size:1.04}],
+ ['lark','Lark Ferris','Lowfield','Dot\'s girl, Hester\'s age, and her sworn enemy in the children\'s race.','"Hester cheats. Everyone knows."',{hide:'#f0c0b8',sh:'#cc9a92',dk:'#a4766e',snout:'#f6d0c8',shirt:'#e8c95a',shirt2:'#c8a83a',pants:'#8a5a9a',tusk:0,hair:'tails',hairC:'#3a2a22',ribbon:'#5a8ac8',size:.82}],
+ ['tam','Tam and Tibb','Lowfield','Twin piglets who chase the hens, the goat and, given the chance, the post rider.','"We didn\'t!"',{hide:'#f2b0b8',sh:'#d08c96',dk:'#a86a74',snout:'#f8c4ca',shirt:'#5aa88a',shirt2:'#3e8a6e',pants:'#3b4a6b',tusk:0,hair:'tuft',hairC:'#d08c96',size:.8}],
+ ['jory','Old Jory','Lowfield','Fishes off the bridge every morning. Has caught nothing since the spring of the flood.','"They\'re down there. I hear them."',{hide:'#b8a898',sh:'#98887a',dk:'#726458',snout:'#c8b8a8',shirt:'#4a6a7a',shirt2:'#34505e',pants:'#4a4a3a',tusk:3,whisk:true,hat:'flat',hatC:'#6a5a3a',item:'rod',hunch:true}],
+ ['ebb','Brother Ebb','Lowfield','Keeps the little chapel by the waystone. Rings the bell for weddings, funerals and the fair.','"Bless the road, and all who ride it."',{hide:'#c8b0a8',sh:'#a88e86',dk:'#806a64',snout:'#d6c0b8',shirt:'#3a3a44',shirt2:'#26262e',pants:'#3a3a44',tusk:1,robe:true,item:'bell',tall:true}],
+ ['corin','Corin Vale','On the road','The Wardens\' post rider. Comes through Lowfield twice a week; he brought Barnaby\'s letter from Halden.','"Letter for Lowfield farm. Big one."',{hide:'#d8b0a0',sh:'#b48c7c',dk:'#8a6a5c',snout:'#e4c0b0',shirt:'#2a5080',shirt2:'#1e3a60',pants:'#2e3448',tusk:2,hat:'cap',hatC:'#2a5080',stripe:'#d8b84a',item:'satchel'}],
+ ['ama','Ama Penn','Bramblecross','Sells cloth at the Bramblecross market. Has measured every rider in the valley for kit at least once.','"Arms out. No, out."',{hide:'#b88a6a',sh:'#94684c',dk:'#6e4c34',snout:'#c89c7c',shirt:'#c8582a',shirt2:'#a03e1a',pants:'#5a3a6a',tusk:0,hair:'bun',hairC:'#2a1a14',kerchief:'#e8c95a',item:'cloth'}],
+ ['quill','Tobias Quill','Bramblecross','The toll clerk at the Bramblecross bridge. Writes down what Brannock takes. Hates it.','"I only write it down."',{hide:'#c0b0b8',sh:'#9c8c94',dk:'#766870',snout:'#d0c0c8',shirt:'#3a3a4a',shirt2:'#26262e',pants:'#2a2a30',tusk:0,glasses:true,hair:'short',hairC:'#5a5a5a',band:'#d8b84a',item:'book',thin:true}],
+ ['ned','Ned Barrow','Bramblecross','Sells apples and pears from a cart. Gives Loin one every market day and tells him not to tell Barnaby.','"Go on. Quick, before he looks."',{hide:'#e0a890',sh:'#bc846e',dk:'#94644e',snout:'#ecbca6',shirt:'#5a7a3a',shirt2:'#3e5a26',pants:'#5a4a3a',tusk:2,hat:'cap',hatC:'#5a7a3a',apron:true,item:'apple',heavy:true}],
+];
+for(const [id,name,place,role,line,o] of NPCS){C[id]=Object.assign({name,role:`${place}. ${role}`},o);MOODS[id]=[line]}
 /* Loin through the story: bigger and more jacked every act (Ray, 17 Dec) */
 const L0=C.loin;
 const STAGES=[
@@ -52,6 +75,9 @@ const STAGES=[
  ['loin6','Act VI','What it costs','The title screen\'s Sir Loin: massive, bloodied, black and red, with the Legendary blade.',{bulk:5,tusk:6,shirt:'#1a1a22',shirt2:'#0e0e14',trim:'#be222a',brand:true,scars:true,blood:true,blade:true,browA:2,hair:'shag',hairC:'#a86470',scarf:null,pants:'#1a1a22'}]];
 for(const [id,,,,ov] of STAGES)if(ov)C[id]=Object.assign({},L0,{name:'Loin'},ov);
 const ANIMALS={
+ hens:{name:'The hens',role:'Lowfield. Everyone\'s and no one\'s. Chased daily by Tam and Tibb; never caught.'},
+ nettle:{name:'Nettle',role:'Lowfield. Nan Briar\'s goat. Eats washing, hats and, once, a letter from Halden.'},
+ soot:{name:'Soot',role:'Lowfield. The cat at Old Coyle\'s loft. Has an understanding with the pigeons.'},
  pip:{name:'Pip',role:'Hester\'s racing pigeon. Practical, blunt, reads maps, disapproves of almost everything. Loin\'s only family for most of the game.'},
  mouse:{name:'The field mouse',role:'Moves into the crate on Loin\'s bike in Chapter 2 and refuses to leave. Spin type. Still unnamed.'},
  gristle:{name:'Gristle',role:'Brannock\'s razorback, on a chain in Act I. Silent, proud. Joins Loin in Act II because he wants to.'},
@@ -80,7 +106,9 @@ function sprite(o,dir,fr){
  if(o.trim){r(12-bw+1,ty+1,bw*2-1,1,o.trim);if(dir!==2)r(11.5,ty+1,1,8,o.trim)}
  if(o.scars&&dir!==2){p(9,ty+3,'#d88a90');p(10,ty+4,'#d88a90');p(15,ty+5,'#d88a90');p(14,ty+6,'#d88a90')}
  if(o.blood&&dir!==2){r(13,ty+2,2,2,'#b5161f');p(10,ty+6,'#8a0f16')}
- if(o.apron&&dir!==2){r(9,ty+1,6,8,'#e8e2d2');r(9,ty+1,6,1,'#c8bfa8')}
+ if(o.robe){r(12-bw,ty+4,bw*2,6,o.shirt);r(12-bw,ty+9,bw*2,1,o.shirt2);r(11.5,ty,1,9,'#d8b84a')}
+ if(o.apron&&dir!==2){const ac=o.apronC||'#e8e2d2';r(9,ty+1,6,8,ac);r(9,ty+1,6,1,shade(ac.length===7?ac:'#e8e2d2'));if(o.stripes)for(let x=9.5;x<15;x+=2)r(x,ty+2,.6,7,'#e8e2d2')}
+ if(o.dust&&dir!==2){p(9,ty+2,'#f4efe4');p(14,ty+4,'#f4efe4');p(11,ty+6,'#f4efe4')}
  if(o.dungarees&&dir!==2){r(9,ty+2,6,7,o.dungarees);r(9,ty,1,3,o.dungarees);r(14,ty,1,3,o.dungarees)}
  if(o.braces&&dir!==2){r(9,ty,1,8,o.braces);r(14,ty,1,8,o.braces)}
  if(o.stripe){r(12-bw+1,ty+3,bw*2-1,1,o.stripe)}
@@ -94,12 +122,21 @@ function sprite(o,dir,fr){
   if(o.ribbonArm)r(12-bw-.5+B*.2-ar,ay,ar*2,1,'#be222a')}
  if(o.blade&&dir!==2){const bx=dir===1?3:21;r(bx,ay-12,1.5,15,'#d8dee8');r(bx+1,ay-12,.6,15,'#ffffff');r(bx-1.5,ay+2,4.5,1,'#d8b84a');r(bx,ay+3,1.5,3,'#3a2a22');p(bx,ay-6,'#b5161f')}
  if(o.cane){const cx=dir===1?7:19;r(cx,ay,1,10-by,'#6a4a2a');r(cx-1,ay,3,1,'#6a4a2a')}
+ if(o.item&&dir!==2)item(K,o.item,dir===1?5:17,ay);
  if(o.ledger&&dir!==2){r(dir===1?6:16,ay,5,4,'#7a2a20');r(dir===1?6:16,ay,5,1,'#efe9dc')}
  // tail on the back
  if(dir===2){p(11,ty+7,o.sh);p(12,ty+6,o.sh);p(13,ty+7,o.sh)}
  // head
  const hy=8+by+bob*.5;head(K,o,dir,hy,fr);
  outline(c);return c}
+function item(K,it,x,y){const {r,p,e}=K;
+ const I={sack:()=>{e(x+2,y+2,2.6,3,'#c8a86a');r(x+1,y-1,2,1,'#8a6a3a')},bread:()=>{e(x+2,y+1,3,1.6,'#c8843a');p(x+1,y,'#e8a85a');p(x+3,y,'#e8a85a')},
+  hammer:()=>{r(x+1,y-2,1,6,'#6a4a2a');r(x,y-3,3,2,'#6a6e78')},jar:()=>{r(x,y,3,4,'#e8a82a');r(x,y-1,3,1,'#e8e2d2')},book:()=>{r(x,y,4,3,'#5a2a6a');r(x,y,4,.8,'#e8e2d2')},
+  mug:()=>{r(x,y,3,3,'#c8a86a');r(x,y-1,3,1,'#f4efe4');p(x+3,y+1,'#c8a86a')},bottle:()=>{r(x+1,y-1,1,2,'#3a6a3a');r(x,y+1,3,3,'#3a6a3a')},
+  cheese:()=>{e(x+2,y+1,3,2,'#e8c95a');p(x+1,y,'#c8a83a')},rod:()=>{for(let i=0;i<10;i++)p(x+1+i*.3,y+2-i,'#8a6a4a');p(x+4,y-8,'#d8dee8')},
+  bell:()=>{e(x+1.5,y+1.5,1.8,2,'#d8b84a');p(x+1,y-1,'#6a4a2a')},satchel:()=>{r(x,y,4,3,'#6a4a2a');r(x,y,4,1,'#8a6a3a')},
+  cloth:()=>{r(x-1,y,5,2,'#5a8ac8');r(x-1,y+2,5,2,'#e86a7a')},apple:()=>{e(x+1.5,y+1.5,1.6,1.6,'#c8302a');p(x+1,y,'#5a8a3a')}};
+ (I[it]||(()=>{}))()}
 function shade(h){const [a,b,c]=rgb(h);return `rgb(${a*.75|0},${b*.75|0},${c*.75|0})`}
 function head(K,o,dir,hy,fr){const {r,e,d,t,p}=K;const blink=fr===5;const sE=K.s;const B=o.bulk||0;
  // ears
@@ -134,7 +171,8 @@ function hairHat(K,o,dir,hy){const {r,e,d,t,p}=K;
  if(o.hair==='tails'){e(12,hy-5,6,2,o.hairC);if(dir!==1){e(4,hy+2,1.3,2.6,o.hairC);e(20,hy+2,1.3,2.6,o.hairC);r(3,hy-1,2,1,o.ribbon);r(19,hy-1,2,1,o.ribbon)}else{e(18,hy+2,1.3,2.6,o.hairC);r(17,hy-1,2,1,o.ribbon)}}
  if(o.hat==='cap'){e(12,hy-5,7,2.6,o.hatC);r(6,hy-5,12,1,'#f4efe4');if(dir===0)r(7,hy-3,10,1.5,shade(o.hatC));if(dir===1)r(3,hy-4,5,1.5,shade(o.hatC))}
  if(o.hat==='flat'){e(12,hy-5,7.5,2.4,o.hatC);d(12,hy-6,6,1.5,shade(o.hatC),.5);if(dir===0)r(6,hy-4,12,1.2,shade(o.hatC));if(dir===1)r(4,hy-4,5,1.2,shade(o.hatC))}
- if(o.hat==='brim'){e(12,hy-5,9,2,o.hatC);e(12,hy-7,5,2.6,o.hatC);r(7,hy-6,10,1,o.band)}}
+ if(o.hat==='brim'||o.hat==='veil'){e(12,hy-5,9,2,o.hatC);e(12,hy-7,5,2.6,o.hatC);r(7,hy-6,10,1,o.band)}
+ if(o.hat==='veil'&&dir!==2){K.dr(4,hy-4,16,9,'#e8e2d2',.3)}}
 /* the leader: the main villain. Perfectly turned out under the mask: a long charcoal greatcoat with a crimson lining,
    a high collar, silver buttons, pale gloves held in one hand, and a polished steel mask etched in gold. */
 const LS={coat:'#2c3040',coatD:'#1e2130',coatL:'#464c60',red:'#9a1a24',redD:'#6a0f16',steel:'#cdd3dd',steelD:'#9aa2b0',steelL:'#f4f8ff',gold:'#d8b84a',glove:'#d8d0c0',hair:'#14141c'};
@@ -173,6 +211,11 @@ function animal(id,dir,fr){const [c,g]=cv(24,30);const K=kit(g);const {r,e,d,t,p
    if(dir===1){r(5,16-hop,2,1,'#e8c0a0');if(!blink){p(8,15-hop,'#e88a2a');p(8,14-hop,NIGHT)}}else{r(11,17-hop,2,1,'#e8c0a0');if(!blink){p(10,15-hop,'#e88a2a');p(14,15-hop,'#e88a2a')}}
    r(dir===1?14:7,20-hop,3,4,'#6a7280');r(dir===1?14:15,20-hop,dir===1?3:2,4,'#6a7280');r(7,23-hop,10,1,'#4a5260')}
   r(10,26,1,2,'#e88a8a');r(13,26,1,2,'#e88a8a');outline(c);return c}
+ if(id==='hens'){const pk=fr%2;for(const [hx,hy,c1] of [[6,20,'#c8783a'],[15,24,'#efe9dc'],[9,27,'#8a5a2a']]){e(hx+2,hy+1,3,2.2,c1);e(hx+(dir===1?0:3),hy-1-(dir===2?0:pk),1.6,1.6,c1);p(hx+(dir===1?0:3),hy-3-(dir===2?0:pk),'#d82a2a');if(dir!==2)p(hx+(dir===1?-1:4),hy-1-pk,'#e8a82a');r(hx+1,hy+3,1,1.5,'#e8a82a');r(hx+3,hy+3,1,1.5,'#e8a82a')}outline(c);return c}
+ if(id==='nettle'){const B2='#e8e2d2',S2='#c8bfa8';if(dir===1){r(7+st,23,1.6,5,S2);r(16-st,23,1.6,5,S2);r(9-st,23,1.6,5,B2);r(14+st,23,1.6,5,B2);K.s(13,20+bob*.5,6.5,3.6,B2,S2,null,.3);e(6,16+bob*.5,3,2.6,B2);r(3,17+bob*.5,2,1.6,B2);r(4,19+bob*.5,1,2.5,'#c8bfa8');t([[6,13],[8,9],[8,14]],'#8a7a5a');if(!blink)p(5,15+bob*.5,'#8a6a2a');r(19,18,2,1.4,B2)}
+  else{r(9,23-(st>0?1:0),1.6,5,B2);r(13.4,23-(st<0?1:0),1.6,5,B2);K.s(12,20+bob*.5,5,5,B2,S2,null,.3);if(dir!==2){e(12,14+bob*.5,3.4,3.6,B2);t([[9,12],[8,7],[11,11]],'#8a7a5a');t([[13,11],[16,7],[15,12]],'#8a7a5a');r(11.5,17+bob*.5,1,3,S2);if(!blink){p(10,13+bob*.5,'#8a6a2a');p(14,13+bob*.5,'#8a6a2a')}}else r(11.5,25,1,2,S2)}outline(c);return c}
+ if(id==='soot'){const B2='#26262e';if(dir===1){r(8,24,1.4,3,B2);r(14,24,1.4,3,B2);K.s(12,22+bob*.3,5,2.6,B2,'#16161c',null,.3);e(7,19,2.6,2.4,B2);t([[5,17],[6,14],[7.5,17]],B2);t([[7.5,17],[9,14],[9.5,17.5]],B2);if(!blink)p(6,19,'#c8e84a');for(let i=0;i<6;i++)p(17+i*.6,21-i*.9+Math.sin(i+fr)*.5,B2)}
+  else{K.s(12,23,4,4,B2,'#16161c',null,.3);e(12,17,3,2.8,B2);t([[9,16],[9.5,12.5],[11.5,15]],B2);t([[12.5,15],[14.5,12.5],[15,16]],B2);if(dir!==2&&!blink){p(10.5,17,'#c8e84a');p(13.5,17,'#c8e84a')}r(15,23,4,1,B2)}outline(c);return c}
  if(id==='mouse'){const [c2,g2]=cv(24,30);const M=kit(g2);
   M.e(12,25,3,2,'#b08a6a');M.d(13,26,2,1.5,'#8a6a4a',.5);if(dir!==2){M.e(dir===1?9:12,23,2,1.8,'#b08a6a');M.e(dir===1?10:10.5,21.5,1,1,'#e8b0a8');M.e(dir===1?10:13.5,21.5,1,1,'#e8b0a8');M.p(dir===1?8:11,23,NIGHT);if(dir===0)M.p(13,23,NIGHT);M.p(dir===1?7:12,24,'#e88a8a')}
   M.r(dir===1?15:12,26,dir===1?4:1,1,'#d8a0a0');if(dir===2)M.r(12,27,1,3,'#d8a0a0');outline(c2);return c2}
@@ -200,7 +243,6 @@ function animal(id,dir,fr){const [c,g]=cv(24,30);const K=kit(g);const {r,e,d,t,p
  return c}
 
 /* ---------- portraits: 40-unit grid at u=2 (80 x 80 px), three expressions ---------- */
-const MOODS={loin:['Happy','Cheeky','Scared'],tusker:['Telling a story','Laughing','Furious'],marjoram:['Unimpressed','Fond','Steady'],barnaby:['Serious','Almost a smile','Cold'],hester:['Fierce','Triumphant','Sulking'],coyle:['Kind','Amused','Grieving'],brannock:['Sneer','Threat','Grin'],collector:['Polite','Reading','Ashamed'],leader:['Soft','Gloves off','Listening'],rider:['Still','Turned','Close']};
 function portrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d,tt=K.t,p}=K;const o=C[id]||{};
  const talk=RM?0:Math.floor(t*6)%3,blink=!RM&&(Math.floor(t*10)%37===0);
  r(0,0,40,40,o.mask?'#141a28':'#2e4a3a');d(20,14,26,18,o.mask?'#1c2436':'#3e6a4a',.5);d(20,40,26,10,o.mask?'#0e1220':'#2a3a2e',.5);
@@ -229,7 +271,7 @@ function portrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d
  if(o.scars){r(7,36,5,.6,'#d88a90');r(26,38,4,.6,'#d88a90');r(27,8,.8,6,'#d88a90')}
  if(o.ribbonArm){r(3,35,6,1.6,'#be222a');r(7,36.6,1,2.4,'#be222a')}
  if(o.blade){r(35,0,2.4,40,'#d8dee8');r(36.4,0,.8,40,'#ffffff');r(35,10,2.4,3,'#b5161f');r(35.6,13,1,6,'#8a0f16')}
- if(o.apron)r(12,35,16,6,'#e8e2d2');if(o.dungarees){r(13,35,14,6,o.dungarees);r(13,33,2,3,o.dungarees);r(25,33,2,3,o.dungarees)}
+ if(o.apron){r(12,35,16,6,o.apronC||'#e8e2d2');if(o.stripes)for(let x=13;x<28;x+=3)r(x,35,1,6,'#e8e2d2')}if(o.robe){r(19,32,2,9,'#d8b84a');e(20,33,6,1.6,o.shirt2)}if(o.dungarees){r(13,35,14,6,o.dungarees);r(13,33,2,3,o.dungarees);r(25,33,2,3,o.dungarees)}
  if(o.braces){r(12,33,2,8,o.braces);r(26,33,2,8,o.braces)}if(o.stripe)r(5,37,30,1.5,o.stripe);
  if(o.scarf){e(20,33.5,9,2.2,o.scarf);r(23,34,3,5,o.scarf)}if(o.kerchief)e(20,33.5,8,1.5,o.kerchief);
  if(o.studs)for(const x of [9,14,26,31])r(x,36,1.5,1.5,o.studs);if(o.band&&!o.studs)r(5,38,30,1.2,o.band);
@@ -247,7 +289,7 @@ function portrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d
  if(o.hair==='tails'){e(20,9,12,3.4,o.hairC);K.s(4.5,25,2.4,5,o.hairC,shade(o.hairC),null,.2);K.s(35.5,25,2.4,5,o.hairC,shade(o.hairC),null,.2);r(3,17,4,2.4,o.ribbon);r(33,17,4,2.4,o.ribbon)}
  if(o.hat==='cap'){K.s(20,8,14,4.6,o.hatC,shade(o.hatC),null,.3);r(8,10,24,1.4,'#f4efe4');r(9,11.4,20,2,shade(o.hatC));r(16,4,8,1,'#f4efe4')}
  if(o.hat==='flat'){K.s(20,8,15,4,o.hatC,shade(o.hatC),null,.3);r(7,10,26,1.6,shade(o.hatC))}
- if(o.hat==='brim'){e(20,9,19,2.6,o.hatC);e(20,5,10,4.4,o.hatC);r(10,6.6,20,1.6,o.band)}
+ if(o.hat==='brim'||o.hat==='veil'){e(20,9,19,2.6,o.hatC);e(20,5,10,4.4,o.hatC);r(10,6.6,20,1.6,o.band)}
  // eyes by mood
  const eye=(x,y)=>{if(blink){r(x-2.4,y,4.8,1,NIGHT);return}
   const shut=(id==='tusker'&&m===1)||(id==='marjoram'&&m===1)||(id==='coyle'&&m===1)||(id==='hester'&&m===1);
@@ -259,6 +301,8 @@ function portrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d
  const a=o.browA!=null?o.browA:bAng[m];K.t([[9,14+a],[17,14-a*.2],[17,15.2-a*.2],[9,15.2+a]],browCol);K.t([[23,14-a*.2],[31,14+a],[31,15.2+a],[23,15.2-a*.2]],browCol);
  if(o.glasses){g.fillStyle='rgba(200,230,255,.12)';g.fillRect(19,31,14,11);g.fillRect(47,31,14,11);g.strokeStyle='#c9a86a';g.lineWidth=1;g.strokeRect(18.5,30.5,15,12);g.strokeRect(46.5,30.5,15,12);r(16.5,21,7,.6,'#c9a86a')}
  eye(13.5,ey);eye(26.5,ey);
+if(o.hat==='veil')K.dr(2,10,36,24,'#e8e2d2',.25);
+ if(o.dust)for(const [x,y] of [[10,12],[28,14],[16,30],[25,9],[31,24]])r(x,y,1,1,'#f4efe4');
  if(o.freckles)for(const [x,y] of [[10,23],[12,24.5],[9,25.5],[28,23],[30,24.5],[31,22.5]])r(x,y,1,1,DK);
  if(o.blood){r(24,8,5,2,'#b5161f');r(26,10,1.2,5,'#8a0f16');r(10,28,3,1.4,'#b5161f');r(15,36,4,2,'#8a0f16')}
  if(o.scar){r(27,9,1.2,14,'#d8a0a0');r(26,12,3,1,'#d8a0a0');r(26,17,3,1,'#d8a0a0')}
@@ -298,6 +342,12 @@ function leaderFace(g,K,m,t){const {r,e,p}=K;const tilt=m===2?1:0;
  if(m===2){for(let i=0;i<40;i++)for(let j=0;j<40;j++){const v=Math.max(Math.abs(i-20),Math.abs(j-20))/20;if(v>.78&&BAYER[((j*2)&3)*4+((i*2)&3)]<(v-.78)*5)r(i,j,1,1,'#05070c')}}
  const lg=g.createRadialGradient(20,10,1,20,10,70);lg.addColorStop(0,'rgba(255,230,190,.18)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(0,0,80,80)}
 function animalPortrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const {r,e,d,p}=K;const blink=!RM&&(Math.floor(t*10)%41===0);
+ if(id==='hens'||id==='nettle'||id==='soot'){r(0,0,40,40,'#2e4a3a');d(20,14,26,18,'#3e6a4a',.5);
+  if(id==='hens'){K.s(20,30,13,9,'#c8783a','#a05a2a',null,.3);K.s(17,15,7,7,'#c8783a','#a05a2a',null,.3);K.t([[13,9],[15,4],[17,8],[19,3],[21,8]],'#d82a2a');K.t([[10,15],[5,17],[10,18]],'#e8a82a');e(11,20,1.6,2.6,'#d82a2a');if(!blink){e(14,13,1.6,1.6,'#f4efe4');r(14,13,1,1,NIGHT)}}
+  if(id==='nettle'){K.s(20,24,10,12,'#e8e2d2','#c8bfa8',null,.3);K.t([[12,14],[8,2],[15,11]],'#8a7a5a');K.t([[25,11],[32,2],[28,14]],'#8a7a5a');e(8,16,4,2,'#e8e2d2');e(32,16,4,2,'#e8e2d2');if(!blink){r(13,18,3,1.6,'#8a6a2a');r(24,18,3,1.6,'#8a6a2a');r(13.5,18,2,1,NIGHT);r(24.5,18,2,1,NIGHT)}r(17,30,6,1.4,'#6a5a4a');r(19,33,2,6,'#c8bfa8');K.t([[22,30],[33,26],[34,30],[24,33]],'#be222a');r(30,25,3,1,'#e8c95a')}
+  if(id==='soot'){K.s(20,24,12,11,'#26262e','#16161c',null,.3);K.t([[9,17],[10,4],[17,13]],'#26262e');K.t([[23,13],[30,4],[31,17]],'#26262e');K.t([[11,14],[11.5,8],[15,13]],'#6a4a5a');K.t([[25,13],[28.5,8],[29,14]],'#6a4a5a');
+   if(!blink){e(14.5,21,2.6,2.2,'#c8e84a');e(25.5,21,2.6,2.2,'#c8e84a');r(14,19.5,1,3,NIGHT);r(25,19.5,1,3,NIGHT)}else{r(12,21,5,1,NIGHT);r(23,21,5,1,NIGHT)}K.t([[18.5,26],[21.5,26],[20,27.5]],'#d88a9a');for(const y of [27,29]){r(5,y,9,.5,'#d8d8e0');r(26,y,9,.5,'#d8d8e0')}}
+  frame(g,n);return c}
  r(0,0,40,40,'#2e4a3a');d(20,14,26,18,'#3e6a4a',.5);d(20,40,26,10,'#2a3a2e',.5);
  if(id==='pip'){const tilt=m===1?2:0;e(20,36,14,8,'#8a92a0');e(20,30,9,5,'#5aa88a');d(22,30,8,4,'#9a6ab0',.5);
   K.s(20,18+tilt*.3,11,11,'#9aa2b0','#7a8290',null,.3);K.t([[14,22],[8,23+tilt],[14,25]],'#3a3a40');r(13,21,3,2,'#e8c0a0');
@@ -317,7 +367,7 @@ function animalPortrait(id,m,t){const n=80,[c,g]=cv(n,n);const K=kit(g,2);const 
   if(dog&&m===1){r(18,32,4,4,'#e86a7a')}if(m===0&&!dog){K.t([[9,14],[17,16],[17,17],[9,15.6]],'#1a0e08');K.t([[23,16],[31,14],[31,15.6],[23,17]],'#1a0e08')}}
  const lg=g.createRadialGradient(8,8,1,8,8,70);lg.addColorStop(0,'rgba(255,240,200,.22)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(0,0,n,n);
  frame(g,n);return c}
-const AMOODS={pip:['Disapproving','Head on one side','Carrying a note'],mouse:['Curious','With cheese','In the crate'],gristle:['Glaring','Calm','On the chain'],bracken:['Alert','Happy','Waiting']};
+const AMOODS={hens:['Scratching'],nettle:['Chewing a hat'],soot:['Watching the loft'],pip:['Disapproving','Head on one side','Carrying a note'],mouse:['Curious','With cheese','In the crate'],gristle:['Glaring','Calm','On the chain'],bracken:['Alert','Happy','Waiting']};
 function frame(g,n){g.fillStyle=NIGHT;g.fillRect(0,0,n,2);g.fillRect(0,n-2,n,2);g.fillRect(0,0,2,n);g.fillRect(n-2,0,2,n);g.fillStyle='#c9a86a';g.fillRect(2,2,n-4,1);g.fillRect(2,2,1,n-4)}
 
 /* ---------- grass tile for the walking boxes and the yard ---------- */
@@ -329,12 +379,12 @@ function grass(w,h,seed=1){const [c,g]=cv(w,h);g.fillStyle='#5b8a3c';g.fillRect(
 /* ---------- page wiring ---------- */
 const ORDER=['loin','tusker','marjoram','barnaby','hester','pip','coyle','mouse','bracken','brannock','gristle','collector','leader','rider'];
 const draws=[];
-function card(id){const isA=!!ANIMALS[id],o=isA?ANIMALS[id]:C[id];const host=document.getElementById('cast-grid');
+function card(id,hostId='cast-grid'){const isA=!!ANIMALS[id],o=isA?ANIMALS[id]:C[id];const host=document.getElementById(hostId);
  const el=document.createElement('article');el.className='who';el.id='c-'+id;
  const moods=isA?AMOODS[id]:MOODS[id];
  el.innerHTML=`<h3>${o.name}</h3><p class="role">${o.role}</p><div class="row"><div><canvas class="walk" width="96" height="46"></canvas><div class="cap">Walking: down, left, up, right</div></div></div><div class="faces">${moods.map((m,i)=>`<figure><canvas class="face" width="80" height="80" data-m="${i}"></canvas><figcaption>${m}</figcaption></figure>`).join('')}</div>`;
  host.appendChild(el);
- const wc=el.querySelector('.walk'),wg=wc.getContext('2d');wg.imageSmoothingEnabled=false;const bg=grass(96,46,ORDER.indexOf(id)+1);
+ const wc=el.querySelector('.walk'),wg=wc.getContext('2d');wg.imageSmoothingEnabled=false;const bg=grass(96,46,id.length*7+id.charCodeAt(0));
  const cache={};const get=(d,f)=>{const k=d+'.'+f;return cache[k]||(cache[k]=isA?animal(id,d,f):sprite(C[id],d,f))};
  draws.push(t=>{wg.drawImage(bg,0,0);const f=RM?0:Math.floor(t*6)%4;const idle=RM?0:(Math.floor(t*2)%9===0?5:f);
   [0,1,2,3].forEach((d,i)=>{const dir=d===3?1:d;const s=get(dir,dir===0&&f===0?idle:f);const x=Math.max(0,Math.min(96-s.width,i*24-(s.width-24)/2)),y=42-s.height;
@@ -391,12 +441,38 @@ function yard(){const el=document.getElementById('cv-yard');if(!el)return;const 
   // dithered dappled light, moving slowly
   const sh=g.getImageData(0,0,W,H),a=sh.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const l=.5+.5*Math.sin(x/23+t*.3)*Math.sin(y/17-t*.2);if(l>.8&&BAYER[(y&3)*4+(x&3)]<(l-.8)*3){const i=(y*W+x)*4;a[i]=Math.min(255,a[i]+18);a[i+1]=Math.min(255,a[i+1]+16);a[i+2]=Math.min(255,a[i+2]+6)}}
   g.putImageData(sh,0,0)})}
+function village(){const el=document.getElementById('cv-village');if(!el)return;const g=el.getContext('2d');g.imageSmoothingEnabled=false;const W=320,H=180;
+ const [bc,bgc]=cv(W,H);bgc.drawImage(grass(W,H,23),0,0);const K=kit(bgc);
+ // the green, a road, the river and the bridge
+ K.r(0,96,W,14,'#b89a6a');K.dr(0,96,W,14,'#9a7e52',.3);K.r(0,96,W,1,'#9a7e52');
+ for(let y=150;y<H;y++)K.r(0,y,W,1,y<153?'#3a6a8a':'#4a7a9a');K.dr(0,155,W,25,'#7ab0c8',.15);for(let i=0;i<14;i++)K.r((i*47)%W,160+(i*13)%16,6,1,'#9ad0e8');
+ K.r(140,106,40,48,'#b89a6a');K.r(136,138,48,22,'#8a8a92');K.dr(136,138,48,22,'#6a6a72',.35);K.r(136,138,48,2,'#b8b8c0');K.r(136,158,48,2,'#6a6a72');for(const x of [136,182])K.r(x,132,2,8,'#8a8a92');
+ // the waystone by the bridge
+ K.r(190,124,6,12,'#9a9a8a');K.r(190,124,6,1,'#c8c8b8');K.r(192,127,2,1,'#6a6a5a');K.r(192,130,2,1,'#6a6a5a');
+ // cottages along the top
+ const cottage=(x,w,wall,roof)=>{K.r(x,26,w,42,wall);K.dr(x,26,w,42,shade(wall),.25);K.r(x-4,14,w+8,14,roof);K.dr(x-4,14,w+8,14,shade(roof),.35);K.r(x+w/2-5,48,10,20,'#5a3a24');K.r(x+6,36,9,8,'#9ad0ff');K.r(x+6,36,9,1,'#f4efe4');K.r(x+w-15,36,9,8,'#9ad0ff');K.r(x+w-15,36,9,1,'#f4efe4');K.d(x+w/2,69,w/2,2,'rgba(0,0,0,.2)')};
+ cottage(8,50,'#d8c8a8','#e8c95a');cottage(70,46,'#c8b8a0','#8a3a2a');cottage(196,54,'#e0d0b4','#6a5a4a');cottage(262,50,'#d0c0a0','#e8c95a');
+ K.r(128,30,52,8,'#5a3a24');K.r(130,38,48,26,'#7a5a3a');for(let x=132;x<178;x+=5)K.r(x,38,1,26,'#5a3a24');K.r(140,4,6,30,'#8a8a92');K.r(138,4,10,3,'#5a5a62');K.r(142,8,2,4,'#d8b84a'); // the chapel and its bell tower
+ // market stalls on the green
+ const stall=(x,y,c1)=>{K.r(x,y,26,4,c1);for(let i=0;i<26;i+=4)K.r(x+i,y,2,4,'#f4efe4');K.r(x+1,y+4,1,10,'#6a4a2a');K.r(x+24,y+4,1,10,'#6a4a2a');K.r(x,y+11,26,4,'#8a6a4a');K.r(x,y+11,26,1,'#a88a6a')};
+ stall(20,76,'#be222a');stall(260,76,'#3b6ea8');K.e(30,85,2,1.6,'#e8c95a');K.e(36,85,2,1.6,'#e8c95a');K.e(268,85,1.6,1.6,'#c8302a');K.e(273,85,1.6,1.6,'#5a8a3a');
+ // the well
+ K.e(110,84,7,4,'#8a8a92');K.e(110,83,5,2.6,'#2a3a4a');K.r(103,74,1,9,'#6a4a2a');K.r(117,74,1,9,'#6a4a2a');K.r(102,72,17,2,'#8a3a2a');
+ const people=[['dot',40,58],['sorrel',90,70],['pell',60,118],['briar',230,60],['ottery',150,72],['rufus',260,110],['bess',200,74],['hob',10,110],['mags',24,58],['lark',120,118],['tam',100,122],['jory',160,124],['ebb',150,66],['corin',220,112],['wynn',290,58],['hens',70,124],['nettle',250,124],['soot',180,58]];
+ const ppl=people.map(([id,x,y],i)=>({id,x,y,hx:x,hy:y,tx:x,ty:y,dir:0,flip:false,wait:i*5,cache:{}}));
+ draws.push(t=>{g.drawImage(bc,0,0);const f=Math.floor(t*6)%4;ppl.sort((a,b)=>a.y-b.y);
+  for(const q of ppl){if(!RM){if(q.wait>0)q.wait--;else{const dx=q.tx-q.x,dy=q.ty-q.y,dist=Math.hypot(dx,dy);
+     if(dist<1){q.wait=25+((q.x*7+q.y*3)|0)%50;const ang=((q.x*13+q.y*7+t*3)|0)%628/100;q.tx=Math.max(4,Math.min(292,q.hx+Math.cos(ang)*24));q.ty=Math.max(54,Math.min(122,q.hy+Math.sin(ang)*12))}
+     else{const sp=q.id==='tam'||q.id==='hens'?.9:q.id==='pell'||q.id==='jory'?.3:.5;q.x+=dx/dist*sp;q.y+=dy/dist*sp;q.dir=Math.abs(dx)>Math.abs(dy)?1:(dy<0?2:0);q.flip=Math.abs(dx)>Math.abs(dy)&&dx>0}}}
+   const fr=!RM&&q.wait<=0?f:0;const k=q.dir+'.'+fr;const isA=!!ANIMALS[q.id];const s2=q.cache[k]||(q.cache[k]=isA?animal(q.id,q.dir,fr):sprite(C[q.id],q.dir,fr));
+   g.fillStyle='rgba(10,20,10,.28)';g.beginPath();g.ellipse(q.x+12,q.y+29,6,1.6,0,0,7);g.fill();
+   g.save();if(q.flip){g.translate(Math.round(q.x)+24,Math.round(q.y));g.scale(-1,1);g.drawImage(s2,0,0)}else g.drawImage(s2,Math.round(q.x),Math.round(q.y));g.restore()}})}
 function stages(){const host=document.getElementById('loin-stages');if(!host)return;
  for(const [id,act,title,words] of STAGES){const el=document.createElement('figure');el.className='stage';
   el.innerHTML=`<canvas class="st-walk" width="24" height="30"></canvas><canvas class="face" width="80" height="80"></canvas><figcaption><b>${act}: ${title}</b><br>${words}</figcaption>`;host.appendChild(el);
   const wc=el.querySelector('.st-walk'),wg=wc.getContext('2d');wg.imageSmoothingEnabled=false;const cache={};
   const fc=el.querySelector('.face'),fg=fc.getContext('2d');
   draws.push(t=>{const f=RM?0:Math.floor(t*6)%4;const k=f;const s2=cache[k]||(cache[k]=sprite(C[id],0,f));wg.fillStyle='#5b8a3c';wg.fillRect(0,0,24,30);wg.drawImage(s2,0,0);fg.drawImage(portrait(id,0,t),0,0)})}}
-function start(){ORDER.forEach(card);stages();yard();const f=t=>draws.forEach(d=>d(t));f(0);if(RM)return;let last=0;const loop=ts=>{if(ts-last>80){last=ts;f(ts/1000)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+function start(){ORDER.forEach(id=>card(id));stages();yard();village();NPCS.forEach(n=>card(n[0],'npc-grid'));['hens','nettle','soot'].forEach(id=>card(id,'npc-grid'));const f=t=>draws.forEach(d=>d(t));f(0);if(RM)return;let last=0;const loop=ts=>{if(ts-last>80){last=ts;f(ts/1000)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 window.__castStart=start;
 }
