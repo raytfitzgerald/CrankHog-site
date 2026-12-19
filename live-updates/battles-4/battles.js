@@ -38,6 +38,8 @@ var Battles = (() => {
     FLOOR_DRAIN_A_SECOND: () => FLOOR_DRAIN_A_SECOND,
     FLOOR_SHARE: () => FLOOR_SHARE,
     GRIT_A_ROUND: () => GRIT_A_ROUND,
+    GYMS: () => GYMS,
+    GYM_MAX_ROUNDS: () => GYM_MAX_ROUNDS,
     HARDEST_UNLOCK_MIN: () => HARDEST_UNLOCK_MIN,
     K: () => K,
     KEPT_RIDES: () => KEPT_RIDES,
@@ -52,6 +54,7 @@ var Battles = (() => {
     MIN_CLEAN: () => MIN_CLEAN,
     MIN_COVERAGE: () => MIN_COVERAGE,
     MOVES: () => MOVES,
+    NO_GYMS: () => NO_GYMS,
     OFF_BIKE_CLEAN: () => OFF_BIKE_CLEAN,
     OVERCOOKED_OVER: () => OVERCOOKED_OVER,
     OWNED_WEIGHT: () => OWNED_WEIGHT,
@@ -68,6 +71,7 @@ var Battles = (() => {
     STAT_KEYS: () => STAT_KEYS,
     SUPER: () => SUPER,
     TEAM_SIZE: () => TEAM_SIZE,
+    TIRED_RIDE_MIN: () => TIRED_RIDE_MIN,
     TURN_CLOCKS: () => TURN_CLOCKS,
     WILD_LEGS: () => WILD_LEGS,
     WILD_LEVEL_OVER: () => WILD_LEVEL_OVER,
@@ -92,12 +96,17 @@ var Battles = (() => {
     effortsIn: () => effortsIn,
     encounterChance: () => encounterChance,
     encounterFor: () => encounterFor,
+    enterGym: () => enterGym,
     expected: () => expected,
     fightWith: () => fightWith,
     floorWatts: () => floorWatts,
+    gymById: () => gymById,
+    gymOpen: () => gymOpen,
     isOpen: () => isOpen,
+    isTired: () => isTired,
     judgeAsk: () => judgeAsk,
     keepCaught: () => keepCaught,
+    leaderPets: () => leaderPets,
     letGo: () => letGo,
     levelForXp: () => levelForXp,
     levelOneShare: () => levelOneShare,
@@ -120,13 +129,17 @@ var Battles = (() => {
     ratingSwing: () => ratingSwing,
     readBankRecord: () => readBankRecord,
     readBoutRows: () => readBoutRows,
+    readGyms: () => readGyms,
     readPen: () => readPen,
     readTurn: () => readTurn,
     renamePet: () => renamePet,
     replay: () => replay,
+    replayGym: () => replayGym,
     replayWild: () => replayWild,
+    restAfterRide: () => restAfterRide,
     samplesOf: () => samplesOf,
     spend: () => spend,
+    startGym: () => startGym,
     startMatch: () => startMatch,
     startWildFight: () => startWildFight,
     statAt: () => statAt,
@@ -135,8 +148,10 @@ var Battles = (() => {
     streamOf: () => streamOf,
     strikeDamage: () => strikeDamage,
     swapIn: () => swapIn,
+    takeGymTurn: () => takeGymTurn,
     takeWildTurn: () => takeWildTurn,
     teamProblem: () => teamProblem,
+    tireTeam: () => tireTeam,
     turnProblem: () => turnProblem,
     wildPet: () => wildPet,
     wildTurn: () => wildTurn,
@@ -799,8 +814,20 @@ var Battles = (() => {
     const waiting = pen.encounters.filter((e) => isOpen(e, now)).length;
     const owned = new Set(pen.pets.map((p) => p.kind));
     const met = waiting < MAX_OPEN ? encounterFor(ride, minutes, owned, team) : null;
-    return { pen: { ...pen, rides, encounters: met ? [...pen.encounters, met] : pen.encounters }, met };
+    const rested = ride.real ? restAfterRide(pen, ride.endedAt, ride.movingMin ?? 0) : pen;
+    return { pen: { ...rested, rides, encounters: met ? [...pen.encounters, met] : pen.encounters }, met };
   }
+  var TIRED_RIDE_MIN = 20;
+  function tireTeam(pen, uids, now) {
+    if (!uids.length) return pen;
+    return { ...pen, tired: { ...pen.tired ?? {}, ...Object.fromEntries(uids.map((u) => [u, now])) } };
+  }
+  function restAfterRide(pen, endedAt, movingMin) {
+    if (!pen.tired || movingMin < TIRED_RIDE_MIN) return pen;
+    const left = Object.entries(pen.tired).filter(([, at]) => at >= endedAt);
+    return left.length ? { ...pen, tired: Object.fromEntries(left) } : { pets: pen.pets, encounters: pen.encounters, rides: pen.rides };
+  }
+  var isTired = (pen, uid) => uid in (pen.tired ?? {});
   function wildPet(e, team) {
     const def = petDef(e.kind, e.level);
     if (!def || !team.length) return null;
@@ -953,7 +980,8 @@ var Battles = (() => {
     const pets = Array.isArray(v.pets) ? v.pets.map(readCaught).filter((p) => !!p) : [];
     const encounters = Array.isArray(v.encounters) ? v.encounters.map(readEncounter).filter((e) => !!e) : [];
     const rides = Array.isArray(v.rides) ? v.rides.filter((r) => typeof r === "string").slice(-PEN_KEPT_RIDES) : [];
-    return { pets, encounters, rides };
+    const tired = typeof v.tired === "object" && v.tired !== null ? Object.entries(v.tired).filter(([, at]) => num(at)) : [];
+    return tired.length ? { pets, encounters, rides, tired: Object.fromEntries(tired) } : { pets, encounters, rides };
   }
   function mergePens(a, b) {
     const pets = /* @__PURE__ */ new Map();
@@ -968,9 +996,102 @@ var Battles = (() => {
       if (!had || rank[e.state] > rank[had.state] || rank[e.state] === rank[had.state] && e.turns.length > had.turns.length) encounters.set(e.rideId, e);
     }
     const rides = [.../* @__PURE__ */ new Set([...a.rides, ...b.rides])].slice(-PEN_KEPT_RIDES);
-    return { pets: [...pets.values()], encounters: [...encounters.values()], rides };
+    const tired = { ...a.tired ?? {} };
+    for (const [u, at] of Object.entries(b.tired ?? {})) tired[u] = Math.max(at, tired[u] ?? 0);
+    const out = { pets: [...pets.values()], encounters: [...encounters.values()], rides };
+    return Object.keys(tired).length ? { ...out, tired } : out;
   }
   var chargesFor = (bank, moveId) => moveById(moveId)?.free ? Infinity : charges(bank, moveId);
+
+  // ../CrankHog/src/core/battles/gyms.ts
+  var GYMS = [
+    { id: "gym.yard", leader: "Nell", place: "The farm yard", type: "spin", level: 5, team: ["pet.pigeon", "pet.pigeon", "pet.dog"], says: "Everyone starts here. Most leave in a hurry." },
+    { id: "gym.quay", leader: "Rook", place: "The harbour wall", type: "climb", level: 10, team: ["pet.crab", "pet.crab", "pet.pigeon"], says: "My crabs don\u2019t move. You\u2019ll have to move them." },
+    { id: "gym.green", leader: "Mags", place: "The village green", type: "sprint", level: 16, team: ["pet.goose", "pet.dog", "pet.goose"], says: "The geese are not mine. They just follow me." },
+    { id: "gym.mill", leader: "Otto", place: "The old mill", type: "diesel", level: 22, team: ["pet.ducks", "pet.ghost", "pet.ducks"], says: "Slow and steady. Then slower. Then you lose." },
+    { id: "gym.mast", leader: "Iris", place: "The radio mast", type: "spin", level: 30, team: ["pet.drone", "pet.ufo", "pet.drone"], says: "I\u2019ve been filming you since you turned in." },
+    { id: "gym.quarry", leader: "Brannock", place: "The quarry", type: "climb", level: 40, team: ["pet.hatchling", "pet.drake", "pet.crab"], says: "Everything here is uphill. Including me." },
+    { id: "gym.flats", leader: "Wren", place: "The salt flats", type: "sprint", level: 52, team: ["pet.geese", "pet.dog", "pet.goose"], says: "Blink and it\u2019s over. I never blink." },
+    { id: "gym.peak", leader: "The Warden", place: "The summit hut", type: "climb", level: 65, team: ["pet.drake", "pet.ghost", "pet.dragon"], says: "Nobody rides up here by accident." }
+  ];
+  var gymById = (id) => GYMS.find((g) => g.id === id);
+  function leaderPets(gym) {
+    const pets = [];
+    for (const id of gym.team) {
+      const def = petDef(id, gym.level);
+      if (!def) return null;
+      pets.push(petForBout(def));
+    }
+    return pets;
+  }
+  var NO_GYMS = { badges: {}, run: null };
+  function gymOpen(gyms, id) {
+    const i = GYMS.findIndex((g) => g.id === id);
+    return i === 0 || i > 0 && GYMS[i - 1].id in gyms.badges;
+  }
+  function startGym(run) {
+    const gym = gymById(run.gymId);
+    if (!gym || run.team.length !== 3) return null;
+    const mine = [];
+    for (const t of run.team) {
+      const def = petDef(t.id, clampLevel(t.level));
+      if (!def) return null;
+      mine.push(petForBout(def));
+    }
+    const theirs = leaderPets(gym);
+    return theirs ? newBout(mine, theirs) : null;
+  }
+  function replayGym(run) {
+    let bout = startGym(run);
+    if (!bout) return null;
+    const logs = [];
+    for (const t of run.turns) {
+      if (bout.winner) break;
+      const r = playTurns(bout, t, wildTurn(bout));
+      bout = r.bout;
+      logs.push(r.log);
+    }
+    return { bout, logs };
+  }
+  var GYM_MAX_ROUNDS = 60;
+  function enterGym(gyms, gymId, team) {
+    if (!gymById(gymId)) return { gyms, problem: "No such gym." };
+    if (!gymOpen(gyms, gymId)) return { gyms, problem: "Beat the gym before it first." };
+    if (team.length !== 3) return { gyms, problem: "Pick your three first." };
+    return { gyms: { ...gyms, run: { gymId, team: team.slice(0, 3), turns: [] } }, problem: null };
+  }
+  function takeGymTurn(gyms, turn, bank, now) {
+    const run = gyms.run;
+    const replay2 = run ? replayGym(run) : null;
+    if (!run || !replay2) return { gyms, log: [], problem: "No fight on.", result: null };
+    const problem = turnProblem(replay2.bout, "a", turn, bank);
+    if (problem) return { gyms, log: [], problem, result: null };
+    const r = playTurns(replay2.bout, turn, wildTurn(replay2.bout));
+    if (r.bout.winner === "a") {
+      return { gyms: { badges: { ...gyms.badges, [run.gymId]: gyms.badges[run.gymId] ?? now }, run: null }, log: r.log, problem: null, result: "won" };
+    }
+    if (r.bout.winner === "b" || r.bout.round > GYM_MAX_ROUNDS) return { gyms: { ...gyms, run: null }, log: r.log, problem: null, result: "lost" };
+    return { gyms: { ...gyms, run: { ...run, turns: [...run.turns, turn] } }, log: r.log, problem: null, result: null };
+  }
+  function readGyms(value) {
+    if (typeof value !== "object" || value === null) return NO_GYMS;
+    const v = value;
+    const badges = {};
+    if (typeof v.badges === "object" && v.badges !== null) {
+      for (const [id, at] of Object.entries(v.badges)) if (gymById(id) && typeof at === "number" && Number.isFinite(at)) badges[id] = at;
+    }
+    let run = null;
+    const r = v.run;
+    if (r && typeof r.gymId === "string" && gymById(r.gymId) && Array.isArray(r.team) && Array.isArray(r.turns)) {
+      const team = r.team.flatMap((p) => {
+        const q = p;
+        return typeof q?.id === "string" && typeof q.level === "number" ? [{ id: q.id, level: clampLevel(q.level) }] : [];
+      });
+      const turns = r.turns.map(readTurn);
+      if (team.length === 3 && turns.every((t) => t)) run = { gymId: r.gymId, team, turns };
+    }
+    return { badges, run };
+  }
 
   // ../CrankHog/src/core/battles/rating.ts
   var START_RATING = 1200;
