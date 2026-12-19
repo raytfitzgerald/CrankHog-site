@@ -21,10 +21,11 @@
     s.rides++
     s.now += 3 * 3600e3
     const id = `demo-ride-${s.rides}-${Math.random().toString(36).slice(2, 8)}`
-    const r = B.penAfterRide(s.pen, { id, km, endedAt: s.now, real: true }, +$('#minutes').value, picks(), s.now)
+    const wasT = Object.keys(s.pen.tired ?? {}).length
+    const r = B.penAfterRide(s.pen, { id, km, endedAt: s.now, real: true, movingMin: km * 2.4 }, +$('#minutes').value, picks(), s.now)
     s.pen = r.pen
     const kind = r.met && B.petKind(r.met.kind)
-    s.said = km < B.ENCOUNTER_FROM_KM ? `A ${km} km ride. Nothing comes out before 10 km.` : kind ? `A wild ${kind.name} came out at ${r.met.atKm} km and followed you home.` : `A ${km} km ride. Nothing turned up this time.`
+    s.said = (wasT && !s.pen.tired && km * 2.4 >= B.TIRED_RIDE_MIN ? 'Your team is rested. ' : '') + (km < B.ENCOUNTER_FROM_KM ? `A ${km} km ride. Nothing comes out before 10 km.` : kind ? `A wild ${kind.name} came out at ${r.met.atKm} km and followed you home.` : `A ${km} km ride. Nothing turned up this time.`)
     draw()
   }
   const plate = (pet, grit, label) => {
@@ -82,7 +83,7 @@
     const f = open.find((e) => e.rideId === s.fighting && e.state === 'open')
     if (f) h += fightHtml(f)
     h += `<h3>Your pen</h3>`
-    h += s.pen.pets.length ? `<p class="dim">Tap three to bring them.</p><div class="pick">${s.pen.pets.map((p) => { const k = B.petKind(p.kind); return `<button class="pk ${s.team.includes(p.uid) ? 'on' : ''}" data-team="${p.uid}"><img src="${img(p.kind)}" alt=""><span><b>${esc(p.name)}</b></span><span class="dim">${p.name === k.name ? "" : k.name + " · "}Lv ${B.levelForXp(p.xp)} ${LOOK[p.look]}</span></button>` }).join('')}</div>` : '<p class="dim">Nobody yet.</p>'
+    h += s.pen.pets.length ? `<p class="dim">Tap three to bring them.</p><div class="pick">${s.pen.pets.map((p) => { const k = B.petKind(p.kind); return `<button class="pk ${s.team.includes(p.uid) ? 'on' : ''}" data-team="${p.uid}" ${B.isTired(s.pen, p.uid) ? 'disabled title="Tired: ride 20 minutes"' : ''}><img src="${img(p.kind)}" alt=""><span><b>${esc(p.name)}</b></span><span class="dim">${p.name === k.name ? "" : k.name + " · "}Lv ${B.levelForXp(p.xp)} ${LOOK[p.look]}</span>${B.isTired(s.pen, p.uid) ? '<span class="dim">Tired: ride 20 min</span>' : ''}</button>` }).join('')}</div>` : '<p class="dim">Nobody yet.</p>'
     if (s.pen.pets.length && s.pen.pets.length < 3) h += `<p class="dim">You need three to fight. In the app a development build lends you more; here, the demo lends you two more starters.</p><button class="btn" id="lend">Lend me two</button>`
     const seen = s.pen.encounters.filter((e) => !B.isOpen(e, s.now) && e.state !== 'caught').length
     if (seen) h += `<p class="dim">${seen} wandered off or let go.</p>`
@@ -125,7 +126,12 @@
         if (turn.kind === 'move') s.bank = B.spend(s.bank, turn.moveId) ?? s.bank
         s.pen = { ...s.pen, encounters: s.pen.encounters.map((x) => (x === e ? r.encounter : x)) }
         if (r.encounter.state === 'won') { s.said = 'You beat it. Keep it with a Hog ball.'; s.fighting = null }
-        if (r.lost) s.said = 'It beat your team. Bank more charges and try again before it wanders off.'
+        if (r.lost) {
+          s.pen = B.tireTeam(s.pen, s.team, s.now)
+          s.team = []
+          s.fighting = null
+          s.said = 'It beat your team. They’re worn out until you ride 20 minutes (any ride over about 8 km here), then try again before it wanders off.'
+        }
       }
     }
     draw()
