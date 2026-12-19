@@ -71,6 +71,7 @@ var Battles = (() => {
     STAT_KEYS: () => STAT_KEYS,
     SUPER: () => SUPER,
     TEAM_SIZE: () => TEAM_SIZE,
+    TIRED_RIDE_MIN: () => TIRED_RIDE_MIN,
     TURN_CLOCKS: () => TURN_CLOCKS,
     WILD_LEGS: () => WILD_LEGS,
     WILD_LEVEL_OVER: () => WILD_LEVEL_OVER,
@@ -102,6 +103,7 @@ var Battles = (() => {
     gymById: () => gymById,
     gymOpen: () => gymOpen,
     isOpen: () => isOpen,
+    isTired: () => isTired,
     judgeAsk: () => judgeAsk,
     keepCaught: () => keepCaught,
     leaderPets: () => leaderPets,
@@ -134,6 +136,7 @@ var Battles = (() => {
     replay: () => replay,
     replayGym: () => replayGym,
     replayWild: () => replayWild,
+    restAfterRide: () => restAfterRide,
     samplesOf: () => samplesOf,
     spend: () => spend,
     startGym: () => startGym,
@@ -148,6 +151,7 @@ var Battles = (() => {
     takeGymTurn: () => takeGymTurn,
     takeWildTurn: () => takeWildTurn,
     teamProblem: () => teamProblem,
+    tireTeam: () => tireTeam,
     turnProblem: () => turnProblem,
     wildPet: () => wildPet,
     wildTurn: () => wildTurn,
@@ -810,8 +814,20 @@ var Battles = (() => {
     const waiting = pen.encounters.filter((e) => isOpen(e, now)).length;
     const owned = new Set(pen.pets.map((p) => p.kind));
     const met = waiting < MAX_OPEN ? encounterFor(ride, minutes, owned, team) : null;
-    return { pen: { ...pen, rides, encounters: met ? [...pen.encounters, met] : pen.encounters }, met };
+    const rested = ride.real ? restAfterRide(pen, ride.endedAt, ride.movingMin ?? 0) : pen;
+    return { pen: { ...rested, rides, encounters: met ? [...pen.encounters, met] : pen.encounters }, met };
   }
+  var TIRED_RIDE_MIN = 20;
+  function tireTeam(pen, uids, now) {
+    if (!uids.length) return pen;
+    return { ...pen, tired: { ...pen.tired ?? {}, ...Object.fromEntries(uids.map((u) => [u, now])) } };
+  }
+  function restAfterRide(pen, endedAt, movingMin) {
+    if (!pen.tired || movingMin < TIRED_RIDE_MIN) return pen;
+    const left = Object.entries(pen.tired).filter(([, at]) => at >= endedAt);
+    return left.length ? { ...pen, tired: Object.fromEntries(left) } : { pets: pen.pets, encounters: pen.encounters, rides: pen.rides };
+  }
+  var isTired = (pen, uid) => uid in (pen.tired ?? {});
   function wildPet(e, team) {
     const def = petDef(e.kind, e.level);
     if (!def || !team.length) return null;
@@ -964,7 +980,8 @@ var Battles = (() => {
     const pets = Array.isArray(v.pets) ? v.pets.map(readCaught).filter((p) => !!p) : [];
     const encounters = Array.isArray(v.encounters) ? v.encounters.map(readEncounter).filter((e) => !!e) : [];
     const rides = Array.isArray(v.rides) ? v.rides.filter((r) => typeof r === "string").slice(-PEN_KEPT_RIDES) : [];
-    return { pets, encounters, rides };
+    const tired = typeof v.tired === "object" && v.tired !== null ? Object.entries(v.tired).filter(([, at]) => num(at)) : [];
+    return tired.length ? { pets, encounters, rides, tired: Object.fromEntries(tired) } : { pets, encounters, rides };
   }
   function mergePens(a, b) {
     const pets = /* @__PURE__ */ new Map();
@@ -979,7 +996,10 @@ var Battles = (() => {
       if (!had || rank[e.state] > rank[had.state] || rank[e.state] === rank[had.state] && e.turns.length > had.turns.length) encounters.set(e.rideId, e);
     }
     const rides = [.../* @__PURE__ */ new Set([...a.rides, ...b.rides])].slice(-PEN_KEPT_RIDES);
-    return { pets: [...pets.values()], encounters: [...encounters.values()], rides };
+    const tired = { ...a.tired ?? {} };
+    for (const [u, at] of Object.entries(b.tired ?? {})) tired[u] = Math.max(at, tired[u] ?? 0);
+    const out = { pets: [...pets.values()], encounters: [...encounters.values()], rides };
+    return Object.keys(tired).length ? { ...out, tired } : out;
   }
   var chargesFor = (bank, moveId) => moveById(moveId)?.free ? Infinity : charges(bank, moveId);
 
