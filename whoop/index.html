@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WHOOP · CrankHog</title>
+  <meta name="description" content="Connecting WHOOP to CrankHog: what happened, and what to do next.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icon.png">
+
+
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../assets/brand/crankhog-wordmark.svg">
+          <img src="../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Where WHOOP's sign-in ends: CrankHog's server (supabase/functions/whoop-oauth
+       in the app's repo) sends the browser here with ?finish=1#claim=…[&port=…], or
+       ?error=…. The claim, in the fragment so it reaches no server, finishes the
+       sign-in in the CrankHog account that started it, and only there: this page
+       hands it to the Mac app on this computer (its loopback port came with the
+       sign-in), links the web app with it, or shows it to type in the iPhone app.
+       The page keeps nothing, sends nothing anywhere else, and counts nothing. -->
+  <main id="main" class="legal join">
+    <div class="wrap">
+      <p class="eyebrow">WHOOP</p>
+
+      <section data-state="finish" hidden aria-labelledby="finish-title">
+        <h1 id="finish-title">One step left</h1>
+        <p class="lede" data-finish-mac hidden>Handing it to CrankHog on this Mac…</p>
+        <div data-finish-code hidden>
+          <p class="lede">Finish in CrankHog with this code. It works only in the CrankHog account that started connecting, and only for 30 minutes. Never share it or send it to anyone.</p>
+          <p class="claim-code" data-code aria-label="Your code"></p>
+          <p><a class="btn btn-primary" data-web-link href="https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections">Finish in the CrankHog web app</a></p>
+          <p>In the iPhone app, or a CrankHog already open: Settings → Connections → WHOOP, type the code, and press <strong>Finish with the code</strong>.</p>
+          <p class="fine">Didn't start connecting WHOOP from your own CrankHog? Close this page: the code is no use to anyone else, and nothing is connected without it.</p>
+        </div>
+      </section>
+
+      <section data-state="connected" hidden aria-labelledby="connected-title">
+        <h1 id="connected-title">WHOOP is connected</h1>
+        <p class="lede">Go back to CrankHog: Settings → Connections shows it in a few seconds.</p>
+        <p>Your recovery, sleep and strain show on CrankHog's Home a few minutes after WHOOP has them.</p>
+        <p>Your coach sees them only if you turn on <strong>Let my coach see WHOOP data</strong> in Settings → Connections → WHOOP. <strong>Disconnect</strong> there ends it and deletes your WHOOP numbers from CrankHog. The <a href="../privacy/#whoop">privacy policy</a> has the rest.</p>
+      </section>
+      <section data-state="declined" hidden aria-labelledby="declined-title">
+        <h1 id="declined-title">WHOOP isn't connected</h1>
+        <p class="lede">You didn't allow it on WHOOP's page, so nothing was shared.</p>
+        <p>To try again, press <strong>Connect WHOOP</strong> in CrankHog's Settings → Connections.</p>
+      </section>
+      <section data-state="expired" hidden aria-labelledby="expired-title">
+        <h1 id="expired-title">That sign-in ran out</h1>
+        <p class="lede">It was used already, or it's more than 30 minutes old.</p>
+        <p>Press <strong>Connect WHOOP</strong> in CrankHog's Settings → Connections again, and finish on WHOOP's page then.</p>
+      </section>
+      <section data-state="taken" hidden aria-labelledby="taken-title">
+        <h1 id="taken-title">That WHOOP account is connected to another CrankHog account</h1>
+        <p class="lede">A WHOOP account goes with one CrankHog account at a time.</p>
+        <p>Disconnect it in the other CrankHog account (Settings → Connections), then connect it here.</p>
+      </section>
+      <section data-state="trouble" hidden aria-labelledby="trouble-title">
+        <h1 id="trouble-title">WHOOP didn't connect</h1>
+        <p class="lede">WHOOP or CrankHog's server didn't answer as it should.</p>
+        <p>Wait a minute, then press <strong>Connect WHOOP</strong> in CrankHog's Settings → Connections again. If it keeps happening, email <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a>.</p>
+      </section>
+      <section data-state="none" hidden aria-labelledby="none-title">
+        <h1 id="none-title">WHOOP and CrankHog</h1>
+        <p class="lede">CrankHog connects to WHOOP from Settings → Connections, with a CrankHog account.</p>
+        <p>The <a href="../privacy/#whoop">privacy policy</a> says what CrankHog gets from WHOOP and what it does with it.</p>
+      </section>
+      <p class="fine">WHOOP is a trademark of WHOOP, Inc. CrankHog isn't made or endorsed by WHOOP.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../terms/#refunds">Refunds</a> · <a href="../ai/">AI set up for you</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ?finish=1#claim=…[&port=…], ?connected=1, or ?error= one of the server's words; anything else shows the plain page
+    (function () {
+      "use strict";
+      var q, h;
+      try {
+        q = new URLSearchParams(window.location.search);
+        h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      } catch (_) {
+        q = null;
+        h = null;
+      }
+      var errors = { declined: "declined", expired: "expired", taken: "taken", whoop: "trouble", server: "trouble", mismatch: "expired" };
+      var state = "none";
+      var claim = h && h.get("claim");
+      var port = h && h.get("port");
+      if (q && q.get("finish") === "1" && claim && /^[A-HJKMNP-Z2-9]{10}$/.test(claim)) {
+        state = "finish";
+        // the claim leaves the address bar (and the history) at once
+        try {
+          history.replaceState(null, "", window.location.pathname + "?finish=1");
+        } catch (_) {}
+        var section = document.querySelector('[data-state="finish"]');
+        if (port && /^\d{4,5}$/.test(port) && +port >= 1024 && +port <= 65535) {
+          // the Mac app that started it listens on this computer for it
+          section.querySelector("[data-finish-mac]").hidden = false;
+          window.location.replace("http://127.0.0.1:" + port + "/whoop/claim?claim=" + claim);
+        } else {
+          section.querySelector("[data-finish-code]").hidden = false;
+          section.querySelector("[data-code]").textContent = claim.slice(0, 5) + "-" + claim.slice(5);
+          section.querySelector("[data-web-link]").href = "https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections&whoop=" + claim;
+        }
+      } else if (q && q.get("connected") === "1") state = "connected";
+      else if (q && Object.prototype.hasOwnProperty.call(errors, q.get("error") || "")) state = errors[q.get("error")];
+      document.querySelector('[data-state="' + state + '"]').hidden = false;
+    })();
+  </script>
+</body>
+</html>
