@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet battles demo 9: live on the bike · Live updates · CrankHog</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../shared.css">
+<style>
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#05070f;max-width:960px}
+.stage canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated}
+.stage .spd{position:absolute;right:8px;bottom:8px;border:0;border-radius:6px;background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:.8rem;padding:2px 8px;cursor:pointer}
+.talk{position:absolute;left:8px;right:8px;bottom:8px;border-radius:12px;border:2px solid var(--line-strong);background:var(--panel);color:var(--ink);padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.talk .who{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.talk p{margin:2px 0 8px}
+.moves{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin:8px 0;max-width:960px}
+.mv{text-align:left;padding:7px 9px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;font-size:.8rem}
+.mv:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+select,input{font:inherit}
+.say{min-height:1.3em;font-weight:700}
+.pad{display:none;justify-content:space-between;align-items:center;max-width:960px;margin-top:10px;user-select:none}
+.pad .ar{display:grid;grid-template-columns:repeat(3,52px);gap:4px}
+.pad button{height:52px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:1.2rem;touch-action:none}
+.pad .a{width:70px;height:70px;border-radius:50%}
+@media (pointer:coarse){.pad{display:flex}}
+.ridebox{max-width:960px;border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--panel)}
+.big{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:22px;border-radius:8px;background:var(--panel-2,#222);overflow:hidden;margin:6px 0}
+.bar .band{position:absolute;top:0;bottom:0;background:rgba(80,200,120,.35);border-left:2px solid #50c878;border-right:2px solid #50c878}
+.bar .floor{position:absolute;top:0;bottom:0;width:2px;background:#e0383b}
+.bar .me{position:absolute;top:2px;bottom:2px;width:6px;border-radius:3px;background:var(--accent)}
+.ok{color:#50c878}.bad{color:#e0383b}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">Pet battles: live on the bike</span></div>
+<main class="lu">
+<h1>Live on the bike</h1>
+<p class="dim">The live hall's second kind of bout: each of you rides your moves there and then. Every round you get 15 seconds to pick a move, then its ask comes up in watts and you ride it. How you ride it is how hard it hits: in the band is clean, soft is weak, way over is overcooked. Every second under the red line (half your FTP) while riding a move drains the pet in the ring 2 % of its Legs. Between rounds there are 30 seconds easy, where nothing counts. Sam is a stand-in who rides their moves fairly well; in the app it's your friend on their own bike, and neither of you sees the other's move until both are in.</p>
+<p class="dim">You have no trainer here, so ride with the power slider, or let auto-ride do it at the quality you choose. Speed it up with the clock button.</p>
+<div class="row">
+  <label>Your three <select id="p1"></select> <select id="p2"></select> <select id="p3"></select></label>
+  <label>Level <input id="lvl" type="number" value="30" min="1" max="100" style="width:4em"></label>
+  <label>FTP <input id="ftp" type="number" value="250" min="80" max="500" style="width:5em"> W</label>
+  <button class="btn pri" id="go">Challenge Sam on the bike</button>
+</div>
+<div id="fight" hidden>
+  <div class="row"><b id="title"></b><button class="btn" id="back">Stop</button><button class="btn" id="clk">Clock 1x</button></div>
+  <div class="stage"><canvas id="cv"></canvas></div>
+  <div class="say" id="say"></div>
+  <div class="ridebox" id="ride"></div>
+  <div class="row">
+    <label>Your power <input id="pw" type="range" min="0" max="700" value="140" style="width:260px"> <b id="pwv">140 W</b></label>
+    <label>Auto-ride <select id="auto"><option value="">Off (use the slider)</option><option value="spot" selected>In the band</option><option value="over">Way over</option><option value="soft">A bit soft</option><option value="stop">Stopped pedalling</option></select></label>
+  </div>
+  <div class="moves" id="moves"></div>
+  <p class="dim" id="grit"></p>
+</div>
+</main>
+</span></div>
+    <button class="a" data-d="act">A</button>
+  </div>
+</div>
+<div id="desk" hidden style="max-width:960px"><div class="row"><b>The live hall</b><button class="btn" id="deskBack">Back to town</button></div><h3>At the desk</h3><div id="deskBouts"></div><h3>In the hall now</h3><div id="deskHere"></div></div>
+<div id="fight" hidden>
+  <div class="row"><b id="title"></b><button class="btn" id="back">Back to town</button></div>
+  <div class="stage"><canvas id="cv"></canvas><button class="spd" id="spd" title="Play faster">1x</button></div>
+  <div class="say" id="say"></div>
+  <div class="moves" id="moves"></div>
+  <p class="dim" id="grit"></p>
+</div>
+</main>
+<script src="battles.js?v=1"></script>
+<script src="demo.js?v=1"></script>
+<script src="/draftwork/notes.js"></script>
+</body>
+</html>
