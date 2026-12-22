@@ -19,7 +19,13 @@
   const talk = $('#talk')
   const game = new B.HubGame($('#map'), (t) => say(t))
   // you walk the town as your own avatar (in the app, your Locker look; here the default)
-  game.setLook('you', B.resolveLook(B.DEFAULT_OUTFIT, '#1e59cd'))
+  const KITS = [['Default kit', {}], ['Aero, hoops and shades', { jersey: 'jersey.hoops', helmet: 'helmet.aero', eyewear: 'eyewear.classic' }], ['Skeleton rider', { jersey: 'jersey.skeleton' }], ['Hog rider', { jersey: 'jersey.hog-rider' }],
+    ...['tourist', 'farmer', 'suit', 'banana', 'hotdog', 'dino', 'astro', 'jester', 'hogsuit', 'chef', 'lifeguard'].map((c) => [c[0].toUpperCase() + c.slice(1) + ' costume', { jersey: 'jersey.' + c }])]
+  const kit = document.getElementById('kit')
+  KITS.forEach(([name], i) => kit.add(new Option(name, String(i))))
+  const wear = () => game.setLook('you', B.resolveLook({ ...B.DEFAULT_OUTFIT, ...KITS[Number(kit.value)][1] }, '#1e59cd'))
+  kit.addEventListener('change', () => { wear(); kit.blur() })
+  wear()
   function say(t) {
     const a = t.action
     let label = null, shut = false
