@@ -1720,14 +1720,14 @@ var Battles = (() => {
   var DRAGON = { body: "#2f9e5a", dark: "#1d6b3f", belly: "#f2e27a", wing: "#58c27f", far: "#24744a", farB: "#174f32", horn: "#f4f1e6", eye: "#f2c230" };
   var ELDER = { body: "#d4a72c", dark: "#8a6a1e", belly: "#f4f1e6", wing: "#e8c374", far: "#a8822a", farB: "#6e5416", horn: "#fff8e0", eye: "#e0383b" };
   function dragon2(g, cx, cy, s, P3, t, o = {}) {
-    const S2 = (x, y) => [cx + x * s, cy + y * s];
+    const S4 = (x, y) => [cx + x * s, cy + y * s];
     const f = o.flap ?? Math.sin(t * (o.speed ?? 0.6));
     const L = 13 * s * (o.wingK ?? 1);
     g.use("back");
-    wing(g, S2(1.2, -3.2), S2(-5, -2.4), L * 0.96, f, P3.far, P3.farB, 1, { dth: -0.12 });
+    wing(g, S4(1.2, -3.2), S4(-5, -2.4), L * 0.96, f, P3.far, P3.farB, 1, { dth: -0.12 });
     g.use("front");
     const w = Math.sin(t * 0.35) * 1.4;
-    const tail = bez(S2(-5, 0.4), S2(-11, 3 + w), S2(-17, -1.5 - w), 14);
+    const tail = bez(S4(-5, 0.4), S4(-11, 3 + w), S4(-17, -1.5 - w), 14);
     g.taper(tail, P3.body, 2.8 * s, 0.9 * s);
     const e = tail[tail.length - 1];
     g.poly(
@@ -1742,23 +1742,23 @@ var Battles = (() => {
     const legs = (a, b2, th) => g.line(a[0], a[1], b2[0], b2[1], P3.dark, th);
     if (o.walk) {
       const st = [0, 1, 2, 1][t % 4];
-      legs(S2(4, 2), S2(4.6 + st * 0.5, 4.8), Math.max(1, Math.round(s)));
-      legs(S2(-3.5, 2), S2(-3.2 - st * 0.5, 4.8), Math.max(1, Math.round(s)));
+      legs(S4(4, 2), S4(4.6 + st * 0.5, 4.8), Math.max(1, Math.round(s)));
+      legs(S4(-3.5, 2), S4(-3.2 - st * 0.5, 4.8), Math.max(1, Math.round(s)));
     } else {
-      legs(S2(4, 2), S2(2.4, 4.3), Math.max(1, Math.round(s * 1.2)));
-      legs(S2(-3.6, 2), S2(-6.2, 3.6), Math.max(1, Math.round(s * 1.2)));
+      legs(S4(4, 2), S4(2.4, 4.3), Math.max(1, Math.round(s * 1.2)));
+      legs(S4(-3.6, 2), S4(-6.2, 3.6), Math.max(1, Math.round(s * 1.2)));
     }
     g.ell(cx, cy, 7 * s, 3.3 * s, P3.body);
     g.ell(cx + 0.8 * s, cy + 1.5 * s, 5.2 * s, 1.5 * s, P3.belly);
-    g.taper(bez(S2(4.5, -1), S2(9.5, -1.6), S2(10.8, -6.2), 10), P3.body, 3.2 * s, 2.4 * s);
-    g.ell(...S2(12, -7), 2.7 * s, 2 * s, P3.body);
-    g.ell(...S2(14.8, -6.4), 2.3 * s, 1.3 * s, P3.body);
+    g.taper(bez(S4(4.5, -1), S4(9.5, -1.6), S4(10.8, -6.2), 10), P3.body, 3.2 * s, 2.4 * s);
+    g.ell(...S4(12, -7), 2.7 * s, 2 * s, P3.body);
+    g.ell(...S4(14.8, -6.4), 2.3 * s, 1.3 * s, P3.body);
     const ht = Math.max(1, Math.round(s * 0.9));
-    g.line(...S2(10.6, -8.3), ...S2(7.8, -10.9), P3.horn, ht);
-    g.line(...S2(11.8, -8.8), ...S2(9.8, -11.6), P3.horn, ht);
+    g.line(...S4(10.6, -8.3), ...S4(7.8, -10.9), P3.horn, ht);
+    g.line(...S4(11.8, -8.8), ...S4(9.8, -11.6), P3.horn, ht);
     if (s >= 1)
       for (let i = 0; i < 5; i++) {
-        const p = S2(-4 + i * 2.4, -3.2 - Math.sin(i / 4 * Math.PI) * 0.4);
+        const p = S4(-4 + i * 2.4, -3.2 - Math.sin(i / 4 * Math.PI) * 0.4);
         g.poly(
           [
             [p[0] - 0.9 * s, p[1] + 0.4],
@@ -1768,18 +1768,18 @@ var Battles = (() => {
           P3.dark
         );
       }
-    wing(g, S2(2, -2.8), S2(-4.2, -1.6), L, f, P3.wing, P3.dark, Math.max(1, Math.round(s)));
+    wing(g, S4(2, -2.8), S4(-4.2, -1.6), L, f, P3.wing, P3.dark, Math.max(1, Math.round(s)));
     g.use("fx");
-    g.dot(...S2(12.8, -7.7), P3.eye);
-    if (s >= 1.1) g.dot(...S2(12.8 + 1 / s, -7.7), P3.eye);
-    g.dot(...S2(16.5, -7), P3.dark);
-    g.line(...S2(13.6, -5.7), ...S2(16.6, -5.6), P3.dark, 1);
+    g.dot(...S4(12.8, -7.7), P3.eye);
+    if (s >= 1.1) g.dot(...S4(12.8 + 1 / s, -7.7), P3.eye);
+    g.dot(...S4(16.5, -7), P3.dark);
+    g.line(...S4(13.6, -5.7), ...S4(16.6, -5.6), P3.dark, 1);
     if (o.shell) {
       g.use("front");
-      g.art(["w.w.w", "wwwww"], { w: C.white }, ...S2(12, -9.6), 2, 1);
+      g.art(["w.w.w", "wwwww"], { w: C.white }, ...S4(12, -9.6), 2, 1);
     }
-    if (o.fire) breath(g, S2(17, -6.2), s, t, o.fire);
-    if (o.smoke) puff(g, S2(17, -6.4), t);
+    if (o.fire) breath(g, S4(17, -6.2), s, t, o.fire);
+    if (o.smoke) puff(g, S4(17, -6.4), t);
   }
   function breath(g, M0, s, t, len) {
     g.use("fx");
@@ -2172,7 +2172,7 @@ var Battles = (() => {
     const cx = grownX(x, 5.4 * s, fit.size);
     const cy = fit.y;
     const f = Math.sin(t * 0.55);
-    const S2 = (x2, y2) => [cx + x2 * s, cy + y2 * s];
+    const S4 = (x2, y2) => [cx + x2 * s, cy + y2 * s];
     g.use("backfx");
     g.glow(cx, cy, 16 * s, "#ff9a3a", 0.25);
     for (let k = 0; k < 18; k++) {
@@ -2180,16 +2180,16 @@ var Battles = (() => {
       g.soft(cx - 6 * s - age * 1.8 * s, cy + 1 + Math.sin(age * 0.5 + k) * (1 + age * 0.12), age < 6 ? C.yellow : age < 13 ? "#ff9a3a" : C.red, 1 - age / 22);
     }
     g.use("back");
-    wing(g, S2(1, -1.6), S2(-3, -0.8), 15 * s, f, "#e0383b", null, 1, { dth: -0.14, scallops: 4, feather: true });
+    wing(g, S4(1, -1.6), S4(-3, -0.8), 15 * s, f, "#e0383b", null, 1, { dth: -0.14, scallops: 4, feather: true });
     g.use("front");
-    g.taper(bez(S2(-4, 0.5), S2(-10, 3 + f), S2(-16, 2 - f), 10), C.red, 2.4 * s, 0.6);
-    g.taper(bez(S2(-4, 0), S2(-11, -2 - f), S2(-17, -3 + f), 10), C.orange, 2 * s, 0.6);
+    g.taper(bez(S4(-4, 0.5), S4(-10, 3 + f), S4(-16, 2 - f), 10), C.red, 2.4 * s, 0.6);
+    g.taper(bez(S4(-4, 0), S4(-11, -2 - f), S4(-17, -3 + f), 10), C.orange, 2 * s, 0.6);
     g.ell(cx, cy, 4.8 * s, 2.3 * s, C.orange);
-    g.disc(...S2(5.4, -3), 1.9 * s, "#ff9a3a");
-    g.poly([S2(7, -3.4), S2(9.4, -2.6), S2(7, -2)], C.gold);
-    wing(g, S2(1.6, -1.4), S2(-2.6, -0.4), 16 * s, f, "#ffb347", C.red, 1, { scallops: 4, feather: true });
+    g.disc(...S4(5.4, -3), 1.9 * s, "#ff9a3a");
+    g.poly([S4(7, -3.4), S4(9.4, -2.6), S4(7, -2)], C.gold);
+    wing(g, S4(1.6, -1.4), S4(-2.6, -0.4), 16 * s, f, "#ffb347", C.red, 1, { scallops: 4, feather: true });
     g.use("fx");
-    g.dot(...S2(6, -3.4), C.ink);
+    g.dot(...S4(6, -3.4), C.ink);
     markPhoenix(cx, cy, s);
   }
   var headTo = null;
@@ -4656,13 +4656,13 @@ var Battles = (() => {
   var RING = { x: 160, y: 140, rx: 138, ry: 40 };
   var DISPLAY = (px2, weight = 700) => `${weight} semi-condensed ${px2}px "Saira Variable", sans-serif`;
   var HAIR = ["#1a1412", "#2e1f17", "#4a3222", "#7a5a34", "#22242c"];
-  function backdropKit(g, S2, crowd, TC2) {
+  function backdropKit(g, S4, crowd, TC2) {
     let seed = 11;
     const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const px2 = (v) => Math.round(v * S2);
+    const px2 = (v) => Math.round(v * S4);
     const shape = (pts) => {
       g.beginPath();
-      pts.forEach(([x, y], i) => i ? g.lineTo(x * S2, y * S2) : g.moveTo(x * S2, y * S2));
+      pts.forEach(([x, y], i) => i ? g.lineTo(x * S4, y * S4) : g.moveTo(x * S4, y * S4));
       g.closePath();
     };
     const H4 = {
@@ -4678,13 +4678,13 @@ var Battles = (() => {
       box: (x, y, w, h, rad2, f) => {
         g.fillStyle = f;
         g.beginPath();
-        g.roundRect(x * S2, y * S2, w * S2, h * S2, rad2 * S2);
+        g.roundRect(x * S4, y * S4, w * S4, h * S4, rad2 * S4);
         g.fill();
       },
       ell: (x, y, rx, ry, f) => {
         g.fillStyle = f;
         g.beginPath();
-        g.ellipse(x * S2, y * S2, rx * S2, ry * S2, 0, 0, 7);
+        g.ellipse(x * S4, y * S4, rx * S4, ry * S4, 0, 0, 7);
         g.fill();
       },
       poly: (pts, f) => {
@@ -4694,7 +4694,7 @@ var Battles = (() => {
       },
       path: (d, f) => {
         g.save();
-        g.scale(S2, S2);
+        g.scale(S4, S4);
         g.fillStyle = f;
         g.fill(new Path2D(d));
         g.restore();
@@ -4703,30 +4703,30 @@ var Battles = (() => {
       clip: (d, fn) => {
         g.save();
         const m2 = new Path2D();
-        m2.addPath(new Path2D(d), new DOMMatrix([S2, 0, 0, S2, 0, 0]));
+        m2.addPath(new Path2D(d), new DOMMatrix([S4, 0, 0, S4, 0, 0]));
         g.clip(m2);
         fn();
         g.restore();
       },
       words: (t, x, y, size, c) => {
         g.fillStyle = c;
-        g.font = DISPLAY(size * S2);
+        g.font = DISPLAY(size * S4);
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.fillText(t, x * S2, y * S2);
+        g.fillText(t, x * S4, y * S4);
       },
       line: (pts, c, w) => {
         g.strokeStyle = c;
-        g.lineWidth = w * S2;
+        g.lineWidth = w * S4;
         g.lineCap = "round";
         g.lineJoin = "round";
         g.beginPath();
-        pts.forEach(([x, y], i) => i ? g.lineTo(x * S2, y * S2) : g.moveTo(x * S2, y * S2));
+        pts.forEach(([x, y], i) => i ? g.lineTo(x * S4, y * S4) : g.moveTo(x * S4, y * S4));
         g.stroke();
       },
       /** Top to bottom through `cols`, evenly. */
       grad: (y0, y1, cols) => {
-        const l = g.createLinearGradient(0, y0 * S2, 0, y1 * S2);
+        const l = g.createLinearGradient(0, y0 * S4, 0, y1 * S4);
         cols.forEach((c, i) => l.addColorStop(i / Math.max(1, cols.length - 1), c));
         return l;
       },
@@ -4737,13 +4737,13 @@ var Battles = (() => {
       glow: (x, y, r, c, a = 1, flat = 1) => {
         g.save();
         g.globalAlpha = a;
-        g.translate(x * S2, y * S2);
+        g.translate(x * S4, y * S4);
         g.scale(1, flat);
-        const l = g.createRadialGradient(0, 0, 0, 0, 0, r * S2);
+        const l = g.createRadialGradient(0, 0, 0, 0, 0, r * S4);
         l.addColorStop(0, c);
         l.addColorStop(1, "rgba(0,0,0,0)");
         g.fillStyle = l;
-        g.fillRect(-r * S2, -r * S2, 2 * r * S2, 2 * r * S2);
+        g.fillRect(-r * S4, -r * S4, 2 * r * S4, 2 * r * S4);
         g.restore();
       },
       stars: (n2, ymax, cols = ["#dfe9ff", "#7f92bd"]) => {
@@ -4759,22 +4759,22 @@ var Battles = (() => {
         const pts = [];
         for (let x = -step; x <= AW + step; x += step) pts.push([x + (rnd() - 0.5) * step * 0.5, base + (rnd() - 0.6) * amp * 2]);
         const top = () => {
-          g.moveTo(pts[0][0] * S2, pts[0][1] * S2);
+          g.moveTo(pts[0][0] * S4, pts[0][1] * S4);
           for (let i = 1; i < pts.length; i++) {
             const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
-            if (sharp) g.lineTo(bx * S2, by * S2);
-            else g.bezierCurveTo((ax + bx) / 2 * S2, ay * S2, (ax + bx) / 2 * S2, by * S2, bx * S2, by * S2);
+            if (sharp) g.lineTo(bx * S4, by * S4);
+            else g.bezierCurveTo((ax + bx) / 2 * S4, ay * S4, (ax + bx) / 2 * S4, by * S4, bx * S4, by * S4);
           }
         };
         g.fillStyle = col;
         g.beginPath();
         top();
-        g.lineTo((AW + step) * S2, AH * S2);
-        g.lineTo(-step * S2, AH * S2);
+        g.lineTo((AW + step) * S4, AH * S4);
+        g.lineTo(-step * S4, AH * S4);
         g.fill();
         if (lit) {
           g.strokeStyle = lit;
-          g.lineWidth = 0.7 * S2;
+          g.lineWidth = 0.7 * S4;
           g.lineJoin = "round";
           g.beginPath();
           top();
@@ -4790,17 +4790,17 @@ var Battles = (() => {
       ring: (k, f) => H4.ell(RING.x, RING.y, RING.rx * k, RING.ry * k, f),
       ringLine: (k, c, w) => {
         g.strokeStyle = c;
-        g.lineWidth = w * S2;
+        g.lineWidth = w * S4;
         g.beginPath();
-        g.ellipse(RING.x * S2, RING.y * S2, RING.rx * k * S2, RING.ry * k * S2, 0, 0, 7);
+        g.ellipse(RING.x * S4, RING.y * S4, RING.rx * k * S4, RING.ry * k * S4, 0, 0, 7);
         g.stroke();
       },
       /** Draws `fn` only inside the ring (or, `out`, only outside it, below y0). */
       inRing: (k, fn, out = null) => {
         g.save();
         g.beginPath();
-        if (out !== null) g.rect(0, out * S2, AW * S2 + 1, AH * S2);
-        g.ellipse(RING.x * S2, RING.y * S2, RING.rx * k * S2, RING.ry * k * S2, 0, 0, 7);
+        if (out !== null) g.rect(0, out * S4, AW * S4 + 1, AH * S4);
+        g.ellipse(RING.x * S4, RING.y * S4, RING.rx * k * S4, RING.ry * k * S4, 0, 0, 7);
         g.clip(out !== null ? "evenodd" : "nonzero");
         fn();
         g.restore();
@@ -4847,30 +4847,30 @@ var Battles = (() => {
           g.globalAlpha = 0.4;
           g.fillStyle = cols[k];
           g.beginPath();
-          g.moveTo(x * S2, cy * S2);
-          g.ellipse(x * S2, cy * S2, 46 * S2, 13 * S2, 0, k * Math.PI / 2 + 0.03, (k + 1) * Math.PI / 2 - 0.03);
+          g.moveTo(x * S4, cy * S4);
+          g.ellipse(x * S4, cy * S4, 46 * S4, 13 * S4, 0, k * Math.PI / 2 + 0.03, (k + 1) * Math.PI / 2 - 0.03);
           g.fill();
         }
         g.globalAlpha = 1;
         H4.ell(x, cy, 37, 10.2, bg);
         g.strokeStyle = fg;
         g.globalAlpha = 0.45;
-        g.lineWidth = 0.5 * S2;
+        g.lineWidth = 0.5 * S4;
         g.beginPath();
-        g.ellipse(x * S2, cy * S2, 47.6 * S2, 13.6 * S2, 0, 0, 7);
+        g.ellipse(x * S4, cy * S4, 47.6 * S4, 13.6 * S4, 0, 0, 7);
         g.stroke();
         g.beginPath();
-        g.ellipse(x * S2, cy * S2, 35 * S2, 9.4 * S2, 0, 0, 7);
+        g.ellipse(x * S4, cy * S4, 35 * S4, 9.4 * S4, 0, 0, 7);
         g.stroke();
         g.save();
         g.globalAlpha = 0.85;
-        g.translate(x * S2, cy * S2);
+        g.translate(x * S4, cy * S4);
         g.scale(1, 0.62);
         g.fillStyle = fg;
-        g.font = DISPLAY((label2.length > 10 ? 9 : label2.length > 8 ? 10.5 : 13) * S2);
+        g.font = DISPLAY((label2.length > 10 ? 9 : label2.length > 8 ? 10.5 : 13) * S4);
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.fillText(label2, 0, 0.4 * S2);
+        g.fillText(label2, 0, 0.4 * S4);
         g.restore();
         g.globalAlpha = 1;
       },
@@ -4878,17 +4878,17 @@ var Battles = (() => {
       dome: (col, w = 0.7) => {
         g.strokeStyle = col;
         g.globalAlpha = 0.55;
-        g.lineWidth = w * S2;
+        g.lineWidth = w * S4;
         for (let i = 0; i <= 10; i++) {
           const x = i / 10 * AW;
           g.beginPath();
-          g.moveTo(x * S2, 86 * S2);
-          g.quadraticCurveTo((160 + (x - 160) * 0.3) * S2, -30 * S2, 160 * S2, -10 * S2);
+          g.moveTo(x * S4, 86 * S4);
+          g.quadraticCurveTo((160 + (x - 160) * 0.3) * S4, -30 * S4, 160 * S4, -10 * S4);
           g.stroke();
         }
         for (let j = 0; j < 4; j++) {
           g.beginPath();
-          g.ellipse(160 * S2, 86 * S2, (170 - j * 30) * S2, (70 - j * 22 + 0.01) * S2, 0, Math.PI, 2 * Math.PI);
+          g.ellipse(160 * S4, 86 * S4, (170 - j * 30) * S4, (70 - j * 22 + 0.01) * S4, 0, Math.PI, 2 * Math.PI);
           g.stroke();
         }
         g.globalAlpha = 1;
@@ -4905,7 +4905,7 @@ var Battles = (() => {
       },
       /** Darkens the picture's edges, so the eye goes to the ring. */
       vignette: (a = 0.5) => {
-        const l = g.createRadialGradient(160 * S2, 112 * S2, 90 * S2, 160 * S2, 104 * S2, 215 * S2);
+        const l = g.createRadialGradient(160 * S4, 112 * S4, 90 * S4, 160 * S4, 104 * S4, 215 * S4);
         l.addColorStop(0, "rgba(3,5,14,0)");
         l.addColorStop(1, `rgba(3,5,14,${a})`);
         g.fillStyle = l;
@@ -4915,7 +4915,7 @@ var Battles = (() => {
       pads: (list, pad) => {
         for (const [p, k] of list) {
           const d = 6.5 * k, x0 = p.x - p.rx, x1 = p.x + p.rx;
-          const side = g.createLinearGradient(x0 * S2, 0, x1 * S2, 0);
+          const side = g.createLinearGradient(x0 * S4, 0, x1 * S4, 0);
           side.addColorStop(0, pad[3]);
           side.addColorStop(0.3, pad[2]);
           side.addColorStop(0.55, pad[1]);
@@ -4923,32 +4923,32 @@ var Battles = (() => {
           H4.glow(p.x, p.y + d, p.rx * 1.35, "rgba(0,0,0,.75)", 0.8, 0.3);
           g.fillStyle = side;
           g.beginPath();
-          g.ellipse(p.x * S2, (p.y + d) * S2, p.rx * S2, p.ry * S2, 0, 0, Math.PI);
-          g.lineTo(x0 * S2, p.y * S2);
-          g.ellipse(p.x * S2, p.y * S2, p.rx * S2, p.ry * S2, 0, Math.PI, 0, true);
-          g.lineTo(x1 * S2, (p.y + d) * S2);
+          g.ellipse(p.x * S4, (p.y + d) * S4, p.rx * S4, p.ry * S4, 0, 0, Math.PI);
+          g.lineTo(x0 * S4, p.y * S4);
+          g.ellipse(p.x * S4, p.y * S4, p.rx * S4, p.ry * S4, 0, Math.PI, 0, true);
+          g.lineTo(x1 * S4, (p.y + d) * S4);
           g.fill();
           g.strokeStyle = pad[3];
-          g.lineWidth = 0.5 * S2;
+          g.lineWidth = 0.5 * S4;
           g.globalAlpha = 0.6;
           for (let i = 1; i < 14; i++) {
             const a = i / 14 * Math.PI, x = p.x + Math.cos(a) * p.rx, y = p.y + Math.sin(a) * p.ry;
             g.beginPath();
-            g.moveTo(x * S2, y * S2);
-            g.lineTo(x * S2, (y + d) * S2);
+            g.moveTo(x * S4, y * S4);
+            g.lineTo(x * S4, (y + d) * S4);
             g.stroke();
           }
           g.globalAlpha = 1;
           H4.ell(p.x, p.y, p.rx, p.ry, pad[0]);
           g.fillStyle = H4.grad(p.y - p.ry, p.y + p.ry, [pad[2], pad[1]]);
           g.beginPath();
-          g.ellipse(p.x * S2, (p.y + 0.2) * S2, (p.rx - 3 * k) * S2, (p.ry - 1.1 * k) * S2, 0, 0, 7);
+          g.ellipse(p.x * S4, (p.y + 0.2) * S4, (p.rx - 3 * k) * S4, (p.ry - 1.1 * k) * S4, 0, 0, 7);
           g.fill();
           g.strokeStyle = pad[0];
           g.globalAlpha = 0.5;
-          g.lineWidth = 0.4 * S2;
+          g.lineWidth = 0.4 * S4;
           g.beginPath();
-          g.ellipse(p.x * S2, p.y * S2, p.rx * 0.6 * S2, p.ry * 0.6 * S2, 0, 0, 7);
+          g.ellipse(p.x * S4, p.y * S4, p.rx * 0.6 * S4, p.ry * 0.6 * S4, 0, 0, 7);
           g.stroke();
           g.globalAlpha = 1;
         }
@@ -5142,19 +5142,19 @@ var Battles = (() => {
     const sway = Math.sin(t * 1.9) * 1.4;
     const honk = m2.t > 0 && t % 5 > 4.3 ? Math.abs(Math.sin(t * 16)) : 0;
     const white = "#f3f5f8";
-    const shade6 = { lo: "#aebad0", hi: "#ffffff" };
+    const shade7 = { lo: "#aebad0", hi: "#ffffff" };
     webbed(k, -7, 14, "#d0600f", 0.95);
     webbed(k, 3, 14, FOOT, 1.05);
-    k.body(`M-22,-26L-36,-33Q-37.5,-30 -34,-27L-37,-25Q-34,-19 -20,-17Z`, white, { ...shade6, depth: 2 });
-    k.body(`M-26,-22C-26,-33 -10,${-37 - b2} 4,-35C16,-33 20,-24 15,-16C9,-8 -8,-8 -18,-12C-23,-14 -26,-17 -26,-22Z`, white, { ...shade6, depth: 4 });
+    k.body(`M-22,-26L-36,-33Q-37.5,-30 -34,-27L-37,-25Q-34,-19 -20,-17Z`, white, { ...shade7, depth: 2 });
+    k.body(`M-26,-22C-26,-33 -10,${-37 - b2} 4,-35C16,-33 20,-24 15,-16C9,-8 -8,-8 -18,-12C-23,-14 -26,-17 -26,-22Z`, white, { ...shade7, depth: 4 });
     k.at(0, 0, 0, () => {
-      k.body(limb([[7, -25, 8], [13 + sway * 0.2, -36, 5.8], [11 + sway * 0.6, -48, 4.6], [16 + sway, -58, 4.8]]), white, { ...shade6, depth: 2.6 });
+      k.body(limb([[7, -25, 8], [13 + sway * 0.2, -36, 5.8], [11 + sway * 0.6, -48, 4.6], [16 + sway, -58, 4.8]]), white, { ...shade7, depth: 2.6 });
       k.at(17 + sway, -60, honk * -0.12, () => {
         k.body(`M6,0.6Q15,${1 + honk * 3} 17,${2.4 + honk * 4}Q14,${4 + honk * 4} 5,4Z`, "#c8590c", { depth: 1 });
         if (honk) k.mark(`M6,1L14,${1.6 + honk}L6,${2.6 + honk}Z`, "#a8212b");
         k.body(`M5,-4.6Q9,-3.4 18.4,0.2Q19.4,1.8 17,2Q10,2.2 5,1.8Z`, FOOT, { depth: 1.2 });
         k.mark(oval(11.4, -1.5, 0.9, 0.5), "#8a3a06");
-        k.body(oval(0.6, -1.2, 8, 7), white, { ...shade6, depth: 2.4 });
+        k.body(oval(0.6, -1.2, 8, 7), white, { ...shade7, depth: 2.4 });
         k.mark("M5.6,-5.6Q8,-3 7.4,2.8Q4.6,0 5.6,-5.6Z", FOOT);
         eye(k, 2.8, -2.4, 2.7, m2, { iris: "#1a2c55", lid: "#dfe5ee", brow: 0.55 });
       });
@@ -5358,19 +5358,19 @@ var Battles = (() => {
     const coat = "#a55a2a";
     const dark = "#5f2f16";
     const tan = "#e0a565";
-    const leg2 = (x, near) => {
+    const leg3 = (x, near) => {
       const c = near ? coat : mix2(coat, "#141a3c", 0.34);
       k.body(limb([[x, -14, 5.4], [x - 0.6, -6, 3.8], [x + 0.6, -3, 3.4]]), c, { depth: 1.6, edge: near });
       k.body(`M${x - 3.6},0Q${x - 4.4},-5 ${x + 1},-5Q${x + 7.4},-4.6 ${x + 7},0Z`, near ? tan : mix2(tan, "#141a3c", 0.34), { depth: 1.3 });
       k.line(`M${x + 3},-0.4v-1.7M${x + 5.2},-0.4v-1.5`, "#5f2f16", 0.8);
     };
     k.at(-38, -23, -0.75 + wag, () => k.body(limb([[2, 0, 3.4], [-7, -0.4, 2.5], [-16, -3.6, 0.9]]), coat, { depth: 1.3 }));
-    leg2(-22, false);
-    leg2(20, false);
+    leg3(-22, false);
+    leg3(20, false);
     k.body(`M-41,-20C-42,-29 -33,-31 -25,${-30 - b2 * 0.4}C-10,${-27.6 - b2} 6,${-28 - b2} 18,-32C28,-34 31,-23 27,-15C22,-8.6 6,-9 -6,-9.6C-18,-9 -28,-8.4 -34,-11C-39,-13 -41,-16 -41,-20Z`, coat, { depth: 3.6 });
     k.mark("M27,-24C28,-17 24,-10 14,-9.4C18,-14 21,-19 21,-26Z", tan);
-    leg2(-31, true);
-    leg2(12, true);
+    leg3(-31, true);
+    leg3(12, true);
     k.body(limb([[20, -23, 9.6], [28, -33, 7.6], [32, -40, 7]]), coat, { depth: 2.4 });
     k.body("M17.6,-31.6Q26,-24 34,-27.4L35.4,-31.4Q28,-29 20.4,-35.4Z", "#e0383b", { depth: 1.2 });
     k.body(oval(30, -25, 2.8), "#f2c230", { depth: 0.9 });
@@ -5538,38 +5538,38 @@ var Battles = (() => {
   var FAR = 0.72;
   var PAD = ["#5d6a86", "#46516b", "#39435c", "#0d1120"];
   var BUILT = {};
-  function stadium(id, S2) {
-    if (BUILT[id]?.S === S2) return BUILT[id];
+  function stadium(id, S4) {
+    if (BUILT[id]?.S === S4) return BUILT[id];
     const th = ARENA_THEMES.find((t) => t.id === id) || ARENA_THEMES[0];
     const c = document.createElement("canvas");
-    c.width = Math.round(AW2 * S2);
-    c.height = Math.round(AH2 * S2);
-    const g = c.getContext("2d"), crowd = [], H4 = backdropKit(g, S2, crowd, TC);
+    c.width = Math.round(AW2 * S4);
+    c.height = Math.round(AH2 * S4);
+    const g = c.getContext("2d"), crowd = [], H4 = backdropKit(g, S4, crowd, TC);
     th.bg(H4);
     H4.pads([[ME, 1], [FOE, FAR]], th.pad || PAD);
-    return BUILT[id] = { S: S2, c, crowd, th };
+    return BUILT[id] = { S: S4, c, crowd, th };
   }
-  var ribbon = (txt, S2) => {
-    const c = document.createElement("canvas"), g = c.getContext("2d"), font = DISPLAY(7.4 * S2);
+  var ribbon = (txt, S4) => {
+    const c = document.createElement("canvas"), g = c.getContext("2d"), font = DISPLAY(7.4 * S4);
     g.font = font;
-    const w = g.measureText(txt).width / S2 + 40;
-    c.width = Math.ceil(w * S2);
-    c.height = Math.ceil(10 * S2);
+    const w = g.measureText(txt).width / S4 + 40;
+    c.width = Math.ceil(w * S4);
+    c.height = Math.ceil(10 * S4);
     g.font = font;
     g.textBaseline = "middle";
     g.fillStyle = "#f2c23a";
     g.shadowColor = "rgba(242,194,58,.7)";
-    g.shadowBlur = 2 * S2;
-    g.fillText(txt, 0, 5.4 * S2);
+    g.shadowBlur = 2 * S4;
+    g.fillText(txt, 0, 5.4 * S4);
     return { c, w };
   };
   function createArena(cv2, opts = {}) {
     const ctx = cv2.getContext("2d");
     const fit = () => Math.min(7, Math.max(2, (cv2.clientWidth || 960) * (window.devicePixelRatio || 1) / AW2));
-    let S2 = fit();
-    cv2.width = Math.round(AW2 * S2);
-    cv2.height = Math.round(AH2 * S2);
-    let themeId = opts.theme || "pen", ARN = stadium(themeId, S2), th = ARN.th;
+    let S4 = fit();
+    cv2.width = Math.round(AW2 * S4);
+    cv2.height = Math.round(AH2 * S4);
+    let themeId = opts.theme || "pen", ARN = stadium(themeId, S4), th = ARN.th;
     let visible = true, stopped = false;
     const reduce = opts.reduce ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
     const BEATS2 = { sprint: "diesel", diesel: "climb", climb: "spin", spin: "sprint" };
@@ -5643,32 +5643,32 @@ var Battles = (() => {
     const ring2 = (g, x, y, r, a, col, w = 2) => {
       g.globalAlpha = Math.max(0, a);
       g.strokeStyle = col;
-      g.lineWidth = w * S2;
+      g.lineWidth = w * S4;
       g.beginPath();
-      g.ellipse(x * S2, y * S2, r * S2, r * 0.42 * S2, 0, 0, 7);
+      g.ellipse(x * S4, y * S4, r * S4, r * 0.42 * S4, 0, 0, 7);
       g.stroke();
       g.globalAlpha = 1;
     };
     const glow = (g, x, y, r, col, a = 1) => {
-      const gr = g.createRadialGradient(x * S2, y * S2, 0, x * S2, y * S2, r * S2);
+      const gr = g.createRadialGradient(x * S4, y * S4, 0, x * S4, y * S4, r * S4);
       gr.addColorStop(0, col);
       gr.addColorStop(1, "rgba(0,0,0,0)");
       g.globalAlpha = a;
       g.fillStyle = gr;
-      g.fillRect((x - r) * S2, (y - r) * S2, 2 * r * S2, 2 * r * S2);
+      g.fillRect((x - r) * S4, (y - r) * S4, 2 * r * S4, 2 * r * S4);
       g.globalAlpha = 1;
     };
     const bolt = (g, x1, y1, x2, y2, col, w = 2, jit = 8) => {
       g.strokeStyle = col;
-      g.lineWidth = w * S2;
+      g.lineWidth = w * S4;
       g.beginPath();
-      g.moveTo(x1 * S2, y1 * S2);
+      g.moveTo(x1 * S4, y1 * S4);
       const n2 = 7;
       for (let i = 1; i < n2; i++) {
         const t = i / n2;
-        g.lineTo((x1 + (x2 - x1) * t + (Math.random() - 0.5) * jit) * S2, (y1 + (y2 - y1) * t + (Math.random() - 0.5) * jit) * S2);
+        g.lineTo((x1 + (x2 - x1) * t + (Math.random() - 0.5) * jit) * S4, (y1 + (y2 - y1) * t + (Math.random() - 0.5) * jit) * S4);
       }
-      g.lineTo(x2 * S2, y2 * S2);
+      g.lineTo(x2 * S4, y2 * S4);
       g.stroke();
     };
     const rock = (x, y, r, rot2) => {
@@ -5699,17 +5699,17 @@ var Battles = (() => {
       }
       ctx.save();
       ctx.beginPath();
-      ctx.rect(0, 0, AW2 * S2, (y0 + 2) * S2);
+      ctx.rect(0, 0, AW2 * S4, (y0 + 2) * S4);
       ctx.clip();
       const drop = (1 - k) * 46 * u;
       for (let j = 0; j < 6; j++) for (let i = 0; i < 2; i++) {
         const w = (j + i) % 2 ? 8.4 : 5.6, bx = x + (i ? j % 2 ? -1.4 : 1.4 : -7) * u, by = y0 - (j + 1) * 7 * u + drop;
         ctx.beginPath();
-        ctx.roundRect(bx * S2, by * S2, w * u * S2, 7 * u * S2, 1.2 * u * S2);
+        ctx.roundRect(bx * S4, by * S4, w * u * S4, 7 * u * S4, 1.2 * u * S4);
         ctx.fillStyle = ["#7a6950", "#6a5a44", "#857459"][(i + j * 2) % 3];
         ctx.fill();
         ctx.strokeStyle = "#0b1428";
-        ctx.lineWidth = 0.9 * u * S2;
+        ctx.lineWidth = 0.9 * u * S4;
         ctx.stroke();
         D.line([[bx + 1.3 * u, by + 1.3 * u], [bx + (w - 1.6) * u, by + 1.3 * u]], "#a8967a", 0.6 * u);
       }
@@ -5732,7 +5732,7 @@ var Battles = (() => {
           const y = a.at.y - a.at.h * Math.random() + a.oy;
           g.globalAlpha = (1 - t) * 0.6;
           g.fillStyle = TL[type];
-          g.fillRect((a.at.x + a.ox - a.side * (10 + Math.random() * 60)) * S2, y * S2, (20 + Math.random() * 40) * S2, S2);
+          g.fillRect((a.at.x + a.ox - a.side * (10 + Math.random() * 60)) * S4, y * S4, (20 + Math.random() * 40) * S4, S4);
         }
         g.globalAlpha = 1;
       }, false);
@@ -5812,15 +5812,15 @@ var Battles = (() => {
             const k = t < 0.2 ? t / 0.2 : t > 0.75 ? (1 - t) / 0.25 : 1;
             g.fillStyle = "#5b4a36";
             g.beginPath();
-            g.moveTo((sx - 5) * S2, d.at.y * S2);
-            g.lineTo(sx * S2, (d.at.y - h * k) * S2);
-            g.lineTo((sx + 5) * S2, d.at.y * S2);
+            g.moveTo((sx - 5) * S4, d.at.y * S4);
+            g.lineTo(sx * S4, (d.at.y - h * k) * S4);
+            g.lineTo((sx + 5) * S4, d.at.y * S4);
             g.fill();
             g.fillStyle = "#8a7656";
             g.beginPath();
-            g.moveTo((sx - 1) * S2, d.at.y * S2);
-            g.lineTo(sx * S2, (d.at.y - h * k) * S2);
-            g.lineTo((sx + 2) * S2, d.at.y * S2);
+            g.moveTo((sx - 1) * S4, d.at.y * S4);
+            g.lineTo(sx * S4, (d.at.y - h * k) * S4);
+            g.lineTo((sx + 2) * S4, d.at.y * S4);
             g.fill();
           });
           burst(sx, d.at.y, 6, ["#8a7656", "#5b4a36"], 70, { up: 60, g: 260 });
@@ -5891,10 +5891,10 @@ var Battles = (() => {
           for (let w = 10; w > 0; w -= 3) {
             g.lineCap = "round";
             g.strokeStyle = w > 6 ? "#2997fe" : w > 3 ? "#9fd2ff" : "#fff";
-            g.lineWidth = w * S2 * (1 - t * 0.6);
+            g.lineWidth = w * S4 * (1 - t * 0.6);
             g.beginPath();
-            g.moveTo(sx * S2, sy * S2);
-            g.lineTo(ex * S2, ey * S2);
+            g.moveTo(sx * S4, sy * S4);
+            g.lineTo(ex * S4, ey * S4);
             g.stroke();
           }
           for (let i = 0; i < 3; i++) ring2(g, sx + (x - sx) * ((t * 3 + i / 3) % 1), sy + (y - sy) * ((t * 3 + i / 3) % 1), 8, 0.8, "#9fd2ff", 1.5);
@@ -5909,7 +5909,7 @@ var Battles = (() => {
             const y = a.at.y - Math.random() * a.at.h, x = a.at.x + a.side * (40 - (t * 200 + i * 23) % 90);
             g.globalAlpha = 0.5;
             g.fillStyle = "#9fd2ff";
-            g.fillRect(x * S2, y * S2, 16 * S2, S2);
+            g.fillRect(x * S4, y * S4, 16 * S4, S4);
           }
           g.globalAlpha = 1;
           glow(g, a.at.x, a.at.y - a.at.h / 2, 40, "rgba(41,151,254,.5)", 0.6);
@@ -5929,12 +5929,12 @@ var Battles = (() => {
             const px2 = sx + (x - sx) * t, py = sy + (y - sy) * t;
             g.globalCompositeOperation = "lighter";
             g.save();
-            g.translate(px2 * S2, py * S2);
+            g.translate(px2 * S4, py * S4);
             g.rotate(t * 20);
             g.strokeStyle = "#dcb8ff";
-            g.lineWidth = 2 * S2;
+            g.lineWidth = 2 * S4;
             g.beginPath();
-            g.arc(0, 0, 7 * S2, 0, 4.5);
+            g.arc(0, 0, 7 * S4, 0, 4.5);
             g.stroke();
             g.restore();
           });
@@ -5954,9 +5954,9 @@ var Battles = (() => {
             g.globalAlpha = 0.55;
             g.strokeStyle = i % 2 ? "#a26ad5" : "#dcb8ff";
             g.lineCap = "round";
-            g.lineWidth = 2 * S2;
+            g.lineWidth = 2 * S4;
             g.beginPath();
-            g.ellipse((x + Math.sin(clock * 5 + i * 0.4) * 2) * S2, (y - h) * S2, w * S2, w * 0.28 * S2, 0, ph, ph + 3.6);
+            g.ellipse((x + Math.sin(clock * 5 + i * 0.4) * 2) * S4, (y - h) * S4, w * S4, w * 0.28 * S4, 0, ph, ph + 3.6);
             g.stroke();
           }
           g.globalAlpha = 1;
@@ -6027,10 +6027,10 @@ var Battles = (() => {
           for (let k = w; k > 0; k -= 5) {
             g.lineCap = "round";
             g.strokeStyle = k > 18 ? "#a8770f" : k > 9 ? "#f2c23a" : "#fff";
-            g.lineWidth = k * S2;
+            g.lineWidth = k * S4;
             g.beginPath();
-            g.moveTo(sx * S2, sy * S2);
-            g.lineTo((x + (x - sx) * 0.4) * S2, (y + (y - sy) * 0.4) * S2);
+            g.moveTo(sx * S4, sy * S4);
+            g.lineTo((x + (x - sx) * 0.4) * S4, (y + (y - sy) * 0.4) * S4);
             g.stroke();
           }
           glow(g, x, y, 60, "rgba(255,224,138,.9)", 1 - t);
@@ -6080,9 +6080,9 @@ var Battles = (() => {
             for (let r = 0; r < 4; r++) {
               const rr = 50 * (1 - t) + r * 6;
               g.strokeStyle = r % 2 ? "#a26ad5" : "#dcb8ff";
-              g.lineWidth = 2 * S2;
+              g.lineWidth = 2 * S4;
               g.beginPath();
-              g.arc(x * S2, y * S2, rr * S2, clock * 12 + r, clock * 12 + r + 3.5);
+              g.arc(x * S4, y * S4, rr * S4, clock * 12 + r, clock * 12 + r + 3.5);
               g.stroke();
             }
           });
@@ -6264,9 +6264,9 @@ var Battles = (() => {
         p.oy = 0;
       }
     }
-    let ribText = opts.ribbon || "CRANKHOG PEN  \xB7  CLEAN WINS  \xB7  ", rib = ribbon(ribText, S2);
+    let ribText = opts.ribbon || "CRANKHOG PEN  \xB7  CLEAN WINS  \xB7  ", rib = ribbon(ribText, S4);
     const drawPet = (p) => {
-      const cx = p.at.x + p.ox, cy = p.at.y - p.lift + p.oy, half = Math.max(p.art.w, p.art.h) * p.u * 0.86, px2 = Math.ceil(half * 2 * S2 * Math.max(1, p.sc)), up = p.at.h * 0.5;
+      const cx = p.at.x + p.ox, cy = p.at.y - p.lift + p.oy, half = Math.max(p.art.w, p.art.h) * p.u * 0.86, px2 = Math.ceil(half * 2 * S4 * Math.max(1, p.sc)), up = p.at.h * 0.5;
       if (p.layer.width !== px2) p.layer.width = p.layer.height = px2;
       const L = p.layer.getContext("2d");
       L.setTransform(1, 0, 0, 1, 0, 0);
@@ -6278,7 +6278,7 @@ var Battles = (() => {
       p.art.draw(ink3, { t: reduce ? 0 : T7 + (p.side > 0 ? 0 : 1.3), hurt: T7 - p.hurtT < 0.4, tired: p.shown < 25 });
       L.translate(px2 / 2, px2 / 2);
       L.rotate(p.rot);
-      L.scale(p.side * p.u * p.sc * S2, p.u * p.sc * S2);
+      L.scale(p.side * p.u * p.sc * S4, p.u * p.sc * S4);
       L.translate(0, up / p.u);
       ink3.draw(L, 1.1 / p.u);
       L.setTransform(1, 0, 0, 1, 0, 0);
@@ -6296,7 +6296,7 @@ var Battles = (() => {
       }
       const put = (x, y, a) => {
         ctx.globalAlpha = a;
-        ctx.drawImage(p.layer, x * S2 - px2 / 2, (y - up) * S2 - px2 / 2);
+        ctx.drawImage(p.layer, x * S4 - px2 / 2, (y - up) * S4 - px2 / 2);
       };
       if (p.ghosts) p.ghosts.slice(-6).forEach(([gx, gy], i) => put(p.at.x + gx, p.at.y - p.lift + gy, (0.12 + i * 0.05) * p.alpha));
       const air = Math.min(1, (p.lift - p.oy) / 60), sw = p.art.w * p.u * 0.42 * (1 - air * 0.35), sg = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
@@ -6305,8 +6305,8 @@ var Battles = (() => {
       sg.addColorStop(1, "rgba(3,6,16,0)");
       ctx.save();
       ctx.globalAlpha = p.alpha * (1 - Math.max(0, air) * 0.5);
-      ctx.translate(cx * S2, (p.at.y - 0.5) * S2);
-      ctx.scale(sw * S2, sw * 0.2 * S2);
+      ctx.translate(cx * S4, (p.at.y - 0.5) * S4);
+      ctx.scale(sw * S4, sw * 0.2 * S4);
       ctx.fillStyle = sg;
       ctx.beginPath();
       ctx.arc(0, 0, 1, 0, 7);
@@ -6317,39 +6317,39 @@ var Battles = (() => {
     };
     const disc = (x, y, r) => {
       ctx.beginPath();
-      ctx.arc(x * S2, y * S2, r * S2, 0, 7);
+      ctx.arc(x * S4, y * S4, r * S4, 0, 7);
       ctx.fill();
     };
     const pill = (x, y, w, h, c) => {
       if (w <= 0) return;
       ctx.fillStyle = c;
       ctx.beginPath();
-      ctx.roundRect(x * S2, y * S2, w * S2, h * S2, Math.min(w, h) * S2 / 2);
+      ctx.roundRect(x * S4, y * S4, w * S4, h * S4, Math.min(w, h) * S4 / 2);
       ctx.fill();
     };
     const plate = (p, x, y, w, alignR) => {
       ctx.save();
       ctx.fillStyle = "rgba(11,20,40,.9)";
       ctx.strokeStyle = "#3d4f6b";
-      ctx.lineWidth = 0.6 * S2;
+      ctx.lineWidth = 0.6 * S4;
       ctx.beginPath();
-      ctx.roundRect(x * S2, y * S2, w * S2, 27 * S2, 3 * S2);
+      ctx.roundRect(x * S4, y * S4, w * S4, 27 * S4, 3 * S4);
       ctx.fill();
       ctx.save();
       ctx.clip();
       ctx.fillStyle = TC[p.t];
-      ctx.fillRect((alignR ? x + w - 2.5 : x) * S2, y * S2, 2.5 * S2, 27 * S2);
+      ctx.fillRect((alignR ? x + w - 2.5 : x) * S4, y * S4, 2.5 * S4, 27 * S4);
       ctx.restore();
       ctx.stroke();
       const bx = x + (alignR ? 6 : 8), bw = w - 14;
       ctx.fillStyle = "#eff4fa";
-      ctx.font = DISPLAY(9 * S2);
+      ctx.font = DISPLAY(9 * S4);
       ctx.textBaseline = "alphabetic";
-      ctx.fillText(p.n, bx * S2, (y + 10.6) * S2);
-      ctx.font = `600 ${5 * S2}px "Atkinson Hyperlegible Next Variable", sans-serif`;
+      ctx.fillText(p.n, bx * S4, (y + 10.6) * S4);
+      ctx.font = `600 ${5 * S4}px "Atkinson Hyperlegible Next Variable", sans-serif`;
       ctx.fillStyle = "#b3c2d6";
       ctx.textAlign = "right";
-      ctx.fillText(p.sp && p.sp !== p.n ? `${p.sp} \xB7 Lv ${p.lv}` : `Lv ${p.lv}`, (bx + bw) * S2, (y + 10.4) * S2);
+      ctx.fillText(p.sp && p.sp !== p.n ? `${p.sp} \xB7 Lv ${p.lv}` : `Lv ${p.lv}`, (bx + bw) * S4, (y + 10.4) * S4);
       ctx.textAlign = "left";
       pill(bx, y + 14, bw, 4, "#050a16");
       pill(bx, y + 14, bw * p.lag / 100, 4, "#ff8a88");
@@ -6359,8 +6359,8 @@ var Battles = (() => {
       pill(bx + 1, y + 14.6, bw * p.shown / 100 - 2, 1, "#ffffff");
       ctx.globalAlpha = 1;
       ctx.fillStyle = "#b3c2d6";
-      ctx.font = `600 ${4.4 * S2}px "Atkinson Hyperlegible Next Variable", sans-serif`;
-      ctx.fillText(`Legs ${Math.round(p.shown)} %`, bx * S2, (y + 24) * S2);
+      ctx.font = `600 ${4.4 * S4}px "Atkinson Hyperlegible Next Variable", sans-serif`;
+      ctx.fillText(`Legs ${Math.round(p.shown)} %`, bx * S4, (y + 24) * S4);
       ctx.restore();
     };
     let fans = /* @__PURE__ */ new Map();
@@ -6369,10 +6369,10 @@ var Battles = (() => {
       let f = fans.get(key);
       if (f) return f;
       f = document.createElement("canvas");
-      f.width = Math.ceil(7 * S2);
-      f.height = Math.ceil(10 * S2);
+      f.width = Math.ceil(7 * S4);
+      f.height = Math.ceil(10 * S4);
       const g = f.getContext("2d");
-      g.scale(S2, S2);
+      g.scale(S4, S4);
       g.translate(1.5, 2);
       g.lineCap = "round";
       if (cheer) {
@@ -6406,8 +6406,8 @@ var Battles = (() => {
     let checked = 0, fresh = false;
     const redraw = () => {
       for (const k in BUILT) delete BUILT[k];
-      ARN = stadium(themeId, S2);
-      rib = ribbon(ribText, S2);
+      ARN = stadium(themeId, S4);
+      rib = ribbon(ribText, S4);
     };
     document.fonts?.load(DISPLAY(20)).then((f) => {
       if (f.length && !stopped && !fresh) {
@@ -6420,13 +6420,13 @@ var Battles = (() => {
       if (T7 - checked < 0.4) return;
       checked = T7;
       const want = fit();
-      if (Math.abs(want - S2) < 0.01) return;
-      S2 = want;
-      cv2.width = Math.round(AW2 * S2);
-      cv2.height = Math.round(AH2 * S2);
-      ARN = stadium(themeId, S2);
+      if (Math.abs(want - S4) < 0.01) return;
+      S4 = want;
+      cv2.width = Math.round(AW2 * S4);
+      cv2.height = Math.round(AH2 * S4);
+      ARN = stadium(themeId, S4);
       fans = /* @__PURE__ */ new Map();
-      rib = ribbon(ribText, S2);
+      rib = ribbon(ribText, S4);
     }
     let last = performance.now(), T7 = 0;
     const frame = (now) => {
@@ -6465,43 +6465,43 @@ var Battles = (() => {
       shake *= Math.pow(0.02, dt);
       flashA *= Math.pow(4e-3, dt);
       hype *= Math.pow(0.6, dt);
-      const sx = (Math.random() - 0.5) * shake * S2, sy = (Math.random() - 0.5) * shake * S2;
+      const sx = (Math.random() - 0.5) * shake * S4, sy = (Math.random() - 0.5) * shake * S4;
       resize();
       ctx.setTransform(1, 0, 0, 1, sx, sy);
       ctx.drawImage(ARN.c, 0, 0);
       if (th.crowd) ARN.crowd.forEach((c) => {
         const up = !reduce && Math.sin(T7 * (4 + c.hype * 6) + c.ph) > 1 - hype * 1.4 - 0.08, f = fan(c, up && c.hype > 0.5);
-        ctx.drawImage(f, Math.round((c.x - 1.5) * S2), Math.round((c.y - 2 - (up ? 1.2 : 0)) * S2));
+        ctx.drawImage(f, Math.round((c.x - 1.5) * S4), Math.round((c.y - 2 - (up ? 1.2 : 0)) * S4));
       });
       const nflash = reduce || !th.crowd ? 0 : Math.floor(hype * 8);
       ctx.fillStyle = "#fff";
       for (let i = 0; i < nflash; i++) if (Math.random() < 0.15) {
         const fx2 = Math.random() * AW2, fy = 26 + Math.random() * 46;
         ctx.globalAlpha = 0.9;
-        ctx.fillRect(fx2 * S2, fy * S2, S2, S2);
+        ctx.fillRect(fx2 * S4, fy * S4, S4, S4);
         ctx.globalAlpha = 0.25;
-        ctx.fillRect((fx2 - 1) * S2, (fy - 1) * S2, 3 * S2, 3 * S2);
+        ctx.fillRect((fx2 - 1) * S4, (fy - 1) * S4, 3 * S4, 3 * S4);
       }
       ctx.globalAlpha = 1;
       if (th.board) {
         ctx.save();
         ctx.beginPath();
-        ctx.rect(114 * S2, 4 * S2, 92 * S2, 26 * S2);
+        ctx.rect(114 * S4, 4 * S4, 92 * S4, 26 * S4);
         ctx.clip();
         ctx.fillStyle = "#0b1430";
-        ctx.fillRect(114 * S2, 4 * S2, 92 * S2, 26 * S2);
+        ctx.fillRect(114 * S4, 4 * S4, 92 * S4, 26 * S4);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillStyle = TC[me.t];
-        ctx.font = DISPLAY(7.4 * S2);
-        ctx.fillText(short(me.n), 136 * S2, 11 * S2);
+        ctx.font = DISPLAY(7.4 * S4);
+        ctx.fillText(short(me.n), 136 * S4, 11 * S4);
         ctx.fillStyle = TC[foe.t];
-        ctx.fillText(short(foe.n), 184 * S2, 11 * S2);
+        ctx.fillText(short(foe.n), 184 * S4, 11 * S4);
         ctx.fillStyle = "#eff4fa";
-        ctx.fillText("VS", 160 * S2, 11 * S2);
-        ctx.font = DISPLAY(9 * S2);
+        ctx.fillText("VS", 160 * S4, 11 * S4);
+        ctx.font = DISPLAY(9 * S4);
         ctx.fillStyle = "#f2c23a";
-        ctx.fillText(`${Math.round(me.shown)}  \xB7  ${Math.round(foe.shown)}`, 160 * S2, 22 * S2);
+        ctx.fillText(`${Math.round(me.shown)}  \xB7  ${Math.round(foe.shown)}`, 160 * S4, 22 * S4);
         ctx.restore();
         ctx.textAlign = "left";
       }
@@ -6509,9 +6509,9 @@ var Battles = (() => {
         ribbonX = (ribbonX + real * 30) % rib.w;
         ctx.save();
         ctx.beginPath();
-        ctx.rect(0, 75.5 * S2, AW2 * S2, 9.5 * S2);
+        ctx.rect(0, 75.5 * S4, AW2 * S4, 9.5 * S4);
         ctx.clip();
-        for (let x = -ribbonX; x < AW2; x += rib.w) ctx.drawImage(rib.c, x * S2, 75.2 * S2);
+        for (let x = -ribbonX; x < AW2; x += rib.w) ctx.drawImage(rib.c, x * S4, 75.2 * S4);
         ctx.restore();
       }
       ctx.globalCompositeOperation = "lighter";
@@ -6524,9 +6524,9 @@ var Battles = (() => {
         const pulse = 0.55 + 0.25 * Math.sin(T7 * 3 + p.x);
         ctx.globalAlpha = pulse;
         ctx.strokeStyle = TC[q.t];
-        ctx.lineWidth = 1.2 * S2;
+        ctx.lineWidth = 1.2 * S4;
         ctx.beginPath();
-        ctx.ellipse(p.x * S2, p.y * S2, (p.rx - 1.5) * S2, (p.ry - 0.6) * S2, 0, 0, 7);
+        ctx.ellipse(p.x * S4, p.y * S4, (p.rx - 1.5) * S4, (p.ry - 0.6) * S4, 0, 0, 7);
         ctx.stroke();
         glow(ctx, p.x, p.y, p.rx * 1.2, TC[q.t], 0.25 * pulse);
       });
@@ -6613,12 +6613,12 @@ var Battles = (() => {
         const pop = t.pop ? Math.min(1, k * 8) * (k < 0.15 ? 1 + (0.15 - k) * 3 : 1) : 1;
         ctx.save();
         ctx.globalAlpha = k > 0.75 ? (1 - k) / 0.25 : 1;
-        ctx.translate(t.x * S2, (t.y - t.rise * k) * S2);
+        ctx.translate(t.x * S4, (t.y - t.rise * k) * S4);
         ctx.scale(pop, pop);
-        ctx.font = DISPLAY(t.size * S2, 800);
+        ctx.font = DISPLAY(t.size * S4, 800);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.lineWidth = 2.5 * S2;
+        ctx.lineWidth = 2.5 * S4;
         ctx.strokeStyle = t.stroke;
         ctx.strokeText(t.txt, 0, 0);
         ctx.fillStyle = t.col;
@@ -6627,28 +6627,28 @@ var Battles = (() => {
       }
       if (api.bars > 0) {
         ctx.fillStyle = "#000";
-        ctx.fillRect(-20, -20, cv2.width + 40, 22 * S2 * api.bars + 20);
-        ctx.fillRect(-20, cv2.height - 22 * S2 * api.bars, cv2.width + 40, 22 * S2 * api.bars + 20);
+        ctx.fillRect(-20, -20, cv2.width + 40, 22 * S4 * api.bars + 20);
+        ctx.fillRect(-20, cv2.height - 22 * S4 * api.bars, cv2.width + 40, 22 * S4 * api.bars + 20);
       }
       if (banner) {
         const k = Math.min(1, (clock - banner.t0) / 0.35), x = -120 + 280 * (1 - (1 - k) ** 3);
         ctx.save();
-        ctx.translate(x * S2, 40 * S2);
+        ctx.translate(x * S4, 40 * S4);
         ctx.transform(1, 0, -0.25, 1, 0, 0);
         ctx.fillStyle = TC[banner.type];
-        ctx.fillRect(-110 * S2, -12 * S2, 220 * S2, 24 * S2);
+        ctx.fillRect(-110 * S4, -12 * S4, 220 * S4, 24 * S4);
         ctx.fillStyle = "#05070f";
-        ctx.fillRect(-110 * S2, 8 * S2, 220 * S2, 4 * S2);
-        ctx.font = DISPLAY(16 * S2, 800);
+        ctx.fillRect(-110 * S4, 8 * S4, 220 * S4, 4 * S4);
+        ctx.font = DISPLAY(16 * S4, 800);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#05070f";
-        ctx.fillText(banner.txt.toUpperCase(), 1.5 * S2, -0.5 * S2);
+        ctx.fillText(banner.txt.toUpperCase(), 1.5 * S4, -0.5 * S4);
         ctx.fillStyle = "#fff";
-        ctx.fillText(banner.txt.toUpperCase(), 0, -2 * S2);
-        ctx.font = `700 ${5 * S2}px "Atkinson Hyperlegible Next Variable", sans-serif`;
+        ctx.fillText(banner.txt.toUpperCase(), 0, -2 * S4);
+        ctx.font = `700 ${5 * S4}px "Atkinson Hyperlegible Next Variable", sans-serif`;
         ctx.fillStyle = "#eff4fa";
-        ctx.fillText("POWER SKILL", 0, -17 * S2);
+        ctx.fillText("POWER SKILL", 0, -17 * S4);
         ctx.restore();
       }
       if (flashA > 0.01) {
@@ -6670,7 +6670,7 @@ var Battles = (() => {
       P: (x, y, o) => P3(x, y, o),
       r: (x, y, w, h, c) => {
         ctx.fillStyle = c;
-        ctx.fillRect(x * S2, y * S2, w * S2, h * S2);
+        ctx.fillRect(x * S4, y * S4, w * S4, h * S4);
       },
       dot: (x, y, r, c) => {
         ctx.fillStyle = c;
@@ -6678,25 +6678,25 @@ var Battles = (() => {
       },
       path: (d, c) => {
         ctx.save();
-        ctx.scale(S2, S2);
+        ctx.scale(S4, S4);
         ctx.fillStyle = c;
         ctx.fill(new Path2D(d));
         ctx.restore();
       },
       at: (x, y, rot2, fn) => {
         ctx.save();
-        ctx.translate(x * S2, y * S2);
+        ctx.translate(x * S4, y * S4);
         ctx.rotate(rot2);
         fn();
         ctx.restore();
       },
       line: (pts, c, w) => {
         ctx.strokeStyle = c;
-        ctx.lineWidth = w * S2;
+        ctx.lineWidth = w * S4;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.beginPath();
-        pts.forEach(([x, y], i) => i ? ctx.lineTo(x * S2, y * S2) : ctx.moveTo(x * S2, y * S2));
+        pts.forEach(([x, y], i) => i ? ctx.lineTo(x * S4, y * S4) : ctx.moveTo(x * S4, y * S4));
         ctx.stroke();
       },
       a: (v) => {
@@ -6711,21 +6711,21 @@ var Battles = (() => {
       ell: (x, y, rx, ry, c) => {
         ctx.fillStyle = c;
         ctx.beginPath();
-        ctx.ellipse(x * S2, y * S2, rx * S2, ry * S2, 0, 0, 7);
+        ctx.ellipse(x * S4, y * S4, rx * S4, ry * S4, 0, 0, 7);
         ctx.fill();
       },
       glow: (x, y, r, c, al) => glow(ctx, x, y, r, c, al),
       poly: (pts, c) => {
         ctx.fillStyle = c;
         ctx.beginPath();
-        pts.forEach(([x, y], i) => i ? ctx.lineTo(x * S2, y * S2) : ctx.moveTo(x * S2, y * S2));
+        pts.forEach(([x, y], i) => i ? ctx.lineTo(x * S4, y * S4) : ctx.moveTo(x * S4, y * S4));
         ctx.fill();
       },
       ringAt: (x, y, rx, ry, c, w) => {
         ctx.strokeStyle = c;
-        ctx.lineWidth = w * S2;
+        ctx.lineWidth = w * S4;
         ctx.beginPath();
-        ctx.ellipse(x * S2, y * S2, rx * S2, ry * S2, 0, 0, 7);
+        ctx.ellipse(x * S4, y * S4, rx * S4, ry * S4, 0, 0, 7);
         ctx.stroke();
       },
       /** A beam of light from a lamp to where it lands, soft at its sides (`rgb` as '255,246,214'). */
@@ -6733,9 +6733,9 @@ var Battles = (() => {
         const len = Math.hypot(x2 - x1, y2 - y1);
         if (len < 1) return;
         ctx.save();
-        ctx.translate(x1 * S2, y1 * S2);
+        ctx.translate(x1 * S4, y1 * S4);
         ctx.rotate(Math.atan2(y2 - y1, x2 - x1));
-        const g = ctx.createLinearGradient(0, 0, len * S2, 0);
+        const g = ctx.createLinearGradient(0, 0, len * S4, 0);
         g.addColorStop(0, `rgba(${rgb3},${a})`);
         g.addColorStop(1, `rgba(${rgb3},0)`);
         ctx.fillStyle = g;
@@ -6743,10 +6743,10 @@ var Battles = (() => {
           ctx.globalAlpha = 0.24;
           const e = w * i / 7;
           ctx.beginPath();
-          ctx.moveTo(0, -0.4 * i * S2);
-          ctx.lineTo(len * S2, -e * S2);
-          ctx.lineTo(len * S2, e * S2);
-          ctx.lineTo(0, 0.4 * i * S2);
+          ctx.moveTo(0, -0.4 * i * S4);
+          ctx.lineTo(len * S4, -e * S4);
+          ctx.lineTo(len * S4, e * S4);
+          ctx.lineTo(0, 0.4 * i * S4);
           ctx.fill();
         }
         ctx.restore();
@@ -6755,8 +6755,8 @@ var Battles = (() => {
       /** A bank of mist, gone at its edges. */
       mist: (x, y, rx, ry, rgb3, a) => {
         ctx.save();
-        ctx.translate(x * S2, y * S2);
-        ctx.scale(rx * S2, ry * S2);
+        ctx.translate(x * S4, y * S4);
+        ctx.scale(rx * S4, ry * S4);
         const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
         g.addColorStop(0, `rgba(${rgb3},${a})`);
         g.addColorStop(1, `rgba(${rgb3},0)`);
@@ -6767,55 +6767,55 @@ var Battles = (() => {
       /** A curtain of northern light: its foot at y(x), h tall, a(x) bright. */
       aurora: (y, h, rgb3, a) => {
         for (let x = 0; x < AW2; x += 1.5) {
-          const y0 = y(x), y1 = y0 + h, g = ctx.createLinearGradient(0, y0 * S2, 0, y1 * S2);
+          const y0 = y(x), y1 = y0 + h, g = ctx.createLinearGradient(0, y0 * S4, 0, y1 * S4);
           g.addColorStop(0, `rgba(${rgb3},0)`);
           g.addColorStop(0.7, `rgba(${rgb3},${Math.max(0, a(x))})`);
           g.addColorStop(1, `rgba(${rgb3},0)`);
           ctx.fillStyle = g;
-          const l = Math.round(x * S2), r = Math.round((x + 1.5) * S2);
-          ctx.fillRect(l, y0 * S2, r - l, h * S2);
+          const l = Math.round(x * S4), r = Math.round((x + 1.5) * S4);
+          ctx.fillRect(l, y0 * S4, r - l, h * S4);
         }
       },
       /** A neon sign: tubes round its words, dark glass when it's off. */
       sign: (t, x, y, c, size, on) => {
         ctx.save();
-        ctx.font = DISPLAY(size * S2);
+        ctx.font = DISPLAY(size * S4);
         ctx.textBaseline = "middle";
         ctx.textAlign = "left";
-        const w = ctx.measureText(t).width / S2;
+        const w = ctx.measureText(t).width / S4;
         ctx.fillStyle = "rgba(10,7,20,.88)";
         ctx.beginPath();
-        ctx.roundRect((x - 3) * S2, (y - 2) * S2, (w + 6) * S2, (size + 4) * S2, 2 * S2);
+        ctx.roundRect((x - 3) * S4, (y - 2) * S4, (w + 6) * S4, (size + 4) * S4, 2 * S4);
         ctx.fill();
         ctx.strokeStyle = on ? c : "#3a3450";
-        ctx.lineWidth = 0.6 * S2;
+        ctx.lineWidth = 0.6 * S4;
         if (on) {
           ctx.shadowColor = c;
-          ctx.shadowBlur = 4 * S2;
+          ctx.shadowBlur = 4 * S4;
         }
         ctx.stroke();
         ctx.fillStyle = on ? c : "#3a3450";
-        ctx.fillText(t, x * S2, (y + size / 2 + 0.4) * S2);
+        ctx.fillText(t, x * S4, (y + size / 2 + 0.4) * S4);
         if (on) {
           ctx.shadowBlur = 0;
           ctx.globalAlpha = 0.45;
           ctx.fillStyle = "#fff";
-          ctx.fillText(t, x * S2, (y + size / 2 + 0.4) * S2);
+          ctx.fillText(t, x * S4, (y + size / 2 + 0.4) * S4);
         }
         ctx.restore();
       },
       zap: (x1, y1, x2, y2, c) => bolt(ctx, x1, y1, x2, y2, c, 2, 16),
       text: (t, x, y, c, size) => {
-        ctx.font = DISPLAY(size * S2);
+        ctx.font = DISPLAY(size * S4);
         ctx.textBaseline = "top";
         ctx.textAlign = "left";
         ctx.fillStyle = c;
-        ctx.fillText(t, x * S2, y * S2);
+        ctx.fillText(t, x * S4, y * S4);
       }
     };
     function setTheme(id) {
       themeId = id;
-      ARN = stadium(id, S2);
+      ARN = stadium(id, S4);
       th = ARN.th;
       parts.length = 0;
       D.bolt = null;
@@ -6845,7 +6845,7 @@ var Battles = (() => {
       setTheme,
       setRibbon: (txt) => {
         ribText = txt;
-        rib = ribbon(txt, S2);
+        rib = ribbon(txt, S4);
       },
       setSpeed: (k) => {
         speed = k;
@@ -10416,8 +10416,6 @@ var Battles = (() => {
 
   // ../CrankHog/src/renderer/src/features/pokehog/art/grid.ts
   var S = 1.5;
-  var W2 = 480;
-  var H2 = 270;
 
   // ../CrankHog/src/renderer/src/features/pokehog/art/cast.js
   var NIGHT4 = "#111d36";
@@ -10939,9 +10937,9 @@ var Battles = (() => {
     if (o.kerchief) {
       r(9, ty - 1, 6, 1, o.kerchief);
     }
-    const ay = ty + 3, ar = 2 + B * 0.35, ary = 2.5 + B * 0.35, arm2 = o.jumper ? o.shirt : o.hide;
+    const ay = ty + 3, ar = 2 + B * 0.35, ary = 2.5 + B * 0.35, arm3 = o.jumper ? o.shirt : o.hide;
     if (dir === 1) {
-      e(12 - step, ay + 1, ar, ary, arm2);
+      e(12 - step, ay + 1, ar, ary, arm3);
       if (o.jumper) {
         r(10.6 - step, ay + 2.6, 2.8, 0.8, o.shirt2);
         p(11.4 - step, ay + 3.4, o.hide);
@@ -10950,8 +10948,8 @@ var Battles = (() => {
         p(11.6 - step, ay - 0.4, "#9a4a3a");
       }
     } else {
-      e(12 - bw - 0.5 + B * 0.2, ay + step * 0.5, ar, ary, arm2);
-      e(12 + bw + 0.5 - B * 0.2, ay - step * 0.5, ar, ary, arm2);
+      e(12 - bw - 0.5 + B * 0.2, ay + step * 0.5, ar, ary, arm3);
+      e(12 + bw + 0.5 - B * 0.2, ay - step * 0.5, ar, ary, arm3);
       if (o.jumper) for (const [x, sg] of [[12 - bw - 0.5, 1], [12 + bw + 0.5, -1]]) {
         r(x - 1.6, ay + sg * step * 0.5 + 1.6, 3.2, 0.8, o.shirt2);
         p(x - 0.3, ay + sg * step * 0.5 + 2.4, o.hide);
@@ -11523,8 +11521,9 @@ var Battles = (() => {
   }
 
   // ../CrankHog/src/renderer/src/features/pokehog/art/tiles.ts
-  var TP = TILE * S;
-  var at = (v) => Math.round(v * S);
+  var S2 = S;
+  var TP = TILE * S2;
+  var at = (v) => Math.round(v * S2);
   var BAYER3 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
   var hash3 = (x, y, s = 0) => {
     const n2 = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
@@ -11548,7 +11547,7 @@ var Battles = (() => {
   }
   function oval2(g, cx, cy, rx, ry, c) {
     g.fillStyle = c;
-    const X0 = cx * S, Y0 = cy * S, RX = rx * S, RY = ry * S;
+    const X0 = cx * S2, Y0 = cy * S2, RX = rx * S2, RY = ry * S2;
     for (let Y = Math.floor(Y0 - RY); Y <= Math.ceil(Y0 + RY); Y++) {
       const dy = (Y + 0.5 - Y0) / RY;
       if (dy * dy > 1) continue;
@@ -11559,13 +11558,13 @@ var Battles = (() => {
   }
   function line(g, x0, y0, x1, y1, c) {
     g.fillStyle = c;
-    const n2 = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * S);
-    for (let i = 0; i <= n2; i++) g.fillRect(Math.round((x0 + (x1 - x0) * i / n2) * S - 0.5), Math.round((y0 + (y1 - y0) * i / n2) * S - 0.5), 1, 1);
+    const n2 = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * S2);
+    for (let i = 0; i <= n2; i++) g.fillRect(Math.round((x0 + (x1 - x0) * i / n2) * S2 - 0.5), Math.round((y0 + (y1 - y0) * i / n2) * S2 - 0.5), 1, 1);
   }
   function ring(g, cx, cy, r, c) {
     g.fillStyle = c;
-    const n2 = Math.ceil(r * S * 8);
-    for (let i = 0; i < n2; i++) g.fillRect(Math.round((cx + Math.cos(i / n2 * Math.PI * 2) * r) * S - 0.5), Math.round((cy + Math.sin(i / n2 * Math.PI * 2) * r) * S - 0.5), 1, 1);
+    const n2 = Math.ceil(r * S2 * 8);
+    for (let i = 0; i < n2; i++) g.fillRect(Math.round((cx + Math.cos(i / n2 * Math.PI * 2) * r) * S2 - 0.5), Math.round((cy + Math.sin(i / n2 * Math.PI * 2) * r) * S2 - 0.5), 1, 1);
   }
   function cobble(g, x, y, tx, ty) {
     rect(g, x, y, TILE, TILE, "#4e4a48");
@@ -11673,9 +11672,9 @@ var Battles = (() => {
       rect(g, x, y + 13, TILE, 1, "#8a5a34");
     }
   }
-  function wood(g, x, y, w, h, base, dark, light3) {
+  function wood(g, x, y, w, h, base, dark, light4) {
     rect(g, x, y, w, h, base);
-    rect(g, x, y, w, 1, light3);
+    rect(g, x, y, w, 1, light4);
     rect(g, x, y + h - 1, w, 1, dark);
     rect(g, x + w - 1, y, 1, h, dark);
   }
@@ -12209,7 +12208,18 @@ var Battles = (() => {
         rect(g, x, y, TILE, TILE, "#ff00ff");
     }
   }
-  function drawMap(map) {
+  function drawMap(map, s = S) {
+    const was = S2;
+    S2 = s;
+    TP = TILE * s;
+    try {
+      return withGrid(s, () => paintMap(map));
+    } finally {
+      S2 = was;
+      TP = TILE * was;
+    }
+  }
+  function paintMap(map) {
     const { w, h } = mapSize(map);
     const c = document.createElement("canvas");
     c.width = w * TP;
@@ -12232,21 +12242,21 @@ var Battles = (() => {
 
   // ../CrankHog/src/core/pixel-road/sprite-parts.ts
   var PART = { none: 0, body: 1, outline: 2, tusk: 3, snout: 4, wheel: 5 };
-  var W3 = 72;
-  var H3 = 64;
+  var W2 = 72;
+  var H2 = 64;
   var OX = 34;
   var OY = 58;
   var Canvas = class {
     constructor() {
-      __publicField(this, "px", new Uint32Array(W3 * H3));
-      __publicField(this, "part", new Uint8Array(W3 * H3));
+      __publicField(this, "px", new Uint32Array(W2 * H2));
+      __publicField(this, "part", new Uint8Array(W2 * H2));
     }
     dot(x, y, c, part = PART.body) {
       const X = Math.round(x);
       const Y = Math.round(y);
-      if (X < 0 || Y < 0 || X >= W3 || Y >= H3) return;
-      this.px[Y * W3 + X] = c >>> 0;
-      this.part[Y * W3 + X] = part;
+      if (X < 0 || Y < 0 || X >= W2 || Y >= H2) return;
+      this.px[Y * W2 + X] = c >>> 0;
+      this.part[Y * W2 + X] = part;
     }
     rect(x, y, w, h, c, part = PART.body) {
       for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) this.dot(x + xx, y + yy, c, part);
@@ -12314,11 +12324,11 @@ var Battles = (() => {
     /** Rings every opaque pixel in the outline colour, on its four sides. */
     outline(c) {
       const src = this.px.slice();
-      for (let y = 0; y < H3; y++)
-        for (let x = 0; x < W3; x++) {
-          const i = y * W3 + x;
+      for (let y = 0; y < H2; y++)
+        for (let x = 0; x < W2; x++) {
+          const i = y * W2 + x;
           if (alpha(src[i] ?? 0)) continue;
-          const near = x > 0 && alpha(src[i - 1] ?? 0) || x < W3 - 1 && alpha(src[i + 1] ?? 0) || y > 0 && alpha(src[i - W3] ?? 0) || y < H3 - 1 && alpha(src[i + W3] ?? 0);
+          const near = x > 0 && alpha(src[i - 1] ?? 0) || x < W2 - 1 && alpha(src[i + 1] ?? 0) || y > 0 && alpha(src[i - W2] ?? 0) || y < H2 - 1 && alpha(src[i + W2] ?? 0);
           if (near) {
             this.px[i] = c >>> 0;
             this.part[i] = PART.outline;
@@ -12400,18 +12410,18 @@ var Battles = (() => {
     const u = along(x, y);
     const d = across(x, y);
     const sh = part === "shade";
-    const arm2 = part === "sleeve" || part === "far-sleeve";
+    const arm3 = part === "sleeve" || part === "far-sleeve";
     switch (pattern2) {
       case "tourist": {
         const k = COSTUME_INK.tourist;
-        if (arm2) return mod2(y, 3) === 0 ? k.stripe : k.shirt;
+        if (arm3) return mod2(y, 3) === 0 ? k.stripe : k.shirt;
         if (sh) return k.shirtD;
         return mod2(Math.round(u), 3) === 1 ? k.stripe : k.shirt;
       }
       case "farmer": {
         const k = COSTUME_INK.farmer;
         const check = mod2(x, 3) === 0 || mod2(y, 3) === 0 ? k.shirtD : k.shirt;
-        if (arm2) return check;
+        if (arm3) return check;
         if (u <= 1.6) return sh ? k.denimD : k.denim;
         if (d >= 0.3 && u <= 8.2) {
           if (Math.round(u) === 7 && Math.round(d) === 1) return k.brass;
@@ -12422,14 +12432,14 @@ var Battles = (() => {
       }
       case "suit": {
         const k = COSTUME_INK.suit;
-        if (arm2) return k.jacket;
+        if (arm3) return k.jacket;
         if (u >= 11.4 && d > 0.5) return k.tie;
         if (d > 0.9 && u > 5.5) return k.shirt;
         return sh ? k.jacketD : k.jacket;
       }
       case "banana": {
         const k = COSTUME_INK.banana;
-        if (arm2) return mhash(x + 31, y + 5) < 0.08 ? k.spot : k.peel;
+        if (arm3) return mhash(x + 31, y + 5) < 0.08 ? k.spot : k.peel;
         if (u < 1.2 && d < 0.6) return k.tip;
         if (sh) return k.peelD;
         if (mhash(x + 11, y + 7) < 0.07) return k.spot;
@@ -12437,39 +12447,39 @@ var Battles = (() => {
       }
       case "hotdog": {
         const k = COSTUME_INK.hotdog;
-        if (arm2) return k.bun;
+        if (arm3) return k.bun;
         if (d > 0.5) return sh ? k.sausageD : k.sausage;
         return d < -1.3 ? k.bunL : k.bun;
       }
       case "dino": {
         const k = COSTUME_INK.dino;
-        if (arm2) return k.green;
+        if (arm3) return k.green;
         if (sh) return darken(k.belly, 0.8);
         if (d > 1.1) return k.belly;
         return mhash(x + 3, y + 40) < 0.1 ? k.greenD : k.green;
       }
       case "astro": {
         const k = COSTUME_INK.astro;
-        if (arm2) return k.suit;
+        if (arm3) return k.suit;
         if (sh) return k.suitD;
         if (u > 5.5 && u < 9 && d > 0.6) return Math.round(u) === 7 && Math.round(d) === 1 ? k.light : k.panel;
         return Math.round(u) === 3 || Math.round(u) === 10 ? k.seam : k.suit;
       }
       case "jester": {
         const k = COSTUME_INK.jester;
-        if (arm2) return part === "sleeve" ? k.gold : k.red;
+        if (arm3) return part === "sleeve" ? k.gold : k.red;
         const red2 = mod2(Math.floor((x + y) / 2) + Math.floor((x - y) / 2), 2) === 0;
         return sh ? red2 ? k.redD : k.goldD : red2 ? k.red : k.gold;
       }
       case "hogsuit": {
         const k = COSTUME_INK.hogsuit;
-        if (arm2) return k.brown;
+        if (arm3) return k.brown;
         if (sh) return k.brownD;
         return d > 1.1 ? k.belly : k.brown;
       }
       case "chef": {
         const k = COSTUME_INK.chef;
-        if (arm2) return k.white;
+        if (arm3) return k.white;
         if (sh) return k.whiteD;
         if (u >= 12) return k.whiteD;
         if ((Math.round(d) === 0 || Math.round(d) === 2) && [4, 7, 10].includes(Math.round(u))) return k.button;
@@ -12477,7 +12487,7 @@ var Battles = (() => {
       }
       case "lifeguard": {
         const k = COSTUME_INK.lifeguard;
-        if (arm2) return skin;
+        if (arm3) return skin;
         if (u >= 11.8) return k.red;
         return sh ? k.topD : k.top;
       }
@@ -12680,9 +12690,9 @@ var Battles = (() => {
     };
     const box = { x0: Math.floor(Math.min(A[0], B[0]) - 3), x1: Math.ceil(Math.max(A[0], B[0]) + 3), y0: Math.floor(Math.min(A[1], B[1]) - 3), y1: Math.ceil(Math.max(A[1], B[1]) + 3) };
     const { body } = pen;
-    for (let y = Math.max(0, box.y0); y <= Math.min(H3 - 1, box.y1); y++)
-      for (let x = Math.max(0, box.x0); x <= Math.min(W3 - 1, box.x1); x++) {
-        if (body.px[y * W3 + x] !== kit3.jersey >>> 0) continue;
+    for (let y = Math.max(0, box.y0); y <= Math.min(H2 - 1, box.y1); y++)
+      for (let x = Math.max(0, box.x0); x <= Math.min(W2 - 1, box.x1); x++) {
+        if (body.px[y * W2 + x] !== kit3.jersey >>> 0) continue;
         const vx = x - A[0];
         const vy = y - A[1];
         const c = at2(vx * d[0] + vy * d[1], vx * n2[0] + vy * n2[1], x, y);
@@ -12872,13 +12882,13 @@ var Battles = (() => {
     const sn = [-su[1], su[0]];
     const seated = hip[0] === SEATED_HIP[0] && hip[1] === SEATED_HIP[1] && shoulder[0] === SEATED_SHOULDER[0] && shoulder[1] === SEATED_SHOULDER[1];
     const jersey = COSTUME_STAND_IN.jersey >>> 0;
-    const shade6 = COSTUME_STAND_IN.shade >>> 0;
+    const shade7 = COSTUME_STAND_IN.shade >>> 0;
     const sleeve = COSTUME_STAND_IN.sleeve >>> 0;
     const farSleeve = COSTUME_STAND_IN.farSleeve >>> 0;
-    for (let i = 0; i < W3 * H3; i++) {
+    for (let i = 0; i < W2 * H2; i++) {
       const v = body.px[i];
-      if (v !== jersey && v !== shade6 && v !== sleeve && v !== farSleeve) continue;
-      let [x, y] = toRider(i % W3, Math.floor(i / W3));
+      if (v !== jersey && v !== shade7 && v !== sleeve && v !== farSleeve) continue;
+      let [x, y] = toRider(i % W2, Math.floor(i / W2));
       if (v === sleeve || v === farSleeve) {
         const c = costumeColour(pattern2, Math.round(x), Math.round(y), v === sleeve ? "sleeve" : "far-sleeve", skin);
         body.px[i] = (v === sleeve ? hex(c) : shadeOf(c)) >>> 0;
@@ -12892,7 +12902,7 @@ var Battles = (() => {
         x = SEATED_HIP[0] + along2 * su[0] + across2 * sn[0];
         y = SEATED_HIP[1] + along2 * su[1] + across2 * sn[1];
       }
-      body.px[i] = hex(costumeColour(pattern2, Math.round(x), Math.round(y), v === shade6 ? "shade" : "torso", skin)) >>> 0;
+      body.px[i] = hex(costumeColour(pattern2, Math.round(x), Math.round(y), v === shade7 ? "shade" : "torso", skin)) >>> 0;
     }
   }
   function hogHead(body, X, Y) {
@@ -13125,8 +13135,8 @@ var Battles = (() => {
     const a = back ? th + al : th - al;
     return [hip[0] + Math.cos(a) * l1, hip[1] + Math.sin(a) * l1];
   }
-  function landsOn(leg2) {
-    return { farHind: 0, nearHind: 2, farFore: 4, nearFore: 6 }[leg2];
+  function landsOn(leg3) {
+    return { farHind: 0, nearHind: 2, farFore: 4, nearFore: 6 }[leg3];
   }
   var FLUTTER = [0, -1, 0, 1];
   function gallopRise(f) {
@@ -13327,9 +13337,9 @@ var Battles = (() => {
     const wave = (i) => ph ? FLUTTER[(ph - 1 + i) % 4] : 0;
     const fore = up(HORSE.fore);
     const hind = up(HORSE.hind);
-    const leg2 = (joint, lands, back, col) => mountLeg(t, joint, lands, f, { l1: HORSE.l1, l2: HORSE.l2, reach: HORSE.reach, lift: HORSE.lift, back, col, hoof, th: [3, 2] });
-    leg2(fore, landsOn("farFore"), false, coatD);
-    leg2(hind, landsOn("farHind"), true, coatD);
+    const leg3 = (joint, lands, back, col) => mountLeg(t, joint, lands, f, { l1: HORSE.l1, l2: HORSE.l2, reach: HORSE.reach, lift: HORSE.lift, back, col, hoof, th: [3, 2] });
+    leg3(fore, landsOn("farFore"), false, coatD);
+    leg3(hind, landsOn("farHind"), true, coatD);
     const root = up([-15, -19]);
     if (ph) t.path([root, up([-20, -18 + wave(1)]), up([-24, -15 + wave(2)])], mane, 2);
     else t.path([root, up([-17, -15]), up([-18, -9])], mane, 2);
@@ -13399,8 +13409,8 @@ var Battles = (() => {
     t.L(up([-1, -15]), up([-1, -11]), LEATHER(), 1);
     t.L(up([15, -30]), up([19, -23]), LEATHER(), 1);
     t.D(up([20, -23]), STEEL2());
-    leg2(fore, landsOn("nearFore"), false, coat);
-    leg2(hind, landsOn("nearHind"), true, coat);
+    leg3(fore, landsOn("nearFore"), false, coat);
+    leg3(hind, landsOn("nearHind"), true, coat);
     cape(t.pen, look.jersey, sk.shoulder);
     t.L(up([-1, -20]), stirrup, LEATHER(), 1);
     t.torso(sk.hip, sk.shoulder, new Canvas());
@@ -13450,9 +13460,9 @@ var Battles = (() => {
     const wave = (i) => ph ? FLUTTER[(ph - 1 + i) % 4] : 0;
     const fore = up(HOG.fore);
     const hind = up(HOG.hind);
-    const leg2 = (joint, lands, back, col) => mountLeg(t, joint, lands, f, { l1: HOG.l1, l2: HOG.l2, reach: HOG.reach, lift: HOG.lift, back, col, hoof, th: [4, 3] });
-    leg2(fore, landsOn("farFore"), false, hideD);
-    leg2(hind, landsOn("farHind"), true, hideD);
+    const leg3 = (joint, lands, back, col) => mountLeg(t, joint, lands, f, { l1: HOG.l1, l2: HOG.l2, reach: HOG.reach, lift: HOG.lift, back, col, hoof, th: [4, 3] });
+    leg3(fore, landsOn("farFore"), false, hideD);
+    leg3(hind, landsOn("farHind"), true, hideD);
     const top = up([-11, -42]);
     t.L(up([-8, -22]), top, ink2("#7a5230"), 1);
     t.D([top[0], top[1] - 1], gold);
@@ -13542,8 +13552,8 @@ var Battles = (() => {
     t.L(up([-8, -25]), up([-7, -23]), LEATHER(), 1);
     t.L(up([23, -8]), up([24, -11]), tusk, 1);
     t.D(up([25, -12]), tusk);
-    leg2(fore, landsOn("nearFore"), false, hide);
-    leg2(hind, landsOn("nearHind"), true, hide);
+    leg3(fore, landsOn("nearFore"), false, hide);
+    leg3(hind, landsOn("nearHind"), true, hide);
     cape(t.pen, look.jersey, sk.shoulder);
     t.L(up([-2, -20]), stirrup, LEATHER(), 1);
     t.torso(sk.hip, sk.shoulder, new Canvas());
@@ -13954,7 +13964,7 @@ var Battles = (() => {
       [bb[0] + Math.cos(a + Math.PI) * r, bb[1] + Math.sin(a + Math.PI) * r]
     ];
     const rider = riderOf(look.jersey);
-    const leg2 = (hip, pedal, far, foot) => leg(pen, look.pants, K3, { hip, knee: solveKnee(hip, pedal, 10, 10), pedal, far, foot, rider });
+    const leg3 = (hip, pedal, far, foot) => leg(pen, look.pants, K3, { hip, knee: solveKnee(hip, pedal, 10, 10), pedal, far, foot, rider });
     const torso = (hip, shoulder, scratch) => {
       const T7 = (a, b2, col, th) => {
         const A = P3(a[0], a[1]);
@@ -13966,7 +13976,7 @@ var Battles = (() => {
       jerseyPattern({ ...pen, body: scratch }, look.jersey, K3, hip, shoulder);
       body.paste(scratch);
     };
-    const arm2 = (shoulder, hand) => arm(pen, look.jersey, K3, shoulder, elbowFor(shoulder, hand), hand);
+    const arm3 = (shoulder, hand) => arm(pen, look.jersey, K3, shoulder, elbowFor(shoulder, hand), hand);
     const farArm2 = (shoulder, elbow, hand) => farArm(pen, look.jersey, K3, shoulder, elbow, hand);
     const saddle = (at2, w, col = DARK2) => L([at2[0] - w / 2, at2[1]], [at2[0] + w / 2, at2[1]], col, 2);
     const art = (rows, pal, at2, ax, ay, clipY = Infinity) => {
@@ -13981,7 +13991,7 @@ var Battles = (() => {
         }
       }
     };
-    return { L, D, pen, path: path2, fill: fill2, wheel, pedals, leg: leg2, torso, arm: arm2, farArm: farArm2, saddle, art };
+    return { L, D, pen, path: path2, fill: fill2, wheel, pedals, leg: leg3, torso, arm: arm3, farArm: farArm2, saddle, art };
   }
   function crankFront(t, c, bb, near, ring2 = 2) {
     const [X, Y] = c.P(bb[0], bb[1]);
@@ -14416,9 +14426,9 @@ var Battles = (() => {
     zap: { elbow: [-4, -2], hand: [-9, -4] }
   };
   function windmill(k) {
-    const arm2 = (a2) => ({ elbow: [Math.cos(a2 - 0.5) * 6, Math.sin(a2 - 0.5) * 6], hand: [Math.cos(a2) * 11, Math.sin(a2) * 11] });
+    const arm3 = (a2) => ({ elbow: [Math.cos(a2 - 0.5) * 6, Math.sin(a2 - 0.5) * 6], hand: [Math.cos(a2) * 11, Math.sin(a2) * 11] });
     const a = k / 8 * Math.PI * 2;
-    return { near: arm2(a), far: arm2(a + Math.PI) };
+    return { near: arm3(a), far: arm3(a + Math.PI) };
   }
   var isWobble = (g) => g.startsWith("wob");
   function openHand(L, g, hand, K3) {
@@ -14503,8 +14513,8 @@ var Battles = (() => {
     if (k.kind === "rider")
       return { ...BASE, jersey: hex(BRAND.stayer), jerseyShade: hex("#153f99"), skin: hex("#efb98f"), skinFar: hex("#c9906a"), shoe: hex("#1a2034"), frame: hex("#dfe5ee"), frameFar: hex("#9aa6b8"), helmet: hex("#f2f6fb"), stripe: hex(BRAND.azure), head: "human" };
     if (k.kind === "coach" || k.kind === "friend") {
-      const { jersey, shade: shade6 } = coachJersey(k.jerseyHue ?? 40);
-      return { ...BASE, jersey, jerseyShade: shade6, skin: hex("#a8754f"), skinFar: hex("#865a3a"), shoe: hex("#f2f6fb"), frame: hex("#2a2f3c"), frameFar: hex("#1b1f29"), helmet: hex("#1a2034"), stripe: jersey, head: "human" };
+      const { jersey, shade: shade7 } = coachJersey(k.jerseyHue ?? 40);
+      return { ...BASE, jersey, jerseyShade: shade7, skin: hex("#a8754f"), skinFar: hex("#865a3a"), shoe: hex("#f2f6fb"), frame: hex("#2a2f3c"), frameFar: hex("#1b1f29"), helmet: hex("#1a2034"), stripe: jersey, head: "human" };
     }
     return hogKit();
   }
@@ -14603,7 +14613,7 @@ var Battles = (() => {
         body.line(A[0], A[1], B[0], B[1], c, th);
       };
       const pen = { body, P: P3, L };
-      const leg2 = (p, isFar) => {
+      const leg3 = (p, isFar) => {
         const kn = solveKnee(hip, p, 10, 10);
         if (look) return leg(pen, look.pants, K3, { hip, knee: kn, pedal: p, far: isFar, rider });
         L(hip, kn, isFar ? K3.shortsFar : K3.shorts, 3);
@@ -14611,7 +14621,7 @@ var Battles = (() => {
         L(p, [p[0] + 3, p[1]], K3.shoe, 2);
       };
       if (look) cape(pen, look.jersey, shoulder);
-      leg2(far, true);
+      leg3(far, true);
       L(BB, far, K3.frameFar, 1);
       const seatTop = [-5, -19];
       const headTop = [7, -18];
@@ -14650,7 +14660,7 @@ var Battles = (() => {
       T7([hip[0] + 1, hip[1] + 2], [shoulder[0] + 1, shoulder[1] + 2], K3.jerseyShade, 1);
       if (look) jerseyPattern({ ...pen, body: torso }, look.jersey, K3, hip, shoulder);
       body.paste(torso);
-      leg2(near, false);
+      leg3(near, false);
       if (look) tunic(pen, look.pants, hip);
       {
         const c = P3(BB[0], BB[1]);
@@ -14711,9 +14721,9 @@ var Battles = (() => {
       body.rect(X + 1, Y, 3, 1, NIGHT8);
     } else hogFace(body, X, Y);
     details?.(body);
-    const px2 = new Uint32Array(W3 * H3);
-    const part = new Uint8Array(W3 * H3);
-    for (let i = 0; i < W3 * H3; i++) {
+    const px2 = new Uint32Array(W2 * H2);
+    const part = new Uint8Array(W2 * H2);
+    for (let i = 0; i < W2 * H2; i++) {
       const b2 = body.px[i] ?? 0;
       const w = wheels2.px[i] ?? 0;
       if (alpha(b2)) {
@@ -14725,19 +14735,19 @@ var Battles = (() => {
       }
     }
     if (turn) turnAbout(px2, part, P3(turn.axis, 0)[0], turn.angle);
-    let x0 = W3;
-    let y0 = H3;
+    let x0 = W2;
+    let y0 = H2;
     let x1 = -1;
     let y1 = -1;
-    for (let y = 0; y < H3; y++)
-      for (let x = 0; x < W3; x++)
-        if (alpha(px2[y * W3 + x] ?? 0)) {
+    for (let y = 0; y < H2; y++)
+      for (let x = 0; x < W2; x++)
+        if (alpha(px2[y * W2 + x] ?? 0)) {
           x0 = Math.min(x0, x);
           y0 = Math.min(y0, y);
           x1 = Math.max(x1, x);
           y1 = Math.max(y1, y);
         }
-    const sprite2 = { w: W3, h: H3, ox: OX, oy: OY, px: px2, part, box: { x0: x0 - OX, y0: y0 - OY, x1: x1 - OX, y1: y1 - OY } };
+    const sprite2 = { w: W2, h: H2, ox: OX, oy: OY, px: px2, part, box: { x0: x0 - OX, y0: y0 - OY, x1: x1 - OX, y1: y1 - OY } };
     if (photo) sprite2.photo = turn ? turnedPhoto(photo, P3(turn.axis, 0)[0] - OX, turn.angle) : photo;
     return sprite2;
   }
@@ -14757,12 +14767,12 @@ var Battles = (() => {
     const srcPart = part.slice();
     px2.fill(0);
     part.fill(0);
-    for (let x = 0; x < W3; x++) {
+    for (let x = 0; x < W2; x++) {
       const from = Math.round(axis + (x - axis) / k);
-      if (from < 0 || from >= W3) continue;
-      for (let y = 0; y < H3; y++) {
-        px2[y * W3 + x] = src[y * W3 + from];
-        part[y * W3 + x] = srcPart[y * W3 + from];
+      if (from < 0 || from >= W2) continue;
+      for (let y = 0; y < H2; y++) {
+        px2[y * W2 + x] = src[y * W2 + from];
+        part[y * W2 + x] = srcPart[y * W2 + from];
       }
     }
   }
@@ -14849,7 +14859,7 @@ var Battles = (() => {
   var NIGHT10 = P(BRAND.night);
   var shade3 = (c, t = 0.25) => mix(P(c), NIGHT10, t);
   var mod3 = (n2, m2) => (n2 % m2 + m2) % m2;
-  function costumeTorso(p, x, o, arm2, skin, back = false) {
+  function costumeTorso(p, x, o, arm3, skin, back = false) {
     const X = Math.abs(x);
     switch (p) {
       case "tourist": {
@@ -14859,7 +14869,7 @@ var Battles = (() => {
       case "farmer": {
         const k = COSTUME_INK.farmer;
         const check = P(mod3(x + 40, 3) === 0 || mod3(o, 3) === 0 ? k.shirtD : k.shirt);
-        if (arm2) return check;
+        if (arm3) return check;
         if (o <= 27) return P(k.denim);
         if (back) return o <= 44 && Math.abs(X - (o - 28) * 0.38) < 1 ? P(k.denim) : check;
         if (X <= 5 && o <= 40) return X === 4 && o === 39 ? P(k.brass) : P(k.denim);
@@ -14868,7 +14878,7 @@ var Battles = (() => {
       }
       case "suit": {
         const k = COSTUME_INK.suit;
-        if (arm2) return P(k.jacket);
+        if (arm3) return P(k.jacket);
         if (back) return x === 0 && o <= 31 ? P(k.jacketD) : P(k.jacket);
         if (o >= 32 && X <= (o - 32) * 0.45) return P(k.shirt);
         if (o >= 32 && X <= (o - 32) * 0.45 + 1) return P(k.jacketD);
@@ -14877,48 +14887,48 @@ var Battles = (() => {
       case "banana": {
         const k = COSTUME_INK.banana;
         if (mhash(x + 70, o + 13) < 0.06) return P(k.spot);
-        if (!arm2 && (X === 5 || o <= 25)) return P(k.ridge);
+        if (!arm3 && (X === 5 || o <= 25)) return P(k.ridge);
         return P(k.peel);
       }
       case "hotdog": {
         const k = COSTUME_INK.hotdog;
-        if (arm2) return P(k.bun);
+        if (arm3) return P(k.bun);
         if (x === -4) return P(k.sausageL);
         return P(k.sausage);
       }
       case "dino": {
         const k = COSTUME_INK.dino;
-        if (arm2) return P(k.green);
+        if (arm3) return P(k.green);
         if (!back && X <= 4 && o <= 42) return mod3(o, 3) === 0 ? shade3(k.belly, 0.15) : P(k.belly);
         return mhash(x + 9, o + 21) < 0.08 ? P(k.greenD) : P(k.green);
       }
       case "astro": {
         const k = COSTUME_INK.astro;
-        if (arm2) return o === 38 ? P(k.seam) : P(k.suit);
+        if (arm3) return o === 38 ? P(k.seam) : P(k.suit);
         if (o === 29 || o === 43) return P(k.seam);
         if (!back && X <= 3 && o >= 33 && o <= 38) return X === 2 && o === 37 ? P(k.light) : P(k.panel);
         return P(k.suit);
       }
       case "jester": {
         const k = COSTUME_INK.jester;
-        if (arm2) return P(x < 0 ? k.red : k.gold);
+        if (arm3) return P(x < 0 ? k.red : k.gold);
         return P(mod3(Math.floor((x + o) / 3) + Math.floor((x - o) / 3), 2) === 0 ? k.red : k.gold);
       }
       case "hogsuit": {
         const k = COSTUME_INK.hogsuit;
-        if (!arm2 && !back && X <= 5 && o >= 27 && o <= 42) return P(k.belly);
+        if (!arm3 && !back && X <= 5 && o >= 27 && o <= 42) return P(k.belly);
         return P(k.brown);
       }
       case "chef": {
         const k = COSTUME_INK.chef;
-        if (arm2) return P(k.white);
+        if (arm3) return P(k.white);
         if (o >= 45) return P(k.whiteD);
         if (!back && X === 3 && (o === 31 || o === 35 || o === 39)) return P(k.button);
         return P(k.white);
       }
       case "lifeguard": {
         const k = COSTUME_INK.lifeguard;
-        if (arm2) return P(skin);
+        if (arm3) return P(skin);
         return o >= 44 ? P(k.red) : P(k.top);
       }
     }
@@ -15654,11 +15664,11 @@ var Battles = (() => {
         return;
     }
   }
-  function costumeAt(j, x, o, arm2, skin = "#efb98f", back = false) {
+  function costumeAt(j, x, o, arm3, skin = "#efb98f", back = false) {
     const X = Math.abs(x);
     switch (j.pattern) {
       case "hivis":
-        if (arm2) return P2("#1e59cd");
+        if (arm3) return P2("#1e59cd");
         return o >= 30 && o <= 31 || o >= 37 && o <= 38 ? P2("#e8ecf0") : P2("#c8f02a");
       case "hawaiian": {
         const h = mhash(x + 50, o + 80);
@@ -15671,36 +15681,36 @@ var Battles = (() => {
       case "muscles": {
         const base = P2(skin);
         const line2 = P2(darken(skin, 0.82));
-        if (arm2) return o % 5 === 0 ? line2 : base;
+        if (arm3) return o % 5 === 0 ? line2 : base;
         if (o === 39 - (X > 4 ? 1 : 0) && X < 8) return line2;
         if (x === 0 && o >= 28 && o < 39) return line2;
         if ((o === 31 || o === 34) && X <= 3) return line2;
         return base;
       }
       case "tux":
-        if (arm2) return P2("#15161a");
+        if (arm3) return P2("#15161a");
         if (o >= 43 && X <= 2) return x === 0 ? C3.ink : P2("#c8102e");
         if (o >= 27 && X <= (o - 25) * 0.33) return x === 0 && o % 3 === 0 ? C3.ink : P2("#f4f4f0");
         return P2("#15161a");
       case "skeleton": {
-        if (arm2) return P2(BONE);
+        if (arm3) return P2(BONE);
         if (o === 26 && X >= 2 && X <= 7) return P2(BONE);
         if (x === 0 && o >= 30 && o <= 44) return P2(BONE);
         if (o >= 31 && o <= 43 && X >= 2 && X <= 8 - Math.max(0, 37 - o) * 0.25 && (o - X * 0.3 - 31) % 3 < 1) return P2(BONE);
         return P2(SUIT);
       }
       case "hog-rider":
-        if (!arm2 && !back && (X / 6.5) ** 2 + ((o - 33) / 7.5) ** 2 < 1) return P2(BELLY);
-        return mhash(x + 40, o + (arm2 ? 90 : 0)) < 0.14 ? P2(HIDE_DARK) : P2(HIDE);
+        if (!arm3 && !back && (X / 6.5) ** 2 + ((o - 33) / 7.5) ** 2 < 1) return P2(BELLY);
+        return mhash(x + 40, o + (arm3 ? 90 : 0)) < 0.14 ? P2(HIDE_DARK) : P2(HIDE);
       case "surcoat":
-        if (arm2) return (x + o) % 2 ? P2("#b9c0c8") : P2("#6d747c");
+        if (arm3) return (x + o) % 2 ? P2("#b9c0c8") : P2("#6d747c");
         if (o === 26 || o === 27) return P2("#5a3a1e");
         if (X <= 9 && Math.abs(o - (32 + X * 0.9)) < 1.3) return P2("#f2c230");
         return P2("#7a1f2e");
       // the Hogbucks shop's coach outfits (core/hogbucks/coach-shop.ts; colours in COACH_INK)
       case "tracksuit": {
         const k = COACH_INK.tracksuit;
-        if (arm2) return X >= 11 ? P2(k.stripe) : P2(k.base);
+        if (arm3) return X >= 11 ? P2(k.stripe) : P2(k.base);
         if (X === 6 && o >= 27 && o <= 44) return P2(k.stripe);
         if (o <= 26 || o >= 45) return P2(k.dark);
         if (x === 0 && !back) return P2(k.zip);
@@ -15709,7 +15719,7 @@ var Battles = (() => {
       case "toga": {
         const k = COACH_INK.toga;
         const left = back ? x > 0 : x < 0;
-        if (arm2) return left ? P2(k.cloth) : P2(skin);
+        if (arm3) return left ? P2(k.cloth) : P2(skin);
         const edge = (back ? -x : x) - (9 - (o - 25) * 0.75);
         if (edge > 1.2) return P2(skin);
         if (edge > -0.6) return P2(k.border);
@@ -15718,7 +15728,7 @@ var Battles = (() => {
       }
       case "guard": {
         const k = COACH_INK.guard;
-        if (arm2) return P2(skin);
+        if (arm3) return P2(skin);
         if (o >= 44) return P2(k.red);
         if (!back && o >= 37 && Math.abs(X - (o - 37) * 0.4) < 0.6) return P2(k.red);
         if (!back && (o === 35 || o === 36) && X <= 1) return P2(k.whistle);
@@ -15726,7 +15736,7 @@ var Battles = (() => {
       }
       case "santa": {
         const k = COACH_INK.santa;
-        if (arm2) return P2(k.red);
+        if (arm3) return P2(k.red);
         if (o <= 27 || o >= 45) return P2(k.fur);
         if (o === 29 || o === 30) return X <= 1 && !back ? P2(k.buckle) : P2(k.belt);
         if (X <= 1 && !back) return P2(k.fur);
@@ -15734,7 +15744,7 @@ var Battles = (() => {
       }
       default: {
         const shop2 = shopCostume(j);
-        return shop2 ? costumeTorso(shop2, x, o, arm2, skin, back) : null;
+        return shop2 ? costumeTorso(shop2, x, o, arm3, skin, back) : null;
       }
     }
   }
@@ -16087,6 +16097,8 @@ var Battles = (() => {
   var ARMS = {
     down: { e: [1, 10], h: [2, 19] },
     rest: { e: [3, 9], h: [8, 16] },
+    // swung forward mid-stride, seen face on: the hand up a little and out
+    walk: { e: [2, 9], h: [4, 16] },
     hip: { e: [6, 8], h: [0, 15] },
     wave1: { e: [6, -4], h: [9, -12] },
     wave2: { e: [6, -4], h: [4, -13] },
@@ -16125,8 +16137,8 @@ var Battles = (() => {
     [3, 11, 1, 9],
     [15, 7, 13, 5]
   ];
-  function jerseyAt(j, x, o, arm2, skin, back = false) {
-    const dressed = costumeAt(j, x, o, arm2, skin, back);
+  function jerseyAt(j, x, o, arm3, skin, back = false) {
+    const dressed = costumeAt(j, x, o, arm3, skin, back);
     if (dressed !== null) return dressed;
     const base = hex(j.base);
     const t = j.trim.map(hex);
@@ -16134,35 +16146,35 @@ var Battles = (() => {
     const X = x + 40;
     switch (j.pattern) {
       case "band":
-        return !arm2 && v > 0.5 && v < 0.78 ? t[0] : base;
+        return !arm3 && v > 0.5 && v < 0.78 ? t[0] : base;
       case "hoops":
         return Math.floor(o / 2) % 2 === 1 ? t[0] : base;
       case "sash":
-        return !arm2 && Math.abs(x - (-9 + (1 - v) * 17)) < 1.8 ? t[0] : base;
+        return !arm3 && Math.abs(x - (-9 + (1 - v) * 17)) < 1.8 ? t[0] : base;
       case "dots": {
         const row = Math.floor(o / 4);
         return o % 4 < 2 && (X + row % 2 * 2) % 4 < 2 ? t[0] : base;
       }
       case "lanes": {
         const i = 43 - o;
-        return !arm2 && i >= 0 && i < 4 ? t[i] ?? base : base;
+        return !arm3 && i >= 0 && i < 4 ? t[i] ?? base : base;
       }
       case "cuirass":
         return base;
       case "stripes":
         return X % 3 === 0 ? t[0] : base;
       case "chevron":
-        return !arm2 && Math.abs(o - (34 + Math.abs(x) * 0.9)) < 1.6 ? t[0] : base;
+        return !arm3 && Math.abs(o - (34 + Math.abs(x) * 0.9)) < 1.6 ? t[0] : base;
       case "halves":
         return x >= 0 ? t[0] : base;
       // the secret rider's brainrot kit is the deep-fried fade
       case "clav":
       case "fade":
-        return (BAYER4[o % 4][X % 4] + 0.5) / 16 < Math.max(0, Math.min(1, arm2 ? 0.85 : v * 1.15 - 0.05)) ? t[0] : base;
+        return (BAYER4[o % 4][X % 4] + 0.5) / 16 < Math.max(0, Math.min(1, arm3 ? 0.85 : v * 1.15 - 0.05)) ? t[0] : base;
       case "checker":
         return (Math.floor(X / 3) + Math.floor(o / 3)) % 2 === 1 ? t[0] : base;
       case "flames": {
-        if (arm2) return base;
+        if (arm3) return base;
         const h = 4 + 3 * Math.abs(Math.sin(x * 0.8)) + 2.5 * Math.abs(Math.sin(x * 0.33 + 1.3));
         const up = o - 25;
         return up < h - 2.5 ? t[1] ?? t[0] : up < h ? t[0] : base;
@@ -16390,9 +16402,9 @@ var Battles = (() => {
       const el = [sh[0] + side * a.e[0], sh[1] + a.e[1]];
       const hand = [sh[0] + side * a.h[0], sh[1] + a.h[1]];
       if (pose1 === "megaphone") megaphone(arms, hx + side * mouthX, mouthY, side);
-      const arm2 = bobble ? hex(j.base) : skin;
-      arms.line(sh[0], sh[1], el[0], el[1], arm2, 3);
-      arms.line(el[0], el[1], hand[0], hand[1], arm2, 3);
+      const arm3 = bobble ? hex(j.base) : skin;
+      arms.line(sh[0], sh[1], el[0], el[1], arm3, 3);
+      arms.line(el[0], el[1], hand[0], hand[1], arm3, 3);
       if (bobble) {
       } else if (bare2) {
         arms.line(el[0] + (hand[0] - el[0]) * 0.3, el[1] + (hand[1] - el[1]) * 0.3, el[0] + (hand[0] - el[0]) * 0.75, el[1] + (hand[1] - el[1]) * 0.75, hex(j.base), 3);
@@ -16760,9 +16772,286 @@ var Battles = (() => {
   var sprites = new SpriteCache(96);
   var RIDING_AT = { x: 30, y: RIDING_GROUND + 1 };
 
+  // ../CrankHog/src/core/avatar/side.ts
+  var NIGHT13 = hex(BRAND.night);
+  var WHITE3 = hex("#ffffff");
+  var EYE3 = hex("#1b1d22");
+  var MOUTH3 = hex("#7a3b2e");
+  var GLOVE = hex("#2a2f3c");
+  var SOLE = hex("#3a4256");
+  var TAPE3 = hex("#2a2f3c");
+  var shade6 = (c, t = 0.28) => mix(c, NIGHT13, t);
+  var light3 = (c, t = 0.35) => mix(c, WHITE3, t);
+  function drawsSideOn(look) {
+    return riderOf(look.jersey) === null && shopCostume(look.jersey) === null;
+  }
+  function drawSideFigure(look, step, g) {
+    const body = new Art(AVATAR_W, AVATAR_H);
+    const near = new Art(AVATAR_W, AVATAR_H);
+    const female = look.body.sex === "female";
+    const skin = hex(look.body.skin);
+    const hair2 = hex(look.body.hair);
+    const j = look.jersey;
+    const p = look.pants;
+    const s = step.stride;
+    const bob = s === 0 ? 1 : 0;
+    const cx = CX;
+    const U = (o) => g - o - bob;
+    const hx = cx + 1;
+    const hy = U(60);
+    if (j.cape) {
+      const c = shade6(hex(j.cape), 0.2);
+      body.poly(
+        [
+          [cx - 3, U(45)],
+          [cx - 6, U(45)],
+          [cx - 13 - s, g - 6],
+          [cx - 4, g - 8]
+        ],
+        c
+      );
+    }
+    arm2(body, look, cx, U, -s, true);
+    leg2(body, look, cx, g, U, -s, true);
+    if (female) {
+      const sw = s;
+      body.line(hx - 9, hy - 5, hx - 14 - sw, hy + 1, hair2, 4);
+      body.line(hx - 14 - sw, hy + 1, hx - 13 - sw * 2, hy + 9, hair2, 3);
+      body.dot(hx - 12 - sw * 2, hy + 11, hair2);
+    }
+    leg2(body, look, cx, g, U, s, false);
+    for (let o = 21; o <= 24; o++) body.rect(cx - 6, U(o), 12, 1, hex(p.base));
+    for (let o = 25; o <= 46; o++) {
+      const front = o >= 34 && o <= 43 ? 7 : 6;
+      const backX = o >= 44 ? -5 : -6;
+      for (let x = backX; x <= front; x++) body.dot(cx + x, U(o), jerseyAt(j, x, o, false, look.body.skin));
+      body.dot(cx + backX, U(o), shade6(body.get(cx + backX, U(o)), 0.22));
+    }
+    for (let o = 26; o <= 30; o++) body.dot(cx - 5, U(o), shade6(body.get(cx - 5, U(o)), 0.3));
+    body.rect(cx - 6, U(30), 4, 1, shade6(body.get(cx - 6, U(30)), 0.3));
+    body.rect(hx - 2, U(50), 5, 4, shade6(skin, 0.22));
+    body.ellipse(hx, hy, 10, 11, skin);
+    body.rect(hx + 10, hy + 1, 2, 3, skin);
+    if (female) body.ellipse(hx - 3, hy, 8, 10, hair2, (x, y) => x <= hx - 2 && y <= hy + 9);
+    else body.ellipse(hx - 3, hy - 2, 8, 8, hair2, (x, y) => x <= hx - 3 && y <= hy + 4);
+    helmetSide(body, look.helmet, hx, hy, hair2);
+    drawHatExtra(body, look, hx, hy);
+    body.outline(NIGHT13);
+    const ex = hx + 5;
+    const ey = hy - 1;
+    body.rect(ex - 1, ey - 3, 3, 1, hair2);
+    if (step.blink) body.rect(ex - 1, ey + 2, 3, 1, EYE3);
+    else {
+      body.rect(ex, ey, 2, 3, EYE3);
+      body.dot(ex + 1, ey, WHITE3);
+      if (female) body.dot(ex + 2, ey - 1, EYE3);
+    }
+    body.rect(hx - 3, hy - 1, 3, 4, shade6(skin, 0.18));
+    body.dot(hx - 2, hy, shade6(skin, 0.32));
+    body.dot(hx + 10, hy + 3, shade6(skin, 0.25));
+    body.rect(hx + 6, hy + 7, 3, 1, MOUTH3);
+    body.dot(hx + 5, hy + 6, MOUTH3);
+    eyewearSide(body, look, hx, hy);
+    helmetDetailsSide(body, look.helmet, hx, hy, hair2);
+    body.rect(cx + 2, U(46), 5, 1, shade6(body.get(cx + 3, U(46)), 0.3));
+    arm2(near, look, cx, U, s, false);
+    near.outline(NIGHT13);
+    body.paste(near);
+    return body;
+  }
+  function arm2(a, look, cx, U, swing, far) {
+    const skin = hex(look.body.skin);
+    const dim = (c) => far ? shade6(c, 0.25) : c;
+    const sh = [cx + (far ? 1 : 0), U(44)];
+    const el = [sh[0] + swing * 3, sh[1] + 9];
+    const hand = [sh[0] + swing * 7, sh[1] + 17 - Math.abs(swing)];
+    a.line(sh[0], sh[1], el[0], el[1], dim(skin), 3);
+    a.line(el[0], el[1], hand[0], hand[1], dim(skin), 3);
+    const mx = sh[0] + (el[0] - sh[0]) * 0.55;
+    const my = sh[1] + (el[1] - sh[1]) * 0.55;
+    a.line(sh[0], sh[1] - 1, mx, my, dim(hex(look.jersey.base)), 4);
+    a.rect(Math.round(hand[0]) - 1, Math.round(hand[1]) - 1, 3, 3, dim(GLOVE));
+  }
+  function leg2(a, look, cx, g, U, swing, far) {
+    const skin = hex(look.body.skin);
+    const p = look.pants;
+    const dim = (c) => far ? shade6(c, 0.22) : c;
+    const hipX = cx + (far ? -1 : 0);
+    const footX = hipX + swing * 6;
+    const heel = swing < 0 ? 2 : 0;
+    const w = p.pattern === "baggies" ? 6 : 5;
+    const top = g - U(24);
+    for (let o = 0; o <= top; o++) {
+      const t = o / top;
+      const x = Math.round(footX + (hipX - footX) * t);
+      const c = dim(legAt(p, o, skin));
+      if (o <= 3) continue;
+      a.rect(x - Math.floor(w / 2), g - o - heel * (1 - t), w, 1, c);
+      a.dot(x - Math.floor(w / 2), g - o - heel * (1 - t), shade6(c, 0.15));
+    }
+    const shoe = dim(legAt(p, 0, skin));
+    const y = g - heel;
+    a.rect(footX - 3, y - 3, 8, 3, shoe);
+    a.rect(footX - 3, y, 8, 1, dim(SOLE));
+    a.dot(footX + 5, y - 1, shoe);
+    if (p.pattern === "panel") for (let o = 15; o <= 22; o++) a.dot(Math.round(footX + (hipX - footX) * (o / top)) + 1, g - o, dim(hex(p.trim)));
+  }
+  function helmetSide(a, h, hx, hy, hair2) {
+    const shell = hex(h.shell);
+    const trim = hex(h.trim);
+    const under = (rim) => (_x, y) => y <= rim;
+    switch (h.shape) {
+      case "aero":
+        a.ellipse(hx, hy - 7, 12, 12, shell, under(hy - 4));
+        a.poly(
+          [
+            [hx - 6, hy - 16],
+            [hx - 17, hy - 4],
+            [hx - 16, hy - 2],
+            [hx - 7, hy - 4]
+          ],
+          shell
+        );
+        break;
+      case "leather":
+        a.ellipse(hx, hy - 6, 12, 10, hair2, under(hy - 5));
+        break;
+      case "crested":
+        a.ellipse(hx, hy - 5, 13, 11, shell, under(hy - 3));
+        a.ellipse(hx - 2, hy - 17, 11, 4.5, hex(h.crest ?? h.trim), (_x, y) => y <= hy - 15);
+        a.poly(
+          [
+            [hx + 2, hy - 4],
+            [hx + 9, hy - 4],
+            [hx + 8, hy + 6],
+            [hx + 3, hy + 5]
+          ],
+          shell
+        );
+        break;
+      case "cap":
+        a.ellipse(hx - 1, hy - 6, 11, 8, shell, under(hy - 5));
+        a.poly(
+          [
+            [hx + 7, hy - 6],
+            [hx + 13, hy - 9],
+            [hx + 13, hy - 11],
+            [hx + 8, hy - 9]
+          ],
+          trim
+        );
+        break;
+      case "propeller":
+        a.ellipse(hx - 1, hy - 6, 12, 9.5, shell, under(hy - 5));
+        a.rect(hx - 2, hy - 18, 3, 2, trim);
+        a.rect(hx - 1, hy - 21, 1, 3, TAPE3);
+        a.rect(hx - 6, hy - 22, 11, 2, hex(h.crest ?? h.trim));
+        break;
+      case "mtb":
+        a.ellipse(hx - 1, hy - 6, 13, 11, shell, under(hy - 5));
+        a.poly(
+          [
+            [hx + 6, hy - 9],
+            [hx + 16, hy - 7],
+            [hx + 15, hy - 5],
+            [hx + 6, hy - 5]
+          ],
+          trim
+        );
+        break;
+      default:
+        a.ellipse(hx - 1, hy - 6, 13, 11, shell, under(hy - 4));
+        a.rect(hx - 13, hy - 5, 4, 2, shell);
+    }
+  }
+  function helmetDetailsSide(a, h, hx, hy, hair2) {
+    const shell = hex(h.shell);
+    const trim = hex(h.trim);
+    const shine = () => {
+      a.rect(hx + 2, hy - 15, 3, 1, light3(shell, 0.55));
+      a.rect(hx + 5, hy - 14, 2, 1, light3(shell, 0.45));
+    };
+    switch (h.shape) {
+      case "road":
+      case "visor":
+        if (h.dots)
+          for (const [dx, dy] of [
+            [-9, -9],
+            [-4, -14],
+            [2, -12],
+            [7, -9],
+            [-6, -6],
+            [0, -8]
+          ])
+            a.rect(hx + dx, hy + dy, 2, 2, trim);
+        else for (let x = hx - 11; x <= hx + 7; x++) a.dot(x, Math.round(hy - 16 + ((x - hx + 2) / 10) ** 2 * 5), trim);
+        for (const dx of [-8, -3, 2]) a.rect(hx + dx, hy - 12, 3, 2, shade6(shell, 0.55));
+        if (h.shape === "visor") {
+          a.poly(
+            [
+              [hx + 4, hy - 5],
+              [hx + 12, hy - 4],
+              [hx + 12, hy + 3],
+              [hx + 7, hy + 3]
+            ],
+            trim
+          );
+          a.line(hx + 8, hy + 1, hx + 10, hy - 3, light3(trim, 0.5));
+        }
+        shine();
+        return;
+      case "aero":
+        a.line(hx + 9, hy - 6, hx - 15, hy - 3, trim);
+        shine();
+        return;
+      case "leather":
+        for (const dx of [-9, -4, 1, 6]) for (let y = hy - 16; y <= hy - 5; y++) if (a.get(hx + dx, y) === hair2 >>> 0) a.rect(hx + dx, y, 2, 1, shell);
+        a.rect(hx - 11, hy - 6, 23, 1, shell);
+        return;
+      case "crested":
+        a.rect(hx - 12, hy - 5, 23, 1, trim);
+        a.dot(hx + 4, hy - 12, hex("#e8c374"));
+        a.dot(hx + 5, hy - 13, hex("#e8c374"));
+        return;
+      case "cap":
+        a.rect(hx - 11, hy - 7, 19, 2, trim);
+        return;
+      case "propeller":
+        a.rect(hx - 12, hy - 9, 22, 2, trim);
+        return;
+      case "mtb":
+        for (const dx of [-7, -1]) a.rect(hx + dx, hy - 13, 3, 2, shade6(shell, 0.55));
+        shine();
+        return;
+    }
+  }
+  function eyewearSide(a, look, hx, hy) {
+    const e = look.eyewear;
+    if (e.shape === "none" || look.helmet.shape === "crested") return;
+    const frame = hex(e.frame);
+    const lens = hex(e.lens);
+    const ey = hy - 1;
+    switch (e.shape) {
+      case "wrap":
+      case "shield":
+        a.rect(hx - 1, ey - 1, 9, 1, frame);
+        a.rect(hx + 3, ey, e.shape === "shield" ? 8 : 7, e.shape === "shield" ? 4 : 3, lens);
+        a.rect(hx + 5, ey, 2, 1, light3(lens, 0.5));
+        return;
+      case "round":
+        a.line(hx - 1, ey, hx + 3, ey, frame);
+        a.ring(hx + 6, ey + 1, 2.2, frame);
+        a.dot(hx + 6, ey + 1, mix(a.get(hx + 6, ey + 1), lens, 0.5));
+        return;
+      case "goggles":
+        a.rect(hx - 10, ey, 13, 2, shade6(frame, 0.2));
+        a.rect(hx + 3, ey - 1, 6, 5, frame);
+        a.rect(hx + 4, ey, 4, 3, lens);
+        return;
+    }
+  }
+
   // ../CrankHog/src/renderer/src/features/battles/town/avatar-sprite.ts
-  var TOWN_FIGURE_H = 50;
-  var FIGURE_BODY_H = 78;
   function townPose(dir, frame) {
     return {
       lift: 0,
@@ -16772,8 +17061,9 @@ var Battles = (() => {
       lookDown: false,
       eyes: frame === 5 ? "closed" : "open",
       mouth: "smile",
-      armL: "down",
-      armR: "down",
+      // the arms swing against the legs
+      armL: frame === 3 ? "walk" : "down",
+      armR: frame === 1 ? "walk" : "down",
       turn: dir === "up" ? -1 : 1,
       slump: false,
       swing: frame === 1 ? -1 : frame === 3 ? 1 : 0,
@@ -16781,8 +17071,15 @@ var Battles = (() => {
       step: frame === 1 ? -1 : frame === 3 ? 1 : 0
     };
   }
+  function avatarArt(look, dir, frame) {
+    if ((dir === "left" || dir === "right") && drawsSideOn(look)) {
+      const stride = frame === 1 ? 1 : frame === 3 ? -1 : 0;
+      return { art: drawSideFigure(look, { stride, blink: frame === 5 }, GROUND), flip: dir === "left" };
+    }
+    return { art: drawFigure(look, townPose(dir, frame), GROUND, { back: dir === "up" }), flip: false };
+  }
   function avatarSprite(look, dir, frame) {
-    const art = drawFigure(look, townPose(dir, frame), GROUND, { back: dir === "up" });
+    const { art, flip } = avatarArt(look, dir, frame);
     let x0 = art.w;
     let x1 = -1;
     let y0 = art.h;
@@ -16798,16 +17095,18 @@ var Battles = (() => {
     full.height = art.h;
     full.getContext("2d").putImageData(new ImageData(Uint8ClampedArray.from(new Uint8Array(art.px.buffer, art.px.byteOffset, art.px.byteLength)), art.w, art.h), 0, 0);
     if (x1 < 0) return full;
-    const k = TOWN_FIGURE_H / FIGURE_BODY_H;
-    const w = Math.max(1, Math.round((x1 - x0 + 1) * k));
-    const h = Math.max(1, Math.round((GROUND + 1 - y0) * k));
+    const w = x1 - x0 + 1;
+    const h = GROUND + 2 - y0;
     const out = document.createElement("canvas");
     out.width = w;
     out.height = h;
     const g = out.getContext("2d");
-    g.imageSmoothingEnabled = true;
-    g.imageSmoothingQuality = "high";
-    g.drawImage(full, x0, y0, x1 - x0 + 1, GROUND + 1 - y0, 0, 0, w, h);
+    g.imageSmoothingEnabled = false;
+    if (flip) {
+      g.translate(w, 0);
+      g.scale(-1, 1);
+    }
+    g.drawImage(full, x0, y0, w, h, 0, 0, w, h);
     return out;
   }
 
@@ -17067,7 +17366,11 @@ var Battles = (() => {
   };
 
   // ../CrankHog/src/renderer/src/features/battles/town/hub-game.ts
-  var TP2 = TILE * S;
+  var TOWN_S = 2.5;
+  var S3 = TOWN_S;
+  var TP2 = TILE * S3;
+  var W3 = 640;
+  var H3 = 360;
   var DIR_INDEX = { down: 0, left: 1, up: 2, right: 1 };
   var KEYS = {
     ArrowUp: "up",
@@ -17133,8 +17436,8 @@ var Battles = (() => {
         this.draw();
         this.raf = requestAnimationFrame(this.frame);
       });
-      canvas.width = W2;
-      canvas.height = H2;
+      canvas.width = W3;
+      canvas.height = H3;
       this.ctx = canvas.getContext("2d");
       this.ctx.imageSmoothingEnabled = false;
       this.place = HUB[HUB_START.map];
@@ -17262,7 +17565,7 @@ var Battles = (() => {
         this.sprites.set(key, s);
       }
       if (!s) {
-        const base = withGrid(S, () => sprite(LOOKS2[who] ?? LOOKS2.you, DIR_INDEX[dir], frame));
+        const base = withGrid(S3, () => sprite(LOOKS2[who] ?? LOOKS2.you, DIR_INDEX[dir], frame));
         if (dir === "right") {
           s = document.createElement("canvas");
           s.width = base.width;
@@ -17284,17 +17587,17 @@ var Battles = (() => {
       const g = this.ctx;
       let art = this.maps.get(this.place.map.id);
       if (!art) {
-        art = drawMap(this.place.map);
+        art = drawMap(this.place.map, S3);
         this.maps.set(this.place.map.id, art);
       }
       const { w, h } = mapSize(this.place.map);
       const p = position(this.me);
-      const camX = w * TP2 <= W2 ? (w * TP2 - W2) / 2 : Math.max(0, Math.min(w * TP2 - W2, p.x * TP2 + TP2 / 2 - W2 / 2));
-      const camY = h * TP2 <= H2 ? (h * TP2 - H2) / 2 : Math.max(0, Math.min(h * TP2 - H2, p.y * TP2 + TP2 / 2 - H2 / 2));
+      const camX = w * TP2 <= W3 ? (w * TP2 - W3) / 2 : Math.max(0, Math.min(w * TP2 - W3, p.x * TP2 + TP2 / 2 - W3 / 2));
+      const camY = h * TP2 <= H3 ? (h * TP2 - H3) / 2 : Math.max(0, Math.min(h * TP2 - H3, p.y * TP2 + TP2 / 2 - H3 / 2));
       const ox = Math.round(-camX);
       const oy = Math.round(-camY);
       g.fillStyle = this.place.map.indoors ? "#0b0d14" : "#1e3a1e";
-      g.fillRect(0, 0, W2, H2);
+      g.fillRect(0, 0, W3, H3);
       g.drawImage(art, ox, oy);
       const who = [];
       const put = (look, wk, seed, name, id = look) => {
@@ -17307,7 +17610,7 @@ var Battles = (() => {
           draw: () => {
             g.fillStyle = "rgba(10,20,10,.3)";
             g.beginPath();
-            g.ellipse(x + s.width / 2, y + s.height - 2, 9, 2.7, 0, 0, 7);
+            g.ellipse(x + s.width / 2, y + s.height - 3, 14, 4, 0, 0, 7);
             g.fill();
             g.drawImage(s, x, y);
             if (name) label(g, name, x + s.width / 2, y - 3);
@@ -17319,18 +17622,18 @@ var Battles = (() => {
       who.sort((a, b2) => a.y - b2.y).forEach((q) => q.draw());
       if (this.fade > 0) {
         g.fillStyle = `rgba(0,0,0,${this.fade})`;
-        g.fillRect(0, 0, W2, H2);
+        g.fillRect(0, 0, W3, H3);
       }
     }
   };
   function label(g, text, cx, top) {
-    const y = Math.max(12, top);
-    g.font = "700 9px Saira, sans-serif";
+    const y = Math.max(16, top);
+    g.font = "700 13px Saira, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "bottom";
-    const w = g.measureText(text).width + 6;
+    const w = g.measureText(text).width + 8;
     g.fillStyle = "rgba(5,7,15,.6)";
-    g.fillRect(Math.round(cx - w / 2), y - 11, Math.round(w), 11);
+    g.fillRect(Math.round(cx - w / 2), y - 15, Math.round(w), 15);
     g.fillStyle = "#eff4fa";
     g.fillText(text, cx, y - 1);
     g.textAlign = "left";
