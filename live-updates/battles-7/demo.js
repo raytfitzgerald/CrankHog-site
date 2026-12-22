@@ -18,6 +18,8 @@
   // the town
   const talk = $('#talk')
   const game = new B.HubGame($('#map'), (t) => say(t))
+  // you walk the town as your own avatar (in the app, your Locker look; here the default)
+  game.setLook('you', B.resolveLook(B.DEFAULT_OUTFIT, '#1e59cd'))
   function say(t) {
     const a = t.action
     let label = null, shut = false

@@ -26,6 +26,14 @@
   let busy = {} // friend id -> 'asking' while your challenge waits on them
   let joAsked = false
   const game = new B.HubGame($('#map'), (t) => say(t), (id) => { where = id; if (id === 'hub.hall') hallTimers() })
+  // you and your friends as your own avatars (in the app, from each rider's Locker)
+  game.setLook('you', B.resolveLook(B.DEFAULT_OUTFIT, '#1e59cd'))
+  const FRIEND_LOOKS = {
+    sam: B.resolveLook({ ...B.DEFAULT_OUTFIT, jersey: 'jersey.hoops', helmet: 'helmet.aero' }, '#e0383b', B.resolveBody({ sex: 'male', skin: 'tan', hair: 'blonde' })),
+    jo: B.resolveLook({ ...B.DEFAULT_OUTFIT, jersey: 'jersey.dots', helmet: 'helmet.climber' }, '#37b858', B.resolveBody({ sex: 'female', skin: 'brown', hair: 'black' })),
+    rae: B.resolveLook({ ...B.DEFAULT_OUTFIT, jersey: 'jersey.checker', helmet: 'helmet.leather' }, '#a26ad5', B.resolveBody({ sex: 'female', skin: 'fair', hair: 'auburn' })),
+  }
+  for (const [id, look] of Object.entries(FRIEND_LOOKS)) game.setLook(`friend:${id}`, look)
   const placeGuests = () => game.setGuests('hub.hall', B.hallGuests(present.map((u) => ({ userId: u, at: 0 })), nameOf))
   placeGuests()
   let hallStarted = false
