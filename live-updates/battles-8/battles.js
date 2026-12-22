@@ -1428,15 +1428,15 @@ var Battles = (() => {
     }
     /** A filled polygon; `c` can be a colour for each pixel from its rider-space position. */
     poly(pts, c) {
-      const P3 = pts.map((p) => this.at(p[0], p[1]));
-      const ys = P3.map((p) => p[1]);
+      const P4 = pts.map((p) => this.at(p[0], p[1]));
+      const ys = P4.map((p) => p[1]);
       const flat = typeof c === "function" ? null : ink(c);
       for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
         const yc = y + 0.5;
         const xs = [];
-        for (let i = 0; i < P3.length; i++) {
-          const [x0, y0] = P3[i];
-          const [x1, y1] = P3[(i + 1) % P3.length];
+        for (let i = 0; i < P4.length; i++) {
+          const [x0, y0] = P4[i];
+          const [x1, y1] = P4[(i + 1) % P4.length];
           if (y0 <= yc && yc < y1 || y1 <= yc && yc < y0) xs.push(x0 + (yc - y0) / (y1 - y0) * (x1 - x0));
         }
         xs.sort((a, b2) => a - b2);
@@ -1461,14 +1461,14 @@ var Battles = (() => {
     }
     /** A stroke along a path, `th0` thick at the start to `th1` at the end. */
     taper(pts, c, th0, th1) {
-      const P3 = pts.map((p) => this.at(p[0], p[1]));
+      const P4 = pts.map((p) => this.at(p[0], p[1]));
       const v = ink(c);
-      for (let i = 1; i < P3.length; i++) {
-        const [x0, y0] = P3[i - 1];
-        const [x1, y1] = P3[i];
+      for (let i = 1; i < P4.length; i++) {
+        const [x0, y0] = P4[i - 1];
+        const [x1, y1] = P4[i];
         const n2 = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2));
         for (let k = 0; k <= n2; k++) {
-          const s = (i - 1 + k / n2) / (P3.length - 1);
+          const s = (i - 1 + k / n2) / (P4.length - 1);
           const r = Math.max(0.4, (th0 + (th1 - th0) * s) / 2);
           const cx = Math.round(x0 + (x1 - x0) * k / n2);
           const cy = Math.round(y0 + (y1 - y0) * k / n2);
@@ -1719,16 +1719,16 @@ var Battles = (() => {
   }
   var DRAGON = { body: "#2f9e5a", dark: "#1d6b3f", belly: "#f2e27a", wing: "#58c27f", far: "#24744a", farB: "#174f32", horn: "#f4f1e6", eye: "#f2c230" };
   var ELDER = { body: "#d4a72c", dark: "#8a6a1e", belly: "#f4f1e6", wing: "#e8c374", far: "#a8822a", farB: "#6e5416", horn: "#fff8e0", eye: "#e0383b" };
-  function dragon2(g, cx, cy, s, P3, t, o = {}) {
+  function dragon2(g, cx, cy, s, P4, t, o = {}) {
     const S4 = (x, y) => [cx + x * s, cy + y * s];
     const f = o.flap ?? Math.sin(t * (o.speed ?? 0.6));
     const L = 13 * s * (o.wingK ?? 1);
     g.use("back");
-    wing(g, S4(1.2, -3.2), S4(-5, -2.4), L * 0.96, f, P3.far, P3.farB, 1, { dth: -0.12 });
+    wing(g, S4(1.2, -3.2), S4(-5, -2.4), L * 0.96, f, P4.far, P4.farB, 1, { dth: -0.12 });
     g.use("front");
     const w = Math.sin(t * 0.35) * 1.4;
     const tail = bez(S4(-5, 0.4), S4(-11, 3 + w), S4(-17, -1.5 - w), 14);
-    g.taper(tail, P3.body, 2.8 * s, 0.9 * s);
+    g.taper(tail, P4.body, 2.8 * s, 0.9 * s);
     const e = tail[tail.length - 1];
     g.poly(
       [
@@ -1737,9 +1737,9 @@ var Battles = (() => {
         [e[0] - 3 * s, e[1] + 0.2 * s],
         [e[0] - 1.4 * s, e[1] + 1.7 * s]
       ],
-      P3.dark
+      P4.dark
     );
-    const legs = (a, b2, th) => g.line(a[0], a[1], b2[0], b2[1], P3.dark, th);
+    const legs = (a, b2, th) => g.line(a[0], a[1], b2[0], b2[1], P4.dark, th);
     if (o.walk) {
       const st = [0, 1, 2, 1][t % 4];
       legs(S4(4, 2), S4(4.6 + st * 0.5, 4.8), Math.max(1, Math.round(s)));
@@ -1748,14 +1748,14 @@ var Battles = (() => {
       legs(S4(4, 2), S4(2.4, 4.3), Math.max(1, Math.round(s * 1.2)));
       legs(S4(-3.6, 2), S4(-6.2, 3.6), Math.max(1, Math.round(s * 1.2)));
     }
-    g.ell(cx, cy, 7 * s, 3.3 * s, P3.body);
-    g.ell(cx + 0.8 * s, cy + 1.5 * s, 5.2 * s, 1.5 * s, P3.belly);
-    g.taper(bez(S4(4.5, -1), S4(9.5, -1.6), S4(10.8, -6.2), 10), P3.body, 3.2 * s, 2.4 * s);
-    g.ell(...S4(12, -7), 2.7 * s, 2 * s, P3.body);
-    g.ell(...S4(14.8, -6.4), 2.3 * s, 1.3 * s, P3.body);
+    g.ell(cx, cy, 7 * s, 3.3 * s, P4.body);
+    g.ell(cx + 0.8 * s, cy + 1.5 * s, 5.2 * s, 1.5 * s, P4.belly);
+    g.taper(bez(S4(4.5, -1), S4(9.5, -1.6), S4(10.8, -6.2), 10), P4.body, 3.2 * s, 2.4 * s);
+    g.ell(...S4(12, -7), 2.7 * s, 2 * s, P4.body);
+    g.ell(...S4(14.8, -6.4), 2.3 * s, 1.3 * s, P4.body);
     const ht = Math.max(1, Math.round(s * 0.9));
-    g.line(...S4(10.6, -8.3), ...S4(7.8, -10.9), P3.horn, ht);
-    g.line(...S4(11.8, -8.8), ...S4(9.8, -11.6), P3.horn, ht);
+    g.line(...S4(10.6, -8.3), ...S4(7.8, -10.9), P4.horn, ht);
+    g.line(...S4(11.8, -8.8), ...S4(9.8, -11.6), P4.horn, ht);
     if (s >= 1)
       for (let i = 0; i < 5; i++) {
         const p = S4(-4 + i * 2.4, -3.2 - Math.sin(i / 4 * Math.PI) * 0.4);
@@ -1765,15 +1765,15 @@ var Battles = (() => {
             [p[0], p[1] - 1.5 * s],
             [p[0] + 0.9 * s, p[1] + 0.4]
           ],
-          P3.dark
+          P4.dark
         );
       }
-    wing(g, S4(2, -2.8), S4(-4.2, -1.6), L, f, P3.wing, P3.dark, Math.max(1, Math.round(s)));
+    wing(g, S4(2, -2.8), S4(-4.2, -1.6), L, f, P4.wing, P4.dark, Math.max(1, Math.round(s)));
     g.use("fx");
-    g.dot(...S4(12.8, -7.7), P3.eye);
-    if (s >= 1.1) g.dot(...S4(12.8 + 1 / s, -7.7), P3.eye);
-    g.dot(...S4(16.5, -7), P3.dark);
-    g.line(...S4(13.6, -5.7), ...S4(16.6, -5.6), P3.dark, 1);
+    g.dot(...S4(12.8, -7.7), P4.eye);
+    if (s >= 1.1) g.dot(...S4(12.8 + 1 / s, -7.7), P4.eye);
+    g.dot(...S4(16.5, -7), P4.dark);
+    g.line(...S4(13.6, -5.7), ...S4(16.6, -5.6), P4.dark, 1);
     if (o.shell) {
       g.use("front");
       g.art(["w.w.w", "wwwww"], { w: C.white }, ...S4(12, -9.6), 2, 1);
@@ -2160,10 +2160,10 @@ var Battles = (() => {
   var F2 = (t, n2 = 2) => Math.floor(t / n2) % 2;
   var UFO_GOLD = { ...PAL.ufo, y: C.gold };
   var UFO_PALE = { ...PAL.ufo, y: "#fff3b0" };
-  function dragonAt(g, x, y, s, P3, t, o) {
+  function dragonAt(g, x, y, s, P4, t, o) {
     const fit = fitFlyer(y, 15 * s, 5 * s, s * 0.9);
     const X = grownX(x, 12.3 * s * fit.size, fit.size);
-    dragon2(g, X, fit.y, s * fit.size, P3, t, o);
+    dragon2(g, X, fit.y, s * fit.size, P4, t, o);
     markDragon(X, fit.y, s * fit.size);
   }
   function phoenix(g, x, y, s0, t) {
@@ -5142,19 +5142,19 @@ var Battles = (() => {
     const sway = Math.sin(t * 1.9) * 1.4;
     const honk = m2.t > 0 && t % 5 > 4.3 ? Math.abs(Math.sin(t * 16)) : 0;
     const white = "#f3f5f8";
-    const shade7 = { lo: "#aebad0", hi: "#ffffff" };
+    const shade8 = { lo: "#aebad0", hi: "#ffffff" };
     webbed(k, -7, 14, "#d0600f", 0.95);
     webbed(k, 3, 14, FOOT, 1.05);
-    k.body(`M-22,-26L-36,-33Q-37.5,-30 -34,-27L-37,-25Q-34,-19 -20,-17Z`, white, { ...shade7, depth: 2 });
-    k.body(`M-26,-22C-26,-33 -10,${-37 - b2} 4,-35C16,-33 20,-24 15,-16C9,-8 -8,-8 -18,-12C-23,-14 -26,-17 -26,-22Z`, white, { ...shade7, depth: 4 });
+    k.body(`M-22,-26L-36,-33Q-37.5,-30 -34,-27L-37,-25Q-34,-19 -20,-17Z`, white, { ...shade8, depth: 2 });
+    k.body(`M-26,-22C-26,-33 -10,${-37 - b2} 4,-35C16,-33 20,-24 15,-16C9,-8 -8,-8 -18,-12C-23,-14 -26,-17 -26,-22Z`, white, { ...shade8, depth: 4 });
     k.at(0, 0, 0, () => {
-      k.body(limb([[7, -25, 8], [13 + sway * 0.2, -36, 5.8], [11 + sway * 0.6, -48, 4.6], [16 + sway, -58, 4.8]]), white, { ...shade7, depth: 2.6 });
+      k.body(limb([[7, -25, 8], [13 + sway * 0.2, -36, 5.8], [11 + sway * 0.6, -48, 4.6], [16 + sway, -58, 4.8]]), white, { ...shade8, depth: 2.6 });
       k.at(17 + sway, -60, honk * -0.12, () => {
         k.body(`M6,0.6Q15,${1 + honk * 3} 17,${2.4 + honk * 4}Q14,${4 + honk * 4} 5,4Z`, "#c8590c", { depth: 1 });
         if (honk) k.mark(`M6,1L14,${1.6 + honk}L6,${2.6 + honk}Z`, "#a8212b");
         k.body(`M5,-4.6Q9,-3.4 18.4,0.2Q19.4,1.8 17,2Q10,2.2 5,1.8Z`, FOOT, { depth: 1.2 });
         k.mark(oval(11.4, -1.5, 0.9, 0.5), "#8a3a06");
-        k.body(oval(0.6, -1.2, 8, 7), white, { ...shade7, depth: 2.4 });
+        k.body(oval(0.6, -1.2, 8, 7), white, { ...shade8, depth: 2.4 });
         k.mark("M5.6,-5.6Q8,-3 7.4,2.8Q4.6,0 5.6,-5.6Z", FOOT);
         eye(k, 2.8, -2.4, 2.7, m2, { iris: "#1a2c55", lid: "#dfe5ee", brow: 0.55 });
       });
@@ -5594,11 +5594,11 @@ var Battles = (() => {
         flashA = Math.min(0.22, a);
       }
     };
-    const P3 = (x, y, o = {}) => parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: (o.g || 0) * (th.lowg ? 0.3 : 1), life: o.life || 0.6, t: 0, s: o.s || 2, c: o.c || "#fff", drag: o.drag || 0.96, glow: o.glow, shrink: o.shrink !== false });
+    const P4 = (x, y, o = {}) => parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: (o.g || 0) * (th.lowg ? 0.3 : 1), life: o.life || 0.6, t: 0, s: o.s || 2, c: o.c || "#fff", drag: o.drag || 0.96, glow: o.glow, shrink: o.shrink !== false });
     const burst = (x, y, n2, col, sp = 80, o = {}) => {
       for (let i = 0; i < n2; i++) {
         const a = Math.random() * 6.28, v = sp * (0.3 + Math.random());
-        P3(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * (o.flat || 1) - (o.up || 0), g: o.g || 0, life: 0.3 + Math.random() * (o.life || 0.6), s: o.s || 1 + Math.floor(Math.random() * 3), c: Array.isArray(col) ? col[i % col.length] : col, glow: o.glow });
+        P4(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * (o.flat || 1) - (o.up || 0), g: o.g || 0, life: 0.3 + Math.random() * (o.life || 0.6), s: o.s || 1 + Math.floor(Math.random() * 3), c: Array.isArray(col) ? col[i % col.length] : col, glow: o.glow });
       }
     };
     const FX = (dur, draw, front = true) => new Promise((res) => fx.push({ t0: clock, dur, draw, front, res }));
@@ -5750,7 +5750,7 @@ var Battles = (() => {
       glow(g, x, y, 20 + 20 * t, col, 0.6 * t);
       for (let i = 0; i < 4; i++) {
         const an = Math.random() * 6.28, r = 40 * (1 - t) + Math.random() * 10;
-        P3(x + Math.cos(an) * r, y + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 60, vy: -Math.sin(an) * 40, life: 0.25, c: col, s: 2, glow: true });
+        P4(x + Math.cos(an) * r, y + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 60, vy: -Math.sin(an) * 40, life: 0.25, c: col, s: 2, glow: true });
       }
     }, false);
     const MOVESET = {
@@ -5836,7 +5836,7 @@ var Battles = (() => {
           const k = Math.min(1, t * 1.6), x = ball.x + (d.at.x - ball.x) * k, y = ball.y + (d.at.y - 12 - ball.y) * k, R2 = 12 - 4 * k;
           ball.r += 0.4;
           rock(x, y, R2, ball.r);
-          if (k < 1) P3(x, y + R2, { vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, g: 120, c: "#9a8f7a", life: 0.5 });
+          if (k < 1) P4(x, y + R2, { vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, g: 120, c: "#9a8f7a", life: 0.5 });
         });
         await wait(620);
         await hit(a, d, 80, "climb", { big: false });
@@ -5855,7 +5855,7 @@ var Battles = (() => {
           await FX(0.22, (g, t) => {
             const zx = sx + (x - sx) * t, zy = sy + (y - sy) * t + Math.sin(t * 9) * 12;
             rock(zx, zy, 4.2, t * 12);
-            P3(zx, zy, { c: "#a8f0b8", life: 0.25, s: 2, glow: true });
+            P4(zx, zy, { c: "#a8f0b8", life: 0.25, s: 2, glow: true });
           });
           bump(2);
           burst(x, y, 10, ["#a8f0b8", "#8a7656"], 70);
@@ -5883,7 +5883,7 @@ var Battles = (() => {
       "Long pull": async (a, d) => {
         await charge(a, "#9fd2ff", 900);
         const [sx, sy] = centre(a), [x, y] = centre(d);
-        for (let i = 0; i < 12; i++) P3(a.at.x - a.side * 10, a.at.y - 10, { vx: -a.side * 30, vy: -40 - Math.random() * 30, c: "#c9d6e6", life: 1, s: 4, drag: 0.98 });
+        for (let i = 0; i < 12; i++) P4(a.at.x - a.side * 10, a.at.y - 10, { vx: -a.side * 30, vy: -40 - Math.random() * 30, c: "#c9d6e6", life: 1, s: 4, drag: 0.98 });
         await FX(0.7, (g, t) => {
           const k = Math.min(1, t * 3);
           g.globalCompositeOperation = "lighter";
@@ -5960,7 +5960,7 @@ var Battles = (() => {
             g.stroke();
           }
           g.globalAlpha = 1;
-          if (Math.random() < 0.6) P3(x + (Math.random() - 0.5) * 30, y - Math.random() * 60, { vx: (Math.random() - 0.5) * 80, vy: -30, c: "#dcb8ff", life: 0.4, glow: true });
+          if (Math.random() < 0.6) P4(x + (Math.random() - 0.5) * 30, y - Math.random() * 60, { vx: (Math.random() - 0.5) * 80, vy: -30, c: "#dcb8ff", life: 0.4, glow: true });
         });
         await wait(560);
         await both(tween(d, "oy", -36, 400), tween(d, "rot", 6.28 * 2, 900, (t) => t));
@@ -5977,7 +5977,7 @@ var Battles = (() => {
           for (let i = 0; i < 3; i++) ring2(g, x, y + 10 - i * 14, 20 + i * 3, 0.9 - t * 0.5, "#dcb8ff", 1.5);
           for (let i = 0; i < 6; i++) {
             const an = clock * 10 + i;
-            P3(x + Math.cos(an) * 24, y + Math.sin(an) * 9, { c: "#dcb8ff", life: 0.2, glow: true });
+            P4(x + Math.cos(an) * 24, y + Math.sin(an) * 9, { c: "#dcb8ff", life: 0.2, glow: true });
           }
         });
         say("Snap up", a.at.x, a.at.y - a.at.h - 12, "#dcb8ff", 10);
@@ -6015,7 +6015,7 @@ var Battles = (() => {
           glow(g, sx, sy, 30 + 50 * t, "rgba(242,194,58,.9)", t);
           for (let i = 0; i < 6; i++) {
             const an = Math.random() * 6.28, r = 70 * (1 - t) + 10;
-            P3(sx + Math.cos(an) * r, sy + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 90, vy: -Math.sin(an) * 54, c: i % 2 ? "#f2c23a" : "#fff", life: 0.3, s: 2, glow: true });
+            P4(sx + Math.cos(an) * r, sy + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 90, vy: -Math.sin(an) * 54, c: i % 2 ? "#f2c23a" : "#fff", life: 0.3, s: 2, glow: true });
           }
           bump(1.5);
         });
@@ -6067,7 +6067,7 @@ var Battles = (() => {
           g.globalCompositeOperation = "lighter";
           const [x, y] = centre(a);
           glow(g, x, y, 60, "rgba(106,221,136,.7)", Math.sin(t * 3.14));
-          for (let i = 0; i < 5; i++) P3(a.at.x + (Math.random() - 0.5) * 60, a.at.y, { vy: -60 - Math.random() * 60, c: i % 2 ? "#6add88" : "#9fd2ff", life: 0.8, s: 2, glow: true, drag: 1 });
+          for (let i = 0; i < 5; i++) P4(a.at.x + (Math.random() - 0.5) * 60, a.at.y, { vy: -60 - Math.random() * 60, c: i % 2 ? "#6add88" : "#9fd2ff", life: 0.8, s: 2, glow: true, drag: 1 });
         });
         a.legs = a.heal ?? a.legs;
         say("+40 % Legs, whole team", a.at.x, a.at.y - a.at.h - 16, "#6add88", 12, { dur: 1.6 });
@@ -6533,7 +6533,7 @@ var Battles = (() => {
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
       if (clock - pyroT < 1.4 && !reduce && th.pyro) [40, 110, 210, 280].forEach((x) => {
-        for (let i = 0; i < 3; i++) P3(x + (Math.random() - 0.5) * 3, 78, { vy: -120 - Math.random() * 90, vx: (Math.random() - 0.5) * 20, c: ["#fff6d6", "#fdc357", "#e88826", "#e0383b"][Math.floor(Math.random() * 4)], life: 0.5, s: 3, glow: true, drag: 0.97 });
+        for (let i = 0; i < 3; i++) P4(x + (Math.random() - 0.5) * 3, 78, { vy: -120 - Math.random() * 90, vx: (Math.random() - 0.5) * 20, c: ["#fff6d6", "#fdc357", "#e88826", "#e0383b"][Math.floor(Math.random() * 4)], life: 0.5, s: 3, glow: true, drag: 0.97 });
       });
       if (api.dark > 0) {
         ctx.fillStyle = `rgba(3,5,12,${api.dark})`;
@@ -6667,7 +6667,7 @@ var Battles = (() => {
       T: 0,
       hype: 0,
       reduce,
-      P: (x, y, o) => P3(x, y, o),
+      P: (x, y, o) => P4(x, y, o),
       r: (x, y, w, h, c) => {
         ctx.fillStyle = c;
         ctx.fillRect(x * S4, y * S4, w * S4, h * S4);
@@ -10517,16 +10517,16 @@ var Battles = (() => {
       /* a filled polygon, pixel by pixel: a pixel is in when its middle is, so edges stay hard */
       t(pts, c) {
         g.fillStyle = c;
-        const P3 = pts.map((q) => [q[0] * u, q[1] * u]);
+        const P4 = pts.map((q) => [q[0] * u, q[1] * u]);
         let y0 = Infinity, y1 = -Infinity;
-        for (const q of P3) {
+        for (const q of P4) {
           y0 = Math.min(y0, q[1]);
           y1 = Math.max(y1, q[1]);
         }
         for (let Y = Math.floor(y0); Y < Math.ceil(y1); Y++) {
           const yc = Y + 0.5, xs = [];
-          for (let i = 0; i < P3.length; i++) {
-            const a = P3[i], b2 = P3[(i + 1) % P3.length];
+          for (let i = 0; i < P4.length; i++) {
+            const a = P4[i], b2 = P4[(i + 1) % P4.length];
             if (a[1] <= yc !== b2[1] <= yc) xs.push(a[0] + (yc - a[1]) / (b2[1] - a[1]) * (b2[0] - a[0]));
           }
           xs.sort((a, b2) => a - b2);
@@ -11428,14 +11428,14 @@ var Battles = (() => {
     const K3 = kit(g);
     const { r, e, p } = K3;
     const q = SC, line2 = (x0, y0, x1, y1, col, w = 1) => {
-      const P3 = w > 1 ? Math.max(1, Math.round(w * q * 0.7)) : 1, n2 = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2 * q);
+      const P4 = w > 1 ? Math.max(1, Math.round(w * q * 0.7)) : 1, n2 = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2 * q);
       const seen = /* @__PURE__ */ new Set();
       g.fillStyle = col;
       for (let i = 0; i <= n2; i++) {
         const X = Math.round((x0 + (x1 - x0) * i / n2) * q), Y = Math.round((y0 + (y1 - y0) * i / n2) * q), k = X + "," + Y;
         if (seen.has(k)) continue;
         seen.add(k);
-        g.fillRect(X, Y, P3, P3);
+        g.fillRect(X, Y, P4, P4);
       }
     };
     const wheel = (cx, cy) => {
@@ -12882,12 +12882,12 @@ var Battles = (() => {
     const sn = [-su[1], su[0]];
     const seated = hip[0] === SEATED_HIP[0] && hip[1] === SEATED_HIP[1] && shoulder[0] === SEATED_SHOULDER[0] && shoulder[1] === SEATED_SHOULDER[1];
     const jersey = COSTUME_STAND_IN.jersey >>> 0;
-    const shade7 = COSTUME_STAND_IN.shade >>> 0;
+    const shade8 = COSTUME_STAND_IN.shade >>> 0;
     const sleeve = COSTUME_STAND_IN.sleeve >>> 0;
     const farSleeve = COSTUME_STAND_IN.farSleeve >>> 0;
     for (let i = 0; i < W2 * H2; i++) {
       const v = body.px[i];
-      if (v !== jersey && v !== shade7 && v !== sleeve && v !== farSleeve) continue;
+      if (v !== jersey && v !== shade8 && v !== sleeve && v !== farSleeve) continue;
       let [x, y] = toRider(i % W2, Math.floor(i / W2));
       if (v === sleeve || v === farSleeve) {
         const c = costumeColour(pattern2, Math.round(x), Math.round(y), v === sleeve ? "sleeve" : "far-sleeve", skin);
@@ -12902,7 +12902,7 @@ var Battles = (() => {
         x = SEATED_HIP[0] + along2 * su[0] + across2 * sn[0];
         y = SEATED_HIP[1] + along2 * su[1] + across2 * sn[1];
       }
-      body.px[i] = hex(costumeColour(pattern2, Math.round(x), Math.round(y), v === shade7 ? "shade" : "torso", skin)) >>> 0;
+      body.px[i] = hex(costumeColour(pattern2, Math.round(x), Math.round(y), v === shade8 ? "shade" : "torso", skin)) >>> 0;
     }
   }
   function hogHead(body, X, Y) {
@@ -13917,17 +13917,17 @@ var Battles = (() => {
     return [s[0] + Math.cos(th + al) * l1, s[1] + Math.sin(th + al) * l1];
   }
   function tools(c) {
-    const { body, wheels: wheels2, P: P3, K: K3, look } = c;
+    const { body, wheels: wheels2, P: P4, K: K3, look } = c;
     const L = (a, b2, col, th = 2) => {
-      const A = P3(a[0], a[1]);
-      const B = P3(b2[0], b2[1]);
+      const A = P4(a[0], a[1]);
+      const B = P4(b2[0], b2[1]);
       body.line(A[0], A[1], B[0], B[1], col, th);
     };
     const D = (p, col) => {
-      const [X, Y] = P3(p[0], p[1]);
+      const [X, Y] = P4(p[0], p[1]);
       body.dot(X, Y, col);
     };
-    const pen = { body, P: P3, L };
+    const pen = { body, P: P4, L };
     const path2 = (pts, col, th = 2) => {
       for (let i = 1; i < pts.length; i++) L(pts[i - 1], pts[i], col, th);
     };
@@ -13945,7 +13945,7 @@ var Battles = (() => {
       }
     };
     const wheel = (at2, r, a, n2, opts = {}) => {
-      const [cx, cy] = P3(at2[0], at2[1]);
+      const [cx, cy] = P4(at2[0], at2[1]);
       const tire = opts.tire ?? K3.tire;
       wheels2.circle(cx, cy, r, tire, PART.wheel);
       if (r >= 5) wheels2.circle(cx, cy, r - 1, tire, PART.wheel);
@@ -13967,8 +13967,8 @@ var Battles = (() => {
     const leg3 = (hip, pedal, far, foot) => leg(pen, look.pants, K3, { hip, knee: solveKnee(hip, pedal, 10, 10), pedal, far, foot, rider });
     const torso = (hip, shoulder, scratch) => {
       const T7 = (a, b2, col, th) => {
-        const A = P3(a[0], a[1]);
-        const B = P3(b2[0], b2[1]);
+        const A = P4(a[0], a[1]);
+        const B = P4(b2[0], b2[1]);
         scratch.line(A[0], A[1], B[0], B[1], col, th);
       };
       T7(hip, shoulder, K3.jersey, 4);
@@ -13980,7 +13980,7 @@ var Battles = (() => {
     const farArm2 = (shoulder, elbow, hand) => farArm(pen, look.jersey, K3, shoulder, elbow, hand);
     const saddle = (at2, w, col = DARK2) => L([at2[0] - w / 2, at2[1]], [at2[0] + w / 2, at2[1]], col, 2);
     const art = (rows, pal, at2, ax, ay, clipY = Infinity) => {
-      const [X, Y] = P3(at2[0], at2[1]);
+      const [X, Y] = P4(at2[0], at2[1]);
       for (let j = 0; j < rows.length; j++) {
         if (at2[1] + (j - ay) > clipY) continue;
         const row = rows[j];
@@ -14440,13 +14440,13 @@ var Battles = (() => {
     if (g === "flexBoth" || g === "thumbs") L(hand, [hand[0] + 1, hand[1]], K3.skin, 2);
     if (g === "thumbs") L([hand[0], hand[1] - 1], [hand[0], hand[1] - 3], K3.skin, 1);
   }
-  function shopGesture(g, shoulder, look, K3, P3, body) {
+  function shopGesture(g, shoulder, look, K3, P4, body) {
     const L = (a, b2, c, th = 2) => {
-      const A = P3(a[0], a[1]);
-      const B = P3(b2[0], b2[1]);
+      const A = P4(a[0], a[1]);
+      const B = P4(b2[0], b2[1]);
       body.line(A[0], A[1], B[0], B[1], c, th);
     };
-    const pen = { body, P: P3, L };
+    const pen = { body, P: P4, L };
     const at2 = (d) => [shoulder[0] + d[0], shoulder[1] + d[1]];
     const far = GESTURE_FAR[g];
     const arms = isWobble(g) ? [windmill(Number(g.slice(3))).near, windmill(Number(g.slice(3))).far] : far ? [GESTURE_ARM[g], far] : [GESTURE_ARM[g]];
@@ -14513,8 +14513,8 @@ var Battles = (() => {
     if (k.kind === "rider")
       return { ...BASE, jersey: hex(BRAND.stayer), jerseyShade: hex("#153f99"), skin: hex("#efb98f"), skinFar: hex("#c9906a"), shoe: hex("#1a2034"), frame: hex("#dfe5ee"), frameFar: hex("#9aa6b8"), helmet: hex("#f2f6fb"), stripe: hex(BRAND.azure), head: "human" };
     if (k.kind === "coach" || k.kind === "friend") {
-      const { jersey, shade: shade7 } = coachJersey(k.jerseyHue ?? 40);
-      return { ...BASE, jersey, jerseyShade: shade7, skin: hex("#a8754f"), skinFar: hex("#865a3a"), shoe: hex("#f2f6fb"), frame: hex("#2a2f3c"), frameFar: hex("#1b1f29"), helmet: hex("#1a2034"), stripe: jersey, head: "human" };
+      const { jersey, shade: shade8 } = coachJersey(k.jerseyHue ?? 40);
+      return { ...BASE, jersey, jerseyShade: shade8, skin: hex("#a8754f"), skinFar: hex("#865a3a"), shoe: hex("#f2f6fb"), frame: hex("#2a2f3c"), frameFar: hex("#1b1f29"), helmet: hex("#1a2034"), stripe: jersey, head: "human" };
     }
     return hogKit();
   }
@@ -14559,7 +14559,7 @@ var Battles = (() => {
     const tilt = key.tilt * TILT_DEG * Math.PI / 180;
     const cs = Math.cos(tilt);
     const sn = Math.sin(tilt);
-    const P3 = (x, y) => [OX + x * cs - y * sn, OY + x * sn + y * cs];
+    const P4 = (x, y) => [OX + x * cs - y * sn, OY + x * sn + y * cs];
     const wheels2 = new Canvas();
     const body = new Canvas();
     const shop2 = look ? SHOP_SPRITES[look.bike.frame] : void 0;
@@ -14571,13 +14571,13 @@ var Battles = (() => {
     const g = key.kind === "rider" ? key.gesture ?? null : null;
     let lateArm = null;
     if (shop2 && look) {
-      ({ hip, shoulder, head: head3, details, turn } = shop2({ key, look, K: K3, P: P3, body, wheels: wheels2 }));
-      if (g) lateArm = shopGesture(g, shoulder, look, K3, P3, body);
+      ({ hip, shoulder, head: head3, details, turn } = shop2({ key, look, K: K3, P: P4, body, wheels: wheels2 }));
+      if (g) lateArm = shopGesture(g, shoulder, look, K3, P4, body);
     } else {
       const r = 7;
       const sa = key.spoke / SPOKE_FRAMES * (Math.PI / 2);
       for (const hx2 of [-11, 11]) {
-        const [cx, cy] = P3(hx2, -7);
+        const [cx, cy] = P4(hx2, -7);
         wheels2.circle(cx, cy, r, K3.tire, PART.wheel);
         wheels2.circle(cx, cy, r - 1, K3.tire, PART.wheel);
         if (look && wheelExtras(wheels2, cx, cy, r, look.bike, hx2 < 0, K3.tire, sa)) continue;
@@ -14608,11 +14608,11 @@ var Battles = (() => {
       const near = pedal(ang);
       const far = pedal(ang + Math.PI);
       const L = (a, b2, c, th = 2) => {
-        const A = P3(a[0], a[1]);
-        const B = P3(b2[0], b2[1]);
+        const A = P4(a[0], a[1]);
+        const B = P4(b2[0], b2[1]);
         body.line(A[0], A[1], B[0], B[1], c, th);
       };
-      const pen = { body, P: P3, L };
+      const pen = { body, P: P4, L };
       const leg3 = (p, isFar) => {
         const kn = solveKnee(hip, p, 10, 10);
         if (look) return leg(pen, look.pants, K3, { hip, knee: kn, pedal: p, far: isFar, rider });
@@ -14652,8 +14652,8 @@ var Battles = (() => {
       }
       const torso = new Canvas();
       const T7 = (a, b2, c, th) => {
-        const A = P3(a[0], a[1]);
-        const B = P3(b2[0], b2[1]);
+        const A = P4(a[0], a[1]);
+        const B = P4(b2[0], b2[1]);
         torso.line(A[0], A[1], B[0], B[1], c, th);
       };
       T7(hip, shoulder, K3.jersey, 4);
@@ -14663,7 +14663,7 @@ var Battles = (() => {
       leg3(near, false);
       if (look) tunic(pen, look.pants, hip);
       {
-        const c = P3(BB[0], BB[1]);
+        const c = P4(BB[0], BB[1]);
         body.circle(c[0], c[1], 2, K3.frameFar);
       }
       L(BB, near, K3.hub, 1);
@@ -14679,7 +14679,7 @@ var Battles = (() => {
       else nearArmDraw();
       if (look && look.bike.frame === "chariot") horse(pen, look.bike);
     }
-    const [hx, hy] = P3(head3[0], head3[1]);
+    const [hx, hy] = P4(head3[0], head3[1]);
     const X = Math.round(hx);
     const Y = Math.round(hy);
     let photo;
@@ -14715,7 +14715,7 @@ var Battles = (() => {
     body.outline(NIGHT8);
     if (look) {
       helmetDetails(body, look.helmet, X, Y, K3, look.eyewear, faceStyle(look.jersey));
-      if (look.bike.frame === "chariot") horseEye({ body, P: P3, L: () => void 0 });
+      if (look.bike.frame === "chariot") horseEye({ body, P: P4, L: () => void 0 });
     } else if (K3.head === "human") {
       body.rect(X - 2, Y - 4, 3, 1, K3.stripe);
       body.rect(X + 1, Y, 3, 1, NIGHT8);
@@ -14734,7 +14734,7 @@ var Battles = (() => {
         part[i] = PART.wheel;
       }
     }
-    if (turn) turnAbout(px2, part, P3(turn.axis, 0)[0], turn.angle);
+    if (turn) turnAbout(px2, part, P4(turn.axis, 0)[0], turn.angle);
     let x0 = W2;
     let y0 = H2;
     let x1 = -1;
@@ -14748,7 +14748,7 @@ var Battles = (() => {
           y1 = Math.max(y1, y);
         }
     const sprite2 = { w: W2, h: H2, ox: OX, oy: OY, px: px2, part, box: { x0: x0 - OX, y0: y0 - OY, x1: x1 - OX, y1: y1 - OY } };
-    if (photo) sprite2.photo = turn ? turnedPhoto(photo, P3(turn.axis, 0)[0] - OX, turn.angle) : photo;
+    if (photo) sprite2.photo = turn ? turnedPhoto(photo, P4(turn.axis, 0)[0] - OX, turn.angle) : photo;
     return sprite2;
   }
   function turnedPhoto(p, axis, angle) {
@@ -16772,18 +16772,304 @@ var Battles = (() => {
   var sprites = new SpriteCache(96);
   var RIDING_AT = { x: 30, y: RIDING_GROUND + 1 };
 
+  // ../CrankHog/src/core/avatar/side-costumes.ts
+  var P3 = (c) => hex(c);
+  var NIGHT13 = P3(BRAND.night);
+  var EYE3 = P3("#1b1d22");
+  var shade6 = (c, t = 0.25) => mix(P3(c), NIGHT13, t);
+  var STILL = {
+    lift: 0,
+    breath: 0,
+    sway: 0,
+    look: 0,
+    lookDown: false,
+    eyes: "open",
+    mouth: "smile",
+    armL: "down",
+    armR: "down",
+    turn: 1,
+    slump: false,
+    swing: 0,
+    spin: 0
+  };
+  function costumeBehindSide(a, c, cx, U, g, stride) {
+    switch (c) {
+      case "farmer": {
+        const k = COSTUME_INK.farmer;
+        a.line(cx + 6, U(12), cx - 12, U(74), P3(k.wood), 2);
+        const T7 = [cx - 12, U(74)];
+        a.line(T7[0] - 4, T7[1] - 1, T7[0] + 4, T7[1] + 1, P3(k.tine), 1);
+        for (const o of [-4, 0, 4]) a.line(T7[0] + o, T7[1] + o * 0.25, T7[0] + o - 2, T7[1] + o * 0.25 - 7, P3(k.tine), 1);
+        return;
+      }
+      case "banana": {
+        const k = COSTUME_INK.banana;
+        a.ellipse(cx, U(36), 10, 14, P3(k.peel));
+        a.ellipse(cx, U(36), 10, 14, P3(k.ridge), (x) => Math.abs(x - cx) >= 9);
+        a.ellipse(cx, U(21), 3, 2, P3(k.tip));
+        return;
+      }
+      case "hotdog": {
+        const k = COSTUME_INK.hotdog;
+        a.ellipse(cx - 1, U(70), 9, 13, P3(k.sausage));
+        a.ellipse(cx - 4, U(78), 2, 3, P3(k.sausageL));
+        a.ellipse(cx, U(35), 11, 21, P3(k.bun));
+        a.ellipse(cx, U(35), 11, 21, P3(k.bunL), (x, y) => x < cx - 7 && y < U(40));
+        return;
+      }
+      case "dino": {
+        const k = COSTUME_INK.dino;
+        a.poly(
+          [
+            [cx - 4, U(30)],
+            [cx - 14, U(18)],
+            [cx - 25 + stride, U(6)],
+            [cx - 12, U(16)],
+            [cx - 2, U(23)]
+          ],
+          P3(k.green)
+        );
+        a.line(cx - 6, U(22), cx - 22 + stride, U(8), P3(k.belly), 1);
+        for (const o of [30, 36, 42])
+          a.poly(
+            [
+              [cx - 6, U(o)],
+              [cx - 6, U(o + 4)],
+              [cx - 9, U(o + 2)]
+            ],
+            P3(k.greenD)
+          );
+        return;
+      }
+      case "astro": {
+        const k = COSTUME_INK.astro;
+        a.rect(cx - 13, U(48), 9, 20, P3(k.suitD));
+        a.rect(cx - 12, U(46), 7, 16, P3(k.suit));
+        a.line(cx - 12, U(30), cx - 18, U(18), P3(k.seam), 1);
+        a.line(cx - 18, U(18), cx - 22, U(4), P3(k.seam), 1);
+        a.line(cx - 22, U(4), cx - 30, g - 1, P3(k.seam), 1);
+        return;
+      }
+      case "hogsuit": {
+        const k = COSTUME_INK.hogsuit;
+        for (const [dx, dy] of [
+          [0, 0],
+          [-1, -1],
+          [-2, -1],
+          [-3, 0],
+          [-3, 1],
+          [-2, 2],
+          [-1, 1]
+        ])
+          a.dot(cx - 7 + dx, U(25) + dy, P3(k.brownD));
+        return;
+      }
+      default:
+        return;
+    }
+  }
+  function costumeFrontSide(a, c, cx, U) {
+    switch (c) {
+      case "tourist": {
+        const k = COSTUME_INK.tourist;
+        a.rect(cx - 6, U(28), 13, 1, P3(k.strap));
+        a.rect(cx + 6, U(29), 4, 4, P3(k.bag));
+        a.rect(cx + 6, U(28), 4, 1, P3(k.bagD));
+        a.rect(cx + 6, U(40), 4, 5, P3(k.camera));
+        a.dot(cx + 9, U(38), P3(k.lens));
+        return;
+      }
+      case "hotdog":
+        a.ellipse(cx + 3, U(35), 7, 19, P3(COSTUME_INK.hotdog.bun), (x) => x >= cx + 6);
+        return;
+      case "dino": {
+        const k = COSTUME_INK.dino;
+        a.line(cx + 5, U(39), cx + 9, U(37), P3(k.greenD), 2);
+        a.dot(cx + 10, U(37), P3(k.claw));
+        return;
+      }
+      case "jester": {
+        const k = COSTUME_INK.jester;
+        for (let i = -1; i <= 2; i++)
+          a.poly(
+            [
+              [cx + i * 4 - 2, U(46)],
+              [cx + i * 4 + 2, U(46)],
+              [cx + i * 4 + 1, U(41)]
+            ],
+            P3(i % 2 ? k.gold : k.red)
+          );
+        return;
+      }
+      case "chef": {
+        const k = COSTUME_INK.chef;
+        a.rect(cx + 5, U(27), 4, 18, P3(k.white));
+        a.rect(cx - 6, U(27), 15, 1, P3(k.whiteD));
+        return;
+      }
+      default:
+        return;
+    }
+  }
+  function costumeHatSide(a, look, c, hx, hy) {
+    if (!costumeHat(look)) return;
+    switch (c) {
+      case "astro": {
+        const k = COSTUME_INK.astro;
+        a.ellipse(hx - 1, hy - 3, 15, 16, P3(k.suit));
+        a.ellipse(hx + 4, hy, 8, 10, P3(look.body.skin));
+        a.ellipse(hx + 4, hy - 8, 8, 3, P3(k.visor), (_x, y) => y <= hy - 7);
+        return;
+      }
+      case "dino": {
+        const k = COSTUME_INK.dino;
+        a.ellipse(hx - 1, hy - 14, 13, 9, P3(k.green), (_x, y) => y <= hy - 6);
+        a.poly(
+          [
+            [hx - 12, hy - 9],
+            [hx + 11, hy - 11],
+            [hx + 18, hy - 7],
+            [hx + 17, hy - 4],
+            [hx - 12, hy - 4]
+          ],
+          P3(k.green)
+        );
+        a.poly(
+          [
+            [hx - 3, hy - 21],
+            [hx - 12, hy - 19],
+            [hx - 10, hy - 16]
+          ],
+          P3(k.greenD)
+        );
+        return;
+      }
+      case "hogsuit": {
+        const k = COSTUME_INK.hogsuit;
+        a.ellipse(hx - 1, hy - 9, 13, 10, P3(k.brown), (_x, y) => y <= hy - 4);
+        a.poly(
+          [
+            [hx - 2, hy - 18],
+            [hx + 6, hy - 18],
+            [hx + 8, hy - 11]
+          ],
+          P3(k.brownD)
+        );
+        a.ellipse(hx + 12, hy - 9, 3, 3.5, P3(k.snout));
+        return;
+      }
+      default:
+        drawCostumeHat(a, look, hx - 1, hy, false, STILL);
+    }
+  }
+  function costumeDetailsSide(a, look, c, cx, U, hx, hy) {
+    const hat = costumeHat(look);
+    switch (c) {
+      case "suit": {
+        const k = COSTUME_INK.suit;
+        a.rect(cx + 5, U(46), 2, 2, P3(k.shirt));
+        a.line(cx + 6, U(44), cx + 7, U(32), P3(k.tie), 1);
+        return;
+      }
+      case "hotdog": {
+        const k = COSTUME_INK.hotdog;
+        for (let o = 27; o <= 45; o++) a.dot(cx + 6 + [0, 1, 0, -1][o % 4], U(o), P3(k.mustard));
+        return;
+      }
+      case "dino":
+        if (!hat) return;
+        a.rect(hx + 4, hy - 16, 2, 2, P3(COSTUME_INK.dino.eye));
+        a.dot(hx + 5, hy - 15, P3(COSTUME_INK.dino.pupil));
+        for (let x = 4; x <= 16; x += 3) a.rect(hx + x, hy - 4, 2, 1, P3(COSTUME_INK.dino.teeth));
+        return;
+      case "hogsuit":
+        if (!hat) return;
+        a.rect(hx + 14, hy - 10, 1, 2, P3(COSTUME_INK.hogsuit.nostril));
+        a.dot(hx + 4, hy - 15, P3(COSTUME_INK.hogsuit.nostril));
+        return;
+      case "astro":
+        if (!hat) return;
+        a.rect(hx + 1, hy - 9, 3, 1, P3(COSTUME_INK.astro.visorL));
+        a.rect(cx - 6, U(47), 13, 1, P3(COSTUME_INK.astro.seam));
+        return;
+      case "jester":
+        for (let i = -1; i <= 2; i++) a.dot(cx + i * 4 + 1, U(40), P3(COSTUME_INK.jester.bell));
+        return;
+      case "chef":
+        if (hat) for (let x = -6; x <= 6; x += 3) a.rect(hx - 1 + x, hy - 33, 1, 13, P3(COSTUME_INK.chef.whiteD));
+        return;
+      case "lifeguard": {
+        const k = COSTUME_INK.lifeguard;
+        a.line(cx + 4, U(46), cx + 6, U(37), P3(k.cord), 1);
+        a.rect(cx + 6, U(36), 2, 2, P3(k.whistle));
+        a.rect(hx + 9, hy + 1, 3, 2, P3(k.zinc));
+        return;
+      }
+      case "farmer":
+        if (hat)
+          for (const [x, y] of [
+            [-7, -17],
+            [-2, -19],
+            [3, -16],
+            [6, -18]
+          ])
+            a.dot(hx + x, hy + y, P3(COSTUME_INK.farmer.strawD));
+        return;
+      default:
+        return;
+    }
+  }
+  function hogEarSide(a, hx, hy, skin) {
+    a.poly(
+      [
+        [hx - 8, hy - 12],
+        [hx, hy - 12],
+        [hx - 9, hy - 30]
+      ],
+      skin
+    );
+    a.poly(
+      [
+        [hx - 6, hy - 14],
+        [hx - 2, hy - 13],
+        [hx - 8, hy - 25]
+      ],
+      P3(HIDE_DARK)
+    );
+  }
+  function hogSnoutSide(a, hx, hy) {
+    a.ellipse(hx + 10, hy + 4, 5, 4.5, P3(SNOUT));
+    a.ellipse(hx + 14, hy + 4, 1.6, 4, P3(SNOUT_DISC));
+  }
+  function hogFaceSide(a, hx, hy, blink) {
+    a.rect(hx + 3, hy - 4, 4, 1, P3(HIDE_DARK));
+    if (blink) a.rect(hx + 4, hy - 1, 2, 1, EYE3);
+    else a.rect(hx + 4, hy - 2, 2, 2, EYE3);
+    a.rect(hx + 14, hy + 3, 1, 2, EYE3);
+    a.dot(hx + 10, hy + 9, P3(TUSK));
+    a.dot(hx + 10, hy + 8, P3(TUSK));
+    a.dot(hx + 11, hy + 7, P3(TUSK));
+    a.rect(hx + 6, hy + 9, 3, 1, shade6(SNOUT, 0.5));
+  }
+  function skullSide(a, hx, hy) {
+    a.ellipse(hx + 5, hy - 1, 2.5, 2.8, EYE3);
+    a.rect(hx + 9, hy + 2, 1, 2, EYE3);
+    a.rect(hx + 4, hy + 6, 6, 1, EYE3);
+    for (const x of [5, 7, 9]) a.dot(hx + x, hy + 7, EYE3);
+  }
+
   // ../CrankHog/src/core/avatar/side.ts
-  var NIGHT13 = hex(BRAND.night);
+  var NIGHT14 = hex(BRAND.night);
   var WHITE3 = hex("#ffffff");
-  var EYE3 = hex("#1b1d22");
+  var EYE4 = hex("#1b1d22");
   var MOUTH3 = hex("#7a3b2e");
   var GLOVE = hex("#2a2f3c");
   var SOLE = hex("#3a4256");
   var TAPE3 = hex("#2a2f3c");
-  var shade6 = (c, t = 0.28) => mix(c, NIGHT13, t);
+  var shade7 = (c, t = 0.28) => mix(c, NIGHT14, t);
   var light3 = (c, t = 0.35) => mix(c, WHITE3, t);
   function drawsSideOn(look) {
-    return riderOf(look.jersey) === null && shopCostume(look.jersey) === null;
+    return riderOf(look.jersey) !== "clav";
   }
   function drawSideFigure(look, step, g) {
     const body = new Art(AVATAR_W, AVATAR_H);
@@ -16799,8 +17085,12 @@ var Battles = (() => {
     const U = (o) => g - o - bob;
     const hx = cx + 1;
     const hy = U(60);
+    const rider = riderOf(j);
+    const hog = rider === "hog-rider";
+    const costume2 = shopCostume(j);
+    const hairy = rider === null;
     if (j.cape) {
-      const c = shade6(hex(j.cape), 0.2);
+      const c = shade7(hex(j.cape), 0.2);
       body.poly(
         [
           [cx - 3, U(45)],
@@ -16811,9 +17101,10 @@ var Battles = (() => {
         c
       );
     }
+    if (costume2) costumeBehindSide(body, costume2, cx, U, g, s);
     arm2(body, look, cx, U, -s, true);
     leg2(body, look, cx, g, U, -s, true);
-    if (female) {
+    if (female && hairy) {
       const sw = s;
       body.line(hx - 9, hy - 5, hx - 14 - sw, hy + 1, hair2, 4);
       body.line(hx - 14 - sw, hy + 1, hx - 13 - sw * 2, hy + 9, hair2, 3);
@@ -16825,43 +17116,65 @@ var Battles = (() => {
       const front = o >= 34 && o <= 43 ? 7 : 6;
       const backX = o >= 44 ? -5 : -6;
       for (let x = backX; x <= front; x++) body.dot(cx + x, U(o), jerseyAt(j, x, o, false, look.body.skin));
-      body.dot(cx + backX, U(o), shade6(body.get(cx + backX, U(o)), 0.22));
+      body.dot(cx + backX, U(o), shade7(body.get(cx + backX, U(o)), 0.22));
     }
-    for (let o = 26; o <= 30; o++) body.dot(cx - 5, U(o), shade6(body.get(cx - 5, U(o)), 0.3));
-    body.rect(cx - 6, U(30), 4, 1, shade6(body.get(cx - 6, U(30)), 0.3));
-    body.rect(hx - 2, U(50), 5, 4, shade6(skin, 0.22));
+    if (costume2) costumeFrontSide(body, costume2, cx, U);
+    else if (hog) {
+      for (let o = 27; o <= 46; o++) body.dot(cx - 5, U(o), hex(HIDE_DARK));
+      body.ring(cx - 8, U(24), 2, skin);
+      body.dot(cx - 10, U(27), skin);
+    } else {
+      for (let o = 26; o <= 30; o++) body.dot(cx - 5, U(o), shade7(body.get(cx - 5, U(o)), 0.3));
+      body.rect(cx - 6, U(30), 4, 1, shade7(body.get(cx - 6, U(30)), 0.3));
+    }
+    body.rect(hx - 2, U(50), 5, 4, shade7(skin, 0.22));
     body.ellipse(hx, hy, 10, 11, skin);
-    body.rect(hx + 10, hy + 1, 2, 3, skin);
-    if (female) body.ellipse(hx - 3, hy, 8, 10, hair2, (x, y) => x <= hx - 2 && y <= hy + 9);
+    if (hog) hogSnoutSide(body, hx, hy);
+    else body.rect(hx + 10, hy + 1, 2, 3, skin);
+    if (hog) hogEarSide(body, hx, hy, skin);
+    if (!hairy) {
+    } else if (female) body.ellipse(hx - 3, hy, 8, 10, hair2, (x, y) => x <= hx - 2 && y <= hy + 9);
     else body.ellipse(hx - 3, hy - 2, 8, 8, hair2, (x, y) => x <= hx - 3 && y <= hy + 4);
     helmetSide(body, look.helmet, hx, hy, hair2);
     drawHatExtra(body, look, hx, hy);
-    body.outline(NIGHT13);
-    const ex = hx + 5;
-    const ey = hy - 1;
-    body.rect(ex - 1, ey - 3, 3, 1, hair2);
-    if (step.blink) body.rect(ex - 1, ey + 2, 3, 1, EYE3);
-    else {
-      body.rect(ex, ey, 2, 3, EYE3);
-      body.dot(ex + 1, ey, WHITE3);
-      if (female) body.dot(ex + 2, ey - 1, EYE3);
-    }
-    body.rect(hx - 3, hy - 1, 3, 4, shade6(skin, 0.18));
-    body.dot(hx - 2, hy, shade6(skin, 0.32));
-    body.dot(hx + 10, hy + 3, shade6(skin, 0.25));
-    body.rect(hx + 6, hy + 7, 3, 1, MOUTH3);
-    body.dot(hx + 5, hy + 6, MOUTH3);
-    eyewearSide(body, look, hx, hy);
-    helmetDetailsSide(body, look.helmet, hx, hy, hair2);
-    body.rect(cx + 2, U(46), 5, 1, shade6(body.get(cx + 3, U(46)), 0.3));
+    if (costume2) costumeHatSide(body, look, costume2, hx, hy);
+    body.outline(NIGHT14);
+    if (rider) {
+      if (hog) hogFaceSide(body, hx, hy, !!step.blink);
+      else skullSide(body, hx, hy);
+      body.rect(hx - 3, hy - 1, 3, 4, shade7(skin, 0.18));
+    } else humanFace(body, look, hx, hy, !!step.blink);
+    if (costume2) costumeDetailsSide(body, look, costume2, cx, U, hx, hy);
+    if (!costume2 || !costumeCoversHelmet(look)) helmetDetailsSide(body, look.helmet, hx, hy, hair2);
+    if (!costume2 && !hog) body.rect(cx + 2, U(46), 5, 1, shade7(body.get(cx + 3, U(46)), 0.3));
     arm2(near, look, cx, U, s, false);
-    near.outline(NIGHT13);
+    near.outline(NIGHT14);
     body.paste(near);
     return body;
   }
+  function humanFace(body, look, hx, hy, blink) {
+    const female = look.body.sex === "female";
+    const skin = hex(look.body.skin);
+    const hair2 = hex(look.body.hair);
+    const ex = hx + 5;
+    const ey = hy - 1;
+    body.rect(ex - 1, ey - 3, 3, 1, hair2);
+    if (blink) body.rect(ex - 1, ey + 2, 3, 1, EYE4);
+    else {
+      body.rect(ex, ey, 2, 3, EYE4);
+      body.dot(ex + 1, ey, WHITE3);
+      if (female) body.dot(ex + 2, ey - 1, EYE4);
+    }
+    body.rect(hx - 3, hy - 1, 3, 4, shade7(skin, 0.18));
+    body.dot(hx - 2, hy, shade7(skin, 0.32));
+    body.dot(hx + 10, hy + 3, shade7(skin, 0.25));
+    body.rect(hx + 6, hy + 7, 3, 1, MOUTH3);
+    body.dot(hx + 5, hy + 6, MOUTH3);
+    eyewearSide(body, look, hx, hy);
+  }
   function arm2(a, look, cx, U, swing, far) {
     const skin = hex(look.body.skin);
-    const dim = (c) => far ? shade6(c, 0.25) : c;
+    const dim = (c) => far ? shade7(c, 0.25) : c;
     const sh = [cx + (far ? 1 : 0), U(44)];
     const el = [sh[0] + swing * 3, sh[1] + 9];
     const hand = [sh[0] + swing * 7, sh[1] + 17 - Math.abs(swing)];
@@ -16869,13 +17182,16 @@ var Battles = (() => {
     a.line(el[0], el[1], hand[0], hand[1], dim(skin), 3);
     const mx = sh[0] + (el[0] - sh[0]) * 0.55;
     const my = sh[1] + (el[1] - sh[1]) * 0.55;
-    a.line(sh[0], sh[1] - 1, mx, my, dim(hex(look.jersey.base)), 4);
-    a.rect(Math.round(hand[0]) - 1, Math.round(hand[1]) - 1, 3, 3, dim(GLOVE));
+    const costume2 = shopCostume(look.jersey);
+    const sleeve = costume2 ? jerseyAt(look.jersey, 0, 40, true, look.body.skin) : hex(look.jersey.base);
+    if (costume2 && LONG_SLEEVES.has(costume2)) a.line(el[0], el[1], hand[0], hand[1], dim(sleeve), 3);
+    a.line(sh[0], sh[1] - 1, mx, my, dim(sleeve), 4);
+    a.rect(Math.round(hand[0]) - 1, Math.round(hand[1]) - 1, 3, 3, dim(riderOf(look.jersey) === "hog-rider" ? hex(HOOF) : GLOVE));
   }
   function leg2(a, look, cx, g, U, swing, far) {
     const skin = hex(look.body.skin);
     const p = look.pants;
-    const dim = (c) => far ? shade6(c, 0.22) : c;
+    const dim = (c) => far ? shade7(c, 0.22) : c;
     const hipX = cx + (far ? -1 : 0);
     const footX = hipX + swing * 6;
     const heel = swing < 0 ? 2 : 0;
@@ -16887,9 +17203,10 @@ var Battles = (() => {
       const c = dim(legAt(p, o, skin));
       if (o <= 3) continue;
       a.rect(x - Math.floor(w / 2), g - o - heel * (1 - t), w, 1, c);
-      a.dot(x - Math.floor(w / 2), g - o - heel * (1 - t), shade6(c, 0.15));
+      a.dot(x - Math.floor(w / 2), g - o - heel * (1 - t), shade7(c, 0.15));
+      if (riderOf(look.jersey) === "skeleton" && o >= 5 && o !== 12) a.dot(x, g - o - heel * (1 - t), dim(o > 12 ? skin : shade7(skin, 0.1)));
     }
-    const shoe = dim(legAt(p, 0, skin));
+    const shoe = dim(riderOf(look.jersey) === "hog-rider" ? hex(HOOF) : legAt(p, 0, skin));
     const y = g - heel;
     a.rect(footX - 3, y - 3, 8, 3, shoe);
     a.rect(footX - 3, y, 8, 1, dim(SOLE));
@@ -16985,7 +17302,7 @@ var Battles = (() => {
           ])
             a.rect(hx + dx, hy + dy, 2, 2, trim);
         else for (let x = hx - 11; x <= hx + 7; x++) a.dot(x, Math.round(hy - 16 + ((x - hx + 2) / 10) ** 2 * 5), trim);
-        for (const dx of [-8, -3, 2]) a.rect(hx + dx, hy - 12, 3, 2, shade6(shell, 0.55));
+        for (const dx of [-8, -3, 2]) a.rect(hx + dx, hy - 12, 3, 2, shade7(shell, 0.55));
         if (h.shape === "visor") {
           a.poly(
             [
@@ -17020,7 +17337,7 @@ var Battles = (() => {
         a.rect(hx - 12, hy - 9, 22, 2, trim);
         return;
       case "mtb":
-        for (const dx of [-7, -1]) a.rect(hx + dx, hy - 13, 3, 2, shade6(shell, 0.55));
+        for (const dx of [-7, -1]) a.rect(hx + dx, hy - 13, 3, 2, shade7(shell, 0.55));
         shine();
         return;
     }
@@ -17044,7 +17361,7 @@ var Battles = (() => {
         a.dot(hx + 6, ey + 1, mix(a.get(hx + 6, ey + 1), lens, 0.5));
         return;
       case "goggles":
-        a.rect(hx - 10, ey, 13, 2, shade6(frame, 0.2));
+        a.rect(hx - 10, ey, 13, 2, shade7(frame, 0.2));
         a.rect(hx + 3, ey - 1, 6, 5, frame);
         a.rect(hx + 4, ey, 4, 3, lens);
         return;
