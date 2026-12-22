@@ -81,6 +81,8 @@
     if (ph.k === 'ride' && r.rideFrom === undefined) r.rideFrom = r.s - ph.t
     if (ph.k === 'done' && !r.sent) return send()
     draw(ph, m, band)
+    const d = B.liveDesired(ph, m, ftp())
+    $('#trainer').textContent = `Your trainer would hold: ${d.mode === 'erg' ? `ERG ${d.watts} W` : `level ${d.pct} % (a sprint ERG can't hold)`}`
   }
 
   function draw(ph, m, band) {
