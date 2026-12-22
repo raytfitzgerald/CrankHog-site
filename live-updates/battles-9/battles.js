@@ -53,7 +53,10 @@ var Battles = (() => {
     KEPT_BOUTS: () => KEPT_BOUTS,
     KEPT_RIDES: () => KEPT_RIDES,
     LIVE_EASY_S: () => LIVE_EASY_S,
+    LIVE_EASY_SHARE: () => LIVE_EASY_SHARE,
     LIVE_PICK_S: () => LIVE_PICK_S,
+    LIVE_SPRINT_LEVEL: () => LIVE_SPRINT_LEVEL,
+    LIVE_SPRINT_SHARE: () => LIVE_SPRINT_SHARE,
     LIVE_TURN_S: () => LIVE_TURN_S,
     LOOKS: () => LOOKS,
     MAX_CHARGES: () => MAX_CHARGES,
@@ -132,6 +135,7 @@ var Battles = (() => {
     letGo: () => letGo,
     levelForXp: () => levelForXp,
     levelOneShare: () => levelOneShare,
+    liveDesired: () => liveDesired,
     livePhase: () => livePhase,
     lockerKind: () => lockerKind,
     mergePens: () => mergePens,
@@ -3353,6 +3357,17 @@ var Battles = (() => {
       at2 += p.restS ?? 0;
     }
     return null;
+  }
+  var LIVE_EASY_SHARE = 0.55;
+  var LIVE_SPRINT_SHARE = 1.5;
+  var LIVE_SPRINT_LEVEL = 40;
+  function liveDesired(phase, move, ftp) {
+    const easy = { mode: "erg", watts: Math.round(ftp * LIVE_EASY_SHARE) };
+    if (phase.k !== "ride" || !move) return easy;
+    const band = bandAt(move, phase.t, ftp);
+    if (!band || band.rest) return easy;
+    if (band.lo > ftp * LIVE_SPRINT_SHARE) return { mode: "resistance", pct: LIVE_SPRINT_LEVEL };
+    return { mode: "erg", watts: band.hi === null ? band.lo : Math.round((band.lo + band.hi) / 2) };
   }
 
   // ../CrankHog/src/core/battles/rating.ts
