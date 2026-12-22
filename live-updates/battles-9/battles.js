@@ -16,7 +16,7 @@ var Battles = (() => {
     }
     return to;
   };
-  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __toCommonJS = (mod4) => __copyProps(__defProp({}, "__esModule", { value: true }), mod4);
   var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
   // town-entry.ts
@@ -34,6 +34,7 @@ var Battles = (() => {
     CLEAN_BONUS_AT: () => CLEAN_BONUS_AT,
     DAMAGE_SCALE: () => DAMAGE_SCALE,
     DEFAULT_CLOCK: () => DEFAULT_CLOCK,
+    DEFAULT_OUTFIT: () => DEFAULT_OUTFIT,
     EMPTY_BANK_RECORD: () => EMPTY_BANK_RECORD,
     EMPTY_PEN: () => EMPTY_PEN,
     ENCOUNTER_FROM_KM: () => ENCOUNTER_FROM_KM,
@@ -167,6 +168,8 @@ var Battles = (() => {
     replayGym: () => replayGym,
     replayPractice: () => replayPractice,
     replayWild: () => replayWild,
+    resolveBody: () => resolveBody,
+    resolveLook: () => resolveLook,
     restAfterRide: () => restAfterRide,
     rideMove: () => rideMove,
     samplesOf: () => samplesOf,
@@ -205,8 +208,27 @@ var Battles = (() => {
   function pack(r, g, b2, a = 255) {
     return (a & 255) << 24 | (b2 & 255) << 16 | (g & 255) << 8 | r & 255;
   }
+  function red(p) {
+    return p & 255;
+  }
+  function green(p) {
+    return p >>> 8 & 255;
+  }
+  function blue(p) {
+    return p >>> 16 & 255;
+  }
   function alpha(p) {
     return p >>> 24 & 255;
+  }
+  function mix(a, b2, t) {
+    const u = 1 - t;
+    return pack(Math.round(red(a) * u + red(b2) * t), Math.round(green(a) * u + green(b2) * t), Math.round(blue(a) * u + blue(b2) * t));
+  }
+  function hsl(h, s, l) {
+    const k = (n2) => (n2 + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n2) => l - a * Math.max(-1, Math.min(k(n2) - 3, Math.min(9 - k(n2), 1)));
+    return pack(Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255));
   }
   var SEEN = new Uint32Array(8);
   var TIMES = new Uint32Array(8);
@@ -352,11 +374,16 @@ var Battles = (() => {
   var EXTRA_SLOTS = ["hat", "face", "back", "bits", "wheels", "trail", "pet", "aura"];
   var SLOTS = ["helmet", "jersey", "pants", "bike", "eyewear", ...EXTRA_SLOTS];
   var ACCENT = "accent";
+  var SKIN = "#efb98f";
+  var GLOVES = "#17191e";
   var SHOP_COSTUMES = ["tourist", "farmer", "suit", "banana", "hotdog", "dino", "astro", "jester", "hogsuit", "chef", "lifeguard"];
   var COACH_COSTUMES = ["tracksuit", "toga", "santa", "guard"];
   var COSTUME_PATTERNS = ["hivis", "hawaiian", "muscles", "tux", "surcoat", ...SHOP_COSTUMES, ...COACH_COSTUMES];
+  var RIDER_PATTERNS = ["skeleton", "hog-rider", "clav"];
 
   // ../CrankHog/src/core/wardrobe/costumes.ts
+  var isShopCostume = (pattern2) => SHOP_COSTUMES.includes(pattern2);
+  var shopCostume = (j) => isShopCostume(j.pattern) ? j.pattern : null;
   var COSTUME_INK = {
     tourist: { shirt: "#efe6cf", shirtD: "#cbbf9f", stripe: "#6fa8d6", hat: "#c8b48a", hatD: "#a8946a", band: "#7a5230", bag: "#1fa59a", bagD: "#137a72", camera: "#1b1d22", lens: "#6b7380", silver: "#c9ccd1", strap: "#2a2f3c", socks: "#f4f4f0", sandal: "#8a5a33" },
     farmer: { shirt: "#b8302a", shirtD: "#7a1f1a", denim: "#3d5a8a", denimD: "#2c4268", brass: "#d9a82a", straw: "#e2c46a", strawD: "#c4a24a", band: "#a8212b", wood: "#b07a45", woodD: "#7a5230", tine: "#c9ccd1", boots: "#5a3a1e" },
@@ -369,6 +396,12 @@ var Battles = (() => {
     hogsuit: { brown: "#8a5a3a", brownD: "#6b4428", belly: "#b07a50", snout: "#c4946a", snoutEnd: "#a87850", nostril: "#3b2518", trotter: "#3b2518" },
     chef: { white: "#f4f4f0", whiteD: "#c9d1dc", button: "#3a3d44", trousers: "#5b616b", check: "#3a3d44", whisk: "#aab3bd", handle: "#a8212b", cage: "#2a2f3c" },
     lifeguard: { top: "#f2c230", topD: "#c9a227", red: "#c42a2a", redD: "#8f1d1d", zinc: "#f4f4f0", whistle: "#d9dde3", cord: "#c42a2a" }
+  };
+  var COACH_INK = {
+    tracksuit: { base: "#1f7a5c", dark: "#155a43", stripe: "#f4f4f0", zip: "#c9ccd1" },
+    toga: { cloth: "#f4f1e6", fold: "#d9d3c2", border: "#5b3a8c", belt: "#d9a82a", sandal: "#8a5a33" },
+    santa: { red: "#8c1a10", dark: "#64120b", fur: "#f4f4f0", belt: "#1b1d22", buckle: "#f2c230", boots: "#1b1d22" },
+    guard: { top: "#f2c230", topD: "#c9a227", red: "#8c1a10", whistle: "#d9dde3" }
   };
   var whole = (c, shoes) => ({ pattern: "knickers", base: c, trim: c, socks: c, shoes });
   var COSTUME_PANTS = {
@@ -383,6 +416,8 @@ var Battles = (() => {
     chef: { pattern: "tights", base: COSTUME_INK.chef.trousers, trim: COSTUME_INK.chef.trousers, socks: "#1b1d22", shoes: "#1b1d22" },
     lifeguard: { pattern: "bibs", base: COSTUME_INK.lifeguard.red, trim: COSTUME_INK.lifeguard.red, socks: "#f4f4f0" }
   };
+  var LONG_SLEEVES = /* @__PURE__ */ new Set(["suit", "banana", "dino", "astro", "jester", "hogsuit", "chef"]);
+  var costumeHat = (look) => look.hat.kind === "none";
 
   // ../CrankHog/src/core/wardrobe/riders.ts
   var DEEP = { purple: "#2b0046", violet: "#a83bff", yellow: "#fffb00", cyan: "#00ffea" };
@@ -391,6 +426,39 @@ var Battles = (() => {
   var HIDE = "#8a5a3a";
   var HIDE_DARK = "#5e3b24";
   var BELLY = "#b08560";
+  var SNOUT = "#a8744c";
+  var SNOUT_DISC = "#7d4f32";
+  var TUSK = "#efe6cf";
+  var HOOF = "#2a1d15";
+  var CLAV_SKIN = "#c78e6d";
+  var CLAV_HAIR = "#1b1511";
+  var isRider = (j) => RIDER_PATTERNS.includes(j.pattern);
+  var riderOf = (j) => isRider(j) ? j.pattern : null;
+  function riderOver(look) {
+    switch (riderOf(look.jersey)) {
+      case "skeleton":
+        return { ...look, pants: { pattern: "tights", base: SUIT, trim: SUIT, socks: SUIT }, body: { ...look.body, skin: BONE } };
+      case "hog-rider":
+        return {
+          ...look,
+          pants: { pattern: "tights", base: HIDE, trim: HIDE_DARK, socks: HIDE },
+          eyewear: { ...look.eyewear, shape: "none" },
+          face: { kind: "none" },
+          body: { ...look.body, sex: "male", skin: HIDE }
+        };
+      case "clav":
+        return {
+          ...look,
+          pants: { pattern: "panel", base: DEEP.purple, trim: DEEP.cyan, socks: DEEP.yellow },
+          eyewear: { ...look.eyewear, shape: "none" },
+          hat: { kind: "none" },
+          face: { kind: "none" },
+          body: { sex: "male", skin: CLAV_SKIN, hair: CLAV_HAIR }
+        };
+      default:
+        return look;
+    }
+  }
 
   // ../CrankHog/src/core/wardrobe/catalog.ts
   var FREE = { kind: "free" };
@@ -634,7 +702,7 @@ var Battles = (() => {
     ...item("bike", name, label2, { frame: name, ...look }, bought(price)),
     blurb
   });
-  var shopCostume = (name, label2, price, base, trim, blurb) => ({
+  var shopCostume2 = (name, label2, price, base, trim, blurb) => ({
     ...item("jersey", name, label2, { pattern: name, base, trim }, bought(price)),
     blurb
   });
@@ -672,17 +740,17 @@ var Battles = (() => {
     shopBike("gold", "Gold-plated bike", { colour: GOLD, trim: "#fff2b0", wheels: "deep", spokes: GOLD }, 5e4, "Does nothing. Shines."),
     shopBike("warhog", "Ride the Hog", { colour: "#6e4b30", trim: "#a8212b", wheels: "spoked", spokes: "#9aa3ad" }, 25e4, "A giant war hog instead of a bike. The top flex."),
     // the costumes: jerseys that paint themselves and bring their props (costumes.ts), in the same words as the shop
-    shopCostume("tourist", "Tourist", 3750, K.tourist.shirt, [K.tourist.stripe, K.tourist.hat, K.tourist.bag], "Bum bag, socks with sandals, a bucket hat and a camera."),
-    shopCostume("farmer", "Farmer", 3750, K.farmer.denim, [K.farmer.shirt, K.farmer.straw, K.farmer.wood], "Dungarees, a straw hat and a pitchfork on the back."),
-    shopCostume("suit", "Business casual", 3750, K.suit.jacket, [K.suit.shirt, K.suit.tie, K.suit.case], "A tie that flaps in the wind and a briefcase on the rack."),
-    shopCostume("banana", "Banana suit", 2250, K.banana.peel, [K.banana.ridge, K.banana.tip, K.banana.stalk], "Full peel, the stalk sticking out of the helmet."),
-    shopCostume("hotdog", "Hot dog suit", 2250, K.hotdog.sausage, [K.hotdog.bun, K.hotdog.mustard], "Bun and mustard. The mustard drips in the red line."),
-    shopCostume("dino", "Inflatable dinosaur", 4500, K.dino.green, [K.dino.belly, K.dino.teeth], "The tiny arms can\u2019t reach the bars, so they flap."),
-    shopCostume("astro", "Astronaut", 6e3, K.astro.suit, [K.astro.visor, K.astro.panel, K.astro.seam], "Visor, backpack, a tether trailing behind."),
-    shopCostume("jester", "Jester", 3750, K.jester.red, [K.jester.gold, K.jester.green], "Bells that bob in time with your cadence."),
-    shopCostume("hogsuit", "Hog costume", 4500, K.hogsuit.brown, [K.hogsuit.belly, K.hogsuit.snout], "Dress as a hog. Brown, because only Sir Loin is pink."),
-    shopCostume("chef", "Chef", 3e3, K.chef.white, [K.chef.button, K.chef.trousers], "A tall hat, an apron and a whisk in the bottle cage."),
-    shopCostume("lifeguard", "Lifeguard", 2700, K.lifeguard.top, [K.lifeguard.red, K.lifeguard.zinc], "Whistle, red shorts, zinc on the nose."),
+    shopCostume2("tourist", "Tourist", 3750, K.tourist.shirt, [K.tourist.stripe, K.tourist.hat, K.tourist.bag], "Bum bag, socks with sandals, a bucket hat and a camera."),
+    shopCostume2("farmer", "Farmer", 3750, K.farmer.denim, [K.farmer.shirt, K.farmer.straw, K.farmer.wood], "Dungarees, a straw hat and a pitchfork on the back."),
+    shopCostume2("suit", "Business casual", 3750, K.suit.jacket, [K.suit.shirt, K.suit.tie, K.suit.case], "A tie that flaps in the wind and a briefcase on the rack."),
+    shopCostume2("banana", "Banana suit", 2250, K.banana.peel, [K.banana.ridge, K.banana.tip, K.banana.stalk], "Full peel, the stalk sticking out of the helmet."),
+    shopCostume2("hotdog", "Hot dog suit", 2250, K.hotdog.sausage, [K.hotdog.bun, K.hotdog.mustard], "Bun and mustard. The mustard drips in the red line."),
+    shopCostume2("dino", "Inflatable dinosaur", 4500, K.dino.green, [K.dino.belly, K.dino.teeth], "The tiny arms can\u2019t reach the bars, so they flap."),
+    shopCostume2("astro", "Astronaut", 6e3, K.astro.suit, [K.astro.visor, K.astro.panel, K.astro.seam], "Visor, backpack, a tether trailing behind."),
+    shopCostume2("jester", "Jester", 3750, K.jester.red, [K.jester.gold, K.jester.green], "Bells that bob in time with your cadence."),
+    shopCostume2("hogsuit", "Hog costume", 4500, K.hogsuit.brown, [K.hogsuit.belly, K.hogsuit.snout], "Dress as a hog. Brown, because only Sir Loin is pink."),
+    shopCostume2("chef", "Chef", 3e3, K.chef.white, [K.chef.button, K.chef.trousers], "A tall hat, an apron and a whisk in the bottle cage."),
+    shopCostume2("lifeguard", "Lifeguard", 2700, K.lifeguard.top, [K.lifeguard.red, K.lifeguard.zinc], "Whistle, red shorts, zinc on the nose."),
     // the riders (riders.ts): a whole other body each, in the jersey slot
     shopRider("skeleton", "Skeleton rider", { pattern: "skeleton", base: SUIT, trim: [BONE] }, 7500, "All bones. The jaw rattles on bumps."),
     shopRider("hog-rider", "Hog rider", { pattern: "hog-rider", base: HIDE, trim: [HIDE_DARK, BELLY] }, 12e3, "You become a hog on a bike. Brown, because only Sir Loin is pink."),
@@ -709,6 +777,84 @@ var Battles = (() => {
     ...brainrot,
     ...shop
   ];
+  function itemById(id) {
+    return CATALOG.find((i) => i.id === id);
+  }
+
+  // ../CrankHog/src/core/wardrobe/body.ts
+  var SKIN_TONES = [
+    { id: "porcelain", name: "Porcelain", colour: "#f6d7c3" },
+    { id: "fair", name: "Fair", colour: "#f1c6a6" },
+    { id: "peach", name: "Peach", colour: SKIN },
+    { id: "tan", name: "Tan", colour: "#d9a066" },
+    { id: "olive", name: "Olive", colour: "#c08a5a" },
+    { id: "brown", name: "Brown", colour: "#a8754f" },
+    { id: "umber", name: "Umber", colour: "#7d5032" },
+    { id: "deep", name: "Deep", colour: "#5a3520" }
+  ];
+  var HAIR_COLOURS = [
+    { id: "black", name: "Black", colour: "#1d1a18" },
+    { id: "dark-brown", name: "Dark brown", colour: "#3b2518" },
+    { id: "brown", name: "Brown", colour: "#6b4226" },
+    { id: "auburn", name: "Auburn", colour: "#8a3b1e" },
+    { id: "blonde", name: "Blonde", colour: "#d8b25a" },
+    { id: "grey", name: "Grey", colour: "#a7a29a" },
+    { id: "white", name: "White", colour: "#ebe7df" }
+  ];
+  var DEFAULT_BODY_CHOICE = { sex: null, skin: "peach", hair: "dark-brown" };
+  var DEFAULT_BODY = { sex: "male", skin: SKIN, hair: "#3b2518" };
+  var pick = (list, id, fallback) => (list.find((s) => s.id === id) ?? list.find((s) => s.id === fallback)).colour;
+  function resolveBody(choice, profileSex = null) {
+    const sex = choice?.sex === "male" || choice?.sex === "female" ? choice.sex : profileSex ?? "male";
+    return { sex, skin: pick(SKIN_TONES, choice?.skin, DEFAULT_BODY_CHOICE.skin), hair: pick(HAIR_COLOURS, choice?.hair, DEFAULT_BODY_CHOICE.hair) };
+  }
+
+  // ../CrankHog/src/core/wardrobe/bike-kinds.ts
+  var carriesPet = (f) => f === "tandem" || f === "cruiser";
+  var RIDING_PETS = /* @__PURE__ */ new Set(["pigeon", "dog", "crab", "goose", "ducks", "geese", "ghost", "shark"]);
+  var petRides = (look) => carriesPet(look.bike.frame) && RIDING_PETS.has(look.pet.kind);
+  var BLUR_RPM = 100;
+
+  // ../CrankHog/src/core/wardrobe/outfit.ts
+  var DEFAULT_OUTFIT = {
+    helmet: "helmet.road-white",
+    jersey: "jersey.plain",
+    pants: "pants.bibs-navy",
+    bike: "bike.road",
+    eyewear: "eyewear.none",
+    hat: "hat.none",
+    face: "face.none",
+    back: "back.none",
+    bits: "bits.none",
+    wheels: "wheels.none",
+    trail: "trail.none",
+    pet: "pet.none",
+    aura: "aura.none"
+  };
+  var swapAccent = (v, accent) => {
+    if (v === ACCENT) return accent;
+    if (Array.isArray(v)) return v.map((x) => swapAccent(x, accent));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swapAccent(x, accent)]));
+    return v;
+  };
+  function grownBy(item3, minutes2) {
+    const g = item3.grows;
+    if (!g || !(minutes2 > g.from)) return 0;
+    return Math.min(g.max, Math.floor((minutes2 - g.from) / g.per));
+  }
+  function resolveLook(outfit, accent, body = DEFAULT_BODY, minutes2 = 0) {
+    const pick2 = (slot) => {
+      const chosen = itemById(outfit[slot] ?? "");
+      const item3 = chosen?.slot === slot ? chosen : itemById(DEFAULT_OUTFIT[slot]);
+      const look2 = swapAccent(item3.look, accent);
+      const grow2 = grownBy(item3, minutes2);
+      return grow2 > 0 ? { ...look2, grow: grow2 } : look2;
+    };
+    const look = riderOver({ ...Object.fromEntries(SLOTS.map((s) => [s, pick2(s)])), body: { ...body } });
+    const costume2 = shopCostume(look.jersey);
+    const legs = costume2 ? COSTUME_PANTS[costume2] : void 0;
+    return legs ? { ...look, pants: { ...legs } } : look;
+  }
 
   // ../CrankHog/src/core/community/boards.ts
   var CHALLENGES = [
@@ -743,6 +889,13 @@ var Battles = (() => {
     "wkg-4": 18e3,
     "wkg-4.5": 36e3
   };
+
+  // ../CrankHog/src/core/wardrobe/tint.ts
+  function darken(hex2, k) {
+    const n2 = parseInt(hex2.slice(1, 7), 16);
+    const c = [n2 >> 16 & 255, n2 >> 8 & 255, n2 & 255].map((v) => Math.max(0, Math.min(255, Math.round(v * k))));
+    return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+  }
 
   // ../CrankHog/src/core/wardrobe/pet-growth.ts
   var PET_FULL = 50;
@@ -1027,8 +1180,8 @@ var Battles = (() => {
   }
   function scale2x(g) {
     const { w, h, cells } = g;
-    const W3 = w * 2;
-    const out = new Uint16Array(W3 * h * 2);
+    const W4 = w * 2;
+    const out = new Uint16Array(W4 * h * 2);
     const at2 = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : cells[y * w + x];
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {
@@ -1037,13 +1190,13 @@ var Battles = (() => {
         const b2 = at2(x + 1, y);
         const c = at2(x - 1, y);
         const d = at2(x, y + 1);
-        const i = y * 2 * W3 + x * 2;
+        const i = y * 2 * W4 + x * 2;
         out[i] = c === a && c !== d && a !== b2 ? a : p;
         out[i + 1] = a === b2 && a !== c && b2 !== d ? b2 : p;
-        out[i + W3] = d === c && d !== b2 && c !== a ? c : p;
-        out[i + W3 + 1] = b2 === d && b2 !== a && d !== c ? d : p;
+        out[i + W4] = d === c && d !== b2 && c !== a ? c : p;
+        out[i + W4 + 1] = b2 === d && b2 !== a && d !== c ? d : p;
       }
-    return { w: W3, h: h * 2, cells: out };
+    return { w: W4, h: h * 2, cells: out };
   }
   var kept = /* @__PURE__ */ new WeakMap();
   function doubled(rows, n2) {
@@ -1275,15 +1428,15 @@ var Battles = (() => {
     }
     /** A filled polygon; `c` can be a colour for each pixel from its rider-space position. */
     poly(pts, c) {
-      const P = pts.map((p) => this.at(p[0], p[1]));
-      const ys = P.map((p) => p[1]);
+      const P3 = pts.map((p) => this.at(p[0], p[1]));
+      const ys = P3.map((p) => p[1]);
       const flat = typeof c === "function" ? null : ink(c);
       for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
         const yc = y + 0.5;
         const xs = [];
-        for (let i = 0; i < P.length; i++) {
-          const [x0, y0] = P[i];
-          const [x1, y1] = P[(i + 1) % P.length];
+        for (let i = 0; i < P3.length; i++) {
+          const [x0, y0] = P3[i];
+          const [x1, y1] = P3[(i + 1) % P3.length];
           if (y0 <= yc && yc < y1 || y1 <= yc && yc < y0) xs.push(x0 + (yc - y0) / (y1 - y0) * (x1 - x0));
         }
         xs.sort((a, b2) => a - b2);
@@ -1308,14 +1461,14 @@ var Battles = (() => {
     }
     /** A stroke along a path, `th0` thick at the start to `th1` at the end. */
     taper(pts, c, th0, th1) {
-      const P = pts.map((p) => this.at(p[0], p[1]));
+      const P3 = pts.map((p) => this.at(p[0], p[1]));
       const v = ink(c);
-      for (let i = 1; i < P.length; i++) {
-        const [x0, y0] = P[i - 1];
-        const [x1, y1] = P[i];
+      for (let i = 1; i < P3.length; i++) {
+        const [x0, y0] = P3[i - 1];
+        const [x1, y1] = P3[i];
         const n2 = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2));
         for (let k = 0; k <= n2; k++) {
-          const s = (i - 1 + k / n2) / (P.length - 1);
+          const s = (i - 1 + k / n2) / (P3.length - 1);
           const r = Math.max(0.4, (th0 + (th1 - th0) * s) / 2);
           const cx = Math.round(x0 + (x1 - x0) * k / n2);
           const cy = Math.round(y0 + (y1 - y0) * k / n2);
@@ -1544,14 +1697,14 @@ var Battles = (() => {
   var CROC = { f: "#5d6b3a", o: "#6b7a3e", m: "#8a94a8", g: "#3f8f3a", k: "#1b1d22", w: "#f4f4f0", r: "#7a1f2e", e: "#3a3d44", n: "#5b616b", p: "#c9ccd1" };
   function wing(g, Aa, R0, L, f, mem, bone, th, opts = {}) {
     const t0 = rad(-160 + 52 * f) + (opts.dth ?? 0);
-    const W3 = [Aa[0] + L * Math.cos(t0), Aa[1] + L * Math.sin(t0)];
+    const W4 = [Aa[0] + L * Math.cos(t0), Aa[1] + L * Math.sin(t0)];
     const E = [Aa[0] + 0.52 * L * Math.cos(t0 + 0.42), Aa[1] + 0.52 * L * Math.sin(t0 + 0.42)];
-    const pts = [Aa, E, W3];
+    const pts = [Aa, E, W4];
     const k = opts.scallops ?? 3;
     const qs = [];
     for (let i = 1; i <= k; i++) {
-      const mid = lerp(W3, R0, (i - 0.5) / k);
-      const q = lerp(W3, R0, i / k);
+      const mid = lerp(W4, R0, (i - 0.5) / k);
+      const q = lerp(W4, R0, i / k);
       pts.push(lerp(mid, Aa, opts.feather ? 0.08 : 0.28));
       pts.push(q);
       qs.push(q);
@@ -1559,23 +1712,23 @@ var Battles = (() => {
     g.poly(pts, mem);
     if (bone) {
       g.line(Aa[0], Aa[1], E[0], E[1], bone, th);
-      g.line(E[0], E[1], W3[0], W3[1], bone, 1);
+      g.line(E[0], E[1], W4[0], W4[1], bone, 1);
       for (const q of qs.slice(0, -1)) g.line(E[0], E[1], q[0], q[1], bone, 1);
     }
-    return { W: W3, E };
+    return { W: W4, E };
   }
   var DRAGON = { body: "#2f9e5a", dark: "#1d6b3f", belly: "#f2e27a", wing: "#58c27f", far: "#24744a", farB: "#174f32", horn: "#f4f1e6", eye: "#f2c230" };
   var ELDER = { body: "#d4a72c", dark: "#8a6a1e", belly: "#f4f1e6", wing: "#e8c374", far: "#a8822a", farB: "#6e5416", horn: "#fff8e0", eye: "#e0383b" };
-  function dragon2(g, cx, cy, s, P, t, o = {}) {
+  function dragon2(g, cx, cy, s, P3, t, o = {}) {
     const S2 = (x, y) => [cx + x * s, cy + y * s];
     const f = o.flap ?? Math.sin(t * (o.speed ?? 0.6));
     const L = 13 * s * (o.wingK ?? 1);
     g.use("back");
-    wing(g, S2(1.2, -3.2), S2(-5, -2.4), L * 0.96, f, P.far, P.farB, 1, { dth: -0.12 });
+    wing(g, S2(1.2, -3.2), S2(-5, -2.4), L * 0.96, f, P3.far, P3.farB, 1, { dth: -0.12 });
     g.use("front");
     const w = Math.sin(t * 0.35) * 1.4;
     const tail = bez(S2(-5, 0.4), S2(-11, 3 + w), S2(-17, -1.5 - w), 14);
-    g.taper(tail, P.body, 2.8 * s, 0.9 * s);
+    g.taper(tail, P3.body, 2.8 * s, 0.9 * s);
     const e = tail[tail.length - 1];
     g.poly(
       [
@@ -1584,9 +1737,9 @@ var Battles = (() => {
         [e[0] - 3 * s, e[1] + 0.2 * s],
         [e[0] - 1.4 * s, e[1] + 1.7 * s]
       ],
-      P.dark
+      P3.dark
     );
-    const legs = (a, b2, th) => g.line(a[0], a[1], b2[0], b2[1], P.dark, th);
+    const legs = (a, b2, th) => g.line(a[0], a[1], b2[0], b2[1], P3.dark, th);
     if (o.walk) {
       const st = [0, 1, 2, 1][t % 4];
       legs(S2(4, 2), S2(4.6 + st * 0.5, 4.8), Math.max(1, Math.round(s)));
@@ -1595,14 +1748,14 @@ var Battles = (() => {
       legs(S2(4, 2), S2(2.4, 4.3), Math.max(1, Math.round(s * 1.2)));
       legs(S2(-3.6, 2), S2(-6.2, 3.6), Math.max(1, Math.round(s * 1.2)));
     }
-    g.ell(cx, cy, 7 * s, 3.3 * s, P.body);
-    g.ell(cx + 0.8 * s, cy + 1.5 * s, 5.2 * s, 1.5 * s, P.belly);
-    g.taper(bez(S2(4.5, -1), S2(9.5, -1.6), S2(10.8, -6.2), 10), P.body, 3.2 * s, 2.4 * s);
-    g.ell(...S2(12, -7), 2.7 * s, 2 * s, P.body);
-    g.ell(...S2(14.8, -6.4), 2.3 * s, 1.3 * s, P.body);
+    g.ell(cx, cy, 7 * s, 3.3 * s, P3.body);
+    g.ell(cx + 0.8 * s, cy + 1.5 * s, 5.2 * s, 1.5 * s, P3.belly);
+    g.taper(bez(S2(4.5, -1), S2(9.5, -1.6), S2(10.8, -6.2), 10), P3.body, 3.2 * s, 2.4 * s);
+    g.ell(...S2(12, -7), 2.7 * s, 2 * s, P3.body);
+    g.ell(...S2(14.8, -6.4), 2.3 * s, 1.3 * s, P3.body);
     const ht = Math.max(1, Math.round(s * 0.9));
-    g.line(...S2(10.6, -8.3), ...S2(7.8, -10.9), P.horn, ht);
-    g.line(...S2(11.8, -8.8), ...S2(9.8, -11.6), P.horn, ht);
+    g.line(...S2(10.6, -8.3), ...S2(7.8, -10.9), P3.horn, ht);
+    g.line(...S2(11.8, -8.8), ...S2(9.8, -11.6), P3.horn, ht);
     if (s >= 1)
       for (let i = 0; i < 5; i++) {
         const p = S2(-4 + i * 2.4, -3.2 - Math.sin(i / 4 * Math.PI) * 0.4);
@@ -1612,15 +1765,15 @@ var Battles = (() => {
             [p[0], p[1] - 1.5 * s],
             [p[0] + 0.9 * s, p[1] + 0.4]
           ],
-          P.dark
+          P3.dark
         );
       }
-    wing(g, S2(2, -2.8), S2(-4.2, -1.6), L, f, P.wing, P.dark, Math.max(1, Math.round(s)));
+    wing(g, S2(2, -2.8), S2(-4.2, -1.6), L, f, P3.wing, P3.dark, Math.max(1, Math.round(s)));
     g.use("fx");
-    g.dot(...S2(12.8, -7.7), P.eye);
-    if (s >= 1.1) g.dot(...S2(12.8 + 1 / s, -7.7), P.eye);
-    g.dot(...S2(16.5, -7), P.dark);
-    g.line(...S2(13.6, -5.7), ...S2(16.6, -5.6), P.dark, 1);
+    g.dot(...S2(12.8, -7.7), P3.eye);
+    if (s >= 1.1) g.dot(...S2(12.8 + 1 / s, -7.7), P3.eye);
+    g.dot(...S2(16.5, -7), P3.dark);
+    g.line(...S2(13.6, -5.7), ...S2(16.6, -5.6), P3.dark, 1);
     if (o.shell) {
       g.use("front");
       g.art(["w.w.w", "wwwww"], { w: C.white }, ...S2(12, -9.6), 2, 1);
@@ -1742,6 +1895,7 @@ var Battles = (() => {
     [ART.croc[0], [22, 1]],
     [ART.croc[1], [22, 1]]
   ]);
+  var petHeadIn = (rows) => HEADS.get(rows) ?? null;
   var PET_MARK = { on: false, hx: 0, hy: 0, fx: 0, fy: 0, k: 1, upside: false, turned: false };
   var upside = false;
   var GROW = { size: 1, full: false, flyer: false, sky: -Infinity, ground: Infinity, hatRows: 0, pen: null, fitted: false };
@@ -2006,10 +2160,10 @@ var Battles = (() => {
   var F2 = (t, n2 = 2) => Math.floor(t / n2) % 2;
   var UFO_GOLD = { ...PAL.ufo, y: C.gold };
   var UFO_PALE = { ...PAL.ufo, y: "#fff3b0" };
-  function dragonAt(g, x, y, s, P, t, o) {
+  function dragonAt(g, x, y, s, P3, t, o) {
     const fit = fitFlyer(y, 15 * s, 5 * s, s * 0.9);
     const X = grownX(x, 12.3 * s * fit.size, fit.size);
-    dragon2(g, X, fit.y, s * fit.size, P, t, o);
+    dragon2(g, X, fit.y, s * fit.size, P3, t, o);
     markDragon(X, fit.y, s * fit.size);
   }
   function phoenix(g, x, y, s0, t) {
@@ -2943,11 +3097,11 @@ var Battles = (() => {
     const r = streamOf(`catch:${ride.id}`);
     if (r() >= encounterChance(possible, owned)) return null;
     const weights = possible.map((k) => owned.has(k.id) ? OWNED_WEIGHT : 1);
-    let pick = r() * weights.reduce((a, w) => a + w, 0);
+    let pick2 = r() * weights.reduce((a, w) => a + w, 0);
     let kind2 = possible[possible.length - 1];
     for (let i = 0; i < possible.length; i++) {
-      pick -= weights[i];
-      if (pick < 0) {
+      pick2 -= weights[i];
+      if (pick2 < 0) {
         kind2 = possible[i];
         break;
       }
@@ -3508,41 +3662,41 @@ var Battles = (() => {
         ribbon: true,
         board: true,
         pyro: true,
-        bg(H3) {
-          H3.sky(["#060916", "#0b1228", "#16224a", "#22325f"], 0, 60);
-          H3.stars(90, 24);
-          H3.tiers([[24, 12, "#141c36"], [36, 12, "#18223f"], [48, 12, "#1c2849"], [60, 14, "#213056"]], FANS, SKINS, (x, y) => y < 32 && x > 107 && x < 211 || x > 113 && x < 120.5 || x > 196 && x < 204.5 || x < 0);
-          H3.board();
+        bg(H4) {
+          H4.sky(["#060916", "#0b1228", "#16224a", "#22325f"], 0, 60);
+          H4.stars(90, 24);
+          H4.tiers([[24, 12, "#141c36"], [36, 12, "#18223f"], [48, 12, "#1c2849"], [60, 14, "#213056"]], FANS, SKINS, (x, y) => y < 32 && x > 107 && x < 211 || x > 113 && x < 120.5 || x > 196 && x < 204.5 || x < 0);
+          H4.board();
           for (const x of [13, 307]) {
-            H3.poly([[x - 1.6, 12], [x + 1.6, 12], [x + 2.6, 86], [x - 2.6, 86]], "#2b3654");
-            for (let i = 0; i < 9; i++) H3.line([[x - 2, 16 + i * 8], [x + 2, 22 + i * 8]], "#141b30", 0.6);
-            H3.box(x - 9, 1.5, 18, 12, 1.2, "#1c2338");
-            for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) H3.ell(x - 6.3 + i * 4.2, 3.9 + j * 3.6, 1.6, 1.3, "#fffbe8");
+            H4.poly([[x - 1.6, 12], [x + 1.6, 12], [x + 2.6, 86], [x - 2.6, 86]], "#2b3654");
+            for (let i = 0; i < 9; i++) H4.line([[x - 2, 16 + i * 8], [x + 2, 22 + i * 8]], "#141b30", 0.6);
+            H4.box(x - 9, 1.5, 18, 12, 1.2, "#1c2338");
+            for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) H4.ell(x - 6.3 + i * 4.2, 3.9 + j * 3.6, 1.6, 1.3, "#fffbe8");
           }
-          H3.r(0, 73.4, AW3, 12.6, "#05070f");
-          H3.r(0, 73.4, AW3, 0.7, "#4a5a80");
-          H3.r(0, 85.3, AW3, 0.7, "#4a5a80");
-          H3.ground(86, ["#1a2030", "#2c3448", "#343d54"]);
-          H3.fan(44, "rgba(255,255,255,.022)");
-          for (const [k, c] of [[1.11, "#1e59cd"], [1.082, "#e0383b"], [1.054, "#eff4fa"], [1.027, "#77c3ff"]]) H3.ring(k, c);
-          H3.inRing(1, () => {
-            H3.ground(98, ["#14382b", "#1d5038", "#26663f"]);
-            H3.fan(22, "rgba(170,240,180,.075)");
-            H3.glow(160, 132, 130, "rgba(190,255,200,.32)", 0.8, 0.34);
-            H3.scatter(150, 100, (x, y, k) => {
-              H3.line([[x, y], [x + 0.9 * k, y - 2 * k]], "rgba(150,226,150,.2)", 0.4 * k);
-              H3.line([[x + 1 * k, y], [x + 1.2 * k, y - 2.4 * k]], "rgba(10,40,28,.3)", 0.4 * k);
+          H4.r(0, 73.4, AW3, 12.6, "#05070f");
+          H4.r(0, 73.4, AW3, 0.7, "#4a5a80");
+          H4.r(0, 85.3, AW3, 0.7, "#4a5a80");
+          H4.ground(86, ["#1a2030", "#2c3448", "#343d54"]);
+          H4.fan(44, "rgba(255,255,255,.022)");
+          for (const [k, c] of [[1.11, "#1e59cd"], [1.082, "#e0383b"], [1.054, "#eff4fa"], [1.027, "#77c3ff"]]) H4.ring(k, c);
+          H4.inRing(1, () => {
+            H4.ground(98, ["#14382b", "#1d5038", "#26663f"]);
+            H4.fan(22, "rgba(170,240,180,.075)");
+            H4.glow(160, 132, 130, "rgba(190,255,200,.32)", 0.8, 0.34);
+            H4.scatter(150, 100, (x, y, k) => {
+              H4.line([[x, y], [x + 0.9 * k, y - 2 * k]], "rgba(150,226,150,.2)", 0.4 * k);
+              H4.line([[x + 1 * k, y], [x + 1.2 * k, y - 2.4 * k]], "rgba(10,40,28,.3)", 0.4 * k);
             });
           });
-          H3.ringLine(0.94, "rgba(239,244,250,.35)", 0.5);
-          H3.wheel("#143526", "#d9ecff", "THE PEN");
+          H4.ringLine(0.94, "rgba(239,244,250,.35)", 0.5);
+          H4.wheel("#143526", "#d9ecff", "THE PEN");
           for (const x of [40, 110, 210, 280]) {
-            H3.ell(x, 91.6, 5, 1, "rgba(0,0,0,.4)");
-            H3.box(x - 3.5, 86.6, 7, 5, 0.8, "#4a5574");
-            H3.r(x - 3.5, 88.4, 7, 0.9, "#e0383b");
-            H3.box(x - 2.2, 85, 4.4, 2, 0.6, "#11141c");
+            H4.ell(x, 91.6, 5, 1, "rgba(0,0,0,.4)");
+            H4.box(x - 3.5, 86.6, 7, 5, 0.8, "#4a5574");
+            H4.r(x - 3.5, 88.4, 7, 0.9, "#e0383b");
+            H4.box(x - 2.2, 85, 4.4, 2, 0.6, "#11141c");
           }
-          H3.vignette(0.5);
+          H4.vignette(0.5);
         },
         front(D) {
           if (D.reduce) return;
@@ -3561,44 +3715,44 @@ var Battles = (() => {
         pad: ["#6a524a", "#4a3730", "#33251f", "#140c0a"],
         lit: "rgba(255,180,90,.1)",
         shade: "rgba(120,24,0,.34)",
-        bg(H3) {
-          H3.sky(["#160505", "#2e0b09", "#5c1a0d", "#a03e16", "#d8691f"], 0, 80);
-          H3.stars(26, 20, ["#ffb08a", "#a8502a"]);
-          H3.glow(160, 14, 80, "rgba(255,140,50,.75)", 0.8);
-          H3.poly([[143, 15], [150, 17], [160, 16], [170, 18], [177, 15], [204, 44], [250, 86], [70, 86], [116, 46]], "#2b1512");
-          H3.poly([[160, 16], [170, 18], [177, 15], [204, 44], [250, 86], [178, 86]], "#1c0d0b");
-          H3.path("M144,15.5C152,11 168,11 176,15.5C170,19 150,19 144,15.5Z", "#ff8a2e");
-          H3.path("M149,15.2C155,12.8 165,12.8 171,15.2C166,17 154,17 149,15.2Z", "#fff0a0");
+        bg(H4) {
+          H4.sky(["#160505", "#2e0b09", "#5c1a0d", "#a03e16", "#d8691f"], 0, 80);
+          H4.stars(26, 20, ["#ffb08a", "#a8502a"]);
+          H4.glow(160, 14, 80, "rgba(255,140,50,.75)", 0.8);
+          H4.poly([[143, 15], [150, 17], [160, 16], [170, 18], [177, 15], [204, 44], [250, 86], [70, 86], [116, 46]], "#2b1512");
+          H4.poly([[160, 16], [170, 18], [177, 15], [204, 44], [250, 86], [178, 86]], "#1c0d0b");
+          H4.path("M144,15.5C152,11 168,11 176,15.5C170,19 150,19 144,15.5Z", "#ff8a2e");
+          H4.path("M149,15.2C155,12.8 165,12.8 171,15.2C166,17 154,17 149,15.2Z", "#fff0a0");
           for (const [c, w] of [["#c23a10", 2.6], ["#ff7a2a", 1.5], ["#ffd070", 0.6]]) {
-            H3.line([[153, 17], [150, 26], [153, 34], [146, 46], [149, 56], [138, 72]], c, w);
-            H3.line([[166, 17.5], [170, 28], [167, 38], [177, 52], [175, 60], [188, 76]], c, w * 0.85);
+            H4.line([[153, 17], [150, 26], [153, 34], [146, 46], [149, 56], [138, 72]], c, w);
+            H4.line([[166, 17.5], [170, 28], [167, 38], [177, 52], [175, 60], [188, 76]], c, w * 0.85);
           }
-          H3.ridge(68, 6, 22, "#1f0f0d", { sharp: true, lit: "#8a3416" });
-          H3.ridge(78, 4, 16, "#140908", { sharp: true, lit: "#6a2510" });
-          H3.ground(84, ["#ffcf62", "#ff8f2e", "#e8561a", "#b8340e"]);
-          H3.scatter(46, 86, (x, y, k) => {
-            const w = (9 + H3.rnd() * 13) * k;
-            H3.path(`M${x - w},${y}C${x - w * 0.7},${y - w * 0.22} ${x - w * 0.1},${y - w * 0.12} ${x + w * 0.3},${y - w * 0.24}C${x + w * 0.9},${y - w * 0.2} ${x + w * 1.1},${y + w * 0.08} ${x + w * 0.5},${y + w * 0.16}C${x},${y + w * 0.3} ${x - w * 0.7},${y + w * 0.2} ${x - w},${y}Z`, H3.rnd() < 0.5 ? "#7a240c" : "#5a1a0c");
+          H4.ridge(68, 6, 22, "#1f0f0d", { sharp: true, lit: "#8a3416" });
+          H4.ridge(78, 4, 16, "#140908", { sharp: true, lit: "#6a2510" });
+          H4.ground(84, ["#ffcf62", "#ff8f2e", "#e8561a", "#b8340e"]);
+          H4.scatter(46, 86, (x, y, k) => {
+            const w = (9 + H4.rnd() * 13) * k;
+            H4.path(`M${x - w},${y}C${x - w * 0.7},${y - w * 0.22} ${x - w * 0.1},${y - w * 0.12} ${x + w * 0.3},${y - w * 0.24}C${x + w * 0.9},${y - w * 0.2} ${x + w * 1.1},${y + w * 0.08} ${x + w * 0.5},${y + w * 0.16}C${x},${y + w * 0.3} ${x - w * 0.7},${y + w * 0.2} ${x - w},${y}Z`, H4.rnd() < 0.5 ? "#7a240c" : "#5a1a0c");
           }, (d) => d > 1.02);
-          H3.a(0.7);
-          H3.ring(1.05, "#fff0a0");
-          H3.a(1);
-          H3.ring(1.025, "#ff7a2a");
-          H3.a(1);
-          H3.inRing(1, () => {
-            H3.ground(98, ["#2a1814", "#38231d", "#452c24"]);
-            H3.scatter(26, 98, (x, y, k) => {
+          H4.a(0.7);
+          H4.ring(1.05, "#fff0a0");
+          H4.a(1);
+          H4.ring(1.025, "#ff7a2a");
+          H4.a(1);
+          H4.inRing(1, () => {
+            H4.ground(98, ["#2a1814", "#38231d", "#452c24"]);
+            H4.scatter(26, 98, (x, y, k) => {
               const w = 11 * k, pts = [[x, y]];
-              for (let i = 0; i < 4; i++) pts.push([pts[i][0] + (H3.rnd() - 0.35) * w, pts[i][1] + (H3.rnd() - 0.5) * w * 0.5]);
-              H3.line(pts, "#1a0d0a", 1 * k);
-              H3.a(0.5);
-              H3.line(pts, "#ff6a20", 0.35 * k);
-              H3.a(1);
+              for (let i = 0; i < 4; i++) pts.push([pts[i][0] + (H4.rnd() - 0.35) * w, pts[i][1] + (H4.rnd() - 0.5) * w * 0.5]);
+              H4.line(pts, "#1a0d0a", 1 * k);
+              H4.a(0.5);
+              H4.line(pts, "#ff6a20", 0.35 * k);
+              H4.a(1);
             });
-            H3.glow(160, 140, 130, "rgba(255,140,60,.16)", 1, 0.34);
+            H4.glow(160, 140, 130, "rgba(255,140,60,.16)", 1, 0.34);
           });
-          H3.wheel("#1c100d", "#ffb347", "THE CALDERA");
-          H3.vignette(0.45);
+          H4.wheel("#1c100d", "#ffb347", "THE CALDERA");
+          H4.vignette(0.45);
         },
         back(D) {
           D.lighter();
@@ -3640,56 +3794,56 @@ var Battles = (() => {
         pad: ["#eaf6ff", "#b6d4ec", "#7fa6c9", "#2c4664"],
         lit: "rgba(150,255,200,.1)",
         shade: "rgba(14,40,80,.32)",
-        bg(H3) {
-          H3.sky(["#030816", "#07122e", "#0e2148", "#1c3a68"], 0, 82);
-          H3.stars(150, 56, ["#ffffff", "#8fa6d4"]);
+        bg(H4) {
+          H4.sky(["#030816", "#07122e", "#0e2148", "#1c3a68"], 0, 82);
+          H4.stars(150, 56, ["#ffffff", "#8fa6d4"]);
           for (const [x, w, top] of [[34, 62, 40], [112, 50, 50], [196, 66, 38], [286, 60, 44]]) {
-            H3.poly([[x, top], [x + w, 84], [x - w, 84]], "#38557f");
-            H3.poly([[x, top], [x + w, 84], [x + w * 0.12, 84], [x - w * 0.05, top + 20]], "#1d3254");
-            H3.poly([[x, top], [x + w * 0.3, top + 13], [x + w * 0.16, top + 11], [x + w * 0.05, top + 17], [x - w * 0.08, top + 11], [x - w * 0.2, top + 16], [x - w * 0.28, top + 12]], "#e6f2fb");
+            H4.poly([[x, top], [x + w, 84], [x - w, 84]], "#38557f");
+            H4.poly([[x, top], [x + w, 84], [x + w * 0.12, 84], [x - w * 0.05, top + 20]], "#1d3254");
+            H4.poly([[x, top], [x + w * 0.3, top + 13], [x + w * 0.16, top + 11], [x + w * 0.05, top + 17], [x - w * 0.08, top + 11], [x - w * 0.2, top + 16], [x - w * 0.28, top + 12]], "#e6f2fb");
           }
-          H3.ridge(74, 4, 30, "#14263f");
+          H4.ridge(74, 4, 30, "#14263f");
           const fir = (x, base, h) => {
-            H3.r(x - 0.7, base - 3, 1.4, 4, "#1a1a22");
+            H4.r(x - 0.7, base - 3, 1.4, 4, "#1a1a22");
             for (let i = 0; i < 4; i++) {
               const y = base - 2 - i * h / 4.6, w = h * 0.34 * (1 - i * 0.21), t = h * 0.36;
-              H3.poly([[x, y - t], [x + w, y], [x + w * 0.4, y - 0.9], [x, y + 0.3], [x - w * 0.4, y - 0.9], [x - w, y]], i % 2 ? "#0e2430" : "#0b1d29");
-              H3.poly([[x, y - t], [x + w * 0.45, y - t * 0.5], [x + 0.4, y - t * 0.62], [x - w * 0.5, y - t * 0.42]], "#cfe3f3");
+              H4.poly([[x, y - t], [x + w, y], [x + w * 0.4, y - 0.9], [x, y + 0.3], [x - w * 0.4, y - 0.9], [x - w, y]], i % 2 ? "#0e2430" : "#0b1d29");
+              H4.poly([[x, y - t], [x + w * 0.45, y - t * 0.5], [x + 0.4, y - t * 0.62], [x - w * 0.5, y - t * 0.42]], "#cfe3f3");
             }
           };
           for (let i = 0; i < 25; i++) fir((i * 37 + i % 3 * 11) % 330 - 5, 85, 13 + i * 13 % 14);
-          H3.path("M0,86C40,81 70,84 110,83C160,80 210,85 250,82C280,80 300,83 320,82L320,96L0,96Z", "#e6f2fb");
-          H3.ground(90, ["#cfe2f2", "#e2effa", "#f4faff"]);
-          H3.scatter(26, 92, (x, y, k) => {
-            H3.a(0.5);
-            H3.ell(x, y, 16 * k, 2.4 * k, "#bcd3e8");
-            H3.a(1);
+          H4.path("M0,86C40,81 70,84 110,83C160,80 210,85 250,82C280,80 300,83 320,82L320,96L0,96Z", "#e6f2fb");
+          H4.ground(90, ["#cfe2f2", "#e2effa", "#f4faff"]);
+          H4.scatter(26, 92, (x, y, k) => {
+            H4.a(0.5);
+            H4.ell(x, y, 16 * k, 2.4 * k, "#bcd3e8");
+            H4.a(1);
           }, (d) => d > 1.1);
-          H3.ring(1.1, "#aac6df");
-          H3.ring(1.07, "#ffffff");
-          H3.inRing(1.03, () => {
-            H3.ground(98, ["#2a527c", "#17375c", "#0f2747"]);
-            H3.glow(150, 112, 120, "rgba(120,255,190,.42)", 0.8, 0.26);
-            H3.glow(215, 128, 70, "rgba(170,120,230,.4)", 0.7, 0.3);
-            H3.scatter(15, 100, (x, y, k) => {
+          H4.ring(1.1, "#aac6df");
+          H4.ring(1.07, "#ffffff");
+          H4.inRing(1.03, () => {
+            H4.ground(98, ["#2a527c", "#17375c", "#0f2747"]);
+            H4.glow(150, 112, 120, "rgba(120,255,190,.42)", 0.8, 0.26);
+            H4.glow(215, 128, 70, "rgba(170,120,230,.4)", 0.7, 0.3);
+            H4.scatter(15, 100, (x, y, k) => {
               let p = [[x, y]];
-              for (let i = 0; i < 5; i++) p.push([p[i][0] + (5 + H3.rnd() * 9) * k, p[i][1] + (H3.rnd() - 0.5) * 6 * k]);
-              H3.a(0.75);
-              H3.line(p, "#8fc0e6", 0.45 * k);
-              H3.line([p[2], [p[2][0] + 5 * k, p[2][1] + 5 * k], [p[2][0] + 7 * k, p[2][1] + 8 * k]], "#8fc0e6", 0.35 * k);
-              H3.a(0.3);
-              H3.line(p.map(([a, b2]) => [a, b2 + 0.8 * k]), "#050f22", 0.6 * k);
-              H3.a(1);
+              for (let i = 0; i < 5; i++) p.push([p[i][0] + (5 + H4.rnd() * 9) * k, p[i][1] + (H4.rnd() - 0.5) * 6 * k]);
+              H4.a(0.75);
+              H4.line(p, "#8fc0e6", 0.45 * k);
+              H4.line([p[2], [p[2][0] + 5 * k, p[2][1] + 5 * k], [p[2][0] + 7 * k, p[2][1] + 8 * k]], "#8fc0e6", 0.35 * k);
+              H4.a(0.3);
+              H4.line(p.map(([a, b2]) => [a, b2 + 0.8 * k]), "#050f22", 0.6 * k);
+              H4.a(1);
             });
             for (const [x, y, w] of [[70, 126, 40], [240, 158, 50], [130, 170, 60]]) {
-              H3.a(0.13);
-              H3.poly([[x, y], [x + w, y - 5], [x + w + 10, y - 3], [x + 8, y + 3]], "#ffffff");
-              H3.a(1);
+              H4.a(0.13);
+              H4.poly([[x, y], [x + w, y - 5], [x + w + 10, y - 3], [x + 8, y + 3]], "#ffffff");
+              H4.a(1);
             }
           });
-          H3.ringLine(1.03, "#d7ecfa", 0.8);
-          H3.wheel("#0c1f36", "#bfe2ff", "FROZEN LAKE");
-          H3.vignette(0.42);
+          H4.ringLine(1.03, "#d7ecfa", 0.8);
+          H4.wheel("#0c1f36", "#bfe2ff", "FROZEN LAKE");
+          H4.vignette(0.42);
         },
         back(D) {
           const T7 = D.reduce ? 0 : D.T;
@@ -3720,54 +3874,54 @@ var Battles = (() => {
         pad: ["#4a4a68", "#2c2c42", "#1c1c2b", "#07070c"],
         lit: "rgba(255,120,200,.1)",
         shade: "rgba(20,20,70,.34)",
-        bg(H3) {
-          H3.sky(["#080512", "#160c2c", "#35185a", "#6a2a72"], 0, 82);
-          H3.glow(160, 84, 190, "rgba(255,90,170,.5)", 0.7, 0.4);
+        bg(H4) {
+          H4.sky(["#080512", "#160c2c", "#35185a", "#6a2a72"], 0, 82);
+          H4.glow(160, 84, 190, "rgba(255,90,170,.5)", 0.7, 0.4);
           for (const [far, lo, hi, a, b2, lamp] of [[1, 26, 60, "#2c1a4c", "#22143e", 0.22], [0, 16, 52, "#15102a", "#0e0a1e", 0.42]]) for (let x = -4; x < AW3; ) {
-            const w = 11 + H3.rnd() * 22, h = lo + H3.rnd() * (hi - lo), top = 80 - h;
-            H3.r(x, top, w, h, H3.grad(top, 80, [a, b2]));
-            H3.r(x, top, 0.5, h, far ? "#4a2f74" : "#3a2c5c");
-            H3.r(x, top, w, 0.5, far ? "#4a2f74" : "#4a3a70");
-            for (let yy = top + 3; yy < 77; yy += 3.6) for (let xx = x + 2; xx < x + w - 2.4; xx += 2.7) if (H3.rnd() < lamp) {
-              H3.a(far ? 0.5 : 0.95);
-              H3.r(xx, yy, 1.3, 1.9, H3.rnd() < 0.72 ? "#fdc357" : "#8fd0ff");
-              H3.a(1);
+            const w = 11 + H4.rnd() * 22, h = lo + H4.rnd() * (hi - lo), top = 80 - h;
+            H4.r(x, top, w, h, H4.grad(top, 80, [a, b2]));
+            H4.r(x, top, 0.5, h, far ? "#4a2f74" : "#3a2c5c");
+            H4.r(x, top, w, 0.5, far ? "#4a2f74" : "#4a3a70");
+            for (let yy = top + 3; yy < 77; yy += 3.6) for (let xx = x + 2; xx < x + w - 2.4; xx += 2.7) if (H4.rnd() < lamp) {
+              H4.a(far ? 0.5 : 0.95);
+              H4.r(xx, yy, 1.3, 1.9, H4.rnd() < 0.72 ? "#fdc357" : "#8fd0ff");
+              H4.a(1);
             }
-            if (!far && H3.rnd() < 0.4) {
-              H3.r(x + w / 2 - 0.3, top - 8, 0.6, 8, "#4a3a70");
-              H3.glow(x + w / 2, top - 8, 3, "#ff4a4a");
-              H3.ell(x + w / 2, top - 8, 0.6, 0.6, "#ff8a88");
+            if (!far && H4.rnd() < 0.4) {
+              H4.r(x + w / 2 - 0.3, top - 8, 0.6, 8, "#4a3a70");
+              H4.glow(x + w / 2, top - 8, 3, "#ff4a4a");
+              H4.ell(x + w / 2, top - 8, 0.6, 0.6, "#ff8a88");
             }
             x += w + (far ? 0 : 0.8);
           }
-          H3.r(0, 78, AW3, 9, H3.grad(78, 87, ["#2a2540", "#15121f"]));
-          H3.r(0, 78, AW3, 0.6, "#5a4f80");
-          H3.ground(86, ["#1a1728", "#262238", "#322c48"]);
-          H3.fan(40, "rgba(0,0,0,.13)");
-          H3.rows(86, 9, "rgba(0,0,0,.35)", 0.7);
+          H4.r(0, 78, AW3, 9, H4.grad(78, 87, ["#2a2540", "#15121f"]));
+          H4.r(0, 78, AW3, 0.6, "#5a4f80");
+          H4.ground(86, ["#1a1728", "#262238", "#322c48"]);
+          H4.fan(40, "rgba(0,0,0,.13)");
+          H4.rows(86, 9, "rgba(0,0,0,.35)", 0.7);
           for (const [x, c] of [[40, "#ff4fa3"], [150, "#6add88"], [266, "#77c3ff"]]) {
-            H3.glow(x, 118, 60, c, 0.22, 0.9);
+            H4.glow(x, 118, 60, c, 0.22, 0.9);
           }
           for (let i = 0; i < 9; i++) {
             const x = [30, 92, 250, 292, 180, 12, 300, 130, 220][i], y = [100, 172, 104, 140, 174, 150, 170, 96, 98][i];
-            H3.a(0.5);
-            H3.ell(x, y, 13, 2.6, "#0d0b18");
-            H3.a(0.35);
-            H3.ell(x - 2, y - 0.4, 8, 1, ["#ff4fa3", "#77c3ff"][i % 2]);
-            H3.a(1);
+            H4.a(0.5);
+            H4.ell(x, y, 13, 2.6, "#0d0b18");
+            H4.a(0.35);
+            H4.ell(x - 2, y - 0.4, 8, 1, ["#ff4fa3", "#77c3ff"][i % 2]);
+            H4.a(1);
           }
-          H3.ringLine(1, "#fdc357", 1.4);
-          H3.ringLine(0.6, "#fdc357", 1);
-          H3.a(0.25);
-          H3.ring(1, "#0d0b18");
-          H3.a(1);
-          H3.poly([[142, 124], [149, 124], [148.4, 130], [171.6, 130], [171, 124], [178, 124], [180, 142], [172.6, 142], [172, 135], [148, 135], [147.4, 142], [140, 142]], "#fdc357");
+          H4.ringLine(1, "#fdc357", 1.4);
+          H4.ringLine(0.6, "#fdc357", 1);
+          H4.a(0.25);
+          H4.ring(1, "#0d0b18");
+          H4.a(1);
+          H4.poly([[142, 124], [149, 124], [148.4, 130], [171.6, 130], [171, 124], [178, 124], [180, 142], [172.6, 142], [172, 135], [148, 135], [147.4, 142], [140, 142]], "#fdc357");
           for (let i = 0; i < 20; i++) {
             const a = i / 20 * 6.283, x = 160 + Math.cos(a) * 142, y = 140 + Math.sin(a) * 41.5;
-            H3.glow(x, y, 4, "rgba(120,195,255,.9)", 0.8);
-            H3.ell(x, y, 0.9, 0.7, "#dff1ff");
+            H4.glow(x, y, 4, "rgba(120,195,255,.9)", 0.8);
+            H4.ell(x, y, 0.9, 0.7, "#dff1ff");
           }
-          H3.vignette(0.45);
+          H4.vignette(0.45);
         },
         back(D) {
           const signs = [[24, 26, "GRIT", "#ff4fa3"], [250, 26, "OPEN 24H", "#77c3ff"], [138, 42, "NOODLES", "#6add88"]];
@@ -3810,65 +3964,65 @@ var Battles = (() => {
         pad: ["#eab678", "#c98f58", "#94602f", "#3a2010"],
         lit: "rgba(255,224,150,.16)",
         shade: "rgba(90,20,40,.3)",
-        bg(H3) {
-          H3.sky(["#2a1450", "#7a2558", "#cf4a46", "#f58a3c", "#ffd071"], 0, 84);
-          H3.glow(222, 58, 90, "rgba(255,240,176,.85)", 0.9);
-          H3.ell(222, 58, 16, 16, "#fff3bd");
+        bg(H4) {
+          H4.sky(["#2a1450", "#7a2558", "#cf4a46", "#f58a3c", "#ffd071"], 0, 84);
+          H4.glow(222, 58, 90, "rgba(255,240,176,.85)", 0.9);
+          H4.ell(222, 58, 16, 16, "#fff3bd");
           for (const [x, y, w, a] of [[60, 24, 44, 0.4], [150, 36, 60, 0.32], [270, 20, 50, 0.35], [96, 45, 34, 0.35], [292, 40, 40, 0.4]]) {
-            H3.a(a);
-            H3.path(`M${x - w},${y}C${x - w * 0.5},${y - 3} ${x},${y - 4} ${x + w * 0.4},${y - 2}C${x + w * 0.7},${y - 2.6} ${x + w},${y - 0.6} ${x + w},${y}C${x + w * 0.4},${y + 1.4} ${x - w * 0.4},${y + 1.4} ${x - w},${y}Z`, "#ffb08a");
+            H4.a(a);
+            H4.path(`M${x - w},${y}C${x - w * 0.5},${y - 3} ${x},${y - 4} ${x + w * 0.4},${y - 2}C${x + w * 0.7},${y - 2.6} ${x + w},${y - 0.6} ${x + w},${y}C${x + w * 0.4},${y + 1.4} ${x - w * 0.4},${y + 1.4} ${x - w},${y}Z`, "#ffb08a");
           }
-          H3.a(1);
+          H4.a(1);
           const mesa = (x, w, top, lit, dark, band) => {
             const b2 = 88, s = w * 0.16, side = [[x, top + 1], [x + w * 0.08, top], [x + w * 0.92, top], [x + w, top + 1.4], [x + w * 0.97, top + 7], [x + w + s * 0.4, 68], [x + w + s * 2, b2], [x - s * 2, b2], [x - s * 0.4, 68], [x + w * 0.03, top + 7]];
-            H3.poly(side, lit);
-            H3.poly([[x, top + 1], [x + w * 0.08, top], [x + w * 0.36, top], [x + w * 0.31, top + 9], [x + w * 0.37, top + 18], [x + w * 0.3, 70], [x + w * 0.34, b2], [x - s * 2, b2], [x - s * 0.4, 68], [x + w * 0.03, top + 7]], dark);
+            H4.poly(side, lit);
+            H4.poly([[x, top + 1], [x + w * 0.08, top], [x + w * 0.36, top], [x + w * 0.31, top + 9], [x + w * 0.37, top + 18], [x + w * 0.3, 70], [x + w * 0.34, b2], [x - s * 2, b2], [x - s * 0.4, 68], [x + w * 0.03, top + 7]], dark);
             for (let i = 1; i < 5; i++) {
               const y = top + i * (74 - top) / 5;
-              H3.a(0.5);
-              H3.line([[x + w * 0.02, y], [x + w * 0.4, y + 0.8], [x + w * 0.98, y]], band, 0.8);
-              H3.a(1);
+              H4.a(0.5);
+              H4.line([[x + w * 0.02, y], [x + w * 0.4, y + 0.8], [x + w * 0.98, y]], band, 0.8);
+              H4.a(1);
             }
             for (let i = 1; i < 6; i++) {
               const gx = x + w * i / 6;
-              H3.a(0.35);
-              H3.line([[gx, top + 2], [gx - 0.8, top + 12], [gx + 0.5, top + 26]], dark, 0.7);
-              H3.a(1);
+              H4.a(0.35);
+              H4.line([[gx, top + 2], [gx - 0.8, top + 12], [gx + 0.5, top + 26]], dark, 0.7);
+              H4.a(1);
             }
           };
-          H3.ridge(76, 5, 40, "#b8523c");
+          H4.ridge(76, 5, 40, "#b8523c");
           mesa(112, 26, 50, "#b04a30", "#7e2e2a", "#8a3428");
           mesa(166, 18, 57, "#b04a30", "#7e2e2a", "#8a3428");
           mesa(8, 54, 33, "#a03e28", "#5e2024", "#742a22");
           mesa(246, 66, 27, "#94381f", "#5a1e22", "#6e281e");
-          H3.ridge(83, 2, 34, "#8a4224");
-          H3.ground(86, ["#a8602e", "#bf7a40", "#d29456"]);
-          H3.scatter(44, 88, (x, y, k) => {
-            H3.a(0.4);
-            H3.line([[x - 12 * k, y], [x - 4 * k, y - 1 * k], [x + 5 * k, y - 0.6 * k], [x + 13 * k, y + 0.6 * k]], "#8f4e26", 0.7 * k);
-            H3.a(1);
+          H4.ridge(83, 2, 34, "#8a4224");
+          H4.ground(86, ["#a8602e", "#bf7a40", "#d29456"]);
+          H4.scatter(44, 88, (x, y, k) => {
+            H4.a(0.4);
+            H4.line([[x - 12 * k, y], [x - 4 * k, y - 1 * k], [x + 5 * k, y - 0.6 * k], [x + 13 * k, y + 0.6 * k]], "#8f4e26", 0.7 * k);
+            H4.a(1);
           }, (d) => d > 1.06);
-          H3.ring(1.03, "#8a4c26");
-          H3.inRing(1, () => {
-            H3.ground(98, ["#c2803f", "#d69a58", "#e6b272"]);
-            for (const k of [0.9, 0.78, 0.66, 0.54]) H3.ringLine(k, "rgba(146,84,40,.35)", 0.7);
-            H3.glow(210, 118, 100, "rgba(255,240,180,.35)", 0.8, 0.3);
-            H3.scatter(30, 100, (x, y, k) => {
-              H3.ell(x + 0.4 * k, y + 0.4 * k, 1.5 * k, 0.6 * k, "rgba(90,44,20,.45)");
-              H3.ell(x, y, 1.3 * k, 0.8 * k, "#b87840");
+          H4.ring(1.03, "#8a4c26");
+          H4.inRing(1, () => {
+            H4.ground(98, ["#c2803f", "#d69a58", "#e6b272"]);
+            for (const k of [0.9, 0.78, 0.66, 0.54]) H4.ringLine(k, "rgba(146,84,40,.35)", 0.7);
+            H4.glow(210, 118, 100, "rgba(255,240,180,.35)", 0.8, 0.3);
+            H4.scatter(30, 100, (x, y, k) => {
+              H4.ell(x + 0.4 * k, y + 0.4 * k, 1.5 * k, 0.6 * k, "rgba(90,44,20,.45)");
+              H4.ell(x, y, 1.3 * k, 0.8 * k, "#b87840");
             });
           });
           const rock = (x, y, s) => {
-            H3.ell(x + s * 0.4, y + 0.3, s * 1.5, s * 0.34, "rgba(60,24,14,.4)");
-            H3.poly([[x - s, y], [x - s * 0.8, y - s * 0.7], [x - s * 0.1, y - s], [x + s * 0.7, y - s * 0.6], [x + s, y]], "#c4693c");
-            H3.poly([[x - s, y], [x - s * 0.8, y - s * 0.7], [x - s * 0.1, y - s], [x - s * 0.2, y - s * 0.4], [x - s * 0.4, y]], "#86402a");
+            H4.ell(x + s * 0.4, y + 0.3, s * 1.5, s * 0.34, "rgba(60,24,14,.4)");
+            H4.poly([[x - s, y], [x - s * 0.8, y - s * 0.7], [x - s * 0.1, y - s], [x + s * 0.7, y - s * 0.6], [x + s, y]], "#c4693c");
+            H4.poly([[x - s, y], [x - s * 0.8, y - s * 0.7], [x - s * 0.1, y - s], [x - s * 0.2, y - s * 0.4], [x - s * 0.4, y]], "#86402a");
           };
           const cactus = (x, y, s) => {
-            H3.ell(x + 2 * s, y + 0.2, 5 * s, 0.9 * s, "rgba(60,24,14,.4)");
+            H4.ell(x + 2 * s, y + 0.2, 5 * s, 0.9 * s, "rgba(60,24,14,.4)");
             for (const [c, dx, w] of [["#24502f", 0, 3.4], ["#3f7d42", 0.5, 1.7]]) {
-              H3.line([[x + dx * s, y - 1], [x + dx * s, y - 13 * s]], c, w * s);
-              H3.line([[x, y - 5 * s], [x - 4 * s + dx, y - 5 * s], [x - 4 * s + dx, y - 9 * s]], c, w * 0.7 * s);
-              H3.line([[x, y - 6.5 * s], [x + 4 * s + dx, y - 6.5 * s], [x + 4 * s + dx, y - 11 * s]], c, w * 0.7 * s);
+              H4.line([[x + dx * s, y - 1], [x + dx * s, y - 13 * s]], c, w * s);
+              H4.line([[x, y - 5 * s], [x - 4 * s + dx, y - 5 * s], [x - 4 * s + dx, y - 9 * s]], c, w * 0.7 * s);
+              H4.line([[x, y - 6.5 * s], [x + 4 * s + dx, y - 6.5 * s], [x + 4 * s + dx, y - 11 * s]], c, w * 0.7 * s);
             }
           };
           rock(70, 95, 5);
@@ -3879,8 +4033,8 @@ var Battles = (() => {
           cactus(304, 122, 1.4);
           cactus(196, 91, 0.6);
           rock(8, 168, 9);
-          H3.wheel("#a8663a", "#fff0b0", "RED CANYON");
-          H3.vignette(0.32);
+          H4.wheel("#a8663a", "#fff0b0", "RED CANYON");
+          H4.vignette(0.32);
         },
         back(D) {
           for (let i = 0; i < 3; i++) {
@@ -3907,45 +4061,45 @@ var Battles = (() => {
         ribbon: true,
         board: true,
         pad: ["#f0c48a", "#c99456", "#966630", "#3a2410"],
-        bg(H3) {
-          H3.sky(["#0a0d17", "#161c2c", "#202840"], 0, 26);
+        bg(H4) {
+          H4.sky(["#0a0d17", "#161c2c", "#202840"], 0, 26);
           for (let i = -1; i < 13; i++) {
             const x = i * 28;
-            H3.line([[x, 0], [x + 14, 11], [x + 28, 0]], "#36425f", 0.8);
+            H4.line([[x, 0], [x + 14, 11], [x + 28, 0]], "#36425f", 0.8);
           }
-          H3.r(0, 10.6, AW3, 1, "#4a587c");
-          H3.r(0, 0, AW3, 0.8, "#4a587c");
+          H4.r(0, 10.6, AW3, 1, "#4a587c");
+          H4.r(0, 0, AW3, 0.8, "#4a587c");
           for (let x = 20; x < AW3; x += 40) {
-            H3.glow(x, 15, 20, "rgba(255,246,214,.55)", 0.8);
-            H3.box(x - 7, 12.4, 14, 2, 0.8, "#39435c");
-            H3.box(x - 6, 13.8, 12, 1, 0.5, "#fffbe8");
+            H4.glow(x, 15, 20, "rgba(255,246,214,.55)", 0.8);
+            H4.box(x - 7, 12.4, 14, 2, 0.8, "#39435c");
+            H4.box(x - 6, 13.8, 12, 1, 0.5, "#fffbe8");
           }
-          H3.tiers([[24, 12, "#1d2438"], [36, 12, "#222a40"], [48, 12, "#273049"], [60, 14, "#2c3652"]], [FANS[0].concat("#37b858"), FANS[1]], SKINS, (x, y) => y < 32 && x > 107 && x < 211 || x > 113 && x < 120.5 || x > 196 && x < 204.5);
-          H3.board();
-          H3.r(0, 73.4, AW3, 12.6, "#05070f");
-          H3.r(0, 73.4, AW3, 0.7, "#4a587c");
-          H3.r(0, 85.3, AW3, 0.7, "#4a587c");
-          H3.ground(86, ["#8f6230", "#c08a4c", "#dba968"]);
-          H3.clip("M0,86H320V180H0Z", () => {
+          H4.tiers([[24, 12, "#1d2438"], [36, 12, "#222a40"], [48, 12, "#273049"], [60, 14, "#2c3652"]], [FANS[0].concat("#37b858"), FANS[1]], SKINS, (x, y) => y < 32 && x > 107 && x < 211 || x > 113 && x < 120.5 || x > 196 && x < 204.5);
+          H4.board();
+          H4.r(0, 73.4, AW3, 12.6, "#05070f");
+          H4.r(0, 73.4, AW3, 0.7, "#4a587c");
+          H4.r(0, 85.3, AW3, 0.7, "#4a587c");
+          H4.ground(86, ["#8f6230", "#c08a4c", "#dba968"]);
+          H4.clip("M0,86H320V180H0Z", () => {
             for (let i = 0; i < 26; i++) {
               const k = 1.02 + i * 0.034;
-              H3.ringLine(k, i % 3 ? "rgba(120,76,32,.34)" : "rgba(255,226,170,.32)", 0.5);
+              H4.ringLine(k, i % 3 ? "rgba(120,76,32,.34)" : "rgba(255,226,170,.32)", 0.5);
             }
-            H3.glow(160, 96, 150, "rgba(255,240,200,.35)", 0.8, 0.2);
-            H3.ringLine(1.2, "#1e59cd", 1);
-            H3.ringLine(1.085, "#e0383b", 1);
-            H3.ringLine(1.05, "#14110e", 0.9);
+            H4.glow(160, 96, 150, "rgba(255,240,200,.35)", 0.8, 0.2);
+            H4.ringLine(1.2, "#1e59cd", 1);
+            H4.ringLine(1.085, "#e0383b", 1);
+            H4.ringLine(1.05, "#14110e", 0.9);
           });
-          H3.ring(1.02, "#5ab0e0");
-          H3.ring(0.965, "#eff4fa");
-          H3.inRing(0.955, () => {
-            H3.ground(98, ["#17407a", "#1f5297", "#2a66b0"]);
-            H3.fan(26, "rgba(255,255,255,.035)");
-            H3.glow(160, 128, 120, "rgba(190,225,255,.3)", 0.8, 0.3);
+          H4.ring(1.02, "#5ab0e0");
+          H4.ring(0.965, "#eff4fa");
+          H4.inRing(0.955, () => {
+            H4.ground(98, ["#17407a", "#1f5297", "#2a66b0"]);
+            H4.fan(26, "rgba(255,255,255,.035)");
+            H4.glow(160, 128, 120, "rgba(190,225,255,.3)", 0.8, 0.3);
           });
-          H3.poly([[158.4, 180], [161.6, 180], [161, 176.5], [159, 176.5]], "#ffffff");
-          H3.wheel("#16345e", "#eff4fa", "250 M");
-          H3.vignette(0.4);
+          H4.poly([[158.4, 180], [161.6, 180], [161, 176.5], [159, 176.5]], "#ffffff");
+          H4.wheel("#16345e", "#eff4fa", "250 M");
+          H4.vignette(0.4);
         },
         back(D) {
           lap(D, true);
@@ -3961,54 +4115,54 @@ var Battles = (() => {
         pad: ["#b9bfca", "#8a90a0", "#5f6576", "#22252e"],
         lit: "rgba(255,220,170,.16)",
         shade: "rgba(40,30,80,.3)",
-        bg(H3) {
-          H3.sky(["#22357a", "#5b4a94", "#b45f8c", "#f0917a", "#ffd79a"], 0, 84);
-          H3.glow(170, 80, 130, "rgba(255,236,190,.8)", 0.9, 0.6);
+        bg(H4) {
+          H4.sky(["#22357a", "#5b4a94", "#b45f8c", "#f0917a", "#ffd79a"], 0, 84);
+          H4.glow(170, 80, 130, "rgba(255,236,190,.8)", 0.9, 0.6);
           const peak = (x, w, top, lit, dark) => {
             const y1 = 90, h = y1 - top;
-            H3.poly([[x, top], [x + w * 0.24, top + h * 0.3], [x + w * 0.4, top + h * 0.36], [x + w, y1], [x - w, y1], [x - w * 0.46, top + h * 0.5], [x - w * 0.3, top + h * 0.26]], dark);
-            H3.poly([[x, top], [x + w * 0.24, top + h * 0.3], [x + w * 0.4, top + h * 0.36], [x + w, y1], [x + w * 0.1, y1], [x + w * 0.02, top + h * 0.55], [x + w * 0.09, top + h * 0.3]], lit);
-            H3.poly([[x, top], [x + w * 0.24, top + h * 0.3], [x + w * 0.15, top + h * 0.28], [x + w * 0.1, top + h * 0.38], [x + w * 0.07, top + h * 0.27]], "#fff1e2");
-            H3.poly([[x, top], [x + w * 0.07, top + h * 0.27], [x + w * 0.02, top + h * 0.4], [x - w * 0.08, top + h * 0.27], [x - w * 0.17, top + h * 0.36], [x - w * 0.27, top + h * 0.24]], "#c3bfe0");
+            H4.poly([[x, top], [x + w * 0.24, top + h * 0.3], [x + w * 0.4, top + h * 0.36], [x + w, y1], [x - w, y1], [x - w * 0.46, top + h * 0.5], [x - w * 0.3, top + h * 0.26]], dark);
+            H4.poly([[x, top], [x + w * 0.24, top + h * 0.3], [x + w * 0.4, top + h * 0.36], [x + w, y1], [x + w * 0.1, y1], [x + w * 0.02, top + h * 0.55], [x + w * 0.09, top + h * 0.3]], lit);
+            H4.poly([[x, top], [x + w * 0.24, top + h * 0.3], [x + w * 0.15, top + h * 0.28], [x + w * 0.1, top + h * 0.38], [x + w * 0.07, top + h * 0.27]], "#fff1e2");
+            H4.poly([[x, top], [x + w * 0.07, top + h * 0.27], [x + w * 0.02, top + h * 0.4], [x - w * 0.08, top + h * 0.27], [x - w * 0.17, top + h * 0.36], [x - w * 0.27, top + h * 0.24]], "#c3bfe0");
           };
           peak(150, 74, 36, "#9a6a90", "#5f4c86");
           peak(40, 80, 20, "#7d5a88", "#463c74");
           peak(272, 88, 14, "#7a5686", "#40376e");
           for (let i = 0; i < 15; i++) {
             const x = i * 24 - 8, y = 80 + i % 3 * 2.4;
-            H3.ell(x, y, 21, 6.5, "#e6cfe0");
-            H3.ell(x - 4, y - 2, 15, 5, "#fff3ee");
+            H4.ell(x, y, 21, 6.5, "#e6cfe0");
+            H4.ell(x - 4, y - 2, 15, 5, "#fff3ee");
           }
-          H3.ground(86, ["#2f5a38", "#41713e", "#568a48"]);
-          H3.scatter(70, 88, (x, y, k) => {
-            H3.line([[x - 1.4 * k, y - 2 * k], [x, y], [x + 0.2 * k, y - 2.8 * k], [x, y], [x + 1.6 * k, y - 1.8 * k]], H3.rnd() < 0.5 ? "#77a85a" : "#2a5232", 0.5 * k);
+          H4.ground(86, ["#2f5a38", "#41713e", "#568a48"]);
+          H4.scatter(70, 88, (x, y, k) => {
+            H4.line([[x - 1.4 * k, y - 2 * k], [x, y], [x + 0.2 * k, y - 2.8 * k], [x, y], [x + 1.6 * k, y - 1.8 * k]], H4.rnd() < 0.5 ? "#77a85a" : "#2a5232", 0.5 * k);
           }, (d) => d > 1.05);
-          H3.scatter(16, 90, (x, y, k) => {
-            H3.ell(x, y, 5 * k, 1.5 * k, "#eff4fa");
-            H3.ell(x, y + 0.5 * k, 4 * k, 0.9 * k, "#cbd6ea");
+          H4.scatter(16, 90, (x, y, k) => {
+            H4.ell(x, y, 5 * k, 1.5 * k, "#eff4fa");
+            H4.ell(x, y + 0.5 * k, 4 * k, 0.9 * k, "#cbd6ea");
           }, (d) => d > 1.08);
-          H3.ring(1.035, "#38553a");
-          H3.ring(1.01, "#eff4fa");
-          H3.inRing(0.99, () => {
-            H3.ground(98, ["#4a4b58", "#5b5d6b", "#6b6d7c"]);
-            H3.fan(20, "rgba(255,255,255,.03)");
-            H3.glow(180, 116, 110, "rgba(255,214,160,.35)", 0.8, 0.28);
-            H3.scatter(12, 100, (x, y, k) => {
-              H3.line([[x, y], [x + 5 * k, y - 1.4 * k], [x + 9 * k, y + 0.8 * k]], "#3c3d49", 0.5 * k);
+          H4.ring(1.035, "#38553a");
+          H4.ring(1.01, "#eff4fa");
+          H4.inRing(0.99, () => {
+            H4.ground(98, ["#4a4b58", "#5b5d6b", "#6b6d7c"]);
+            H4.fan(20, "rgba(255,255,255,.03)");
+            H4.glow(180, 116, 110, "rgba(255,214,160,.35)", 0.8, 0.28);
+            H4.scatter(12, 100, (x, y, k) => {
+              H4.line([[x, y], [x + 5 * k, y - 1.4 * k], [x + 9 * k, y + 0.8 * k]], "#3c3d49", 0.5 * k);
             });
           });
-          for (let i = 0; i < 48; i += 2) H3.line([0, 1, 2].map((j) => {
+          for (let i = 0; i < 48; i += 2) H4.line([0, 1, 2].map((j) => {
             const a = (i + j / 2) / 48 * 6.283;
             return [160 + Math.cos(a) * 118, 140 + Math.sin(a) * 34];
           }), "rgba(255,255,255,.75)", 0.8);
-          H3.r(287, 94, 1.6, 16, "#6b5236");
-          H3.r(306, 94, 1.6, 16, "#6b5236");
-          H3.box(281, 84, 32, 12, 1.2, "#1e59cd");
-          H3.box(281.8, 84.8, 30.4, 10.4, 0.8, "#eff4fa");
-          H3.words("COL DU PEN", 297, 88.4, 4.4, "#0f2a5c");
-          H3.words("2 178 m", 297, 92.8, 3.4, "#1e59cd");
-          H3.wheel("#3e3e4a", "#ffd38a", "COL DU PEN");
-          H3.vignette(0.3);
+          H4.r(287, 94, 1.6, 16, "#6b5236");
+          H4.r(306, 94, 1.6, 16, "#6b5236");
+          H4.box(281, 84, 32, 12, 1.2, "#1e59cd");
+          H4.box(281.8, 84.8, 30.4, 10.4, 0.8, "#eff4fa");
+          H4.words("COL DU PEN", 297, 88.4, 4.4, "#0f2a5c");
+          H4.words("2 178 m", 297, 92.8, 3.4, "#1e59cd");
+          H4.wheel("#3e3e4a", "#ffd38a", "COL DU PEN");
+          H4.vignette(0.3);
         },
         back(D) {
           const cols = ["#1e59cd", "#eff4fa", "#e0383b", "#37b858", "#f2c23a"], T7 = D.reduce ? 0 : D.T, at2 = (x2) => 68 + Math.sin(x2 / 320 * 3.14159) * 10;
@@ -4036,62 +4190,62 @@ var Battles = (() => {
         pad: ["#a8a29a", "#77716a", "#4c4742", "#161412"],
         lit: "rgba(255,190,110,.12)",
         shade: "rgba(40,16,4,.34)",
-        bg(H3) {
-          H3.sky(["#120b09", "#2c1a12", "#5a3018", "#8a4a20"], 0, 88);
-          H3.glow(160, 88, 180, "rgba(255,150,60,.45)", 0.8, 0.4);
-          H3.ridge(60, 10, 26, "#2c1c16");
-          H3.ridge(70, 8, 20, "#22150f");
+        bg(H4) {
+          H4.sky(["#120b09", "#2c1a12", "#5a3018", "#8a4a20"], 0, 88);
+          H4.glow(160, 88, 180, "rgba(255,150,60,.45)", 0.8, 0.4);
+          H4.ridge(60, 10, 26, "#2c1c16");
+          H4.ridge(70, 8, 20, "#22150f");
           const car = (x, y, w, c, dark) => {
-            H3.path(`M${x},${y}L${x + 0.6},${y - w * 0.17}L${x + w * 0.2},${y - w * 0.2}L${x + w * 0.3},${y - w * 0.34}L${x + w * 0.68},${y - w * 0.33}L${x + w * 0.8},${y - w * 0.2}L${x + w},${y - w * 0.16}L${x + w},${y}Z`, c);
-            H3.path(`M${x},${y}L${x + 0.3},${y - w * 0.07}L${x + w},${y - w * 0.07}L${x + w},${y}Z`, dark);
-            H3.path(`M${x + w * 0.27},${y - w * 0.2}L${x + w * 0.34},${y - w * 0.3}L${x + w * 0.47},${y - w * 0.3}L${x + w * 0.47},${y - w * 0.2}ZM${x + w * 0.51},${y - w * 0.2}L${x + w * 0.51},${y - w * 0.3}L${x + w * 0.65},${y - w * 0.29}L${x + w * 0.73},${y - w * 0.2}Z`, "#140e0e");
+            H4.path(`M${x},${y}L${x + 0.6},${y - w * 0.17}L${x + w * 0.2},${y - w * 0.2}L${x + w * 0.3},${y - w * 0.34}L${x + w * 0.68},${y - w * 0.33}L${x + w * 0.8},${y - w * 0.2}L${x + w},${y - w * 0.16}L${x + w},${y}Z`, c);
+            H4.path(`M${x},${y}L${x + 0.3},${y - w * 0.07}L${x + w},${y - w * 0.07}L${x + w},${y}Z`, dark);
+            H4.path(`M${x + w * 0.27},${y - w * 0.2}L${x + w * 0.34},${y - w * 0.3}L${x + w * 0.47},${y - w * 0.3}L${x + w * 0.47},${y - w * 0.2}ZM${x + w * 0.51},${y - w * 0.2}L${x + w * 0.51},${y - w * 0.3}L${x + w * 0.65},${y - w * 0.29}L${x + w * 0.73},${y - w * 0.2}Z`, "#140e0e");
             for (const k of [0.2, 0.8]) {
-              H3.ell(x + w * k, y, w * 0.095, w * 0.095, "#0e0b0b");
-              H3.ell(x + w * k, y, w * 0.045, w * 0.045, "#5a524c");
+              H4.ell(x + w * k, y, w * 0.095, w * 0.095, "#0e0b0b");
+              H4.ell(x + w * k, y, w * 0.045, w * 0.045, "#5a524c");
             }
           };
           const tyre = (x, y, r) => {
-            H3.ell(x, y, r, r, "#120e0e");
-            H3.ell(x - 0.3, y - 0.3, r * 0.82, r * 0.82, "#2b2524");
-            H3.ell(x, y, r * 0.46, r * 0.46, "#0c0909");
+            H4.ell(x, y, r, r, "#120e0e");
+            H4.ell(x - 0.3, y - 0.3, r * 0.82, r * 0.82, "#2b2524");
+            H4.ell(x, y, r * 0.46, r * 0.46, "#0c0909");
           };
           const pal = [["#8a3a26", "#5a2418"], ["#4a5a68", "#2e3a46"], ["#9a7a3a", "#64501f"], ["#5a6a4a", "#384430"], ["#7a4a2a", "#4e2e1a"]];
           for (let i = 0; i < 9; i++) car(-8 + i * 38 + i % 2 * 6, 74, 32, pal[i % 5][0], pal[i % 5][1]);
           for (let i = 0; i < 8; i++) if (i !== 4) car(-20 + i * 44, 86, 36, pal[(i + 2) % 5][0], pal[(i + 2) % 5][1]);
           for (const [x, y] of [[74, 84], [80, 84], [77, 79], [170, 83.5], [177, 83.5], [184, 83.5], [173.5, 78], [180.5, 78], [177, 73], [250, 84]]) tyre(x, y, 3.4);
-          H3.line([[100, 86], [128, 56]], "#6a4a34", 1.8);
-          H3.line([[222, 86], [204, 58]], "#4a3a34", 1.8);
-          H3.board();
-          H3.ground(86, ["#3a2a20", "#4c382a", "#5e4634"]);
-          H3.fan(26, "rgba(0,0,0,.12)");
-          H3.rows(86, 8, "rgba(18,10,6,.5)", 0.8);
-          H3.scatter(16, 90, (x, y, k) => {
-            H3.a(0.4);
-            H3.ell(x, y, 11 * k, 2.4 * k, "#8a4a22");
-            H3.a(1);
+          H4.line([[100, 86], [128, 56]], "#6a4a34", 1.8);
+          H4.line([[222, 86], [204, 58]], "#4a3a34", 1.8);
+          H4.board();
+          H4.ground(86, ["#3a2a20", "#4c382a", "#5e4634"]);
+          H4.fan(26, "rgba(0,0,0,.12)");
+          H4.rows(86, 8, "rgba(18,10,6,.5)", 0.8);
+          H4.scatter(16, 90, (x, y, k) => {
+            H4.a(0.4);
+            H4.ell(x, y, 11 * k, 2.4 * k, "#8a4a22");
+            H4.a(1);
           });
-          H3.ring(1.05, "#17120e");
+          H4.ring(1.05, "#17120e");
           for (let i = 0; i < 72; i += 2) {
             const p = (j, k) => {
               const a = j / 72 * 6.283;
               return [160 + Math.cos(a) * 138 * k, 140 + Math.sin(a) * 40 * k];
             };
-            H3.poly([p(i, 1.045), p(i + 1, 1.045), p(i + 1.7, 0.99), p(i + 0.7, 0.99)], "#e8b53a");
+            H4.poly([p(i, 1.045), p(i + 1, 1.045), p(i + 1.7, 0.99), p(i + 0.7, 0.99)], "#e8b53a");
           }
-          H3.inRing(0.985, () => {
-            H3.ground(98, ["#443a34", "#564a42", "#695b51"]);
-            for (let i = -7; i < 8; i++) H3.line([[160 + i * 13, 96], [160 + i * 26, 182]], "rgba(20,14,10,.5)", 0.7);
-            H3.rows(96, 6, "rgba(20,14,10,.5)", 0.8);
-            H3.scatter(12, 100, (x, y, k) => {
-              H3.a(0.35);
-              H3.ell(x, y, 13 * k, 3 * k, H3.rnd() < 0.5 ? "#1c1410" : "#9a5426");
-              H3.a(1);
+          H4.inRing(0.985, () => {
+            H4.ground(98, ["#443a34", "#564a42", "#695b51"]);
+            for (let i = -7; i < 8; i++) H4.line([[160 + i * 13, 96], [160 + i * 26, 182]], "rgba(20,14,10,.5)", 0.7);
+            H4.rows(96, 6, "rgba(20,14,10,.5)", 0.8);
+            H4.scatter(12, 100, (x, y, k) => {
+              H4.a(0.35);
+              H4.ell(x, y, 13 * k, 3 * k, H4.rnd() < 0.5 ? "#1c1410" : "#9a5426");
+              H4.a(1);
             });
-            H3.glow(160, 130, 120, "rgba(255,190,110,.22)", 0.8, 0.3);
+            H4.glow(160, 130, 120, "rgba(255,190,110,.22)", 0.8, 0.3);
           });
-          H3.dome("#8a7260", 1);
-          H3.wheel("#2a231e", "#f2c23a", "SCRAPYARD");
-          H3.vignette(0.45);
+          H4.dome("#8a7260", 1);
+          H4.wheel("#2a231e", "#f2c23a", "SCRAPYARD");
+          H4.vignette(0.45);
         },
         back(D) {
           const sw = D.reduce ? 0 : Math.sin(D.T * 0.5) * 4;
@@ -4131,61 +4285,61 @@ var Battles = (() => {
         pad: ["#eef1f8", "#b3b8c8", "#7b8093", "#1a1c24"],
         lit: "rgba(220,235,255,.16)",
         shade: "rgba(4,6,20,.42)",
-        bg(H3) {
-          H3.sky(["#000005", "#03040f", "#090c20"], 0, 90);
-          H3.glow(110, 30, 120, "rgba(90,70,160,.35)", 0.7, 0.5);
-          H3.stars(230, 82, ["#ffffff", "#8a92b8"]);
-          H3.glow(250, 50, 34, "rgba(110,180,255,.6)", 0.9);
-          H3.clip("M231,50a19,19 0 1 0 38,0a19,19 0 1 0 -38,0Z", () => {
-            H3.r(228, 28, 44, 44, "#2468d8");
-            H3.path("M236,38C241,34 247,36 249,40C247,44 250,46 246,50C243,49 242,54 238,52C236,48 233,44 236,38ZM252,48C258,45 263,48 262,54C260,60 256,63 254,60C254,56 250,53 252,48ZM240,60C244,58 247,62 245,66L240,66Z", "#3fae5c");
+        bg(H4) {
+          H4.sky(["#000005", "#03040f", "#090c20"], 0, 90);
+          H4.glow(110, 30, 120, "rgba(90,70,160,.35)", 0.7, 0.5);
+          H4.stars(230, 82, ["#ffffff", "#8a92b8"]);
+          H4.glow(250, 50, 34, "rgba(110,180,255,.6)", 0.9);
+          H4.clip("M231,50a19,19 0 1 0 38,0a19,19 0 1 0 -38,0Z", () => {
+            H4.r(228, 28, 44, 44, "#2468d8");
+            H4.path("M236,38C241,34 247,36 249,40C247,44 250,46 246,50C243,49 242,54 238,52C236,48 233,44 236,38ZM252,48C258,45 263,48 262,54C260,60 256,63 254,60C254,56 250,53 252,48ZM240,60C244,58 247,62 245,66L240,66Z", "#3fae5c");
             for (const [x, y, w] of [[240, 44, 8], [254, 40, 9], [248, 56, 10], [240, 58, 6]]) {
-              H3.a(0.85);
-              H3.ell(x, y, w, 1.3, "#f4f9ff");
+              H4.a(0.85);
+              H4.ell(x, y, w, 1.3, "#f4f9ff");
             }
-            H3.a(0.8);
-            H3.path("M256,28C264,40 262,62 250,72L276,72L276,28Z", "#030714");
-            H3.a(1);
+            H4.a(0.8);
+            H4.path("M256,28C264,40 262,62 250,72L276,72L276,28Z", "#030714");
+            H4.a(1);
           });
-          H3.ridge(80, 5, 36, "#555968", { lit: "#8d92a4" });
-          H3.ridge(85, 3, 26, "#474a58", { lit: "#767b8d" });
+          H4.ridge(80, 5, 36, "#555968", { lit: "#8d92a4" });
+          H4.ridge(85, 3, 26, "#474a58", { lit: "#767b8d" });
           for (const [x, r] of [[56, 17], [92, 11]]) {
-            H3.clip(`M${x - r},86a${r},${r} 0 0 1 ${r * 2},0Z`, () => {
-              H3.r(x - r, 86 - r, r * 2, r, H3.grad(86 - r, 86, ["#eef3ff", "#a3adc6", "#66708c"]));
-              H3.a(0.35);
-              H3.path(`M${x + r * 0.2},${86 - r}C${x + r},${86 - r * 0.6} ${x + r},86 ${x + r},86L${x + r * 0.5},86C${x + r * 0.6},${86 - r * 0.5} ${x + r * 0.4},${86 - r * 0.8} ${x + r * 0.2},${86 - r}Z`, "#20263c");
-              H3.a(1);
+            H4.clip(`M${x - r},86a${r},${r} 0 0 1 ${r * 2},0Z`, () => {
+              H4.r(x - r, 86 - r, r * 2, r, H4.grad(86 - r, 86, ["#eef3ff", "#a3adc6", "#66708c"]));
+              H4.a(0.35);
+              H4.path(`M${x + r * 0.2},${86 - r}C${x + r},${86 - r * 0.6} ${x + r},86 ${x + r},86L${x + r * 0.5},86C${x + r * 0.6},${86 - r * 0.5} ${x + r * 0.4},${86 - r * 0.8} ${x + r * 0.2},${86 - r}Z`, "#20263c");
+              H4.a(1);
             });
-            for (let i = -1; i < 2; i++) H3.box(x + i * r * 0.5 - 1.6, 79, 3.2, 3, 0.8, "#ffe39a");
+            for (let i = -1; i < 2; i++) H4.box(x + i * r * 0.5 - 1.6, 79, 3.2, 3, 0.8, "#ffe39a");
           }
-          H3.r(72, 81, 10, 5, "#8089a2");
-          H3.r(72, 81, 10, 0.8, "#d6def0");
-          H3.line([[36, 86], [36, 66]], "#b8bfd2", 0.6);
-          H3.path("M31,66C33,70 39,70 41,66Z", "#d6def0");
-          H3.ground(88, ["#5c606f", "#7d8191", "#a0a4b2"]);
+          H4.r(72, 81, 10, 5, "#8089a2");
+          H4.r(72, 81, 10, 0.8, "#d6def0");
+          H4.line([[36, 86], [36, 66]], "#b8bfd2", 0.6);
+          H4.path("M31,66C33,70 39,70 41,66Z", "#d6def0");
+          H4.ground(88, ["#5c606f", "#7d8191", "#a0a4b2"]);
           const crater = (x, y, r) => {
-            H3.ell(x, y, r, r * 0.3, "#c3c7d4");
-            H3.ell(x, y + r * 0.035, r * 0.9, r * 0.25, "#484c5a");
-            H3.ell(x + r * 0.08, y + r * 0.09, r * 0.76, r * 0.17, "#6c7080");
+            H4.ell(x, y, r, r * 0.3, "#c3c7d4");
+            H4.ell(x, y + r * 0.035, r * 0.9, r * 0.25, "#484c5a");
+            H4.ell(x + r * 0.08, y + r * 0.09, r * 0.76, r * 0.17, "#6c7080");
           };
           for (const [x, y, r] of [[36, 98, 16], [282, 104, 14], [14, 156, 15], [304, 166, 20], [130, 94, 8], [214, 93, 7], [308, 128, 8]]) crater(x, y, r);
-          H3.scatter(50, 90, (x, y, k) => {
-            H3.ell(x + 0.6 * k, y + 0.3 * k, 1.9 * k, 0.6 * k, "rgba(20,22,34,.4)");
-            H3.ell(x, y, 1.2 * k, 0.8 * k, "#c3c7d4");
+          H4.scatter(50, 90, (x, y, k) => {
+            H4.ell(x + 0.6 * k, y + 0.3 * k, 1.9 * k, 0.6 * k, "rgba(20,22,34,.4)");
+            H4.ell(x, y, 1.2 * k, 0.8 * k, "#c3c7d4");
           }, (d) => d > 1.08);
-          H3.ring(1.04, "#4c5060");
-          H3.ring(1.02, "#dfe4f0");
-          H3.inRing(0.99, () => {
-            H3.ground(98, ["#8a8e9e", "#a2a6b5", "#b9bdca"]);
-            H3.glow(160, 124, 120, "rgba(255,255,255,.28)", 0.8, 0.3);
+          H4.ring(1.04, "#4c5060");
+          H4.ring(1.02, "#dfe4f0");
+          H4.inRing(0.99, () => {
+            H4.ground(98, ["#8a8e9e", "#a2a6b5", "#b9bdca"]);
+            H4.glow(160, 124, 120, "rgba(255,255,255,.28)", 0.8, 0.3);
             for (let i = 0; i < 12; i++) {
               const a = i / 12 * 6.283;
-              H3.line([[160 + Math.cos(a) * 54, 134 + Math.sin(a) * 16], [160 + Math.cos(a) * 138, 140 + Math.sin(a) * 40]], "rgba(70,74,90,.4)", 0.6);
+              H4.line([[160 + Math.cos(a) * 54, 134 + Math.sin(a) * 16], [160 + Math.cos(a) * 138, 140 + Math.sin(a) * 40]], "rgba(70,74,90,.4)", 0.6);
             }
-            H3.ringLine(0.72, "rgba(70,74,90,.4)", 0.6);
+            H4.ringLine(0.72, "rgba(70,74,90,.4)", 0.6);
           });
-          H3.wheel("#5f6474", "#ffffff", "MOON BASE");
-          H3.vignette(0.45);
+          H4.wheel("#5f6474", "#ffffff", "MOON BASE");
+          H4.vignette(0.45);
         },
         back(D) {
           D.r(180, 72, 0.7, 17, "#e4e8f2");
@@ -4226,57 +4380,57 @@ var Battles = (() => {
         pad: ["#8aa06a", "#5f7548", "#3f5030", "#10180c"],
         lit: "rgba(210,235,255,.12)",
         shade: "rgba(4,16,14,.42)",
-        bg(H3) {
-          H3.sky(["#060c18", "#0d1c2c", "#1b3a44", "#2e5a56"], 0, 90);
-          H3.stars(50, 34);
-          H3.glow(70, 26, 60, "rgba(210,230,220,.5)", 0.8);
-          H3.ell(70, 26, 11, 11, "#f0f2e2");
-          for (const [x, y, r] of [[66, 23, 2], [73, 28, 2.6], [70, 20, 1.3]]) H3.ell(x, y, r, r, "#d6dac8");
+        bg(H4) {
+          H4.sky(["#060c18", "#0d1c2c", "#1b3a44", "#2e5a56"], 0, 90);
+          H4.stars(50, 34);
+          H4.glow(70, 26, 60, "rgba(210,230,220,.5)", 0.8);
+          H4.ell(70, 26, 11, 11, "#f0f2e2");
+          for (const [x, y, r] of [[66, 23, 2], [73, 28, 2.6], [70, 20, 1.3]]) H4.ell(x, y, r, r, "#d6dac8");
           const tree = (x, h, w, col, dir) => {
             const b2 = 92, t = b2 - h;
-            H3.path(`M${x - w * 1.1},${b2}C${x - w * 0.5},${b2 - 8} ${x - w * 0.5},${b2 - h * 0.4} ${x - w * 0.35},${t}L${x + w * 0.35},${t}C${x + w * 0.5},${b2 - h * 0.4} ${x + w * 0.5},${b2 - 8} ${x + w * 1.1},${b2}Z`, col);
+            H4.path(`M${x - w * 1.1},${b2}C${x - w * 0.5},${b2 - 8} ${x - w * 0.5},${b2 - h * 0.4} ${x - w * 0.35},${t}L${x + w * 0.35},${t}C${x + w * 0.5},${b2 - h * 0.4} ${x + w * 0.5},${b2 - 8} ${x + w * 1.1},${b2}Z`, col);
             for (let i = 0; i < 4; i++) {
               const y = b2 - h * (0.42 + i * 0.14), d = i % 2 ? dir : -dir, L = w * (3.4 - i * 0.4);
-              H3.line([[x, y], [x + d * L * 0.45, y - L * 0.22], [x + d * L * 0.8, y - L * 0.62], [x + d * L, y - L * 1.05]], col, w * 0.3);
-              H3.line([[x + d * L * 0.45, y - L * 0.22], [x + d * L * 0.95, y - L * 0.26], [x + d * L * 1.25, y - L * 0.5]], col, w * 0.17);
+              H4.line([[x, y], [x + d * L * 0.45, y - L * 0.22], [x + d * L * 0.8, y - L * 0.62], [x + d * L, y - L * 1.05]], col, w * 0.3);
+              H4.line([[x + d * L * 0.45, y - L * 0.22], [x + d * L * 0.95, y - L * 0.26], [x + d * L * 1.25, y - L * 0.5]], col, w * 0.17);
             }
           };
-          for (let i = 0; i < 17; i++) tree(i * 20 + H3.rnd() * 8, 80 + H3.rnd() * 20, 3 + H3.rnd() * 1.6, "#23444a", i % 2 ? 1 : -1);
-          H3.a(0.4);
-          H3.ell(160, 84, 200, 14, "#4f8078");
-          H3.a(1);
-          for (let i = 0; i < 10; i++) tree(i * 36 - 4 + H3.rnd() * 12, 92 + H3.rnd() * 10, 5.6 + H3.rnd() * 2.4, i % 2 ? "#0b181c" : "#0e1f22", i % 2 ? -1 : 1);
-          H3.ridge(88, 2, 20, "#0f2218");
-          H3.ground(90, ["#13281a", "#1c3822", "#274a2a"]);
-          H3.scatter(110, 91, (x, y, k) => {
-            const c = H3.rnd() < 0.5 ? "#3d6a38" : "#122616";
-            for (const d of [-1.6, 0, 1.6]) H3.line([[x, y], [x + d * k, y - (3.4 - Math.abs(d)) * k]], c, 0.5 * k);
+          for (let i = 0; i < 17; i++) tree(i * 20 + H4.rnd() * 8, 80 + H4.rnd() * 20, 3 + H4.rnd() * 1.6, "#23444a", i % 2 ? 1 : -1);
+          H4.a(0.4);
+          H4.ell(160, 84, 200, 14, "#4f8078");
+          H4.a(1);
+          for (let i = 0; i < 10; i++) tree(i * 36 - 4 + H4.rnd() * 12, 92 + H4.rnd() * 10, 5.6 + H4.rnd() * 2.4, i % 2 ? "#0b181c" : "#0e1f22", i % 2 ? -1 : 1);
+          H4.ridge(88, 2, 20, "#0f2218");
+          H4.ground(90, ["#13281a", "#1c3822", "#274a2a"]);
+          H4.scatter(110, 91, (x, y, k) => {
+            const c = H4.rnd() < 0.5 ? "#3d6a38" : "#122616";
+            for (const d of [-1.6, 0, 1.6]) H4.line([[x, y], [x + d * k, y - (3.4 - Math.abs(d)) * k]], c, 0.5 * k);
           }, (d) => d > 1.04);
-          H3.ring(1.03, "#0e1f14");
-          H3.inRing(1, () => {
-            H3.ground(98, ["#28442a", "#345634", "#42683e"]);
-            H3.glow(130, 124, 120, "rgba(210,240,220,.3)", 0.8, 0.32);
-            H3.scatter(34, 100, (x, y, k) => {
-              H3.a(0.55);
-              H3.path(`M${x - 2.4 * k},${y}C${x - 1 * k},${y - 1.4 * k} ${x + 1 * k},${y - 1.2 * k} ${x + 2.4 * k},${y}C${x + 1 * k},${y + 0.8 * k} ${x - 1 * k},${y + 0.9 * k} ${x - 2.4 * k},${y}Z`, ["#7a4a2a", "#8a6a30", "#5c3a4a"][Math.floor(H3.rnd() * 3)]);
-              H3.a(1);
+          H4.ring(1.03, "#0e1f14");
+          H4.inRing(1, () => {
+            H4.ground(98, ["#28442a", "#345634", "#42683e"]);
+            H4.glow(130, 124, 120, "rgba(210,240,220,.3)", 0.8, 0.32);
+            H4.scatter(34, 100, (x, y, k) => {
+              H4.a(0.55);
+              H4.path(`M${x - 2.4 * k},${y}C${x - 1 * k},${y - 1.4 * k} ${x + 1 * k},${y - 1.2 * k} ${x + 2.4 * k},${y}C${x + 1 * k},${y + 0.8 * k} ${x - 1 * k},${y + 0.9 * k} ${x - 2.4 * k},${y}Z`, ["#7a4a2a", "#8a6a30", "#5c3a4a"][Math.floor(H4.rnd() * 3)]);
+              H4.a(1);
             });
           });
           [[22, 106, 1.2], [300, 112, 1.3], [268, 98, 0.9]].forEach(([x, y, s]) => {
-            H3.ell(x + 2 * s, y, 7 * s, 1.2 * s, "rgba(4,10,8,.5)");
-            H3.path(`M${x - 4 * s},${y}L${x - 4 * s},${y - 8 * s}C${x - 4 * s},${y - 13 * s} ${x + 4 * s},${y - 13 * s} ${x + 4 * s},${y - 8 * s}L${x + 4 * s},${y}Z`, "#5f6b76");
-            H3.path(`M${x + 1.6 * s},${y}L${x + 1.6 * s},${y - 10.6 * s}C${x + 3.4 * s},${y - 10.4 * s} ${x + 4 * s},${y - 9.6 * s} ${x + 4 * s},${y - 8 * s}L${x + 4 * s},${y}Z`, "#3f4a54");
-            H3.words("RIP", x - 0.8 * s, y - 7 * s, 3.4 * s, "#2a333b");
+            H4.ell(x + 2 * s, y, 7 * s, 1.2 * s, "rgba(4,10,8,.5)");
+            H4.path(`M${x - 4 * s},${y}L${x - 4 * s},${y - 8 * s}C${x - 4 * s},${y - 13 * s} ${x + 4 * s},${y - 13 * s} ${x + 4 * s},${y - 8 * s}L${x + 4 * s},${y}Z`, "#5f6b76");
+            H4.path(`M${x + 1.6 * s},${y}L${x + 1.6 * s},${y - 10.6 * s}C${x + 3.4 * s},${y - 10.4 * s} ${x + 4 * s},${y - 9.6 * s} ${x + 4 * s},${y - 8 * s}L${x + 4 * s},${y}Z`, "#3f4a54");
+            H4.words("RIP", x - 0.8 * s, y - 7 * s, 3.4 * s, "#2a333b");
           });
           for (let i = 0; i < 26; i++) {
             const a = i / 26 * 6.283, x = 160 + Math.cos(a) * 145, y = 140 + Math.sin(a) * 42, k = 0.6 + (y - 98) / 84 * 0.7;
-            H3.r(x - 0.6 * k, y - 3 * k, 1.2 * k, 3.2 * k, "#eadfcb");
-            H3.path(`M${x - 2.4 * k},${y - 2.6 * k}C${x - 2.2 * k},${y - 5.8 * k} ${x + 2.2 * k},${y - 5.8 * k} ${x + 2.4 * k},${y - 2.6 * k}Z`, i % 3 ? "#c8433e" : "#a26ad5");
-            H3.ell(x - 0.7 * k, y - 4 * k, 0.45 * k, 0.35 * k, "#fff4e4");
-            H3.ell(x + 0.9 * k, y - 3.6 * k, 0.4 * k, 0.3 * k, "#fff4e4");
+            H4.r(x - 0.6 * k, y - 3 * k, 1.2 * k, 3.2 * k, "#eadfcb");
+            H4.path(`M${x - 2.4 * k},${y - 2.6 * k}C${x - 2.2 * k},${y - 5.8 * k} ${x + 2.2 * k},${y - 5.8 * k} ${x + 2.4 * k},${y - 2.6 * k}Z`, i % 3 ? "#c8433e" : "#a26ad5");
+            H4.ell(x - 0.7 * k, y - 4 * k, 0.45 * k, 0.35 * k, "#fff4e4");
+            H4.ell(x + 0.9 * k, y - 3.6 * k, 0.4 * k, 0.3 * k, "#fff4e4");
           }
-          H3.wheel("#1c2f1c", "#c4f5cc", "HOLLOW WOOD");
-          H3.vignette(0.52);
+          H4.wheel("#1c2f1c", "#c4f5cc", "HOLLOW WOOD");
+          H4.vignette(0.52);
         },
         back(D) {
           for (let i = 0; i < 7; i++) {
@@ -4315,54 +4469,54 @@ var Battles = (() => {
         pad: ["#fff0c8", "#dcc592", "#a88d5c", "#2f2714"],
         lit: "rgba(170,240,255,.18)",
         shade: "rgba(0,40,70,.32)",
-        bg(H3) {
-          H3.sky(["#2aa3c4", "#12719c", "#0a4a78", "#083660"], 0, 92);
-          H3.glow(160, -6, 150, "rgba(210,255,255,.6)", 0.8, 0.6);
-          H3.ridge(66, 8, 44, "#0b4470");
-          H3.ridge(78, 5, 30, "#093759");
+        bg(H4) {
+          H4.sky(["#2aa3c4", "#12719c", "#0a4a78", "#083660"], 0, 92);
+          H4.glow(160, -6, 150, "rgba(210,255,255,.6)", 0.8, 0.6);
+          H4.ridge(66, 8, 44, "#0b4470");
+          H4.ridge(78, 5, 30, "#093759");
           const branch = (x, y, len, a, w, c) => {
             if (len < 2) return;
             const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
-            H3.line([[x, y], [x2, y2]], c, w);
+            H4.line([[x, y], [x2, y2]], c, w);
             branch(x2, y2, len * 0.72, a - 0.42, w * 0.74, c);
             branch(x2, y2, len * 0.7, a + 0.38, w * 0.74, c);
           };
           const fan = (x, y, s, c) => branch(x, y, 7 * s, -1.57, 2 * s, c), tube = (x, y, s, c, dark) => [[-3, 8], [0, 12], [3, 6.5]].forEach(([d, h]) => {
-            H3.box(x + (d - 1.6) * s, y - h * s, 3.2 * s, h * s, 1.4 * s, c);
-            H3.ell(x + d * s, y - h * s + 0.8 * s, 1.6 * s, 0.8 * s, dark);
+            H4.box(x + (d - 1.6) * s, y - h * s, 3.2 * s, h * s, 1.4 * s, c);
+            H4.ell(x + d * s, y - h * s + 0.8 * s, 1.6 * s, 0.8 * s, dark);
           }), brain = (x, y, s, c, dark) => {
-            H3.path(`M${x - 6 * s},${y}C${x - 6.4 * s},${y - 8 * s} ${x + 6.4 * s},${y - 8 * s} ${x + 6 * s},${y}Z`, c);
-            for (let i = -2; i < 3; i++) H3.line([[x + i * 2.2 * s, y - 0.4], [x + i * 1.8 * s + 0.6 * s, y - 2.6 * s], [x + i * 1.3 * s, y - 4.6 * s]], dark, 0.5 * s);
+            H4.path(`M${x - 6 * s},${y}C${x - 6.4 * s},${y - 8 * s} ${x + 6.4 * s},${y - 8 * s} ${x + 6 * s},${y}Z`, c);
+            for (let i = -2; i < 3; i++) H4.line([[x + i * 2.2 * s, y - 0.4], [x + i * 1.8 * s + 0.6 * s, y - 2.6 * s], [x + i * 1.3 * s, y - 4.6 * s]], dark, 0.5 * s);
           };
           const set = [["#ff6f7d", "#a8323f"], ["#ffb04a", "#a8641a"], ["#b884ec", "#6a3aa0"], ["#ffe07a", "#a88a2a"], ["#ff9ac2", "#a84a72"]];
           for (let i = 0; i < 17; i++) {
             const x = i * 20 + i % 3 * 5 - 2, [c, d] = set[i % 5], s = 0.85 + i % 4 * 0.2;
             [() => fan(x, 89, s, c), () => tube(x, 89, s, c, d), () => brain(x, 89, s, c, d)][i % 3]();
           }
-          H3.ground(87, ["#a99a72", "#cdb988", "#ead7a4"]);
-          H3.scatter(40, 90, (x, y, k) => {
-            H3.a(0.5);
-            H3.line([[x - 14 * k, y], [x - 5 * k, y - 1.2 * k], [x + 4 * k, y + 0.4 * k], [x + 14 * k, y - 0.6 * k]], "#97855a", 0.8 * k);
-            H3.a(1);
+          H4.ground(87, ["#a99a72", "#cdb988", "#ead7a4"]);
+          H4.scatter(40, 90, (x, y, k) => {
+            H4.a(0.5);
+            H4.line([[x - 14 * k, y], [x - 5 * k, y - 1.2 * k], [x + 4 * k, y + 0.4 * k], [x + 14 * k, y - 0.6 * k]], "#97855a", 0.8 * k);
+            H4.a(1);
           }, (d) => d > 1.05);
-          const star = (x, y, r, c) => H3.poly(Array.from({ length: 10 }, (_, i) => {
+          const star = (x, y, r, c) => H4.poly(Array.from({ length: 10 }, (_, i) => {
             const a = i / 10 * 6.283 - 1.57, q = i % 2 ? r * 0.45 : r;
             return [x + Math.cos(a) * q, y + Math.sin(a) * q * 0.55];
           }), c);
           star(34, 108, 5, "#ff7a5a");
           star(296, 104, 4, "#ff9ac2");
           star(300, 172, 7, "#ffb04a");
-          H3.ring(1.03, "#9c8a5e");
-          H3.inRing(1, () => {
-            H3.ground(98, ["#dcc690", "#efdcab", "#fbedc4"]);
-            for (const k of [0.9, 0.78, 0.66]) H3.ringLine(k, "rgba(160,138,90,.4)", 0.7);
-            H3.a(0.42);
-            H3.scatter(56, 98, (x, y, k) => H3.line([[x - 8 * k, y], [x - 3 * k, y - 2 * k], [x + 3 * k, y - 0.4 * k], [x + 8 * k, y - 2.4 * k]], "#ffffff", 0.6 * k));
-            H3.a(1);
+          H4.ring(1.03, "#9c8a5e");
+          H4.inRing(1, () => {
+            H4.ground(98, ["#dcc690", "#efdcab", "#fbedc4"]);
+            for (const k of [0.9, 0.78, 0.66]) H4.ringLine(k, "rgba(160,138,90,.4)", 0.7);
+            H4.a(0.42);
+            H4.scatter(56, 98, (x, y, k) => H4.line([[x - 8 * k, y], [x - 3 * k, y - 2 * k], [x + 3 * k, y - 0.4 * k], [x + 8 * k, y - 2.4 * k]], "#ffffff", 0.6 * k));
+            H4.a(1);
           });
-          H3.dome("#bfeeff", 0.8);
-          H3.wheel("#c4ae78", "#08385a", "REEF DOME");
-          H3.vignette(0.36);
+          H4.dome("#bfeeff", 0.8);
+          H4.wheel("#c4ae78", "#08385a", "REEF DOME");
+          H4.vignette(0.36);
         },
         back(D) {
           const T7 = D.reduce ? 1 : D.T;
@@ -4409,62 +4563,62 @@ var Battles = (() => {
         pad: ["#9aa2b2", "#6c7486", "#454c5c", "#0e1014"],
         lit: "rgba(200,220,255,.12)",
         shade: "rgba(6,10,28,.4)",
-        bg(H3) {
-          H3.sky(["#0c101c", "#1c2438", "#36425e", "#5a6a88"], 0, 78);
+        bg(H4) {
+          H4.sky(["#0c101c", "#1c2438", "#36425e", "#5a6a88"], 0, 78);
           for (let i = 0; i < 30; i++) {
             const x = i * 47 % 350 - 15, y = 2 + i % 5 * 6.5, w = 24 + i % 4 * 7;
-            H3.ell(x, y, w, 8.5, ["#1c2334", "#262f44", "#323d56"][i % 3]);
-            H3.a(0.4);
-            H3.ell(x - 5, y - 3.4, w * 0.6, 3.6, "#5a6888");
-            H3.a(1);
+            H4.ell(x, y, w, 8.5, ["#1c2334", "#262f44", "#323d56"][i % 3]);
+            H4.a(0.4);
+            H4.ell(x - 5, y - 3.4, w * 0.6, 3.6, "#5a6888");
+            H4.a(1);
           }
-          H3.r(0, 66, AW3, 24, H3.grad(66, 88, ["#3a5a78", "#1c3a58", "#0e2238"]));
-          H3.r(0, 66, AW3, 0.5, "#8aa4c0");
+          H4.r(0, 66, AW3, 24, H4.grad(66, 88, ["#3a5a78", "#1c3a58", "#0e2238"]));
+          H4.r(0, 66, AW3, 0.5, "#8aa4c0");
           for (let i = 0; i < 60; i++) {
-            const y = 68 + H3.rnd() * 14, x = H3.rnd() * AW3, w = 2 + (y - 66) * 0.4;
-            H3.a(0.55);
-            H3.line([[x - w, y], [x - w * 0.3, y - 0.6], [x + w * 0.4, y - 0.2], [x + w, y - 0.5]], "#a8c4dc", 0.4);
-            H3.a(1);
+            const y = 68 + H4.rnd() * 14, x = H4.rnd() * AW3, w = 2 + (y - 66) * 0.4;
+            H4.a(0.55);
+            H4.line([[x - w, y], [x - w * 0.3, y - 0.6], [x + w * 0.4, y - 0.2], [x + w, y - 0.5]], "#a8c4dc", 0.4);
+            H4.a(1);
           }
-          H3.path("M246,90C254,82 262,80 270,79L306,78L320,80L320,92L246,92Z", "#2a303c");
-          H3.path("M270,79L306,78L320,80L320,83C300,81 280,82 262,85Z", "#4a5464");
-          H3.poly([[286, 44], [298, 44], [300.6, 80], [283.4, 80]], "#f4f7fb");
+          H4.path("M246,90C254,82 262,80 270,79L306,78L320,80L320,92L246,92Z", "#2a303c");
+          H4.path("M270,79L306,78L320,80L320,83C300,81 280,82 262,85Z", "#4a5464");
+          H4.poly([[286, 44], [298, 44], [300.6, 80], [283.4, 80]], "#f4f7fb");
           for (let i = 0; i < 4; i += 2) {
             const y = 49 + i * 8, d = (y - 44) * 0.072;
-            H3.poly([[286 - d, y], [298 + d, y], [298 + d + 0.55, y + 7.6], [286 - d - 0.55, y + 7.6]], "#e0383b");
+            H4.poly([[286 - d, y], [298 + d, y], [298 + d + 0.55, y + 7.6], [286 - d - 0.55, y + 7.6]], "#e0383b");
           }
-          H3.a(0.32);
-          H3.poly([[294, 44], [298, 44], [300.6, 80], [294.6, 80]], "#101828");
-          H3.a(1);
-          H3.box(283.6, 42.6, 16.8, 2, 0.5, "#2a303c");
-          H3.box(287, 35.6, 10, 7.2, 0.8, "#fff3c4");
-          for (const x of [287, 291.7, 296.4]) H3.r(x, 35.6, 0.6, 7.2, "#2a303c");
-          H3.path("M285.6,36L292,30.6L298.4,36Z", "#c03034");
-          H3.box(290, 73, 4, 7, 1.6, "#2a303c");
-          H3.ground(88, ["#24402e", "#2f5238", "#3d6642"]);
-          H3.scatter(110, 89, (x, y, k) => {
-            const c = H3.rnd() < 0.5 ? "#5a8a52" : "#1c3626";
-            for (const d of [0.6, 2, 3.4]) H3.line([[x, y], [x + d * k, y - 1.8 * k], [x + (d + 1.6) * k, y - 2.8 * k]], c, 0.5 * k);
+          H4.a(0.32);
+          H4.poly([[294, 44], [298, 44], [300.6, 80], [294.6, 80]], "#101828");
+          H4.a(1);
+          H4.box(283.6, 42.6, 16.8, 2, 0.5, "#2a303c");
+          H4.box(287, 35.6, 10, 7.2, 0.8, "#fff3c4");
+          for (const x of [287, 291.7, 296.4]) H4.r(x, 35.6, 0.6, 7.2, "#2a303c");
+          H4.path("M285.6,36L292,30.6L298.4,36Z", "#c03034");
+          H4.box(290, 73, 4, 7, 1.6, "#2a303c");
+          H4.ground(88, ["#24402e", "#2f5238", "#3d6642"]);
+          H4.scatter(110, 89, (x, y, k) => {
+            const c = H4.rnd() < 0.5 ? "#5a8a52" : "#1c3626";
+            for (const d of [0.6, 2, 3.4]) H4.line([[x, y], [x + d * k, y - 1.8 * k], [x + (d + 1.6) * k, y - 2.8 * k]], c, 0.5 * k);
           }, (d) => d > 1.05);
-          H3.ring(1.045, "#1a2a22");
-          H3.ring(1.02, "#8b93a4");
-          H3.inRing(0.99, () => {
-            H3.ground(98, ["#4a5160", "#5b6373", "#6e7687"]);
-            for (const k of [0.84, 0.68, 0.52]) H3.ringLine(k, "#3a404d", 0.8);
+          H4.ring(1.045, "#1a2a22");
+          H4.ring(1.02, "#8b93a4");
+          H4.inRing(0.99, () => {
+            H4.ground(98, ["#4a5160", "#5b6373", "#6e7687"]);
+            for (const k of [0.84, 0.68, 0.52]) H4.ringLine(k, "#3a404d", 0.8);
             for (let i = 0; i < 26; i++) {
               const a = i / 26 * 6.283, q = i % 2 ? [0.52, 0.84] : [0.68, 1];
-              H3.line([[160 + Math.cos(a) * 138 * q[0], 140 + Math.sin(a) * 40 * q[0]], [160 + Math.cos(a) * 138 * q[1], 140 + Math.sin(a) * 40 * q[1]]], "#3a404d", 0.7);
+              H4.line([[160 + Math.cos(a) * 138 * q[0], 140 + Math.sin(a) * 40 * q[0]], [160 + Math.cos(a) * 138 * q[1], 140 + Math.sin(a) * 40 * q[1]]], "#3a404d", 0.7);
             }
             for (const [x, y, w] of [[80, 122, 20], [230, 162, 26], [120, 170, 22], [250, 132, 14]]) {
-              H3.a(0.45);
-              H3.ell(x, y, w, w * 0.18, "#26303f");
-              H3.a(0.35);
-              H3.ell(x - w * 0.2, y - 0.5, w * 0.6, w * 0.06, "#c4d4ec");
-              H3.a(1);
+              H4.a(0.45);
+              H4.ell(x, y, w, w * 0.18, "#26303f");
+              H4.a(0.35);
+              H4.ell(x - w * 0.2, y - 0.5, w * 0.6, w * 0.06, "#c4d4ec");
+              H4.a(1);
             }
           });
-          H3.wheel("#2a2e3a", "#9fd2ff", "STORM CLIFF");
-          H3.vignette(0.48);
+          H4.wheel("#2a2e3a", "#9fd2ff", "STORM CLIFF");
+          H4.vignette(0.48);
         },
         back(D) {
           const an = D.reduce ? 2.6 : D.T * 1.2, dx = Math.cos(an);
@@ -4511,7 +4665,7 @@ var Battles = (() => {
       pts.forEach(([x, y], i) => i ? g.lineTo(x * S2, y * S2) : g.moveTo(x * S2, y * S2));
       g.closePath();
     };
-    const H3 = {
+    const H4 = {
       rnd,
       a: (v) => {
         g.globalAlpha = v;
@@ -4577,7 +4731,7 @@ var Battles = (() => {
         return l;
       },
       sky: (cols, y0, y1) => {
-        g.fillStyle = H3.grad(y0, y1, cols);
+        g.fillStyle = H4.grad(y0, y1, cols);
         g.fillRect(0, px2(y0), px2(AW) + 1, px2(y1) - px2(y0));
       },
       glow: (x, y, r, c, a = 1, flat = 1) => {
@@ -4596,7 +4750,7 @@ var Battles = (() => {
         for (let i = 0; i < n2; i++) {
           const x = rnd() * AW, y = rnd() * ymax, big = rnd() < 0.16;
           g.globalAlpha = 0.45 + rnd() * 0.55;
-          H3.ell(x, y, big ? 0.55 : 0.32, big ? 0.55 : 0.32, big ? cols[0] : cols[1]);
+          H4.ell(x, y, big ? 0.55 : 0.32, big ? 0.55 : 0.32, big ? cols[0] : cols[1]);
         }
         g.globalAlpha = 1;
       },
@@ -4629,11 +4783,11 @@ var Battles = (() => {
       },
       /** The floor from the back wall to the front. */
       ground: (y0, cols) => {
-        g.fillStyle = H3.grad(y0, AH, cols);
+        g.fillStyle = H4.grad(y0, AH, cols);
         g.fillRect(0, px2(y0), px2(AW) + 1, px2(AH) - px2(y0) + 1);
       },
       /** The ring at `k` times its size. */
-      ring: (k, f) => H3.ell(RING.x, RING.y, RING.rx * k, RING.ry * k, f),
+      ring: (k, f) => H4.ell(RING.x, RING.y, RING.rx * k, RING.ry * k, f),
       ringLine: (k, c, w) => {
         g.strokeStyle = c;
         g.lineWidth = w * S2;
@@ -4655,14 +4809,14 @@ var Battles = (() => {
       fan: (n2, f, vy = 20) => {
         for (let i = 0; i < n2; i += 2) {
           const x0 = -260 + i / n2 * 840, x1 = -260 + (i + 1) / n2 * 840;
-          H3.poly([[160, vy], [x1, 190], [x0, 190]], f);
+          H4.poly([[160, vy], [x1, 190], [x0, 190]], f);
         }
       },
       /** Boards or courses across the floor, closer together the further off they are. */
       rows: (y0, n2, c, w = 0.5) => {
         for (let i = 1; i <= n2; i++) {
           const y = y0 + (AH + 6 - y0) * (i / n2) ** 1.9;
-          H3.line([[0, y], [AW, y]], c, w * (0.35 + 0.65 * (i / n2)));
+          H4.line([[0, y], [AW, y]], c, w * (0.35 + 0.65 * (i / n2)));
         }
       },
       /** `n` flat marks scattered on the floor, sized by how near they are: fn(x, y, size, i). */
@@ -4676,14 +4830,14 @@ var Battles = (() => {
       crowd: (x, y, shirt, skin) => crowd.push({ x, y, shirt, skin, hair: HAIR[Math.floor(rnd() * HAIR.length)], ph: rnd() * 6.28, hype: rnd() }),
       /** Rows of seats full of people; `skip(x, y)` leaves a place empty. */
       tiers: (tiers, shirts, skins, skip = () => false) => tiers.forEach(([y, h, f], t) => {
-        H3.r(0, y, AW, h, H3.grad(y, y + h, [f, "#0a1020"]));
-        H3.r(0, y + h - 0.8, AW, 0.8, "#070b16");
-        H3.r(0, y + h - 0.3, AW, 0.3, "#3a4766");
+        H4.r(0, y, AW, h, H4.grad(y, y + h, [f, "#0a1020"]));
+        H4.r(0, y + h - 0.8, AW, 0.8, "#070b16");
+        H4.r(0, y + h - 0.3, AW, 0.3, "#3a4766");
         for (let x = 1.5 + t % 2 * 2.2; x < AW - 2; x += 4.4) {
           if (rnd() < 0.07) continue;
           const jx = x + (rnd() - 0.5) * 0.9;
           const set = rnd() < 0.2 ? shirts[0] : shirts[1], shirt = set[Math.floor(rnd() * set.length)], skin = skins[Math.floor(rnd() * skins.length)];
-          if (!skip(jx, y)) H3.crowd(jx, y + 3.4, shirt, skin);
+          if (!skip(jx, y)) H4.crowd(jx, y + 3.4, shirt, skin);
         }
       }),
       /** The wheel in the middle: the four types' colours round the arena's name. */
@@ -4698,7 +4852,7 @@ var Battles = (() => {
           g.fill();
         }
         g.globalAlpha = 1;
-        H3.ell(x, cy, 37, 10.2, bg);
+        H4.ell(x, cy, 37, 10.2, bg);
         g.strokeStyle = fg;
         g.globalAlpha = 0.45;
         g.lineWidth = 0.5 * S2;
@@ -4742,12 +4896,12 @@ var Battles = (() => {
       /** The big screen over the stands (the arena writes on it). */
       board: () => {
         for (const x of [116, 200]) {
-          H3.r(x, 30, 4, 44, H3.grad(30, 74, ["#3a4668", "#1c2338"]));
-          H3.r(x, 30, 0.8, 44, "#5a688c");
+          H4.r(x, 30, 4, 44, H4.grad(30, 74, ["#3a4668", "#1c2338"]));
+          H4.r(x, 30, 0.8, 44, "#5a688c");
         }
-        H3.box(110, 1.5, 100, 31, 2.5, "#05070f");
-        H3.box(110.8, 2.3, 98.4, 29.4, 2, "#2b3654");
-        H3.box(112.4, 3.4, 95.2, 27.2, 1.2, "#0b1430");
+        H4.box(110, 1.5, 100, 31, 2.5, "#05070f");
+        H4.box(110.8, 2.3, 98.4, 29.4, 2, "#2b3654");
+        H4.box(112.4, 3.4, 95.2, 27.2, 1.2, "#0b1430");
       },
       /** Darkens the picture's edges, so the eye goes to the ring. */
       vignette: (a = 0.5) => {
@@ -4766,7 +4920,7 @@ var Battles = (() => {
           side.addColorStop(0.3, pad[2]);
           side.addColorStop(0.55, pad[1]);
           side.addColorStop(1, pad[3]);
-          H3.glow(p.x, p.y + d, p.rx * 1.35, "rgba(0,0,0,.75)", 0.8, 0.3);
+          H4.glow(p.x, p.y + d, p.rx * 1.35, "rgba(0,0,0,.75)", 0.8, 0.3);
           g.fillStyle = side;
           g.beginPath();
           g.ellipse(p.x * S2, (p.y + d) * S2, p.rx * S2, p.ry * S2, 0, 0, Math.PI);
@@ -4785,8 +4939,8 @@ var Battles = (() => {
             g.stroke();
           }
           g.globalAlpha = 1;
-          H3.ell(p.x, p.y, p.rx, p.ry, pad[0]);
-          g.fillStyle = H3.grad(p.y - p.ry, p.y + p.ry, [pad[2], pad[1]]);
+          H4.ell(p.x, p.y, p.rx, p.ry, pad[0]);
+          g.fillStyle = H4.grad(p.y - p.ry, p.y + p.ry, [pad[2], pad[1]]);
           g.beginPath();
           g.ellipse(p.x * S2, (p.y + 0.2) * S2, (p.rx - 3 * k) * S2, (p.ry - 1.1 * k) * S2, 0, 0, 7);
           g.fill();
@@ -4800,7 +4954,7 @@ var Battles = (() => {
         }
       }
     };
-    return H3;
+    return H4;
   }
 
   // ../CrankHog/src/renderer/src/features/battles/arena/pets/ink.ts
@@ -4845,14 +4999,14 @@ var Battles = (() => {
       this.m = was;
     }
     /** A solid part, lit and shaded. */
-    body(path2, fill, o = {}) {
+    body(path2, fill2, o = {}) {
       this.shapes.push({
         kind: "body",
         path: path2,
         m: this.m,
-        fill,
-        hi: o.hi ?? mix2(fill, "#fff4d8", 0.38),
-        lo: o.lo ?? mix2(fill, "#141a3c", 0.36),
+        fill: fill2,
+        hi: o.hi ?? mix2(fill2, "#fff4d8", 0.38),
+        lo: o.lo ?? mix2(fill2, "#141a3c", 0.36),
         depth: o.depth ?? 2.4,
         width: 0,
         alpha: o.alpha ?? 1,
@@ -4861,11 +5015,11 @@ var Battles = (() => {
       });
     }
     /** A flat patch on top: a marking, an eye. */
-    mark(path2, fill, alpha2 = 1) {
-      this.shapes.push({ kind: "mark", path: path2, m: this.m, fill, hi: "", lo: "", depth: 0, width: 0, alpha: alpha2, outline: false, edge: false });
+    mark(path2, fill2, alpha2 = 1) {
+      this.shapes.push({ kind: "mark", path: path2, m: this.m, fill: fill2, hi: "", lo: "", depth: 0, width: 0, alpha: alpha2, outline: false, edge: false });
     }
-    line(path2, fill, width, alpha2 = 1) {
-      this.shapes.push({ kind: "line", path: path2, m: this.m, fill, hi: "", lo: "", depth: 0, width, alpha: alpha2, outline: false, edge: false });
+    line(path2, fill2, width, alpha2 = 1) {
+      this.shapes.push({ kind: "line", path: path2, m: this.m, fill: fill2, hi: "", lo: "", depth: 0, width, alpha: alpha2, outline: false, edge: false });
     }
     /** Puts it all down on `g`, whose transform says where and how big. */
     draw(g, outline2 = 1.5) {
@@ -4988,19 +5142,19 @@ var Battles = (() => {
     const sway = Math.sin(t * 1.9) * 1.4;
     const honk = m2.t > 0 && t % 5 > 4.3 ? Math.abs(Math.sin(t * 16)) : 0;
     const white = "#f3f5f8";
-    const shade2 = { lo: "#aebad0", hi: "#ffffff" };
+    const shade6 = { lo: "#aebad0", hi: "#ffffff" };
     webbed(k, -7, 14, "#d0600f", 0.95);
     webbed(k, 3, 14, FOOT, 1.05);
-    k.body(`M-22,-26L-36,-33Q-37.5,-30 -34,-27L-37,-25Q-34,-19 -20,-17Z`, white, { ...shade2, depth: 2 });
-    k.body(`M-26,-22C-26,-33 -10,${-37 - b2} 4,-35C16,-33 20,-24 15,-16C9,-8 -8,-8 -18,-12C-23,-14 -26,-17 -26,-22Z`, white, { ...shade2, depth: 4 });
+    k.body(`M-22,-26L-36,-33Q-37.5,-30 -34,-27L-37,-25Q-34,-19 -20,-17Z`, white, { ...shade6, depth: 2 });
+    k.body(`M-26,-22C-26,-33 -10,${-37 - b2} 4,-35C16,-33 20,-24 15,-16C9,-8 -8,-8 -18,-12C-23,-14 -26,-17 -26,-22Z`, white, { ...shade6, depth: 4 });
     k.at(0, 0, 0, () => {
-      k.body(limb([[7, -25, 8], [13 + sway * 0.2, -36, 5.8], [11 + sway * 0.6, -48, 4.6], [16 + sway, -58, 4.8]]), white, { ...shade2, depth: 2.6 });
+      k.body(limb([[7, -25, 8], [13 + sway * 0.2, -36, 5.8], [11 + sway * 0.6, -48, 4.6], [16 + sway, -58, 4.8]]), white, { ...shade6, depth: 2.6 });
       k.at(17 + sway, -60, honk * -0.12, () => {
         k.body(`M6,0.6Q15,${1 + honk * 3} 17,${2.4 + honk * 4}Q14,${4 + honk * 4} 5,4Z`, "#c8590c", { depth: 1 });
         if (honk) k.mark(`M6,1L14,${1.6 + honk}L6,${2.6 + honk}Z`, "#a8212b");
         k.body(`M5,-4.6Q9,-3.4 18.4,0.2Q19.4,1.8 17,2Q10,2.2 5,1.8Z`, FOOT, { depth: 1.2 });
         k.mark(oval(11.4, -1.5, 0.9, 0.5), "#8a3a06");
-        k.body(oval(0.6, -1.2, 8, 7), white, { ...shade2, depth: 2.4 });
+        k.body(oval(0.6, -1.2, 8, 7), white, { ...shade6, depth: 2.4 });
         k.mark("M5.6,-5.6Q8,-3 7.4,2.8Q4.6,0 5.6,-5.6Z", FOOT);
         eye(k, 2.8, -2.4, 2.7, m2, { iris: "#1a2c55", lid: "#dfe5ee", brow: 0.55 });
       });
@@ -5204,19 +5358,19 @@ var Battles = (() => {
     const coat = "#a55a2a";
     const dark = "#5f2f16";
     const tan = "#e0a565";
-    const leg = (x, near) => {
+    const leg2 = (x, near) => {
       const c = near ? coat : mix2(coat, "#141a3c", 0.34);
       k.body(limb([[x, -14, 5.4], [x - 0.6, -6, 3.8], [x + 0.6, -3, 3.4]]), c, { depth: 1.6, edge: near });
       k.body(`M${x - 3.6},0Q${x - 4.4},-5 ${x + 1},-5Q${x + 7.4},-4.6 ${x + 7},0Z`, near ? tan : mix2(tan, "#141a3c", 0.34), { depth: 1.3 });
       k.line(`M${x + 3},-0.4v-1.7M${x + 5.2},-0.4v-1.5`, "#5f2f16", 0.8);
     };
     k.at(-38, -23, -0.75 + wag, () => k.body(limb([[2, 0, 3.4], [-7, -0.4, 2.5], [-16, -3.6, 0.9]]), coat, { depth: 1.3 }));
-    leg(-22, false);
-    leg(20, false);
+    leg2(-22, false);
+    leg2(20, false);
     k.body(`M-41,-20C-42,-29 -33,-31 -25,${-30 - b2 * 0.4}C-10,${-27.6 - b2} 6,${-28 - b2} 18,-32C28,-34 31,-23 27,-15C22,-8.6 6,-9 -6,-9.6C-18,-9 -28,-8.4 -34,-11C-39,-13 -41,-16 -41,-20Z`, coat, { depth: 3.6 });
     k.mark("M27,-24C28,-17 24,-10 14,-9.4C18,-14 21,-19 21,-26Z", tan);
-    leg(-31, true);
-    leg(12, true);
+    leg2(-31, true);
+    leg2(12, true);
     k.body(limb([[20, -23, 9.6], [28, -33, 7.6], [32, -40, 7]]), coat, { depth: 2.4 });
     k.body("M17.6,-31.6Q26,-24 34,-27.4L35.4,-31.4Q28,-29 20.4,-35.4Z", "#e0383b", { depth: 1.2 });
     k.body(oval(30, -25, 2.8), "#f2c230", { depth: 0.9 });
@@ -5390,9 +5544,9 @@ var Battles = (() => {
     const c = document.createElement("canvas");
     c.width = Math.round(AW2 * S2);
     c.height = Math.round(AH2 * S2);
-    const g = c.getContext("2d"), crowd = [], H3 = backdropKit(g, S2, crowd, TC);
-    th.bg(H3);
-    H3.pads([[ME, 1], [FOE, FAR]], th.pad || PAD);
+    const g = c.getContext("2d"), crowd = [], H4 = backdropKit(g, S2, crowd, TC);
+    th.bg(H4);
+    H4.pads([[ME, 1], [FOE, FAR]], th.pad || PAD);
     return BUILT[id] = { S: S2, c, crowd, th };
   }
   var ribbon = (txt, S2) => {
@@ -5430,7 +5584,7 @@ var Battles = (() => {
     const tween = (o, k, to, ms, ease2 = (t) => 1 - (1 - t) ** 3) => new Promise((res) => tws.push({ o, k, from: o[k], to, t0: clock, d: ms / 1e3, ease: ease2, res }));
     const both = (...p) => Promise.all(p);
     const parts = [], fx = [], texts = [];
-    let shake = 0, flashA = 0, flashC = "#fff", dark = 0, bars = 0, banner = null, hype = 0, pyroT = -9, ribbonX = 0;
+    let shake = 0, flashA = 0, flashC = "#fff", dark = 0, bars2 = 0, banner = null, hype = 0, pyroT = -9, ribbonX = 0;
     const bump = (a) => {
       if (!reduce) shake = Math.max(shake, a);
     };
@@ -5440,11 +5594,11 @@ var Battles = (() => {
         flashA = Math.min(0.22, a);
       }
     };
-    const P = (x, y, o = {}) => parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: (o.g || 0) * (th.lowg ? 0.3 : 1), life: o.life || 0.6, t: 0, s: o.s || 2, c: o.c || "#fff", drag: o.drag || 0.96, glow: o.glow, shrink: o.shrink !== false });
+    const P3 = (x, y, o = {}) => parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: (o.g || 0) * (th.lowg ? 0.3 : 1), life: o.life || 0.6, t: 0, s: o.s || 2, c: o.c || "#fff", drag: o.drag || 0.96, glow: o.glow, shrink: o.shrink !== false });
     const burst = (x, y, n2, col, sp = 80, o = {}) => {
       for (let i = 0; i < n2; i++) {
         const a = Math.random() * 6.28, v = sp * (0.3 + Math.random());
-        P(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * (o.flat || 1) - (o.up || 0), g: o.g || 0, life: 0.3 + Math.random() * (o.life || 0.6), s: o.s || 1 + Math.floor(Math.random() * 3), c: Array.isArray(col) ? col[i % col.length] : col, glow: o.glow });
+        P3(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * (o.flat || 1) - (o.up || 0), g: o.g || 0, life: 0.3 + Math.random() * (o.life || 0.6), s: o.s || 1 + Math.floor(Math.random() * 3), c: Array.isArray(col) ? col[i % col.length] : col, glow: o.glow });
       }
     };
     const FX = (dur, draw, front = true) => new Promise((res) => fx.push({ t0: clock, dur, draw, front, res }));
@@ -5596,7 +5750,7 @@ var Battles = (() => {
       glow(g, x, y, 20 + 20 * t, col, 0.6 * t);
       for (let i = 0; i < 4; i++) {
         const an = Math.random() * 6.28, r = 40 * (1 - t) + Math.random() * 10;
-        P(x + Math.cos(an) * r, y + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 60, vy: -Math.sin(an) * 40, life: 0.25, c: col, s: 2, glow: true });
+        P3(x + Math.cos(an) * r, y + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 60, vy: -Math.sin(an) * 40, life: 0.25, c: col, s: 2, glow: true });
       }
     }, false);
     const MOVESET = {
@@ -5682,7 +5836,7 @@ var Battles = (() => {
           const k = Math.min(1, t * 1.6), x = ball.x + (d.at.x - ball.x) * k, y = ball.y + (d.at.y - 12 - ball.y) * k, R2 = 12 - 4 * k;
           ball.r += 0.4;
           rock(x, y, R2, ball.r);
-          if (k < 1) P(x, y + R2, { vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, g: 120, c: "#9a8f7a", life: 0.5 });
+          if (k < 1) P3(x, y + R2, { vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, g: 120, c: "#9a8f7a", life: 0.5 });
         });
         await wait(620);
         await hit(a, d, 80, "climb", { big: false });
@@ -5701,7 +5855,7 @@ var Battles = (() => {
           await FX(0.22, (g, t) => {
             const zx = sx + (x - sx) * t, zy = sy + (y - sy) * t + Math.sin(t * 9) * 12;
             rock(zx, zy, 4.2, t * 12);
-            P(zx, zy, { c: "#a8f0b8", life: 0.25, s: 2, glow: true });
+            P3(zx, zy, { c: "#a8f0b8", life: 0.25, s: 2, glow: true });
           });
           bump(2);
           burst(x, y, 10, ["#a8f0b8", "#8a7656"], 70);
@@ -5729,7 +5883,7 @@ var Battles = (() => {
       "Long pull": async (a, d) => {
         await charge(a, "#9fd2ff", 900);
         const [sx, sy] = centre(a), [x, y] = centre(d);
-        for (let i = 0; i < 12; i++) P(a.at.x - a.side * 10, a.at.y - 10, { vx: -a.side * 30, vy: -40 - Math.random() * 30, c: "#c9d6e6", life: 1, s: 4, drag: 0.98 });
+        for (let i = 0; i < 12; i++) P3(a.at.x - a.side * 10, a.at.y - 10, { vx: -a.side * 30, vy: -40 - Math.random() * 30, c: "#c9d6e6", life: 1, s: 4, drag: 0.98 });
         await FX(0.7, (g, t) => {
           const k = Math.min(1, t * 3);
           g.globalCompositeOperation = "lighter";
@@ -5806,7 +5960,7 @@ var Battles = (() => {
             g.stroke();
           }
           g.globalAlpha = 1;
-          if (Math.random() < 0.6) P(x + (Math.random() - 0.5) * 30, y - Math.random() * 60, { vx: (Math.random() - 0.5) * 80, vy: -30, c: "#dcb8ff", life: 0.4, glow: true });
+          if (Math.random() < 0.6) P3(x + (Math.random() - 0.5) * 30, y - Math.random() * 60, { vx: (Math.random() - 0.5) * 80, vy: -30, c: "#dcb8ff", life: 0.4, glow: true });
         });
         await wait(560);
         await both(tween(d, "oy", -36, 400), tween(d, "rot", 6.28 * 2, 900, (t) => t));
@@ -5823,7 +5977,7 @@ var Battles = (() => {
           for (let i = 0; i < 3; i++) ring2(g, x, y + 10 - i * 14, 20 + i * 3, 0.9 - t * 0.5, "#dcb8ff", 1.5);
           for (let i = 0; i < 6; i++) {
             const an = clock * 10 + i;
-            P(x + Math.cos(an) * 24, y + Math.sin(an) * 9, { c: "#dcb8ff", life: 0.2, glow: true });
+            P3(x + Math.cos(an) * 24, y + Math.sin(an) * 9, { c: "#dcb8ff", life: 0.2, glow: true });
           }
         });
         say("Snap up", a.at.x, a.at.y - a.at.h - 12, "#dcb8ff", 10);
@@ -5861,7 +6015,7 @@ var Battles = (() => {
           glow(g, sx, sy, 30 + 50 * t, "rgba(242,194,58,.9)", t);
           for (let i = 0; i < 6; i++) {
             const an = Math.random() * 6.28, r = 70 * (1 - t) + 10;
-            P(sx + Math.cos(an) * r, sy + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 90, vy: -Math.sin(an) * 54, c: i % 2 ? "#f2c23a" : "#fff", life: 0.3, s: 2, glow: true });
+            P3(sx + Math.cos(an) * r, sy + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 90, vy: -Math.sin(an) * 54, c: i % 2 ? "#f2c23a" : "#fff", life: 0.3, s: 2, glow: true });
           }
           bump(1.5);
         });
@@ -5913,7 +6067,7 @@ var Battles = (() => {
           g.globalCompositeOperation = "lighter";
           const [x, y] = centre(a);
           glow(g, x, y, 60, "rgba(106,221,136,.7)", Math.sin(t * 3.14));
-          for (let i = 0; i < 5; i++) P(a.at.x + (Math.random() - 0.5) * 60, a.at.y, { vy: -60 - Math.random() * 60, c: i % 2 ? "#6add88" : "#9fd2ff", life: 0.8, s: 2, glow: true, drag: 1 });
+          for (let i = 0; i < 5; i++) P3(a.at.x + (Math.random() - 0.5) * 60, a.at.y, { vy: -60 - Math.random() * 60, c: i % 2 ? "#6add88" : "#9fd2ff", life: 0.8, s: 2, glow: true, drag: 1 });
         });
         a.legs = a.heal ?? a.legs;
         say("+40 % Legs, whole team", a.at.x, a.at.y - a.at.h - 16, "#6add88", 12, { dur: 1.6 });
@@ -6120,13 +6274,13 @@ var Battles = (() => {
       L.globalCompositeOperation = "source-over";
       L.clearRect(0, 0, px2, px2);
       if (p.flash > 0) p.hurtT = T7;
-      const ink2 = new Ink();
-      p.art.draw(ink2, { t: reduce ? 0 : T7 + (p.side > 0 ? 0 : 1.3), hurt: T7 - p.hurtT < 0.4, tired: p.shown < 25 });
+      const ink3 = new Ink();
+      p.art.draw(ink3, { t: reduce ? 0 : T7 + (p.side > 0 ? 0 : 1.3), hurt: T7 - p.hurtT < 0.4, tired: p.shown < 25 });
       L.translate(px2 / 2, px2 / 2);
       L.rotate(p.rot);
       L.scale(p.side * p.u * p.sc * S2, p.u * p.sc * S2);
       L.translate(0, up / p.u);
-      ink2.draw(L, 1.1 / p.u);
+      ink3.draw(L, 1.1 / p.u);
       L.setTransform(1, 0, 0, 1, 0, 0);
       L.globalCompositeOperation = "source-atop";
       const lit = L.createLinearGradient(0, px2 * 0.2, 0, px2 * 0.8);
@@ -6379,7 +6533,7 @@ var Battles = (() => {
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
       if (clock - pyroT < 1.4 && !reduce && th.pyro) [40, 110, 210, 280].forEach((x) => {
-        for (let i = 0; i < 3; i++) P(x + (Math.random() - 0.5) * 3, 78, { vy: -120 - Math.random() * 90, vx: (Math.random() - 0.5) * 20, c: ["#fff6d6", "#fdc357", "#e88826", "#e0383b"][Math.floor(Math.random() * 4)], life: 0.5, s: 3, glow: true, drag: 0.97 });
+        for (let i = 0; i < 3; i++) P3(x + (Math.random() - 0.5) * 3, 78, { vy: -120 - Math.random() * 90, vx: (Math.random() - 0.5) * 20, c: ["#fff6d6", "#fdc357", "#e88826", "#e0383b"][Math.floor(Math.random() * 4)], life: 0.5, s: 3, glow: true, drag: 0.97 });
       });
       if (api.dark > 0) {
         ctx.fillStyle = `rgba(3,5,12,${api.dark})`;
@@ -6513,7 +6667,7 @@ var Battles = (() => {
       T: 0,
       hype: 0,
       reduce,
-      P: (x, y, o) => P(x, y, o),
+      P: (x, y, o) => P3(x, y, o),
       r: (x, y, w, h, c) => {
         ctx.fillStyle = c;
         ctx.fillRect(x * S2, y * S2, w * S2, h * S2);
@@ -6784,11 +6938,11 @@ var Battles = (() => {
 
   // ../CrankHog/src/core/campaign/world/paint.ts
   var Painter = class {
-    constructor(w, h, fill) {
+    constructor(w, h, fill2) {
       this.w = w;
       this.h = h;
       __publicField(this, "grid");
-      this.grid = Array.from({ length: h }, () => Array.from({ length: w }, () => fill));
+      this.grid = Array.from({ length: h }, () => Array.from({ length: w }, () => fill2));
     }
     rect(x, y, w, h, ch) {
       for (let j = y; j < y + h; j++) {
@@ -7129,7 +7283,12 @@ var Battles = (() => {
   ];
 
   // ../CrankHog/src/core/pixel-road/noise.ts
+  var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  var mod = (a, n2) => (a % n2 + n2) % n2;
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+  function bayer(x, y) {
+    return BAYER[(y & 3) << 2 | x & 3] ?? 0.5;
+  }
 
   // ../CrankHog/src/core/pixel-road/road.ts
   var ROAD_HEIGHT_MAX = 20;
@@ -10360,16 +10519,16 @@ var Battles = (() => {
       /* a filled polygon, pixel by pixel: a pixel is in when its middle is, so edges stay hard */
       t(pts, c) {
         g.fillStyle = c;
-        const P = pts.map((q) => [q[0] * u, q[1] * u]);
+        const P3 = pts.map((q) => [q[0] * u, q[1] * u]);
         let y0 = Infinity, y1 = -Infinity;
-        for (const q of P) {
+        for (const q of P3) {
           y0 = Math.min(y0, q[1]);
           y1 = Math.max(y1, q[1]);
         }
         for (let Y = Math.floor(y0); Y < Math.ceil(y1); Y++) {
           const yc = Y + 0.5, xs = [];
-          for (let i = 0; i < P.length; i++) {
-            const a = P[i], b2 = P[(i + 1) % P.length];
+          for (let i = 0; i < P3.length; i++) {
+            const a = P3[i], b2 = P3[(i + 1) % P3.length];
             if (a[1] <= yc !== b2[1] <= yc) xs.push(a[0] + (yc - a[1]) / (b2[1] - a[1]) * (b2[0] - a[0]));
           }
           xs.sort((a, b2) => a - b2);
@@ -10658,7 +10817,7 @@ var Battles = (() => {
     const step = [0, 1, 0, -1][fr % 4], bob = fr % 2 ? 1 : 0, breathe = 0;
     const B = o.bulk || 0;
     const by = (o.tall ? -1 : 0) + (o.hunch ? 1 : 0) + (o.size < 0.9 ? o.legs ? 1 : 3 : 0) - Math.round(B * 0.4);
-    const W3 = o.heavy ? 1 : 0, TH = o.thin ? -1 : 0;
+    const W4 = o.heavy ? 1 : 0, TH = o.thin ? -1 : 0;
     if (dir === 1) {
       r(10 + step, 24, 3, 4, o.pants);
       r(12 - step, 24, 3, 4, shade(o.pants));
@@ -10676,7 +10835,7 @@ var Battles = (() => {
       outline(c, "#05070c");
       return c;
     }
-    const bw = 6 + W3 + TH + B * 0.7, ty = 16 + by + bob;
+    const bw = 6 + W4 + TH + B * 0.7, ty = 16 + by + bob;
     if (o.bare) {
       K3.s(12, ty + 4, bw, 5 + B * 0.2, o.hide, o.sh, o.dk, 0.3);
       if (dir !== 2) {
@@ -10780,9 +10939,9 @@ var Battles = (() => {
     if (o.kerchief) {
       r(9, ty - 1, 6, 1, o.kerchief);
     }
-    const ay = ty + 3, ar = 2 + B * 0.35, ary = 2.5 + B * 0.35, arm = o.jumper ? o.shirt : o.hide;
+    const ay = ty + 3, ar = 2 + B * 0.35, ary = 2.5 + B * 0.35, arm2 = o.jumper ? o.shirt : o.hide;
     if (dir === 1) {
-      e(12 - step, ay + 1, ar, ary, arm);
+      e(12 - step, ay + 1, ar, ary, arm2);
       if (o.jumper) {
         r(10.6 - step, ay + 2.6, 2.8, 0.8, o.shirt2);
         p(11.4 - step, ay + 3.4, o.hide);
@@ -10791,8 +10950,8 @@ var Battles = (() => {
         p(11.6 - step, ay - 0.4, "#9a4a3a");
       }
     } else {
-      e(12 - bw - 0.5 + B * 0.2, ay + step * 0.5, ar, ary, arm);
-      e(12 + bw + 0.5 - B * 0.2, ay - step * 0.5, ar, ary, arm);
+      e(12 - bw - 0.5 + B * 0.2, ay + step * 0.5, ar, ary, arm2);
+      e(12 + bw + 0.5 - B * 0.2, ay - step * 0.5, ar, ary, arm2);
       if (o.jumper) for (const [x, sg] of [[12 - bw - 0.5, 1], [12 + bw + 0.5, -1]]) {
         r(x - 1.6, ay + sg * step * 0.5 + 1.6, 3.2, 0.8, o.shirt2);
         p(x - 0.3, ay + sg * step * 0.5 + 2.4, o.hide);
@@ -10841,35 +11000,35 @@ var Battles = (() => {
   }
   function carried(K3, dir, ay) {
     const { r, e, p } = K3;
-    const H3 = C2.hester, gown = H3.dungarees, gownD = shade(H3.dungarees);
+    const H4 = C2.hester, gown = H4.dungarees, gownD = shade(H4.dungarees);
     if (dir === 2) {
-      e(6.6, ay - 2.4, 3.4, 3, H3.hairC);
-      e(6.2, ay - 1.2, 2.6, 1.8, H3.hide);
-      r(4.4, ay - 0.4, 4.6, 2.6, H3.shirt);
+      e(6.6, ay - 2.4, 3.4, 3, H4.hairC);
+      e(6.2, ay - 1.2, 2.6, 1.8, H4.hide);
+      r(4.4, ay - 0.4, 4.6, 2.6, H4.shirt);
       r(15.6, ay + 1.2, 7.4, 2.8, gown);
       r(15.6, ay + 3.4, 7.4, 0.6, gownD);
-      r(22.4, ay + 0.8, 2, 3.6, H3.hide);
-      r(22.4, ay + 3.8, 2, 0.6, H3.dk);
+      r(22.4, ay + 0.8, 2, 3.6, H4.hide);
+      r(22.4, ay + 3.8, 2, 0.6, H4.dk);
       return;
     }
     if (dir === 1) {
       e(8, ay + 2.6, 5.6, 2.2, gown);
       r(4, ay + 3.6, 8, 1, gownD);
-      e(11.4, ay + 2, 2, 1.8, H3.shirt);
-      e(13.6, ay + 1.4, 2.6, 2.3, H3.hide);
-      e(13.8, ay - 0.4, 1.8, 1.1, H3.hairC);
-      r(2.2, ay + 2.6, 1.6, 1.4, H3.hide);
+      e(11.4, ay + 2, 2, 1.8, H4.shirt);
+      e(13.6, ay + 1.4, 2.6, 2.3, H4.hide);
+      e(13.8, ay - 0.4, 1.8, 1.1, H4.hairC);
+      r(2.2, ay + 2.6, 1.6, 1.4, H4.hide);
       return;
     }
     e(12.6, ay + 2.6, 6.6, 2.2, gown);
     r(7, ay + 3.8, 11, 1, gownD);
-    e(8.8, ay + 2, 2.2, 1.8, H3.shirt);
-    e(6, ay + 1.2, 2.8, 2.4, H3.hide);
-    e(5.4, ay - 0.6, 2, 1.2, H3.hairC);
-    r(4.6, ay + 0.6, 1, 0.8, H3.sh);
-    r(7.4, ay + 0.6, 1, 0.8, H3.sh);
-    r(18.6, ay + 2.6, 2.2, 1.4, H3.hide);
-    p(8, ay + 3.4, H3.dk);
+    e(8.8, ay + 2, 2.2, 1.8, H4.shirt);
+    e(6, ay + 1.2, 2.8, 2.4, H4.hide);
+    e(5.4, ay - 0.6, 2, 1.2, H4.hairC);
+    r(4.6, ay + 0.6, 1, 0.8, H4.sh);
+    r(7.4, ay + 0.6, 1, 0.8, H4.sh);
+    r(18.6, ay + 2.6, 2.2, 1.4, H4.hide);
+    p(8, ay + 3.4, H4.dk);
   }
   function item2(K3, it, x, y) {
     const { r, p, e } = K3;
@@ -11271,14 +11430,14 @@ var Battles = (() => {
     const K3 = kit(g);
     const { r, e, p } = K3;
     const q = SC, line2 = (x0, y0, x1, y1, col, w = 1) => {
-      const P = w > 1 ? Math.max(1, Math.round(w * q * 0.7)) : 1, n2 = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2 * q);
+      const P3 = w > 1 ? Math.max(1, Math.round(w * q * 0.7)) : 1, n2 = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2 * q);
       const seen = /* @__PURE__ */ new Set();
       g.fillStyle = col;
       for (let i = 0; i <= n2; i++) {
         const X = Math.round((x0 + (x1 - x0) * i / n2) * q), Y = Math.round((y0 + (y1 - y0) * i / n2) * q), k = X + "," + Y;
         if (seen.has(k)) continue;
         seen.add(k);
-        g.fillRect(X, Y, P, P);
+        g.fillRect(X, Y, P3, P3);
       }
     };
     const wheel = (cx, cy) => {
@@ -11514,9 +11673,9 @@ var Battles = (() => {
       rect(g, x, y + 13, TILE, 1, "#8a5a34");
     }
   }
-  function wood(g, x, y, w, h, base, dark, light) {
+  function wood(g, x, y, w, h, base, dark, light3) {
     rect(g, x, y, w, h, base);
-    rect(g, x, y, w, 1, light);
+    rect(g, x, y, w, 1, light3);
     rect(g, x, y + h - 1, w, 1, dark);
     rect(g, x + w - 1, y, 1, h, dark);
   }
@@ -12071,6 +12230,4587 @@ var Battles = (() => {
     return c;
   }
 
+  // ../CrankHog/src/core/pixel-road/sprite-parts.ts
+  var PART = { none: 0, body: 1, outline: 2, tusk: 3, snout: 4, wheel: 5 };
+  var W3 = 72;
+  var H3 = 64;
+  var OX = 34;
+  var OY = 58;
+  var Canvas = class {
+    constructor() {
+      __publicField(this, "px", new Uint32Array(W3 * H3));
+      __publicField(this, "part", new Uint8Array(W3 * H3));
+    }
+    dot(x, y, c, part = PART.body) {
+      const X = Math.round(x);
+      const Y = Math.round(y);
+      if (X < 0 || Y < 0 || X >= W3 || Y >= H3) return;
+      this.px[Y * W3 + X] = c >>> 0;
+      this.part[Y * W3 + X] = part;
+    }
+    rect(x, y, w, h, c, part = PART.body) {
+      for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) this.dot(x + xx, y + yy, c, part);
+    }
+    line(x0, y0, x1, y1, c, th = 1, part = PART.body) {
+      let X0 = Math.round(x0);
+      let Y0 = Math.round(y0);
+      const X1 = Math.round(x1);
+      const Y1 = Math.round(y1);
+      const dx = Math.abs(X1 - X0);
+      const sx = X0 < X1 ? 1 : -1;
+      const dy = -Math.abs(Y1 - Y0);
+      const sy = Y0 < Y1 ? 1 : -1;
+      let err = dx + dy;
+      const o = Math.floor((th - 1) / 2);
+      for (; ; ) {
+        this.rect(X0 - o, Y0 - o, th, th, c, part);
+        if (X0 === X1 && Y0 === Y1) break;
+        const e2 = 2 * err;
+        if (e2 >= dy) {
+          err += dy;
+          X0 += sx;
+        }
+        if (e2 <= dx) {
+          err += dx;
+          Y0 += sy;
+        }
+      }
+    }
+    circle(cx, cy, r, c, part = PART.body) {
+      const X = Math.round(cx);
+      const Y = Math.round(cy);
+      let x = r;
+      let y = 0;
+      let err = 1 - r;
+      while (x >= y) {
+        for (const [a, b2] of [[x, y], [y, x], [-y, x], [-x, y], [-x, -y], [-y, -x], [y, -x], [x, -y]]) this.dot(X + a, Y + b2, c, part);
+        y++;
+        if (err < 0) err += 2 * y + 1;
+        else {
+          x--;
+          err += 2 * (y - x) + 1;
+        }
+      }
+    }
+    disc(cx, cy, r, c, part = PART.body) {
+      const X = Math.round(cx);
+      const Y = Math.round(cy);
+      const ri = Math.ceil(r);
+      for (let dy = -ri; dy <= ri; dy++) {
+        const q = r * r - dy * dy;
+        if (q < 0) continue;
+        const w = Math.round(Math.sqrt(q));
+        this.rect(X - w, Y + dy, 2 * w + 1, 1, c, part);
+      }
+    }
+    /** Lays `src`'s opaque pixels, and their parts, over this one's. */
+    paste(src) {
+      for (let i = 0; i < src.px.length; i++) {
+        if (!alpha(src.px[i] ?? 0)) continue;
+        this.px[i] = src.px[i];
+        this.part[i] = src.part[i];
+      }
+    }
+    /** Rings every opaque pixel in the outline colour, on its four sides. */
+    outline(c) {
+      const src = this.px.slice();
+      for (let y = 0; y < H3; y++)
+        for (let x = 0; x < W3; x++) {
+          const i = y * W3 + x;
+          if (alpha(src[i] ?? 0)) continue;
+          const near = x > 0 && alpha(src[i - 1] ?? 0) || x < W3 - 1 && alpha(src[i + 1] ?? 0) || y > 0 && alpha(src[i - W3] ?? 0) || y < H3 - 1 && alpha(src[i + W3] ?? 0);
+          if (near) {
+            this.px[i] = c >>> 0;
+            this.part[i] = PART.outline;
+          }
+        }
+    }
+  };
+
+  // ../CrankHog/src/core/pixel-road/clav-head.ts
+  var CLAV_PHOTO = { size: 288, crop: { x: 60, y: 6, w: 213, h: 279 } };
+  var PHOTO_GROW = 1.35;
+  function photoOver(x, y, w, h) {
+    const ph = h * PHOTO_GROW;
+    const pw = ph * CLAV_PHOTO.crop.w / CLAV_PHOTO.crop.h;
+    return { x: x + w / 2 - pw / 2, y: y + h - ph, w: pw, h: ph };
+  }
+  var CLAV_ROAD = {
+    rows: [
+      "...aaa....",
+      ".baaaaaa..",
+      ".bccdcbaa.",
+      "cceegffca.",
+      "bdeghgfeba",
+      "bcchhdccba",
+      "cccdfcceba",
+      "dfeeffggcb",
+      "egfddhhgd.",
+      "effffhhfd.",
+      "efefefgf..",
+      ".egghhgf..",
+      ".dfhhfe...",
+      "..dddd...."
+    ],
+    pal: { a: "#201a16", b: "#483229", c: "#7c4c3c", d: "#9e604c", e: "#b47c5c", f: "#c48967", g: "#cc9574", h: "#d4a285" },
+    chin: 4
+  };
+  var CLAV_AVATAR = {
+    rows: [
+      "........bbb...........",
+      ".......bbaaaabb.......",
+      "....baaaaaaaaaaaa.....",
+      "..ebaaaaaaaaaaaaa.....",
+      "..cbbbbbccccbbbaaaa...",
+      ".jbbceeefggggfdcbbaa..",
+      "lcbdeggfgiihhhgecbba..",
+      "lccefhigiiiiiihgfcaab.",
+      "lbdfdighijiiiiihgdbab.",
+      ".bdgggijkkjiiiiigdbaab",
+      ".adfgijlllkkiihhgecbbb",
+      ".acccceklljecccdeecbab",
+      ".bdggggjlljhgiigcedbab",
+      ".bgdceffikhfdcfhiedbaa",
+      "ecfcbgfdiiffcadfjgdbb.",
+      ".eghjhdehhhfhihhjgecb.",
+      ".gikihdhkhhiikkkjhe.e.",
+      ".gjkkiffifikkkllkge...",
+      ".giikkhdhchklllkkge...",
+      ".fiikkhhkihklllkife...",
+      ".fhikihhiiikllkkife...",
+      ".ghiiighhhhikkkiifg...",
+      ".ghhkffjllffkkikif....",
+      ".gghkhfhhhhhklikif....",
+      ".gfhkkkkkkkllkiihg....",
+      "..fgikkkikllkihhg.....",
+      "..gfgikkllkiihhgj.....",
+      "...edhjlllkigggj......",
+      "....eegiiigffg........",
+      "......eddde..........."
+    ],
+    pal: { a: "#1b1511", b: "#30241e", c: "#5a362b", d: "#814835", e: "#8e5c4d", f: "#a95c48", g: "#ad785a", h: "#c28460", i: "#c78e6d", j: "#c2967c", k: "#d49d7d", l: "#d3a991" },
+    chin: 8
+  };
+
+  // ../CrankHog/src/core/pixel-road/costumes-shop.ts
+  var along = (x, y) => (x + 5) * 0.78 - (y + 23) * 0.625;
+  var across = (x, y) => (x + 5) * 0.62 + (y + 23) * 0.78;
+  var mod2 = (n2, m2) => (n2 % m2 + m2) % m2;
+  function shopCostumeColour(pattern2, x, y, part, skin) {
+    const u = along(x, y);
+    const d = across(x, y);
+    const sh = part === "shade";
+    const arm2 = part === "sleeve" || part === "far-sleeve";
+    switch (pattern2) {
+      case "tourist": {
+        const k = COSTUME_INK.tourist;
+        if (arm2) return mod2(y, 3) === 0 ? k.stripe : k.shirt;
+        if (sh) return k.shirtD;
+        return mod2(Math.round(u), 3) === 1 ? k.stripe : k.shirt;
+      }
+      case "farmer": {
+        const k = COSTUME_INK.farmer;
+        const check = mod2(x, 3) === 0 || mod2(y, 3) === 0 ? k.shirtD : k.shirt;
+        if (arm2) return check;
+        if (u <= 1.6) return sh ? k.denimD : k.denim;
+        if (d >= 0.3 && u <= 8.2) {
+          if (Math.round(u) === 7 && Math.round(d) === 1) return k.brass;
+          return sh ? k.denimD : k.denim;
+        }
+        if (u > 7.6 && Math.abs(d - (0.6 - (u - 7.6) * 0.5)) < 0.65) return k.denim;
+        return sh ? k.shirtD : check;
+      }
+      case "suit": {
+        const k = COSTUME_INK.suit;
+        if (arm2) return k.jacket;
+        if (u >= 11.4 && d > 0.5) return k.tie;
+        if (d > 0.9 && u > 5.5) return k.shirt;
+        return sh ? k.jacketD : k.jacket;
+      }
+      case "banana": {
+        const k = COSTUME_INK.banana;
+        if (arm2) return mhash(x + 31, y + 5) < 0.08 ? k.spot : k.peel;
+        if (u < 1.2 && d < 0.6) return k.tip;
+        if (sh) return k.peelD;
+        if (mhash(x + 11, y + 7) < 0.07) return k.spot;
+        return Math.abs(d + 0.6) < 0.4 ? k.ridge : k.peel;
+      }
+      case "hotdog": {
+        const k = COSTUME_INK.hotdog;
+        if (arm2) return k.bun;
+        if (d > 0.5) return sh ? k.sausageD : k.sausage;
+        return d < -1.3 ? k.bunL : k.bun;
+      }
+      case "dino": {
+        const k = COSTUME_INK.dino;
+        if (arm2) return k.green;
+        if (sh) return darken(k.belly, 0.8);
+        if (d > 1.1) return k.belly;
+        return mhash(x + 3, y + 40) < 0.1 ? k.greenD : k.green;
+      }
+      case "astro": {
+        const k = COSTUME_INK.astro;
+        if (arm2) return k.suit;
+        if (sh) return k.suitD;
+        if (u > 5.5 && u < 9 && d > 0.6) return Math.round(u) === 7 && Math.round(d) === 1 ? k.light : k.panel;
+        return Math.round(u) === 3 || Math.round(u) === 10 ? k.seam : k.suit;
+      }
+      case "jester": {
+        const k = COSTUME_INK.jester;
+        if (arm2) return part === "sleeve" ? k.gold : k.red;
+        const red2 = mod2(Math.floor((x + y) / 2) + Math.floor((x - y) / 2), 2) === 0;
+        return sh ? red2 ? k.redD : k.goldD : red2 ? k.red : k.gold;
+      }
+      case "hogsuit": {
+        const k = COSTUME_INK.hogsuit;
+        if (arm2) return k.brown;
+        if (sh) return k.brownD;
+        return d > 1.1 ? k.belly : k.brown;
+      }
+      case "chef": {
+        const k = COSTUME_INK.chef;
+        if (arm2) return k.white;
+        if (sh) return k.whiteD;
+        if (u >= 12) return k.whiteD;
+        if ((Math.round(d) === 0 || Math.round(d) === 2) && [4, 7, 10].includes(Math.round(u))) return k.button;
+        return k.white;
+      }
+      case "lifeguard": {
+        const k = COSTUME_INK.lifeguard;
+        if (arm2) return skin;
+        if (u >= 11.8) return k.red;
+        return sh ? k.topD : k.top;
+      }
+    }
+  }
+
+  // ../CrankHog/src/core/pixel-road/sprites-wardrobe.ts
+  var NIGHT5 = hex(BRAND.night);
+  var SHADES = { "#1e59cd": "#153f99", "#2e3a5c": "#1f2842", "#efb98f": "#c9906a", "#dfe5ee": "#9aa6b8" };
+  var shade2 = (c) => SHADES[c] ? hex(SHADES[c]) : mix(hex(c), NIGHT5, 0.32);
+  var shadeOf = shade2;
+  var STEEL = hex("#c9ccd1");
+  var RIM = hex("#3b4252");
+  var DISC = hex("#2a2f3c");
+  var ROMAN_RED2 = "#a8212b";
+  var lerp3 = (a, b2, t) => [a[0] + (b2[0] - a[0]) * t, a[1] + (b2[1] - a[1]) * t];
+  var keys = /* @__PURE__ */ new WeakMap();
+  function lookKey(look) {
+    let key = keys.get(look);
+    if (key === void 0) {
+      key = JSON.stringify(look);
+      keys.set(look, key);
+    }
+    return key;
+  }
+  function lookKit(look) {
+    const { jersey: j, pants: p, bike: b2, helmet: h } = look;
+    return {
+      jersey: hex(j.base),
+      jerseyShade: shade2(j.base),
+      shorts: hex(p.base),
+      shortsFar: shade2(p.base),
+      skin: hex(look.body.skin),
+      skinFar: shade2(look.body.skin),
+      shoe: hex(p.shoes ?? "#1a2034"),
+      frame: hex(b2.colour),
+      frameFar: shade2(b2.colour),
+      tire: hex("#171b26"),
+      spoke: hex(b2.spokes ?? "#8a94a8"),
+      hub: hex("#c8cfdb"),
+      helmet: hex(h.shell),
+      stripe: hex(h.trim),
+      head: "human"
+    };
+  }
+  function fill(pen, pts, c) {
+    const ys = pts.map((p) => p[1]);
+    for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+      const xs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const [x0, y0] = pts[i];
+        const [x1, y1] = pts[(i + 1) % pts.length];
+        if (y0 <= y && y < y1 || y1 <= y && y < y0) xs.push(x0 + (y - y0) / (y1 - y0) * (x1 - x0));
+      }
+      xs.sort((a, b2) => a - b2);
+      for (let i = 0; i + 1 < xs.length; i += 2) pen.L([xs[i], y], [xs[i + 1], y], c, 2);
+    }
+  }
+  function wheelExtras(wheels2, cx, cy, r, b2, rear, tire, spin = 0) {
+    if (b2.frame === "gravel" || b2.frame === "mtb") wheels2.circle(cx, cy, r + 1, tire, PART.wheel);
+    if (b2.frame === "mtb") {
+      wheels2.circle(cx, cy, r - 2, tire, PART.wheel);
+      for (let k = 0; k < 8; k++) {
+        const a = spin + k * Math.PI / 4;
+        if (Math.sin(a) > 0.6) continue;
+        wheels2.dot(cx + Math.cos(a) * (r + 2), cy + Math.sin(a) * (r + 2), tire, PART.wheel);
+      }
+    }
+    if (b2.wheels === "disc" && rear) {
+      wheels2.disc(cx, cy, r - 2, DISC, PART.wheel);
+      for (const a of [-2.2, -1.8, -1.4]) wheels2.dot(cx + Math.cos(a) * (r - 3), cy + Math.sin(a) * (r - 3), hex(b2.trim), PART.wheel);
+      return true;
+    }
+    if (b2.wheels === "deep" || b2.wheels === "disc") {
+      wheels2.circle(cx, cy, r - 2, RIM, PART.wheel);
+      wheels2.dot(cx + r - 2, cy, hex(b2.trim), PART.wheel);
+    }
+    return false;
+  }
+  var tubeWidth = (b2) => b2.frame === "aero" || b2.frame === "tt" ? 3 : 2;
+  function bars(pen, b2, c) {
+    const { L } = pen;
+    if (b2.frame === "track") {
+      L([9, -20], [13, -21], c, 1);
+      L([13, -21], [14, -23], c, 1);
+    } else if (b2.frame === "tt") {
+      L([9, -20], [12, -21], c, 1);
+      L([9, -21], [16, -21], c, 1);
+      L([10, -22], [12, -22], c, 1);
+    } else if (b2.frame === "mtb") {
+      L([9, -20], [12, -21], c, 1);
+      L([12, -21], [13, -19], c, 1);
+    } else {
+      L([9, -20], [12, -20], c, 1);
+      L([12, -20], b2.frame === "gravel" ? [13, -17] : [12, -17], c, 1);
+    }
+  }
+  function fork(pen, b2, top, axle) {
+    if (b2.frame !== "mtb") return;
+    pen.L(top, lerp3(top, axle, 0.45), STEEL, 2);
+    pen.L(lerp3(top, axle, 0.4), axle, hex(b2.trim), 3);
+  }
+  function lugs(pen, b2, joints) {
+    if (b2.frame !== "steel") return;
+    for (const [x, y] of joints) {
+      const [X, Y] = pen.P(x, y);
+      pen.body.dot(X, Y, hex(b2.trim));
+    }
+  }
+  function chariot(pen, b2) {
+    const bronze = hex(b2.trim);
+    const red2 = hex(b2.spokes ?? ROMAN_RED2);
+    fill(
+      pen,
+      [
+        [-19, -8],
+        [-19, -13],
+        [-16, -16],
+        [-10, -17],
+        [-4, -17],
+        [-4, -8]
+      ],
+      bronze
+    );
+    pen.L([-4, -17], [-2, -20], bronze, 2);
+    pen.L([-17, -15], [-5, -16], red2, 1);
+    pen.L([-11, -7], [-21, -8], STEEL, 1);
+    pen.L([-21, -8], [-23, -11], STEEL, 1);
+  }
+  function horse(pen, b2) {
+    const bronze = hex(b2.trim);
+    pen.L([10, -19], [13, -26], bronze, 2);
+    pen.L([13, -26], [17, -23], bronze, 2);
+    pen.L([12, -28], [13, -27], bronze, 1);
+    pen.L([9, -21], [11, -27], hex(b2.spokes ?? ROMAN_RED2), 1);
+  }
+  function horseEye(pen) {
+    const [X, Y] = pen.P(15, -25);
+    pen.body.dot(X, Y, NIGHT5);
+  }
+  function cape(pen, j, shoulder) {
+    if (!j.cape) return;
+    const [sx, sy] = [shoulder[0] - 5, shoulder[1] + 31];
+    const at2 = (x, y) => [x + sx, y + sy];
+    fill(pen, [at2(6, -32), at2(-6, -33), at2(-18, -30), at2(-25, -24), at2(-21, -23), at2(-23, -19), at2(-16, -21), at2(-12, -18), at2(-6, -24), at2(3, -28)], hex(j.cape));
+  }
+  function jerseyPattern(pen, j, kit3, hip, shoulder) {
+    if (j.pattern === "plain") return;
+    const A = pen.P(hip[0], hip[1]);
+    const B = pen.P(shoulder[0], shoulder[1]);
+    const len = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    const d = [(B[0] - A[0]) / len, (B[1] - A[1]) / len];
+    const n2 = [-d[1], d[0]];
+    const trim = j.trim.map(hex);
+    const at2 = (along2, across2, x, y) => {
+      const u = along2 / len;
+      switch (j.pattern) {
+        case "stripes":
+          return mod(x, 3) === 0 ? trim[0] : null;
+        case "chevron": {
+          const v = along2 - len * 0.3 - Math.abs(across2 - 0.5) * 1.2;
+          return v >= 0 && v < 2.2 ? trim[0] : null;
+        }
+        case "halves":
+          return across2 < 0.5 ? trim[0] : null;
+        // the secret rider's brainrot kit is the deep-fried fade
+        case "clav":
+        case "fade": {
+          const t = (u - 0.2) / 0.6;
+          return t > bayer(x, y) ? trim[0] : null;
+        }
+        case "checker":
+          return ((x >> 1) + (y >> 1)) % 2 === 1 ? trim[0] : null;
+        case "flames": {
+          const tip = len * 0.55 + 3 * Math.sin(across2 * 1.9 + 0.6);
+          return along2 < tip - 3 ? trim[1] ?? trim[0] : along2 < tip ? trim[0] : null;
+        }
+        case "band":
+          return u > 0.5 && u < 0.75 ? trim[0] : null;
+        case "hoops":
+          return Math.floor(along2 / 2) % 2 === 1 ? trim[0] : null;
+        case "sash":
+          return Math.abs(along2 - len * 0.5 + across2 * 1.6) < 1.1 ? trim[0] : null;
+        case "dots":
+          return (Math.round(along2) + 3 * Math.round(across2)) % 4 === 0 ? trim[0] : null;
+        case "lanes": {
+          if (u < 0.4) return null;
+          const row = Math.min(3, Math.max(0, Math.floor(across2 + 2)));
+          return trim[row] ?? null;
+        }
+        case "cuirass":
+          return across2 < -1.2 ? trim[1] ?? null : across2 > 1.2 && u > 0.3 ? trim[0] ?? null : null;
+        case "hog-rider":
+          if (across2 < -1.2) return trim[0] ?? null;
+          if (across2 > 0.9 && u > 0.1 && u < 0.85) return trim[1] ?? null;
+          return mhash(x + 7, y + 3) < 0.16 ? trim[0] ?? null : null;
+        default:
+          return null;
+      }
+    };
+    const box = { x0: Math.floor(Math.min(A[0], B[0]) - 3), x1: Math.ceil(Math.max(A[0], B[0]) + 3), y0: Math.floor(Math.min(A[1], B[1]) - 3), y1: Math.ceil(Math.max(A[1], B[1]) + 3) };
+    const { body } = pen;
+    for (let y = Math.max(0, box.y0); y <= Math.min(H3 - 1, box.y1); y++)
+      for (let x = Math.max(0, box.x0); x <= Math.min(W3 - 1, box.x1); x++) {
+        if (body.px[y * W3 + x] !== kit3.jersey >>> 0) continue;
+        const vx = x - A[0];
+        const vy = y - A[1];
+        const c = at2(vx * d[0] + vy * d[1], vx * n2[0] + vy * n2[1], x, y);
+        if (c !== null) body.dot(x, y, c);
+      }
+  }
+  function arm(pen, j, kit3, shoulder, elbow, hand) {
+    const shop2 = shopCostume(j);
+    if (shop2) {
+      const sleeve = shop2 === "lifeguard" ? kit3.skin : COSTUME_STAND_IN.sleeve;
+      pen.L(shoulder, elbow, sleeve);
+      pen.L(elbow, hand, LONG_SLEEVES.has(shop2) ? sleeve : kit3.skin);
+      return;
+    }
+    if (j.pattern === "hog-rider") {
+      pen.L(shoulder, elbow, kit3.jersey);
+      pen.L(elbow, hand, kit3.skin);
+      pen.L(lerp3(elbow, hand, 0.72), hand, hex(HOOF));
+      return;
+    }
+    const bare2 = j.pattern === "cuirass" || j.pattern === "skeleton";
+    pen.L(shoulder, elbow, bare2 ? kit3.skin : kit3.jersey);
+    if (j.pattern === "skeleton") {
+      pen.L(elbow, hand, kit3.skin);
+      const [X, Y] = pen.P(...elbow);
+      pen.body.dot(X, Y + 1, kit3.skin);
+      return;
+    }
+    pen.L(elbow, hand, kit3.skin);
+    if (bare2) pen.L(lerp3(elbow, hand, 0.25), lerp3(elbow, hand, 0.8), hex(j.base));
+  }
+  function farArm(pen, j, kit3, shoulder, elbow, hand) {
+    const shop2 = shopCostume(j);
+    if (shop2) {
+      const sleeve = shop2 === "lifeguard" ? kit3.skinFar : COSTUME_STAND_IN.farSleeve;
+      pen.L(shoulder, elbow, sleeve);
+      pen.L(elbow, hand, LONG_SLEEVES.has(shop2) ? sleeve : kit3.skinFar);
+      return;
+    }
+    const bare2 = j.pattern === "cuirass" || j.pattern === "skeleton";
+    pen.L(shoulder, elbow, bare2 ? kit3.skinFar : kit3.jerseyShade);
+    pen.L(elbow, hand, kit3.skinFar);
+  }
+  function leg(pen, p, kit3, at2) {
+    const { hip, knee, pedal, far: isFar, foot = [3, 0], rider = null } = at2;
+    const { L } = pen;
+    const tone = (c) => isFar ? shade2(c) : hex(c);
+    const shorts = isFar ? kit3.shortsFar : kit3.shorts;
+    const skin = isFar ? kit3.skinFar : kit3.skin;
+    if (rider === "hog-rider") {
+      L(hip, knee, shorts, 3);
+      L(knee, pedal, skin, 2);
+      const [X, Y] = pen.P(...lerp3(hip, knee, 0.5));
+      pen.body.dot(X, Y, tone(HIDE_DARK));
+      L(lerp3(knee, pedal, 0.8), pedal, tone(HOOF), 2);
+      L(pedal, [pedal[0] + 2, pedal[1]], tone(HOOF), 2);
+      return;
+    }
+    if (rider === "skeleton") {
+      L(hip, knee, shorts, 3);
+      L(knee, pedal, shorts, 2);
+      L(lerp3(hip, knee, 0.15), lerp3(hip, knee, 0.85), skin, 1);
+      L(lerp3(knee, pedal, 0.15), lerp3(knee, pedal, 0.85), skin, 1);
+      const [X, Y] = pen.P(...knee);
+      pen.body.dot(X, Y, skin);
+    } else if (p.pattern === "greaves") {
+      L(hip, lerp3(hip, knee, 0.45), shorts, 3);
+      L(lerp3(hip, knee, 0.45), knee, skin, 3);
+      L(knee, pedal, skin, 2);
+      L(lerp3(knee, pedal, 0.82), lerp3(knee, pedal, 0.98), tone(p.socks), 2);
+      L(lerp3(knee, pedal, 0.08), lerp3(knee, pedal, 0.78), tone(p.trim), 3);
+      L(knee, lerp3(knee, pedal, 0.12), tone(p.trim), 3);
+    } else if (p.pattern === "baggies") {
+      L(knee, pedal, skin, 2);
+      L(hip, knee, shorts, 4);
+      L(knee, lerp3(knee, pedal, 0.25), shorts, 3);
+      L(lerp3(hip, knee, 0.45), lerp3(hip, knee, 0.7), tone(p.trim), 2);
+    } else if (p.pattern === "jeans") {
+      L(hip, knee, shorts, 3);
+      L(knee, lerp3(knee, pedal, 0.66), shorts, 2);
+      L(lerp3(knee, pedal, 0.66), lerp3(knee, pedal, 0.8), tone(p.trim), 3);
+      L(lerp3(knee, pedal, 0.86), pedal, tone(p.socks), 2);
+    } else {
+      L(hip, knee, shorts, 3);
+      if (p.pattern === "panel") L(lerp3(hip, knee, 0.1), lerp3(hip, knee, 0.9), tone(p.trim), 1);
+      L(knee, pedal, p.pattern === "knickers" && p.trim === p.socks ? tone(p.socks) : skin, 2);
+      const cover = p.pattern === "tights" ? 0.85 : p.pattern === "warmers" ? 0.5 : p.pattern === "knickers" ? 0.3 : 0;
+      if (cover) L(knee, lerp3(knee, pedal, cover), shorts, 2);
+      if (p.pattern === "knickers") {
+        L(lerp3(knee, pedal, 0.3), pedal, tone(p.socks), 2);
+        for (const t of [0.5, 0.75]) {
+          const [X, Y] = pen.P(...lerp3(knee, pedal, t));
+          pen.body.dot(X, Y, tone(p.trim));
+        }
+      }
+    }
+    L(pedal, [pedal[0] + foot[0], pedal[1] + foot[1]], p.pattern === "greaves" ? tone(p.socks) : kit3.shoe, 2);
+  }
+  function tunic(pen, p, hip) {
+    if (p.pattern !== "greaves") return;
+    const at2 = (x, y) => [hip[0] + x, hip[1] + y];
+    fill(pen, [at2(-3, -1), at2(3, -1), at2(7, 3), at2(5, 5), at2(1, 4), at2(-3, 5), at2(-4, 2)], hex(p.base));
+  }
+  var COSTUME_STAND_IN = { jersey: hex("#010203"), shade: hex("#010204"), sleeve: hex("#010205"), farSleeve: hex("#010206") };
+  var isCostume = (j) => COSTUME_PATTERNS.includes(j.pattern);
+  var paintedOver = (j) => isCostume(j) ? j.pattern : j.pattern === "skeleton" ? "skeleton" : null;
+  var SEATED_HIP = [-5, -23];
+  var SEATED_SHOULDER = [5, -31];
+  function costumeColour(pattern2, x, y, part = "torso", skin = "#efb98f") {
+    const sh = part === "shade";
+    const d = (x - SEATED_HIP[0]) * 0.62 + (y - SEATED_HIP[1]) * 0.78;
+    switch (pattern2) {
+      case "skeleton": {
+        const u = (x - SEATED_HIP[0]) * 0.78 - (y - SEATED_HIP[1]) * 0.625;
+        const bone = sh ? "#b9b2a0" : BONE;
+        const suit = sh ? "#0b0c0f" : SUIT;
+        if (d < -1.1) return u > 1 && u < 12.5 && Math.round(u) % 2 === 0 ? bone : suit;
+        if (u < 1.4) return bone;
+        return u > 4 && u < 11 && Math.round(u) % 2 === 1 ? bone : suit;
+      }
+      case "hivis":
+        return y === -27 || y === -30 || y === -24 ? sh ? "#b9c0c8" : "#e8ecf0" : sh ? "#9bbd1c" : "#c8f02a";
+      case "hawaiian": {
+        const h = mhash(x + 50, y + 80);
+        if (h < 0.14) return "#f2c230";
+        if (h < 0.24) return "#f4f4f0";
+        if (h < 0.32) return "#e0383b";
+        if (h < 0.42) return "#2fa35a";
+        return sh ? "#0c5d62" : "#127f86";
+      }
+      case "muscles":
+        if (sh) return darken(skin, 0.84);
+        if (y <= -29 && x >= 2) return darken(skin, 0.91);
+        if ((x + y) % 3 === 0 && d > 0) return darken(skin, 0.91);
+        return skin;
+      case "tux":
+        if ((x === 4 || x === 5) && (y === -30 || y === -29)) return x === 4 ? "#1b1d22" : "#c8102e";
+        if (d > 0.9 && y < -24 && x > -3) return "#f4f4f0";
+        return sh ? "#0b0c0f" : "#15161a";
+      case "surcoat": {
+        const u = (x - SEATED_HIP[0]) * 0.78 - (y - SEATED_HIP[1]) * 0.625;
+        if (x >= 6 && y > -30) return (x + y) % 2 ? "#8d949c" : "#b9c0c8";
+        if (Math.abs(u - (5.5 - d * 1.2)) < 0.9) return sh ? "#c9a227" : "#f2c230";
+        return sh ? "#5c1723" : "#7a1f2e";
+      }
+      // the Hogbucks shop's coach outfits (core/wardrobe/costumes.ts COACH_INK), side on: `along` from the hip to the
+      // shoulder, `d` across the body (the chest positive, the back negative)
+      case "tracksuit": {
+        const k = COACH_INK.tracksuit;
+        const along2 = (x - SEATED_HIP[0]) * 0.78 - (y - SEATED_HIP[1]) * 0.625;
+        if (along2 < 1.2 || along2 > 11.6) return k.dark;
+        if (Math.abs(d) < 0.7) return k.stripe;
+        return sh ? k.dark : k.base;
+      }
+      case "toga": {
+        const k = COACH_INK.toga;
+        const along2 = (x - SEATED_HIP[0]) * 0.78 - (y - SEATED_HIP[1]) * 0.625;
+        if (along2 > 2.4 && along2 < 3.6) return k.belt;
+        if (Math.abs(d - (3 - along2 * 0.5)) < 0.8) return k.border;
+        return sh ? k.fold : k.cloth;
+      }
+      case "guard": {
+        const k = COACH_INK.guard;
+        const along2 = (x - SEATED_HIP[0]) * 0.78 - (y - SEATED_HIP[1]) * 0.625;
+        if (part === "sleeve" || part === "far-sleeve") return skin;
+        if (along2 >= 11.8) return k.red;
+        if (d > 1.8 && along2 > 7 && along2 < 8.6) return k.whistle;
+        return sh ? k.topD : k.top;
+      }
+      case "santa": {
+        const k = COACH_INK.santa;
+        const along2 = (x - SEATED_HIP[0]) * 0.78 - (y - SEATED_HIP[1]) * 0.625;
+        if (along2 < 1.6 || along2 > 11.4) return k.fur;
+        if (along2 > 3 && along2 < 4.4) return d > 1.5 ? k.buckle : k.belt;
+        return sh ? k.dark : k.red;
+      }
+      default:
+        return shopCostumeColour(pattern2, x, y, part, skin);
+    }
+  }
+  function costume(body, pattern2, toRider, hip, shoulder, skin) {
+    const len = Math.hypot(shoulder[0] - hip[0], shoulder[1] - hip[1]);
+    const u = [(shoulder[0] - hip[0]) / len, (shoulder[1] - hip[1]) / len];
+    const n2 = [-u[1], u[0]];
+    const sLen = Math.hypot(SEATED_SHOULDER[0] - SEATED_HIP[0], SEATED_SHOULDER[1] - SEATED_HIP[1]);
+    const su = [(SEATED_SHOULDER[0] - SEATED_HIP[0]) / sLen, (SEATED_SHOULDER[1] - SEATED_HIP[1]) / sLen];
+    const sn = [-su[1], su[0]];
+    const seated = hip[0] === SEATED_HIP[0] && hip[1] === SEATED_HIP[1] && shoulder[0] === SEATED_SHOULDER[0] && shoulder[1] === SEATED_SHOULDER[1];
+    const jersey = COSTUME_STAND_IN.jersey >>> 0;
+    const shade6 = COSTUME_STAND_IN.shade >>> 0;
+    const sleeve = COSTUME_STAND_IN.sleeve >>> 0;
+    const farSleeve = COSTUME_STAND_IN.farSleeve >>> 0;
+    for (let i = 0; i < W3 * H3; i++) {
+      const v = body.px[i];
+      if (v !== jersey && v !== shade6 && v !== sleeve && v !== farSleeve) continue;
+      let [x, y] = toRider(i % W3, Math.floor(i / W3));
+      if (v === sleeve || v === farSleeve) {
+        const c = costumeColour(pattern2, Math.round(x), Math.round(y), v === sleeve ? "sleeve" : "far-sleeve", skin);
+        body.px[i] = (v === sleeve ? hex(c) : shadeOf(c)) >>> 0;
+        continue;
+      }
+      if (!seated) {
+        const ax = x - hip[0];
+        const ay = y - hip[1];
+        const along2 = (ax * u[0] + ay * u[1]) * sLen / len;
+        const across2 = ax * n2[0] + ay * n2[1];
+        x = SEATED_HIP[0] + along2 * su[0] + across2 * sn[0];
+        y = SEATED_HIP[1] + along2 * su[1] + across2 * sn[1];
+      }
+      body.px[i] = hex(costumeColour(pattern2, Math.round(x), Math.round(y), v === shade6 ? "shade" : "torso", skin)) >>> 0;
+    }
+  }
+  function hogHead(body, X, Y) {
+    const hide = hex(HIDE);
+    body.rect(X - 2, Y + 3, 6, 2, hide);
+    const snout = hex(SNOUT);
+    body.rect(X + 3, Y + 1, 5, 2, snout);
+    body.rect(X + 2, Y + 3, 6, 1, shade2(SNOUT));
+    body.rect(X + 8, Y, 2, 4, hex(SNOUT_DISC));
+    const ear = hex(HIDE_DARK);
+    body.rect(X - 6, Y - 6, 3, 2, hide);
+    body.rect(X - 6, Y - 7, 2, 1, hide);
+    body.dot(X - 6, Y - 8, hide);
+    body.dot(X - 7, Y - 9, hide);
+    body.dot(X - 5, Y - 6, ear);
+    body.dot(X - 5, Y - 7, ear);
+  }
+  function clavHeadBox(X, Y) {
+    const { rows, chin } = CLAV_ROAD;
+    return { x: X - chin, y: Y + 4 - rows.length + 1, w: rows[0].length, h: rows.length };
+  }
+  function clavHead(body, X, Y) {
+    const { rows, pal } = CLAV_ROAD;
+    const { x: left, y: top } = clavHeadBox(X, Y);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        const c = pal[row[i]];
+        if (c) body.dot(left + i, top + j, hex(c));
+      }
+    });
+  }
+  var faceStyle = (j) => {
+    const r = riderOf(j);
+    return r === "skeleton" ? "skull" : r === "hog-rider" ? "hog" : r === "clav" ? "none" : "human";
+  };
+  function face(body, X, Y, style) {
+    if (style === "skull") {
+      body.rect(X + 1, Y, 2, 2, NIGHT5);
+      body.dot(X + 3, Y + 1, NIGHT5);
+      body.dot(X + 1, Y + 2, NIGHT5);
+      body.dot(X + 3, Y + 2, NIGHT5);
+      return;
+    }
+    if (style === "hog") {
+      body.dot(X + 1, Y + 1, NIGHT5);
+      body.dot(X + 9, Y + 1, NIGHT5);
+      body.dot(X + 9, Y + 2, hex(darken(SNOUT_DISC, 0.75)));
+      body.rect(X + 3, Y + 4, 3, 1, hex(darken(HIDE, 0.6)));
+      body.dot(X + 6, Y + 4, hex(TUSK));
+      body.dot(X + 7, Y + 3, hex(TUSK));
+      return;
+    }
+    body.rect(X + 1, Y, 3, 1, NIGHT5);
+  }
+  function hair(body, b2, X, Y) {
+    if (b2.sex !== "female") return;
+    const c = hex(b2.hair);
+    for (const [dx, dy] of PONYTAIL) body.dot(X + dx, Y + dy, c);
+  }
+  var PONYTAIL = [[-5, -1], [-5, 0], [-6, 0], [-6, 1], [-7, 1]];
+  function dome(body, h, X, Y) {
+    if (h.shape !== "cap" && h.shape !== "propeller") return false;
+    const shell = hex(h.shell);
+    const trim = hex(h.trim);
+    const rows = h.shape === "cap" ? [2, 3, 4, 4] : [2, 3, 4, 4, 4];
+    rows.forEach((w, i) => body.rect(X - w, Y - rows.length + i, 2 * w + 1, 1, shell));
+    if (h.shape === "cap") {
+      body.rect(X - 4, Y - 1, 9, 1, trim);
+      body.rect(X + 5, Y - 2, 1, 2, trim);
+      body.dot(X + 6, Y - 3, trim);
+    } else {
+      body.rect(X - 4, Y - 3, 9, 1, trim);
+    }
+    return true;
+  }
+  function helmet(body, h, X, Y, spin = 0) {
+    const shell = hex(h.shell);
+    if (h.shape === "mtb") {
+      const trim = hex(h.trim);
+      body.rect(X + 1, Y - 3, 4, 1, trim);
+      body.rect(X + 5, Y - 2, 3, 1, trim);
+      body.rect(X - 5, Y, 2, 1, shell);
+    }
+    if (h.shape === "propeller") {
+      const trim = hex(h.trim);
+      const blade = hex(h.crest ?? h.trim);
+      body.rect(X, Y - 7, 1, 2, trim);
+      const hub = Y - 8;
+      const pose = mod(spin, 3);
+      if (pose === 0) body.rect(X - 4, hub, 9, 1, blade);
+      else
+        for (let i = 1; i <= 3; i++) {
+          const dy = i === 1 ? 0 : pose === 1 ? 1 : -1;
+          body.dot(X - i, hub + dy, blade);
+          body.dot(X + i, hub - dy, blade);
+        }
+      body.dot(X, hub, trim);
+    }
+    if (h.shape === "aero") {
+      body.rect(X - 7, Y - 2, 3, 1, shell);
+      body.rect(X - 6, Y - 3, 2, 1, shell);
+      body.rect(X - 8, Y - 1, 2, 1, shell);
+    }
+    if (h.shape === "crested") {
+      body.disc(X, Y, 4.2, shell);
+      body.rect(X - 6, Y + 1, 2, 2, shell);
+      const crest = hex(h.crest ?? h.trim);
+      for (let dy = -11; dy <= -4; dy++)
+        for (let dx = -9; dx <= 8; dx++) {
+          const r = Math.hypot(dx + 0.5, dy + 1);
+          if (r >= 5.6 && r <= 9.2) body.dot(X + dx, Y + dy, crest);
+        }
+    }
+  }
+  function helmetDetails(body, h, X, Y, kit3, e, style = "human") {
+    if (style === "none") return;
+    const trim = hex(h.trim);
+    const eye2 = () => {
+      face(body, X, Y, style);
+      if (e) eyewear2(body, e, X, Y);
+    };
+    switch (h.shape) {
+      case "road":
+        if (h.dots) for (const [dx, dy] of [[-3, -3], [0, -5], [2, -3], [-1, -2]]) body.dot(X + dx, Y + dy, trim);
+        else body.rect(X - 2, Y - 4, 3, 1, kit3.stripe);
+        return eye2();
+      case "aero":
+        body.rect(X - 5, Y - 4, 5, 1, trim);
+        return eye2();
+      case "leather":
+        body.rect(X - 3, Y - 5, 6, 1, trim);
+        body.rect(X - 4, Y - 3, 8, 1, trim);
+        return eye2();
+      case "cap":
+      case "mtb":
+      case "propeller":
+        return eye2();
+      case "visor":
+        if (style !== "human") face(body, X, Y, style);
+        if (e) eyewear2(body, e, X, Y);
+        body.rect(X + 1, Y - 1, 4, 2, trim);
+        return;
+      case "crested":
+        body.rect(X + 1, Y - 1, 4, 1, NIGHT5);
+        body.rect(X + 3, Y, 1, 3, NIGHT5);
+        body.dot(X - 1, Y - 3, hex("#e8c374"));
+        return;
+    }
+  }
+  function eyewear2(body, e, X, Y) {
+    if (e.shape === "none") return;
+    const frame = hex(e.frame);
+    const lens = hex(e.lens);
+    switch (e.shape) {
+      case "wrap":
+        body.rect(X - 1, Y, 2, 1, frame);
+        body.rect(X + 1, Y, 5, 1, lens);
+        body.rect(X + 3, Y + 1, 2, 1, lens);
+        body.dot(X + 4, Y, mix(lens, hex(BRAND.board), 0.45));
+        return;
+      case "round":
+        body.rect(X - 1, Y, 2, 1, frame);
+        body.dot(X + 3, Y - 1, frame);
+        body.dot(X + 2, Y, frame);
+        body.dot(X + 4, Y, frame);
+        body.dot(X + 3, Y + 1, frame);
+        body.dot(X + 3, Y, lens);
+        return;
+      case "shield":
+        body.rect(X - 1, Y - 1, 7, 1, frame);
+        body.rect(X + 1, Y, 5, 1, lens);
+        body.rect(X + 1, Y + 1, 4, 1, lens);
+        return;
+      case "goggles":
+        body.rect(X - 4, Y - 2, 5, 1, frame);
+        body.rect(X + 1, Y - 1, 4, 3, frame);
+        body.rect(X + 2, Y, 2, 1, lens);
+        return;
+    }
+  }
+
+  // ../CrankHog/src/core/pixel-road/extras/world.ts
+  var PIGEON = { g: "#8a94a8", w: "#c9d1dc", n: "#3f8f86", o: C.orange, b: C.dark, f: "#c0604a", d: "#5b616b" };
+  var GOOSE = { w: C.white, s: C.shade, o: C.orange, k: C.ink };
+  var DOG = { b: "#8b4a22", e: "#5e2f14", d: "#5e2f14", k: C.ink, t: C.red };
+  var CRAB = { w: C.white, k: C.ink, r: C.red, d: C.redD };
+  var DUCK = { b: "#8a6a4a", d: "#5a3a1e", k: C.ink, o: C.orange };
+  var DUCKLING = { y: "#f5d33a", k: C.ink, o: C.orange };
+  var DRONE = { g: "#8a94a8", k: C.dark, c: C.azure, r: C.red };
+  var GHOST = { w: "#eef3fa", k: C.ink, o: "#5b616b" };
+  var UFO_GOLD2 = { c: C.azure, w: C.white, s: "#c9ccd1", d: "#8a94a8", y: C.gold };
+  var UFO_PALE2 = { ...UFO_GOLD2, y: "#fff3b0" };
+  var RIDING_PET_PICTURES = {
+    pigeon: { rows: ART.pigeon[0], pal: PIGEON, ax: 4, ay: 6 },
+    dog: { rows: ART.dog[0], pal: { b: "#8b4a22", e: "#5e2f14", d: "#5e2f14", k: C.ink, t: C.red }, ax: 8, ay: 5 },
+    crab: { rows: ART.crab[0], pal: { w: C.white, k: C.ink, r: C.red, d: C.redD }, ax: 4, ay: 6 },
+    goose: { rows: ART.goose[0], pal: GOOSE, ax: 7, ay: 10 },
+    geese: { rows: ART.goose[0], pal: GOOSE, ax: 7, ay: 10 },
+    ducks: { rows: ART.duck[0], pal: { b: "#8a6a4a", d: "#5a3a1e", k: C.ink, o: C.orange }, ax: 4, ay: 6 },
+    ghost: { rows: ART.ghost[0], pal: { w: "#eef3fa", k: C.ink, o: "#5b616b" }, ax: 5, ay: 7 },
+    shark: { rows: ART.shark[0], pal: SHARK, ax: 9, ay: 11 }
+  };
+
+  // ../CrankHog/src/core/pixel-road/sprites-shop-more.ts
+  var TAU = Math.PI * 2;
+  function ink2(c) {
+    return hex(c);
+  }
+  var NIGHT6 = () => hex(BRAND.night);
+  var STEEL2 = () => ink2("#c9ccd1");
+  var DARK = () => ink2("#2a2f3c");
+  var LEATHER = () => ink2("#5a3a1e");
+  function crankAngle(key) {
+    return key.frame / PEDAL_FRAMES * TAU;
+  }
+  function spokeAngle(key) {
+    return key.spoke / SPOKE_FRAMES * (Math.PI / 2);
+  }
+  function ell(c, rx, ry, n2 = 20) {
+    const out = [];
+    for (let i = 0; i < n2; i++) out.push([c[0] + Math.cos(i / n2 * TAU) * rx, c[1] + Math.sin(i / n2 * TAU) * ry]);
+    return out;
+  }
+  function kneeOf(hip, foot, l1, l2, back) {
+    const dx = foot[0] - hip[0];
+    const dy = foot[1] - hip[1];
+    const d = Math.max(1e-3, Math.min(Math.hypot(dx, dy), l1 + l2 - 1e-6));
+    const th = Math.atan2(dy, dx);
+    const al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+    const a = back ? th + al : th - al;
+    return [hip[0] + Math.cos(a) * l1, hip[1] + Math.sin(a) * l1];
+  }
+  function landsOn(leg2) {
+    return { farHind: 0, nearHind: 2, farFore: 4, nearFore: 6 }[leg2];
+  }
+  var FLUTTER = [0, -1, 0, 1];
+  function gallopRise(f) {
+    return f % 2;
+  }
+  function hoofAt(joint, lands, f, reach, lift) {
+    const k = (f - lands + PEDAL_FRAMES) % PEDAL_FRAMES;
+    if (k < 3) return [joint[0] + reach * (1 - k), -2];
+    const s = (k - 2) / 6;
+    return [joint[0] - reach + 2 * reach * s, -3 - lift * Math.sin(Math.PI * s)];
+  }
+  function mountLeg(t, joint, lands, f, o) {
+    const hoof = hoofAt(joint, lands, f, o.reach, o.lift);
+    const knee = kneeOf(joint, hoof, o.l1, o.l2, o.back);
+    t.L(joint, knee, o.col, o.th[0]);
+    t.L(knee, hoof, o.col, o.th[1]);
+    t.L([hoof[0] - 1, hoof[1]], [hoof[0] + 1, hoof[1]], o.hoof, 2);
+  }
+  function moreSkeleton(frame, _standing, pedal) {
+    switch (frame) {
+      case "chair":
+        return { hip: [-2, -14], shoulder: [-1, -26], head: [1, -30] };
+      case "mower":
+        return { hip: [-7, -16], shoulder: [-5, -28], head: [-2, -32] };
+      case "horse": {
+        const r = gallopRise(pedal);
+        return { hip: [-2, -23 - r], shoulder: [2, -34 - r], head: [5, -38 - r] };
+      }
+      case "hover":
+        return { hip: [-5, -26], shoulder: [5, -34], head: [9, -37] };
+      case "tub":
+        return { hip: [-2, -13], shoulder: [1, -25], head: [4, -29] };
+      case "rickshaw":
+        return { hip: [7, -22], shoulder: [10, -33], head: [13, -37] };
+      case "warhog": {
+        const r = gallopRise(pedal);
+        return { hip: [-3, -23 - r], shoulder: [1, -34 - r], head: [4, -38 - r] };
+      }
+      default:
+        return null;
+    }
+  }
+  function turnOf(frame, phase) {
+    if (frame !== "chair" || phase % 8 === 0) return void 0;
+    return { axis: 0, angle: phase % 8 / 8 * TAU };
+  }
+  function chairFoot(a) {
+    const u = (a % TAU + TAU) % TAU;
+    if (u < Math.PI) return [12 - 10 * (u / Math.PI), -2];
+    const s = (u - Math.PI) / Math.PI;
+    return [2 + 10 * s, -2 - 4 * Math.sin(Math.PI * s)];
+  }
+  function chair(c) {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = moreSkeleton("chair", false, key.frame);
+    const a = crankAngle(key);
+    const sa = spokeAngle(key);
+    const fabric = K3.frame;
+    const fabricD = K3.frameFar;
+    const chrome = ink2(look.bike.trim);
+    const castor = ink2(look.bike.spokes ?? "#1b1d22");
+    t.L([-8, -4], [8, -4], chrome, 2);
+    for (const x of [-8, 0, 8]) t.wheel([x, -2], 2, sa, 1, { tire: castor, spoke: castor, hub: chrome });
+    t.L([0, -5], [0, -9], DARK(), 2);
+    t.L([0, -10], [0, -11], chrome, 2);
+    const near = chairFoot(a);
+    const far = chairFoot(a + Math.PI);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L([-5, -11], [-8, -16], DARK(), 2);
+    t.fill(
+      [
+        [-11, -15],
+        [-7, -15],
+        [-8, -27],
+        [-12, -26]
+      ],
+      fabric
+    );
+    t.L([-11, -17], [-12, -25], fabricD, 1);
+    t.fill(
+      [
+        [-7, -14],
+        [6, -14],
+        [6, -12],
+        [-7, -11]
+      ],
+      fabric
+    );
+    t.L([-7, -11], [6, -11], fabricD, 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    t.L([1, -12], [1, -16], DARK(), 1);
+    t.L([-2, -17], [4, -17], DARK(), 2);
+    t.arm(sk.shoulder, [2, -18]);
+    return { ...sk, turn: turnOf("chair", key.phase ?? 0) };
+  }
+  function mower(c) {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = moreSkeleton("mower", false, key.frame);
+    const a = crankAngle(key);
+    const sa = spokeAngle(key);
+    const green3 = K3.frame;
+    const greenD = K3.frameFar;
+    const yellow = ink2(look.bike.trim);
+    const REAR2 = [-10, -6];
+    const FRONT2 = [11, -4];
+    t.wheel(REAR2, 6, sa, 2, { wall: yellow, hub: yellow });
+    t.wheel(FRONT2, 4, sa, 2, { wall: yellow, hub: yellow });
+    t.fill(
+      [
+        [-4, -6],
+        [8, -6],
+        [9, -3],
+        [-4, -3]
+      ],
+      mix(greenD, DARK(), 0.35)
+    );
+    t.fill(
+      [
+        [3, -4],
+        [7, -4],
+        [8, -2],
+        [4, -2]
+      ],
+      DARK()
+    );
+    const BB = [4, -9];
+    const [near, far] = t.pedals(BB, 3, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L(BB, far, K3.frameFar, 1);
+    t.L([-9, -12], [-9, -8], DARK(), 2);
+    t.fill(
+      [
+        [-15, -14],
+        [-12, -14],
+        [-13, -25],
+        [-16, -24]
+      ],
+      DARK()
+    );
+    t.fill(
+      [
+        [-14, -15],
+        [-4, -15],
+        [-4, -13],
+        [-14, -13]
+      ],
+      DARK()
+    );
+    t.L([-14, -15], [-4, -15], yellow, 1);
+    const fender = [];
+    for (let s = -2.9; s <= -0.25; s += 0.3) fender.push([REAR2[0] + Math.cos(s) * 8, REAR2[1] + Math.sin(s) * 8]);
+    t.path(fender, green3, 2);
+    t.L([-6, -8], [2, -8], DARK(), 2);
+    t.fill(
+      [
+        [4, -8],
+        [15, -8],
+        [16, -10],
+        [14, -14],
+        [7, -15],
+        [4, -13]
+      ],
+      green3
+    );
+    t.L([6, -11], [14, -11], yellow, 1);
+    for (const y of [-9, -11, -13]) t.D([15, y], DARK());
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, BB, near, 1);
+    t.L([7, -14], [3, -19], DARK(), 1);
+    t.L([0, -18], [5, -21], DARK(), 2);
+    t.arm(sk.shoulder, [3, -20]);
+    return sk;
+  }
+  var HORSE = { fore: [8, -12], hind: [-11, -12], l1: 6.5, l2: 6.5, reach: 4, lift: 4 };
+  function horse2(c) {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const f = key.frame % PEDAL_FRAMES;
+    const r = gallopRise(f);
+    const up = (p) => [p[0], p[1] - r];
+    const ups = (ps) => ps.map(up);
+    const sk = moreSkeleton("horse", false, f);
+    const coat = K3.frame;
+    const coatD = K3.frameFar;
+    const mane = ink2(look.bike.trim);
+    const cloth = ink2(look.bike.spokes ?? "#1f6f8b");
+    const hoof = ink2("#2a2420");
+    const blaze = ink2("#f4f1e6");
+    const ph = key.phase ?? 0;
+    const wave = (i) => ph ? FLUTTER[(ph - 1 + i) % 4] : 0;
+    const fore = up(HORSE.fore);
+    const hind = up(HORSE.hind);
+    const leg2 = (joint, lands, back, col) => mountLeg(t, joint, lands, f, { l1: HORSE.l1, l2: HORSE.l2, reach: HORSE.reach, lift: HORSE.lift, back, col, hoof, th: [3, 2] });
+    leg2(fore, landsOn("farFore"), false, coatD);
+    leg2(hind, landsOn("farHind"), true, coatD);
+    const root = up([-15, -19]);
+    if (ph) t.path([root, up([-20, -18 + wave(1)]), up([-24, -15 + wave(2)])], mane, 2);
+    else t.path([root, up([-17, -15]), up([-18, -9])], mane, 2);
+    const stirrup = up([1, -11]);
+    t.leg(sk.hip, [stirrup[0] + 1, stirrup[1]], true);
+    t.fill(ell(up([-1, -15]), 11.5, 5), coat);
+    t.fill(ell(up([8, -16]), 4.5, 5.5), coat);
+    t.fill(ell(up([-10, -16]), 5.5, 5.5), coat);
+    t.L(up([-9, -11]), up([7, -11]), coatD, 1);
+    t.fill(
+      ups([
+        [4, -20],
+        [12, -31],
+        [15, -30],
+        [16, -26],
+        [12, -17]
+      ]),
+      coat
+    );
+    t.fill(
+      ups([
+        [12, -31],
+        [16, -31],
+        [22, -25],
+        [22, -22],
+        [18, -21],
+        [15, -24],
+        [14, -28]
+      ]),
+      coat
+    );
+    t.fill(
+      ups([
+        [12, -31],
+        [13, -34],
+        [15, -31]
+      ]),
+      coatD
+    );
+    t.L(up([16, -30]), up([21, -24]), blaze, 1);
+    t.D(up([16, -28]), NIGHT6());
+    t.D(up([21, -23]), coatD);
+    for (let i = 0; i < 5; i++) {
+      const b2 = up([12 - i * 1.75, -31 + i * 2.5]);
+      t.L(b2, ph ? [b2[0] - 5, b2[1] + 1 + wave(i)] : [b2[0] - 2, b2[1] + 4], mane, 2);
+    }
+    t.L(up([12, -31]), up([14, -29]), mane, 1);
+    t.fill(
+      ups([
+        [-8, -20],
+        [4, -20],
+        [3, -15],
+        [-7, -15]
+      ]),
+      cloth
+    );
+    t.fill(
+      ups([
+        [-7, -22],
+        [3, -22],
+        [2, -20],
+        [-6, -20]
+      ]),
+      LEATHER()
+    );
+    t.L(up([-7, -24]), up([-6, -22]), LEATHER(), 1);
+    t.L(up([-1, -15]), up([-1, -11]), LEATHER(), 1);
+    t.L(up([15, -30]), up([19, -23]), LEATHER(), 1);
+    t.D(up([20, -23]), STEEL2());
+    leg2(fore, landsOn("nearFore"), false, coat);
+    leg2(hind, landsOn("nearHind"), true, coat);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.L(up([-1, -20]), stirrup, LEATHER(), 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, stirrup, false);
+    t.L([stirrup[0] - 1, stirrup[1] + 1], [stirrup[0] + 3, stirrup[1] + 1], STEEL2(), 1);
+    tunic(t.pen, look.pants, sk.hip);
+    const hand = up([9, -26]);
+    t.L(hand, up([20, -23]), LEATHER(), 1);
+    t.arm(sk.shoulder, hand);
+    return sk;
+  }
+  var HOG = { fore: [9, -10], hind: [-12, -10], l1: 5.5, l2: 5.5, reach: 3, lift: 3 };
+  var HOG_BODY = [
+    [-12, -14, 7.5, 6],
+    [-2, -14, 12.5, 6.5],
+    [8, -16, 8, 7.5]
+  ];
+  function hogTop(x) {
+    let top = 0;
+    for (const [cx, cy, rx, ry] of HOG_BODY) {
+      const u = (x - cx) / rx;
+      if (Math.abs(u) < 1) top = Math.min(top, cy - ry * Math.sqrt(1 - u * u));
+    }
+    return top;
+  }
+  function warhog(c) {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const f = key.frame % PEDAL_FRAMES;
+    const r = gallopRise(f);
+    const up = (p) => [p[0], p[1] - r];
+    const ups = (ps) => ps.map(up);
+    const sk = moreSkeleton("warhog", false, f);
+    const hide = K3.frame;
+    const hideD = K3.frameFar;
+    const belly = mix(hide, ink2("#d9c7a0"), 0.25);
+    const bristle = ink2("#2e2018");
+    const snout = ink2("#3e302a");
+    const hoof = ink2("#211812");
+    const tusk = ink2("#f2ecd8");
+    const banner = ink2(look.bike.trim);
+    const gold = ink2("#f2c230");
+    const steel = ink2(look.bike.spokes ?? "#9aa3ad");
+    const steelHi = mix(steel, ink2("#ffffff"), 0.45);
+    const steelD = mix(steel, NIGHT6(), 0.35);
+    const ph = key.phase ?? 0;
+    const wave = (i) => ph ? FLUTTER[(ph - 1 + i) % 4] : 0;
+    const fore = up(HOG.fore);
+    const hind = up(HOG.hind);
+    const leg2 = (joint, lands, back, col) => mountLeg(t, joint, lands, f, { l1: HOG.l1, l2: HOG.l2, reach: HOG.reach, lift: HOG.lift, back, col, hoof, th: [4, 3] });
+    leg2(fore, landsOn("farFore"), false, hideD);
+    leg2(hind, landsOn("farHind"), true, hideD);
+    const top = up([-11, -42]);
+    t.L(up([-8, -22]), top, ink2("#7a5230"), 1);
+    t.D([top[0], top[1] - 1], gold);
+    if (ph) {
+      t.fill([top, up([-19, -41 + wave(0)]), up([-16, -38 + wave(1)]), up([-19, -35 + wave(2)]), up([-11, -36])], banner);
+      t.L(up([-12, -39]), up([-16, -39 + wave(1)]), gold, 1);
+    } else t.fill([top, up([-14, -34]), up([-12, -35]), up([-11, -36])], banner);
+    t.path(ups([[-19, -16], [-21, -18], [-22, -16], [-21, -15]]), hideD, 1);
+    const stirrup = up([-1, -11]);
+    t.leg(sk.hip, [stirrup[0] + 1, stirrup[1]], true);
+    for (const [cx, cy, rx, ry] of HOG_BODY) t.fill(ell(up([cx, cy]), rx, ry), hide);
+    t.L(up([-13, -9]), up([9, -9]), belly, 2);
+    t.fill(
+      ups([
+        [12, -21],
+        [18, -18],
+        [25, -13],
+        [27, -12],
+        [27, -8],
+        [23, -7],
+        [16, -6],
+        [12, -9]
+      ]),
+      hide
+    );
+    t.L(up([13, -9]), up([15, -18]), hideD, 1);
+    t.L(up([27, -12]), up([27, -9]), snout, 2);
+    t.D(up([28, -10]), NIGHT6());
+    t.fill(
+      ups([
+        [11, -22],
+        [12, -26],
+        [15, -22]
+      ]),
+      hideD
+    );
+    t.D(up([18, -15]), NIGHT6());
+    for (let x = 13; x >= -18; x -= 3) {
+      const y = hogTop(x);
+      t.L(up([x, y + 1]), up([x - 2, y - 2]), bristle, 1);
+    }
+    t.fill(
+      ups([
+        [-8, -17],
+        [4, -18],
+        [5, -11],
+        [-7, -10]
+      ]),
+      steel
+    );
+    t.L(up([-7, -17]), up([4, -18]), steelHi, 1);
+    t.L(up([-7, -10]), up([5, -11]), steelD, 1);
+    for (const p of [up([-6, -15]), up([3, -16]), up([3, -12]), up([-5, -11])]) t.D(p, steelD);
+    t.L(up([12, -21]), up([13, -8]), steel, 2);
+    t.L(up([12, -21]), up([12, -14]), steelHi, 1);
+    t.fill(
+      ups([
+        [15, -19],
+        [19, -17],
+        [23, -13],
+        [22, -12],
+        [17, -15],
+        [15, -17]
+      ]),
+      steel
+    );
+    t.L(up([17, -18]), up([17, -21]), steelHi, 1);
+    t.fill(
+      ups([
+        [-9, -21],
+        [3, -22],
+        [2, -16],
+        [-8, -15]
+      ]),
+      banner
+    );
+    t.L(up([-8, -15]), up([2, -16]), gold, 1);
+    t.fill(
+      ups([
+        [-8, -23],
+        [2, -23],
+        [1, -21],
+        [-7, -21]
+      ]),
+      LEATHER()
+    );
+    t.L(up([-8, -25]), up([-7, -23]), LEATHER(), 1);
+    t.L(up([23, -8]), up([24, -11]), tusk, 1);
+    t.D(up([25, -12]), tusk);
+    leg2(fore, landsOn("nearFore"), false, hide);
+    leg2(hind, landsOn("nearHind"), true, hide);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.L(up([-2, -20]), stirrup, LEATHER(), 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, stirrup, false);
+    t.L([stirrup[0] - 1, stirrup[1] + 1], [stirrup[0] + 3, stirrup[1] + 1], STEEL2(), 1);
+    tunic(t.pen, look.pants, sk.hip);
+    const hand = up([7, -26]);
+    t.L(hand, up([21, -9]), LEATHER(), 1);
+    t.arm(sk.shoulder, hand);
+    return sk;
+  }
+  function hover(c) {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = moreSkeleton("hover", false, key.frame);
+    const a = crankAngle(key);
+    const deck = K3.frame;
+    const glow = ink2(look.bike.trim);
+    const post = ink2(look.bike.spokes ?? "#2a2f3c");
+    const BB = [0, -12];
+    const [near, far] = t.pedals(BB, 3, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L([-4, -7], [-6, -23], post, 1);
+    t.saddle([-6, -24], 5, post);
+    t.L([9, -7], [11, -25], post, 1);
+    t.L([10, -25], [13, -25], post, 2);
+    t.fill(
+      [
+        [-16, -7],
+        [-13, -8],
+        [12, -8],
+        [15, -7],
+        [13, -6],
+        [-14, -6]
+      ],
+      deck
+    );
+    t.L([-12, -8], [11, -8], mix(deck, ink2("#ffffff"), 0.45), 1);
+    t.L([-12, -5], [10, -5], glow, 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    t.arm(sk.shoulder, [12, -25]);
+    return sk;
+  }
+  function fillPen(pen, pts, col) {
+    const ys = pts.map((p) => p[1]);
+    for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+      const xs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const [x0, y0] = pts[i];
+        const [x1, y1] = pts[(i + 1) % pts.length];
+        if (y0 <= y && y < y1 || y1 <= y && y < y0) xs.push(x0 + (y - y0) / (y1 - y0) * (x1 - x0));
+      }
+      xs.sort((p, q) => p - q);
+      for (let i = 0; i + 1 < xs.length; i += 2) pen.L([xs[i], y], [xs[i + 1], y], col, 1);
+    }
+  }
+  function rocketPack(pen, b2) {
+    const white = ink2(b2.trim);
+    const whiteD = mix(white, NIGHT6(), 0.22);
+    const red2 = ink2(b2.colour);
+    const redD = mix(red2, NIGHT6(), 0.3);
+    pen.L([-15, -15], [-12, -8], STEEL2(), 1);
+    pen.L([-8, -15], [-8, -12], STEEL2(), 1);
+    fillPen(
+      pen,
+      [
+        [-19, -18],
+        [-6, -18],
+        [-6, -15],
+        [-19, -15]
+      ],
+      white
+    );
+    pen.L([-19, -15], [-6, -15], whiteD, 1);
+    pen.L([-12, -18], [-12, -16], red2, 1);
+    fillPen(
+      pen,
+      [
+        [-6, -18],
+        [-2, -16.5],
+        [-6, -15]
+      ],
+      red2
+    );
+    fillPen(
+      pen,
+      [
+        [-19, -18],
+        [-23, -21],
+        [-16, -18]
+      ],
+      red2
+    );
+    fillPen(
+      pen,
+      [
+        [-19, -15],
+        [-23, -12],
+        [-16, -15]
+      ],
+      redD
+    );
+    fillPen(
+      pen,
+      [
+        [-20, -18],
+        [-22, -19],
+        [-22, -14],
+        [-20, -15]
+      ],
+      DARK()
+    );
+  }
+  var DUCK3 = ["..yy.", ".yyko", "yyyy.", ".yyy."];
+  var DUCK_PAL = { y: "#ffd23a", k: "#1b1d22", o: "#ec7a1c" };
+  function tub(c) {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = moreSkeleton("tub", false, key.frame);
+    const a = crankAngle(key);
+    const sa = spokeAngle(key);
+    const enamel = K3.frame;
+    const enamelD = mix(enamel, ink2("#8a94a8"), 0.45);
+    const gold = ink2(look.bike.trim);
+    const chrome = ink2(look.bike.spokes ?? "#c9ccd1");
+    const foam = ink2("#ffffff");
+    const foamD = ink2("#cfe6f7");
+    for (const x of [-11, 6]) t.wheel([x, -4], 4, sa, 2, { spoke: chrome });
+    const BB = [13, -19];
+    const [near, far] = t.pedals(BB, 3, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L(BB, far, K3.frameFar, 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    t.fill(
+      [
+        [-17, -17],
+        [10, -17],
+        [9, -13],
+        [6, -10],
+        [2, -9],
+        [-11, -9],
+        [-15, -11],
+        [-17, -14]
+      ],
+      enamel
+    );
+    t.fill(
+      [
+        [-16, -12],
+        [8, -12],
+        [6, -10],
+        [2, -9],
+        [-11, -9],
+        [-15, -11]
+      ],
+      enamelD
+    );
+    for (const x of [-11, 6]) {
+      t.L([x, -9], [x, -5], gold, 2);
+      t.D([x - 1, -9], gold);
+      t.D([x + 2, -9], gold);
+    }
+    t.L([9, -15], BB, chrome, 2);
+    t.L([-18, -18], [11, -18], enamel, 2);
+    t.L([-17, -16], [10, -16], enamelD, 1);
+    for (let i = 0; i < 9; i++) {
+      const x = -15 + i * 3;
+      const y = -19 - i % 2;
+      const [X, Y] = c.P(x, y);
+      c.body.disc(X, Y, i % 3 === 1 ? 2.2 : 1.8, foam);
+      c.body.dot(X + 1, Y + 1, foamD);
+    }
+    crankFront(t, c, BB, near, 1);
+    t.art(DUCK3, DUCK_PAL, [-14, -19], 2, 3);
+    t.arm(sk.shoulder, [7, -19]);
+    return sk;
+  }
+  var WAVE_HANDS = [
+    [-10, -9],
+    [-9, -10],
+    [-7, -10],
+    [-9, -10]
+  ];
+  function sirLoinWave(phase) {
+    if (!phase) return null;
+    return { elbow: [-7, -2], hand: WAVE_HANDS[(phase - 1) % 4] };
+  }
+  function rickshaw(c) {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = moreSkeleton("rickshaw", false, key.frame);
+    const a = crankAngle(key);
+    const sa = spokeAngle(key);
+    const body = K3.frame;
+    const bodyD = K3.frameFar;
+    const hood = ink2(look.bike.trim);
+    const hoodD = mix(hood, NIGHT6(), 0.4);
+    const FRONT2 = [19, -7];
+    const REAR2 = [-12, -7];
+    for (const w of [REAR2, FRONT2]) t.wheel(w, 7, sa, 2);
+    const BB = [10, -7];
+    const [near, far] = t.pedals(BB, 4, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.fill(
+      [
+        [-24, -18],
+        [-24, -27],
+        [-22, -31],
+        [-18, -32],
+        [-18, -30],
+        [-21, -27],
+        [-21, -18]
+      ],
+      hood
+    );
+    t.L([-23, -19], [-23, -27], hoodD, 1);
+    t.L([-21, -10], [1, -10], bodyD, 2);
+    t.L(BB, [1, -10], K3.frame, 2);
+    t.L(BB, REAR2, DARK(), 1);
+    const HK = hogKit();
+    const hip = [-13, -15];
+    const shoulder = [-11, -24];
+    const wave = sirLoinWave(key.phase ?? 0);
+    if (wave) {
+      const e = [shoulder[0] + wave.elbow[0], shoulder[1] + wave.elbow[1]];
+      const h = [shoulder[0] + wave.hand[0], shoulder[1] + wave.hand[1]];
+      t.L(shoulder, e, HK.jerseyShade, 2);
+      t.L(e, h, HK.skinFar, 2);
+    } else {
+      t.L(shoulder, [-8, -20], HK.jerseyShade, 2);
+      t.L([-8, -20], [-5, -19], HK.skinFar, 2);
+    }
+    t.L(hip, shoulder, HK.jersey, 4);
+    t.L([hip[0] + 1, hip[1] + 2], [shoulder[0] + 1, shoulder[1] + 2], HK.jerseyShade, 1);
+    const [hx, hy] = c.P(-8, -29);
+    const X = Math.round(hx);
+    const Y = Math.round(hy);
+    hogHead2(c.body, X, Y, HK);
+    t.fill(
+      [
+        [-21, -18],
+        [-3, -18],
+        [-3, -10],
+        [-21, -10]
+      ],
+      body
+    );
+    t.L([-20, -17], [-4, -17], mix(body, ink2("#ffffff"), 0.35), 1);
+    t.L([-20, -12], [-4, -12], bodyD, 1);
+    t.L([-3, -16], [-1, -11], HK.jersey, 2);
+    t.L([-2, -10], [1, -10], HK.shoe, 2);
+    t.L(shoulder, [-9, -20], HK.jersey, 2);
+    t.L([-9, -20], [-5, -19], HK.skin, 2);
+    const seatTop = [6, -20];
+    const headTop = [16, -20];
+    const headBot = [17, -15];
+    t.leg(sk.hip, far, true);
+    t.L(BB, far, K3.frameFar, 1);
+    t.L(BB, seatTop, K3.frame);
+    t.L(seatTop, headTop, K3.frame);
+    t.L(BB, headBot, K3.frame);
+    t.L(headTop, headBot, K3.frame);
+    t.L(headBot, FRONT2, K3.frame);
+    t.saddle([5, -21], 5);
+    t.L(headTop, [16, -24], K3.frameFar, 1);
+    t.L([16, -24], [14, -24], K3.frameFar, 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, BB, near);
+    t.arm(sk.shoulder, [14, -24]);
+    return { ...sk, details: (b2) => hogFace(b2, X, Y) };
+  }
+  function moreShopSprites() {
+    return { chair, mower, horse: horse2, hover, tub, rickshaw, warhog };
+  }
+  function moreWheelSpots() {
+    return {
+      chair: [],
+      mower: [
+        { at: [-10, -6], r: 6 },
+        { at: [11, -4], r: 4 }
+      ],
+      horse: [],
+      hover: [],
+      tub: [
+        { at: [-11, -4], r: 4 },
+        { at: [6, -4], r: 4 }
+      ],
+      rickshaw: [
+        { at: [-12, -7], r: 7 },
+        { at: [19, -7], r: 7 }
+      ],
+      warhog: []
+    };
+  }
+  function moreShopLamps() {
+    return {
+      chair: { front: null, rear: [-10, -21] },
+      mower: { front: [16, -11], rear: [-15, -18] },
+      horse: { front: null, rear: [-7, -23] },
+      hover: { front: [15, -7], rear: [-16, -7] },
+      rocket: { front: [12, -19], rear: [-21, -20] },
+      tub: { front: [11, -19], rear: [-18, -19] },
+      rickshaw: { front: [17, -23], rear: [-24, -19] },
+      warhog: { front: null, rear: [-8, -24] }
+    };
+  }
+
+  // ../CrankHog/src/core/pixel-road/sprites-shop.ts
+  var NIGHT7 = hex(BRAND.night);
+  var STEEL3 = hex("#c9ccd1");
+  var DARK2 = hex("#2a2f3c");
+  var LEATHER2 = hex("#5a3a1e");
+  var BREAD = hex("#d9a44a");
+  var CRUST = hex("#a8702e");
+  var WICKER = hex("#b98a4e");
+  var WICKER_D = hex("#8a6236");
+  var add = (a, b2) => [a[0] + b2[0], a[1] + b2[1]];
+  var lerp4 = (a, b2, t) => [a[0] + (b2[0] - a[0]) * t, a[1] + (b2[1] - a[1]) * t];
+  var crankAngle2 = (k) => k.frame / PEDAL_FRAMES * Math.PI * 2;
+  var spokeAngle2 = (k) => k.spoke / SPOKE_FRAMES * (Math.PI / 2);
+  var TANDEM_DX = 5;
+  function shopSkeleton(frame, standing2, pedal) {
+    switch (frame) {
+      case "penny": {
+        const bob = pedal % 4 < 2 ? -1 : 0;
+        return { hip: [-1, -25 + bob], shoulder: [5, -35 + bob], head: [8, -38 + bob] };
+      }
+      case "tandem":
+        return standing2 ? { hip: [TANDEM_DX, -26], shoulder: [TANDEM_DX + 8, -31], head: [TANDEM_DX + 12, -34] } : { hip: [TANDEM_DX - 5, -23], shoulder: [TANDEM_DX + 5, -31], head: [TANDEM_DX + 9, -34] };
+      case "bmx":
+        return standing2 ? { hip: [0, -22], shoulder: [8, -28], head: [12, -31] } : { hip: [-5, -17], shoulder: [3, -25], head: [7, -28] };
+      case "cruiser":
+        return { hip: [-6, -21], shoulder: [-3, -33], head: [0, -36] };
+      case "recumbent":
+        return { hip: [-4, -10], shoulder: [-11, -20], head: [-9, -24] };
+      case "unicycle":
+        return { hip: [0, -24], shoulder: [2, -36], head: [4, -40] };
+      case "cart":
+        return { hip: [-7, -12], shoulder: [-7, -24], head: [-5, -28] };
+      case "bigwheel":
+        return { hip: [-5, -9], shoulder: [-4, -21], head: [-1, -25] };
+      default:
+        return moreSkeleton(frame, standing2, pedal);
+    }
+  }
+  function elbowFor(s, h, l1 = 6, l2 = 6.5) {
+    const dx = h[0] - s[0];
+    const dy = h[1] - s[1];
+    const d = Math.hypot(dx, dy);
+    if (d >= l1 + l2 - 0.01) return lerp4(s, h, l1 / (l1 + l2));
+    const th = Math.atan2(dy, dx);
+    const al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+    return [s[0] + Math.cos(th + al) * l1, s[1] + Math.sin(th + al) * l1];
+  }
+  function tools(c) {
+    const { body, wheels: wheels2, P: P3, K: K3, look } = c;
+    const L = (a, b2, col, th = 2) => {
+      const A = P3(a[0], a[1]);
+      const B = P3(b2[0], b2[1]);
+      body.line(A[0], A[1], B[0], B[1], col, th);
+    };
+    const D = (p, col) => {
+      const [X, Y] = P3(p[0], p[1]);
+      body.dot(X, Y, col);
+    };
+    const pen = { body, P: P3, L };
+    const path2 = (pts, col, th = 2) => {
+      for (let i = 1; i < pts.length; i++) L(pts[i - 1], pts[i], col, th);
+    };
+    const fill2 = (pts, col) => {
+      const ys = pts.map((p) => p[1]);
+      for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+        const xs = [];
+        for (let i = 0; i < pts.length; i++) {
+          const [x0, y0] = pts[i];
+          const [x1, y1] = pts[(i + 1) % pts.length];
+          if (y0 <= y && y < y1 || y1 <= y && y < y0) xs.push(x0 + (y - y0) / (y1 - y0) * (x1 - x0));
+        }
+        xs.sort((a, b2) => a - b2);
+        for (let i = 0; i + 1 < xs.length; i += 2) L([xs[i], y], [xs[i + 1], y], col, 2);
+      }
+    };
+    const wheel = (at2, r, a, n2, opts = {}) => {
+      const [cx, cy] = P3(at2[0], at2[1]);
+      const tire = opts.tire ?? K3.tire;
+      wheels2.circle(cx, cy, r, tire, PART.wheel);
+      if (r >= 5) wheels2.circle(cx, cy, r - 1, tire, PART.wheel);
+      if (opts.wall) wheels2.circle(cx, cy, r - 2, opts.wall, PART.wheel);
+      const reach = r - (r >= 5 ? 1.5 : 0.8) - (opts.wall ? 1 : 0);
+      for (let i = 0; i < n2; i++) {
+        const s = a + i * Math.PI / n2;
+        const dx = Math.cos(s) * reach;
+        const dy = Math.sin(s) * reach;
+        wheels2.line(cx - dx, cy - dy, cx + dx, cy + dy, opts.spoke ?? K3.spoke, 1, PART.wheel);
+      }
+      wheels2.dot(cx, cy, opts.hub ?? K3.hub, PART.wheel);
+    };
+    const pedals = (bb, r, a) => [
+      [bb[0] + Math.cos(a) * r, bb[1] + Math.sin(a) * r],
+      [bb[0] + Math.cos(a + Math.PI) * r, bb[1] + Math.sin(a + Math.PI) * r]
+    ];
+    const rider = riderOf(look.jersey);
+    const leg2 = (hip, pedal, far, foot) => leg(pen, look.pants, K3, { hip, knee: solveKnee(hip, pedal, 10, 10), pedal, far, foot, rider });
+    const torso = (hip, shoulder, scratch) => {
+      const T7 = (a, b2, col, th) => {
+        const A = P3(a[0], a[1]);
+        const B = P3(b2[0], b2[1]);
+        scratch.line(A[0], A[1], B[0], B[1], col, th);
+      };
+      T7(hip, shoulder, K3.jersey, 4);
+      T7([hip[0] + 1, hip[1] + 2], [shoulder[0] + 1, shoulder[1] + 2], K3.jerseyShade, 1);
+      jerseyPattern({ ...pen, body: scratch }, look.jersey, K3, hip, shoulder);
+      body.paste(scratch);
+    };
+    const arm2 = (shoulder, hand) => arm(pen, look.jersey, K3, shoulder, elbowFor(shoulder, hand), hand);
+    const farArm2 = (shoulder, elbow, hand) => farArm(pen, look.jersey, K3, shoulder, elbow, hand);
+    const saddle = (at2, w, col = DARK2) => L([at2[0] - w / 2, at2[1]], [at2[0] + w / 2, at2[1]], col, 2);
+    const art = (rows, pal, at2, ax, ay, clipY = Infinity) => {
+      const [X, Y] = P3(at2[0], at2[1]);
+      for (let j = 0; j < rows.length; j++) {
+        if (at2[1] + (j - ay) > clipY) continue;
+        const row = rows[j];
+        for (let i = 0; i < row.length; i++) {
+          const col = pal[row[i]];
+          if (col === void 0) continue;
+          body.dot(Math.round(X) + i - ax, Math.round(Y) + j - ay, hex(col));
+        }
+      }
+    };
+    return { L, D, pen, path: path2, fill: fill2, wheel, pedals, leg: leg2, torso, arm: arm2, farArm: farArm2, saddle, art };
+  }
+  function crankFront(t, c, bb, near, ring2 = 2) {
+    const [X, Y] = c.P(bb[0], bb[1]);
+    if (ring2 > 0) c.body.circle(X, Y, ring2, c.K.frameFar);
+    t.L(bb, near, c.K.hub, 1);
+  }
+  function ridingPet(t, look, at2, clipY = Infinity) {
+    if (!petRides(look)) return false;
+    const pic = RIDING_PET_PICTURES[look.pet.kind];
+    if (!pic) return false;
+    t.art(pic.rows, pic.pal, at2, pic.ax, pic.ay, clipY);
+    const head3 = look.pet.hat ? petHeadIn(pic.rows) : null;
+    if (head3 && look.pet.hat) {
+      const hat = PET_HAT_ART[look.pet.hat];
+      t.art(hat.rows, hat.pal, [at2[0] + Math.round(head3[0] - pic.ax), at2[1] + head3[1] - pic.ay], Math.floor(hat.rows[0].length / 2), hat.rows.length);
+    }
+    return true;
+  }
+  var penny = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = shopSkeleton("penny", false, key.frame);
+    const a = crankAngle2(key);
+    const HUB4 = [2, -12];
+    const R2 = 12;
+    t.wheel(HUB4, R2, a, 5);
+    t.wheel([-15, -3], 3, spokeAngle2(key), 1);
+    const [near, far] = t.pedals(HUB4, 3, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L(HUB4, far, K3.frameFar, 1);
+    const head3 = [1, -25];
+    t.L(HUB4, head3, K3.frame, 2);
+    const bone = [head3, [-3, -25], [-7, -24], [-11, -20], [-13, -15], [-15, -8], [-15, -3]];
+    t.path(bone, K3.frame, 2);
+    const shine = hex(look.bike.trim);
+    t.path(bone.slice(0, 5), shine, 1);
+    t.L(HUB4, head3, shine, 1);
+    t.L([-14, -11], [-12, -11], STEEL3, 1);
+    t.saddle([sk.hip[0] - 1, -25], 5, LEATHER2);
+    t.L(head3, [4, -27], K3.frameFar, 1);
+    t.L([4, -27], [5, -25], K3.frameFar, 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, HUB4, near, 1);
+    t.arm(sk.shoulder, [5, -25]);
+    return sk;
+  };
+  var tandem = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const st = key.standing;
+    const sk = shopSkeleton("tandem", st, key.frame);
+    const a = crankAngle2(key);
+    const dx = TANDEM_DX;
+    const sa = spokeAngle2(key);
+    const FRONT2 = [11 + dx, -7];
+    const REAR2 = [-23, -7];
+    for (const w of [REAR2, FRONT2]) t.wheel(w, 7, sa, 2);
+    const BB = [-1 + dx, -6];
+    const BB2 = [-14, -6];
+    const [near, far] = t.pedals(BB, 4, a);
+    const [near2, far2] = t.pedals(BB2, 4, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L(BB, far, K3.frameFar, 1);
+    t.L(BB2, far2, K3.frameFar, 1);
+    t.L(far2, [far2[0] + 3, far2[1]], K3.frameFar, 1);
+    t.L([BB2[0], BB2[1] - 2], [BB[0], BB[1] - 2], DARK2, 1);
+    t.L([BB2[0], BB2[1] + 2], [BB[0], BB[1] + 2], DARK2, 1);
+    const seatTop = [-5 + dx, -19];
+    const headTop = [7 + dx, -18];
+    const headBot = [8 + dx, -14];
+    const seat2 = [-18, -19];
+    t.L(BB, seatTop, K3.frame);
+    t.L(seatTop, headTop, K3.frame);
+    t.L(BB, headBot, K3.frame);
+    t.L(headTop, headBot, K3.frame);
+    t.L(headBot, FRONT2, K3.frame);
+    t.L(BB2, seat2, K3.frame);
+    t.L(seat2, seatTop, K3.frame);
+    t.L(seat2, BB, K3.frame, 1);
+    t.L(BB2, BB, K3.frame);
+    t.L(BB2, REAR2, K3.frame, 1);
+    t.L(seat2, REAR2, K3.frame, 1);
+    t.L([-8 + dx, -21], [-3 + dx, -21], K3.shorts);
+    t.L([seatTop[0] - 1, seatTop[1] - 1], [seatTop[0] - 4, seatTop[1] - 2], K3.frameFar, 1);
+    t.L([seatTop[0] - 4, seatTop[1] - 2], [seatTop[0] - 4, seatTop[1]], K3.frameFar, 1);
+    t.saddle([seat2[0] - 2, -21], 5);
+    t.L(headTop, [9 + dx, -20], K3.frameFar, 1);
+    t.L([9 + dx, -20], [12 + dx, -20], K3.frameFar, 1);
+    t.L([12 + dx, -20], [12 + dx, -17], K3.frameFar, 1);
+    ridingPet(t, look, [seat2[0] - 1, -22]);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, BB, near);
+    crankFront(t, c, BB2, near2);
+    t.L(near2, [near2[0] + 3, near2[1]], K3.frameFar, 1);
+    t.arm(sk.shoulder, [11 + dx, -20]);
+    return sk;
+  };
+  var bmx = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const st = key.standing;
+    const sk = shopSkeleton("bmx", st, key.frame);
+    const a = crankAngle2(key);
+    const sa = spokeAngle2(key);
+    const REAR2 = [-9, -5];
+    const FRONT2 = [9, -5];
+    for (const w of [REAR2, FRONT2]) t.wheel(w, 5, sa, 2);
+    const BB = [0, -6];
+    const [near, far] = t.pedals(BB, 4, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L(BB, far, K3.frameFar, 1);
+    const seatTop = [-4, -13];
+    const headTop = [6, -14];
+    const headBot = [7, -10];
+    t.L(BB, seatTop, K3.frame);
+    t.L(seatTop, headTop, K3.frame);
+    t.L(BB, headBot, K3.frame);
+    t.L(headTop, headBot, K3.frame);
+    t.L(headBot, FRONT2, K3.frame);
+    t.L(BB, REAR2, K3.frame, 1);
+    t.L(seatTop, REAR2, K3.frame, 1);
+    for (const w of [REAR2, FRONT2]) t.L([w[0] - 1, w[1]], [w[0] + 1, w[1]], STEEL3, 2);
+    t.L(seatTop, [-5, -15], DARK2, 1);
+    t.saddle([-6, -16], 5);
+    t.L(headTop, [6, -20], K3.frameFar, 1);
+    t.L([6, -20], [8, -21], K3.frameFar, 1);
+    t.L([5, -17], [7, -17], K3.frameFar, 1);
+    t.D([6, -15], hex(look.bike.trim));
+    t.D([6, -16], hex(look.bike.trim));
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, BB, near);
+    t.arm(sk.shoulder, [7, -20]);
+    return sk;
+  };
+  var cruiser = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = shopSkeleton("cruiser", false, key.frame);
+    const a = crankAngle2(key);
+    const sa = spokeAngle2(key);
+    const trim = hex(look.bike.trim);
+    const REAR2 = [-12, -7];
+    const FRONT2 = [12, -7];
+    for (const w of [REAR2, FRONT2]) t.wheel(w, 7, sa, 2, { wall: trim });
+    const BB = [-2, -6];
+    const [near, far] = t.pedals(BB, 4, a);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.leg(sk.hip, far, true);
+    t.L(BB, far, K3.frameFar, 1);
+    for (const w of [REAR2, FRONT2]) {
+      const pts = [];
+      for (let s = -2.9; s <= -0.25; s += 0.35) pts.push([w[0] + Math.cos(s) * 8.5, w[1] + Math.sin(s) * 8.5]);
+      t.path(pts, trim, 1);
+    }
+    const headTop = [8, -19];
+    const headBot = [9, -15];
+    const seatTop = [-6, -18];
+    t.L(BB, seatTop, K3.frame);
+    t.L(headTop, headBot, K3.frame);
+    t.L(headBot, FRONT2, K3.frame);
+    t.path([headTop, [3, -16], [-1, -12], [-5, -10], [-9, -9], REAR2], K3.frame, 2);
+    t.path([headBot, [4, -11], [1, -8], BB], K3.frame, 2);
+    t.L(BB, REAR2, K3.frame, 1);
+    t.L(seatTop, REAR2, K3.frame, 1);
+    t.saddle([sk.hip[0] - 1, -20], 6, LEATHER2);
+    t.D([sk.hip[0] - 3, -18], STEEL3);
+    t.D([sk.hip[0], -18], STEEL3);
+    t.L(headTop, [8, -24], K3.frameFar, 1);
+    t.path([[8, -24], [6, -24], [3, -23]], K3.frameFar, 1);
+    const lift = -(c.key.phase ?? 0);
+    const b0 = [10, -21 + lift];
+    t.L(headTop, [10, -20 + lift], K3.frameFar, 1);
+    if (!ridingPet(t, look, [14, -17 + lift], -19 + lift)) {
+      t.L([12, -18 + lift], [17, -27 + lift], BREAD, 2);
+      t.D([14, -22 + lift], CRUST);
+      t.D([15, -24 + lift], CRUST);
+    }
+    t.fill([b0, [18, -21 + lift], [17, -15 + lift], [11, -15 + lift]], WICKER);
+    for (let x = 11; x <= 17; x += 2) t.L([x, -20 + lift], [x, -16 + lift], WICKER_D, 1);
+    t.L([10, -21 + lift], [18, -21 + lift], WICKER_D, 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, BB, near);
+    t.arm(sk.shoulder, [3, -23]);
+    return sk;
+  };
+  var recumbent = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = shopSkeleton("recumbent", false, key.frame);
+    const a = crankAngle2(key);
+    const sa = spokeAngle2(key);
+    const REAR2 = [-14, -7];
+    const FRONT2 = [10, -5];
+    t.wheel(REAR2, 7, sa, 2);
+    t.wheel(FRONT2, 5, sa, 2);
+    const BB = [12, -14];
+    const [near, far] = t.pedals(BB, 3, a);
+    const sole = [0, -3];
+    t.leg(sk.hip, far, true, sole);
+    t.L(BB, far, K3.frameFar, 1);
+    t.L([-7, -8], [BB[0], BB[1]], K3.frame, 2);
+    t.L([9, -13], FRONT2, K3.frame, 2);
+    t.L([-7, -8], REAR2, K3.frame, 2);
+    t.L([-12, -18], REAR2, K3.frame, 1);
+    t.L(BB, REAR2, DARK2, 1);
+    const mesh = mix(DARK2, NIGHT7, 0.2);
+    t.L([-8, -8], [-1, -9], mesh, 3);
+    t.L([-8, -8], [-14, -20], mesh, 3);
+    for (const s of [0.2, 0.45, 0.7]) t.D(lerp4([-9, -9], [-14, -19], s), hex("#5b616b"));
+    const ph = c.key.phase ?? 0;
+    const level = Math.floor(ph / 4);
+    const tip = [0, -1, 0, 1][ph % 4];
+    const mid = [1, 0, -1, 0][ph % 4];
+    const top = [-15, -42];
+    t.L([-14, -18], top, STEEL3, 1);
+    const flag = hex(look.bike.trim);
+    if (level === 0) t.fill([top, [-17, -37], [-15, -36]], flag);
+    else if (level === 1) t.fill([top, [-18, -41 + mid], [-20, -39 + tip], [-19, -38 + tip], [-15, -38]], flag);
+    else t.fill([top, [-19, -42 + mid], [-22, -41 + tip], [-19, -40 + mid], [-15, -39]], flag);
+    t.L([5, -12], [1, -16], K3.frameFar, 1);
+    t.L([0, -16], [2, -16], K3.frameFar, 1);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false, sole);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, BB, near);
+    t.arm(sk.shoulder, [1, -16]);
+    return sk;
+  };
+  function unicycleArms(phase) {
+    return UNICYCLE_ARMS[phase >= 8 ? 8 + (phase - 8) % 8 : phase % 8];
+  }
+  var UNICYCLE_ARMS = Array.from({ length: 16 }, (_, phase) => {
+    if (phase >= 8) {
+      const th = (phase - 8) / 8 * Math.PI * 2 - Math.PI / 2;
+      const at2 = (s, r) => [Math.cos(th + s) * r, Math.sin(th + s) * r];
+      return { near: [at2(0, 6), at2(0, 12)], far: [at2(Math.PI, 6), at2(Math.PI, 12)] };
+    }
+    const w = [0, 1, 1, 0, 0, -1, -1, 0][phase];
+    return { near: [[4, 1 - w], [9, 1 - 2 * w]], far: [[-4, 1 + w], [-9, 2 + 2 * w]] };
+  });
+  var unicycle = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = shopSkeleton("unicycle", false, key.frame);
+    const a = crankAngle2(key);
+    const HUB4 = [0, -7];
+    t.wheel(HUB4, 7, a / 3, 3);
+    const [near, far] = t.pedals(HUB4, 3, a);
+    const arms = unicycleArms(key.phase ?? 0);
+    cape(t.pen, look.jersey, sk.shoulder);
+    t.farArm(sk.shoulder, add(sk.shoulder, arms.far[0]), add(sk.shoulder, arms.far[1]));
+    t.leg(sk.hip, far, true);
+    t.L(HUB4, far, K3.frameFar, 1);
+    const crown = [0, -16];
+    t.L([HUB4[0] - 1, HUB4[1]], [crown[0] - 1, crown[1]], K3.frame, 1);
+    t.L([HUB4[0] + 1, HUB4[1]], [crown[0] + 1, crown[1]], K3.frame, 1);
+    t.L(crown, [0, -21], K3.frame, 2);
+    t.saddle([0, -22], 6);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, HUB4, near, 1);
+    arm(t.pen, look.jersey, K3, sk.shoulder, add(sk.shoulder, arms.near[0]), add(sk.shoulder, arms.near[1]));
+    return sk;
+  };
+  var cart = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = shopSkeleton("cart", false, key.frame);
+    const a = crankAngle2(key);
+    const sa = spokeAngle2(key);
+    const wire = K3.frame;
+    const wireFar = K3.frameFar;
+    const castor = hex(look.bike.spokes ?? "#1b1d22");
+    const shimmy = [0, 1, 0, -1][(c.key.phase ?? 0) % 4];
+    const REAR2 = [-11, -2];
+    const FRONT2 = [6 + shimmy, -2];
+    for (const w of [REAR2, FRONT2]) t.wheel(w, 2, sa, 1, { tire: castor, spoke: castor });
+    t.L([-11, -5], REAR2, wireFar, 1);
+    t.L([6, -5], FRONT2, wireFar, 1);
+    const BB = [10, -12];
+    const [near, far] = t.pedals(BB, 3, a);
+    const sole = [0, -3];
+    t.leg(sk.hip, far, true, sole);
+    t.L(BB, far, K3.frameFar, 1);
+    t.L(BB, FRONT2, DARK2, 1);
+    t.L([7, -14], [BB[0], BB[1]], STEEL3, 2);
+    t.L([7, -10], [BB[0], BB[1]], STEEL3, 1);
+    const top0 = [-15, -21];
+    const top1 = [9, -19];
+    const bot0 = [-12, -9];
+    const bot1 = [7, -9];
+    for (let i = 0; i <= 8; i++) t.L(lerp4(top0, top1, i / 8), lerp4(bot0, bot1, i / 8), wireFar, 1);
+    t.L([-13, -5], [8, -5], wireFar, 2);
+    t.L(bot0, [-13, -5], wireFar, 1);
+    t.L(bot1, [7, -5], wireFar, 1);
+    t.L(top0, [-18, -24], wire, 1);
+    t.L([-20, -24], [-17, -24], hex(look.bike.trim), 2);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false, sole);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, BB, near, 1);
+    t.L(top0, top1, wire, 1);
+    t.L(bot0, bot1, wire, 1);
+    t.L(lerp4(top0, bot0, 0.5), lerp4(top1, bot1, 0.5), wire, 1);
+    for (const i of [0, 8]) t.L(lerp4(top0, top1, i / 8), lerp4(bot0, bot1, i / 8), wire, 1);
+    t.arm(sk.shoulder, [1, -20]);
+    return sk;
+  };
+  var bigwheel = (c) => {
+    const t = tools(c);
+    const { key, K: K3, look } = c;
+    const sk = shopSkeleton("bigwheel", false, key.frame);
+    const a = crankAngle2(key);
+    const sa = spokeAngle2(key);
+    const red2 = K3.frame;
+    const yellow = hex(look.bike.trim);
+    const blue2 = hex(look.bike.spokes ?? "#2456c9");
+    const HUB4 = [8, -8];
+    const blur = (c.key.phase ?? 0) === 1;
+    const [cx, cy] = c.P(HUB4[0], HUB4[1]);
+    c.wheels.disc(cx, cy, 6, blur ? mix(blue2, hex("#c9d1dc"), 0.45) : blue2, PART.wheel);
+    t.wheel(HUB4, 8, a / 3, blur ? 0 : 3, { spoke: mix(blue2, NIGHT7, 0.35), hub: yellow });
+    if (blur) for (const s of [0.4, 2.5, 4.6]) c.wheels.line(cx + Math.cos(s) * 7, cy + Math.sin(s) * 7, cx + Math.cos(s + 0.7) * 7, cy + Math.sin(s + 0.7) * 7, hex("#8a94a8"), 1, PART.wheel);
+    c.wheels.disc(cx, cy, 1.5, yellow, PART.wheel);
+    t.wheel([-12, -3], 3, sa, 1, { hub: yellow });
+    const [near, far] = t.pedals(HUB4, 3, a);
+    const sole = [1, -3];
+    t.leg(sk.hip, far, true, sole);
+    t.L(HUB4, far, K3.frameFar, 1);
+    t.fill([[5, -13], [7, -11], [-2, -6], [-13, -4], [-13, -6], [-4, -9]], red2);
+    t.L([-12, -3], [-12, -6], red2, 2);
+    t.L([HUB4[0], HUB4[1]], [6, -17], red2, 2);
+    t.fill([[-10, -7], [-1, -7], [-1, -5], [-10, -5]], yellow);
+    t.fill([[-11, -6], [-9, -6], [-10, -15], [-12, -14]], yellow);
+    t.L([6, -17], [4, -19], red2, 2);
+    t.L([4, -19], [2, -18], blue2, 2);
+    t.torso(sk.hip, sk.shoulder, new Canvas());
+    t.leg(sk.hip, near, false, sole);
+    tunic(t.pen, look.pants, sk.hip);
+    crankFront(t, c, HUB4, near, 0);
+    t.arm(sk.shoulder, [2, -18]);
+    return sk;
+  };
+  var SHOP_SPRITES = { penny, tandem, bmx, cruiser, recumbent, unicycle, cart, bigwheel, ...moreShopSprites() };
+  var SHOP_WHEEL_SPOTS = {
+    penny: [{ at: [2, -12], r: 12 }],
+    tandem: [
+      { at: [-23, -7], r: 7 },
+      { at: [11 + TANDEM_DX, -7], r: 7 }
+    ],
+    bmx: [
+      { at: [-9, -5], r: 5 },
+      { at: [9, -5], r: 5 }
+    ],
+    cruiser: [
+      { at: [-12, -7], r: 7 },
+      { at: [12, -7], r: 7 }
+    ],
+    recumbent: [
+      { at: [-14, -7], r: 7 },
+      { at: [10, -5], r: 5 }
+    ],
+    unicycle: [{ at: [0, -7], r: 7 }],
+    cart: [],
+    bigwheel: [{ at: [8, -8], r: 8 }],
+    ...moreWheelSpots()
+  };
+  var SHOP_LAMPS = {
+    penny: { front: [4, -28], rear: [-15, -9] },
+    tandem: { front: [12 + TANDEM_DX, -19], rear: [-22, -18] },
+    bmx: { front: [8, -18], rear: [-6, -13] },
+    cruiser: { front: [19, -19], rear: [-12, -15] },
+    recumbent: { front: [13, -15], rear: [-15, -21] },
+    unicycle: { front: null, rear: [-3, -22] },
+    cart: { front: [10, -18], rear: [-16, -20] },
+    bigwheel: { front: [7, -18], rear: [-13, -8] },
+    ...moreShopLamps()
+  };
+
+  // ../CrankHog/src/core/pixel-road/sprites.ts
+  var PEDAL_FRAMES = 8;
+  var SPOKE_FRAMES = 3;
+  var TILT_DEG = 3;
+  function solveKnee(hip, pedal, l1, l2) {
+    const dx = pedal[0] - hip[0];
+    const dy = pedal[1] - hip[1];
+    const d = Math.min(Math.hypot(dx, dy), l1 + l2 - 1e-6);
+    const th = Math.atan2(dy, dx);
+    const al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+    return [hip[0] + Math.cos(th - al) * l1, hip[1] + Math.sin(th - al) * l1];
+  }
+  var GESTURE_ARM = {
+    raise: { elbow: [3, 0], hand: [6, -6], front: true },
+    waveUp: { elbow: [-1, -6], hand: [0, -13], front: true },
+    waveR: { elbow: [-1, -6], hand: [4, -12], front: true },
+    waveL: { elbow: [-1, -6], hand: [-4, -12], front: true },
+    catch: { elbow: [4, -4], hand: [9, -9], front: true },
+    drink: { elbow: [7, 3], hand: [7, -3], front: true },
+    toss: { elbow: [-4, -4], hand: [-9, -8], front: false },
+    dab: { elbow: [4, -6], hand: [10, -13], front: true },
+    salute: { elbow: [10, -1], hand: [8, -7], front: true },
+    flex: { elbow: [10, 2], hand: [11, -6], front: true },
+    guns: { elbow: [6, 3], hand: [13, 4], front: true },
+    gunsUp: { elbow: [6, 2], hand: [13, 1], front: true },
+    moon: { elbow: [-3, -8], hand: [3, -11], front: true },
+    flexBoth: { elbow: [5, -3], hand: [4, -10], front: true },
+    thumbs: { elbow: [4, -3], hand: [8, -8], front: true },
+    swat0: { elbow: [5, -5], hand: [9, -10], front: true },
+    swat1: { elbow: [3, -6], hand: [2, -12], front: true },
+    zap: { elbow: [6, -2], hand: [11, -4], front: true },
+    slump: { elbow: [3, 7], hand: [7, 10], front: false },
+    tuck: { elbow: [5, 6], hand: [8, 10], front: false },
+    strain: { elbow: [7, 3], hand: [6, 11], front: false },
+    pose: { elbow: [3, 4], hand: [-3, 9], front: false },
+    situp: { elbow: [0, 6], hand: [-2, 11], front: false }
+  };
+  var GESTURE_FAR = {
+    dab: { elbow: [7, -5], hand: [3, -9] },
+    flexBoth: { elbow: [-4, -2], hand: [-3, -9] },
+    zap: { elbow: [-4, -2], hand: [-9, -4] }
+  };
+  function windmill(k) {
+    const arm2 = (a2) => ({ elbow: [Math.cos(a2 - 0.5) * 6, Math.sin(a2 - 0.5) * 6], hand: [Math.cos(a2) * 11, Math.sin(a2) * 11] });
+    const a = k / 8 * Math.PI * 2;
+    return { near: arm2(a), far: arm2(a + Math.PI) };
+  }
+  var isWobble = (g) => g.startsWith("wob");
+  function openHand(L, g, hand, K3) {
+    if (g === "waveUp" || g === "waveR" || g === "waveL" || g === "catch" || g === "salute" || g === "dab" || g === "swat0" || g === "swat1" || g === "zap") L(hand, [hand[0], hand[1] - 1], K3.skin, 2);
+    if (g === "guns" || g === "gunsUp") {
+      L(hand, [hand[0] + 2, hand[1]], K3.skin, 1);
+      L(hand, [hand[0], hand[1] - 2], K3.skin, 1);
+    }
+    if (g === "flexBoth" || g === "thumbs") L(hand, [hand[0] + 1, hand[1]], K3.skin, 2);
+    if (g === "thumbs") L([hand[0], hand[1] - 1], [hand[0], hand[1] - 3], K3.skin, 1);
+  }
+  function shopGesture(g, shoulder, look, K3, P3, body) {
+    const L = (a, b2, c, th = 2) => {
+      const A = P3(a[0], a[1]);
+      const B = P3(b2[0], b2[1]);
+      body.line(A[0], A[1], B[0], B[1], c, th);
+    };
+    const pen = { body, P: P3, L };
+    const at2 = (d) => [shoulder[0] + d[0], shoulder[1] + d[1]];
+    const far = GESTURE_FAR[g];
+    const arms = isWobble(g) ? [windmill(Number(g.slice(3))).near, windmill(Number(g.slice(3))).far] : far ? [GESTURE_ARM[g], far] : [GESTURE_ARM[g]];
+    return () => {
+      for (const a of arms) arm(pen, look.jersey, K3, shoulder, at2(a.elbow), at2(a.hand));
+      openHand(L, g, at2(arms[0].hand), K3);
+    };
+  }
+  var NIGHT8 = hex(BRAND.night);
+  var BASE = {
+    shorts: hex("#2e3a5c"),
+    shortsFar: hex("#1f2842"),
+    tire: hex("#171b26"),
+    spoke: hex("#8a94a8"),
+    hub: hex("#c8cfdb")
+  };
+  var JERSEY_HUES = { from: 20, to: 290, skip: [200, 240] };
+  function coachJersey(hue) {
+    const [s0, s1] = JERSEY_HUES.skip;
+    const span = JERSEY_HUES.to - JERSEY_HUES.from - (s1 - s0);
+    let h = JERSEY_HUES.from + mod(hue, 360) / 360 * span;
+    if (h >= s0) h += s1 - s0;
+    return { jersey: hsl(h, 0.72, 0.5), shade: hsl(h, 0.72, 0.36) };
+  }
+  var GHOST_KIT = {
+    jersey: "#d6d9de",
+    jerseyShade: "#a8acb2",
+    shorts: "#7c8088",
+    shortsFar: "#5f6269",
+    skin: "#e7e8eb",
+    skinFar: "#babdc2",
+    shoe: "#5f6269",
+    frame: "#eff0f2",
+    frameFar: "#a8acb2",
+    tire: "#4b4e54",
+    spoke: "#91959c",
+    hub: "#cacdd2",
+    helmet: "#f5f6f7",
+    stripe: "#babdc2"
+  };
+  var wearsLook = (kind2) => kind2 === "rider" || kind2 === "coach" || kind2 === "friend";
+  function kit2(k) {
+    if (k.kind === "ghost") {
+      const g = GHOST_KIT;
+      return {
+        jersey: hex(g.jersey),
+        jerseyShade: hex(g.jerseyShade),
+        shorts: hex(g.shorts),
+        shortsFar: hex(g.shortsFar),
+        skin: hex(g.skin),
+        skinFar: hex(g.skinFar),
+        shoe: hex(g.shoe),
+        frame: hex(g.frame),
+        frameFar: hex(g.frameFar),
+        tire: hex(g.tire),
+        spoke: hex(g.spoke),
+        hub: hex(g.hub),
+        helmet: hex(g.helmet),
+        stripe: hex(g.stripe),
+        head: "human"
+      };
+    }
+    if (wearsLook(k.kind) && k.look) return lookKit(k.look);
+    if (k.kind === "rider")
+      return { ...BASE, jersey: hex(BRAND.stayer), jerseyShade: hex("#153f99"), skin: hex("#efb98f"), skinFar: hex("#c9906a"), shoe: hex("#1a2034"), frame: hex("#dfe5ee"), frameFar: hex("#9aa6b8"), helmet: hex("#f2f6fb"), stripe: hex(BRAND.azure), head: "human" };
+    if (k.kind === "coach" || k.kind === "friend") {
+      const { jersey, shade: shade6 } = coachJersey(k.jerseyHue ?? 40);
+      return { ...BASE, jersey, jerseyShade: shade6, skin: hex("#a8754f"), skinFar: hex("#865a3a"), shoe: hex("#f2f6fb"), frame: hex("#2a2f3c"), frameFar: hex("#1b1f29"), helmet: hex("#1a2034"), stripe: jersey, head: "human" };
+    }
+    return hogKit();
+  }
+  function hogKit() {
+    return { ...BASE, jersey: hex(BRAND.hog), jerseyShade: hex(BRAND.hogShade), skin: hex(BRAND.hog), skinFar: hex(BRAND.hogShade), shoe: hex("#4a2e36"), frame: hex(BRAND.board), frameFar: hex("#a9b4c4"), helmet: hex(BRAND.azure), stripe: hex(BRAND.sprinter), head: "hog" };
+  }
+  function hogHead2(body, X, Y, K3) {
+    const hr = 6;
+    body.disc(X, Y, hr, K3.skin);
+    body.rect(X + 3, Y + 1, 6, 4, K3.skin, PART.snout);
+    body.rect(X + 9, Y + 1, 2, 4, K3.skinFar, PART.snout);
+    body.rect(X - 3, Y + hr - 1, 6, 1, K3.skinFar);
+    for (let dy = -Math.ceil(hr + 1); dy <= -2; dy++) {
+      const q = (hr + 0.6) * (hr + 0.6) - dy * dy;
+      if (q < 0) continue;
+      const w = Math.round(Math.sqrt(q));
+      body.rect(X - w, Y + dy, 2 * w + 1, 1, K3.helmet);
+    }
+    body.rect(X + hr - 1, Y - 3, 4, 1, K3.helmet);
+    body.rect(X - 6, Y - 3, 12, 1, K3.stripe);
+    body.rect(X - 5, Y - 4, 10, 1, hex(BRAND.board));
+    body.rect(X - 4, Y - 6, 3, 1, K3.skinFar);
+    body.rect(X - 3, Y - 5, 3, 1, K3.skinFar);
+    body.rect(X - 2, Y - 4, 3, 1, K3.skinFar);
+    body.rect(X + 7, Y - 2, 1, 2, hex(BRAND.tusk), PART.tusk);
+    body.dot(X + 8, Y - 3, hex(BRAND.tusk), PART.tusk);
+  }
+  function hogFace(body, X, Y) {
+    body.rect(X + 1, Y - 1, 4, 1, NIGHT8);
+    body.rect(X + 2, Y, 2, 1, NIGHT8);
+    body.dot(X + 4, Y, hex(BRAND.board));
+    body.dot(X + 1, Y + 2, NIGHT8);
+    body.dot(X, Y + 3, NIGHT8);
+    body.dot(X + 10, Y + 2, NIGHT8, PART.snout);
+    body.dot(X + 10, Y + 4, NIGHT8, PART.snout);
+  }
+  function rasterSprite(key) {
+    const look = wearsLook(key.kind) ? key.look : void 0;
+    const dressed = look ? paintedOver(look.jersey) : null;
+    const rider = look ? riderOf(look.jersey) : null;
+    const K3 = dressed ? { ...kit2(key), jersey: COSTUME_STAND_IN.jersey, jerseyShade: COSTUME_STAND_IN.shade } : kit2(key);
+    const tilt = key.tilt * TILT_DEG * Math.PI / 180;
+    const cs = Math.cos(tilt);
+    const sn = Math.sin(tilt);
+    const P3 = (x, y) => [OX + x * cs - y * sn, OY + x * sn + y * cs];
+    const wheels2 = new Canvas();
+    const body = new Canvas();
+    const shop2 = look ? SHOP_SPRITES[look.bike.frame] : void 0;
+    let hip;
+    let shoulder;
+    let head3;
+    let details;
+    let turn;
+    const g = key.kind === "rider" ? key.gesture ?? null : null;
+    let lateArm = null;
+    if (shop2 && look) {
+      ({ hip, shoulder, head: head3, details, turn } = shop2({ key, look, K: K3, P: P3, body, wheels: wheels2 }));
+      if (g) lateArm = shopGesture(g, shoulder, look, K3, P3, body);
+    } else {
+      const r = 7;
+      const sa = key.spoke / SPOKE_FRAMES * (Math.PI / 2);
+      for (const hx2 of [-11, 11]) {
+        const [cx, cy] = P3(hx2, -7);
+        wheels2.circle(cx, cy, r, K3.tire, PART.wheel);
+        wheels2.circle(cx, cy, r - 1, K3.tire, PART.wheel);
+        if (look && wheelExtras(wheels2, cx, cy, r, look.bike, hx2 < 0, K3.tire, sa)) continue;
+        for (const a of [sa, sa + Math.PI / 2]) {
+          const dx = Math.cos(a) * (r - 1.5);
+          const dy = Math.sin(a) * (r - 1.5);
+          wheels2.line(cx - dx, cy - dy, cx + dx, cy + dy, K3.spoke, 1, PART.wheel);
+        }
+        wheels2.dot(cx, cy, K3.hub, PART.wheel);
+      }
+      const st = key.standing;
+      const BB = [-1, -6];
+      hip = st ? [0, -26] : [-5, -23];
+      shoulder = st ? [8, -31] : [5, -31];
+      head3 = K3.head === "hog" ? st ? [12, -36] : [9, -36] : st ? [12, -34] : [9, -34];
+      const elbow = st ? [11, -25] : [8, -26];
+      const hand = [11, -20];
+      const wob = g && isWobble(g) ? windmill(Number(g.slice(3))) : null;
+      const gArm = g && !isWobble(g) ? GESTURE_ARM[g] : null;
+      const nearArm = wob ? wob.near : gArm;
+      const nearElbow = nearArm ? [shoulder[0] + nearArm.elbow[0], shoulder[1] + nearArm.elbow[1]] : elbow;
+      const nearHand = nearArm ? [shoulder[0] + nearArm.hand[0], shoulder[1] + nearArm.hand[1]] : hand;
+      const styleFar = g ? GESTURE_FAR[g] : void 0;
+      const farArm2 = wob ? [[shoulder[0] + wob.far.elbow[0], shoulder[1] + wob.far.elbow[1]], [shoulder[0] + wob.far.hand[0], shoulder[1] + wob.far.hand[1]]] : styleFar ? [[shoulder[0] + styleFar.elbow[0], shoulder[1] + styleFar.elbow[1]], [shoulder[0] + styleFar.hand[0], shoulder[1] + styleFar.hand[1]]] : g ? [[shoulder[0] + 3, shoulder[1] + 5], hand] : null;
+      const armOverHead = (gArm?.front ?? false) || wob !== null && wob.near.hand[1] < -6;
+      const ang = key.frame / PEDAL_FRAMES * Math.PI * 2;
+      const pedal = (a) => [BB[0] + Math.cos(a) * 4, BB[1] + Math.sin(a) * 4];
+      const near = pedal(ang);
+      const far = pedal(ang + Math.PI);
+      const L = (a, b2, c, th = 2) => {
+        const A = P3(a[0], a[1]);
+        const B = P3(b2[0], b2[1]);
+        body.line(A[0], A[1], B[0], B[1], c, th);
+      };
+      const pen = { body, P: P3, L };
+      const leg2 = (p, isFar) => {
+        const kn = solveKnee(hip, p, 10, 10);
+        if (look) return leg(pen, look.pants, K3, { hip, knee: kn, pedal: p, far: isFar, rider });
+        L(hip, kn, isFar ? K3.shortsFar : K3.shorts, 3);
+        L(kn, p, isFar ? K3.skinFar : K3.skin, 2);
+        L(p, [p[0] + 3, p[1]], K3.shoe, 2);
+      };
+      if (look) cape(pen, look.jersey, shoulder);
+      leg2(far, true);
+      L(BB, far, K3.frameFar, 1);
+      const seatTop = [-5, -19];
+      const headTop = [7, -18];
+      const headBot = [8, -14];
+      const tube = look ? tubeWidth(look.bike) : 2;
+      L(BB, seatTop, K3.frame, tube);
+      L(seatTop, headTop, K3.frame);
+      L(BB, headBot, K3.frame, tube);
+      L(headTop, headBot, K3.frame);
+      L(headBot, [11, -7], K3.frame);
+      if (look) fork(pen, look.bike, headBot, [11, -7]);
+      L(BB, [-11, -7], K3.frame, 1);
+      L(seatTop, [-11, -7], K3.frame, 1);
+      L([-8, -21], [-3, -21], K3.shorts);
+      L(headTop, [9, -20], K3.frameFar, 1);
+      if (look) {
+        bars(pen, look.bike, K3.frameFar);
+        lugs(pen, look.bike, [seatTop, headTop, headBot]);
+        if (look.bike.frame === "chariot") chariot(pen, look.bike);
+        if (look.bike.frame === "rocket") rocketPack(pen, look.bike);
+      } else {
+        L([9, -20], [12, -20], K3.frameFar, 1);
+        L([12, -20], [12, -17], K3.frameFar, 1);
+      }
+      if (farArm2) {
+        L(shoulder, farArm2[0], look && look.jersey.pattern === "cuirass" ? K3.skinFar : K3.jerseyShade);
+        L(farArm2[0], farArm2[1], K3.skinFar);
+      }
+      const torso = new Canvas();
+      const T7 = (a, b2, c, th) => {
+        const A = P3(a[0], a[1]);
+        const B = P3(b2[0], b2[1]);
+        torso.line(A[0], A[1], B[0], B[1], c, th);
+      };
+      T7(hip, shoulder, K3.jersey, 4);
+      T7([hip[0] + 1, hip[1] + 2], [shoulder[0] + 1, shoulder[1] + 2], K3.jerseyShade, 1);
+      if (look) jerseyPattern({ ...pen, body: torso }, look.jersey, K3, hip, shoulder);
+      body.paste(torso);
+      leg2(near, false);
+      if (look) tunic(pen, look.pants, hip);
+      {
+        const c = P3(BB[0], BB[1]);
+        body.circle(c[0], c[1], 2, K3.frameFar);
+      }
+      L(BB, near, K3.hub, 1);
+      const nearArmDraw = () => {
+        if (look) arm(pen, look.jersey, K3, shoulder, nearElbow, nearHand);
+        else {
+          L(shoulder, nearElbow, K3.jersey);
+          L(nearElbow, nearHand, K3.skin);
+        }
+        openHand(L, g, nearHand, K3);
+      };
+      if (armOverHead) lateArm = nearArmDraw;
+      else nearArmDraw();
+      if (look && look.bike.frame === "chariot") horse(pen, look.bike);
+    }
+    const [hx, hy] = P3(head3[0], head3[1]);
+    const X = Math.round(hx);
+    const Y = Math.round(hy);
+    let photo;
+    if (rider === "clav") {
+      const b2 = clavHeadBox(X, Y);
+      photo = photoOver(b2.x - OX, b2.y - OY, b2.w, b2.h);
+      if (!key.photoHead) clavHead(body, X, Y);
+    } else if (K3.head === "human") {
+      const hr = 3.6;
+      body.disc(X, Y, hr, K3.skin);
+      if (look && !rider) hair(body, look.body, X, Y);
+      if (rider === "hog-rider") hogHead(body, X, Y);
+      if (!look || !dome(body, look.helmet, X, Y)) {
+        for (let dy = -Math.ceil(hr + 1); dy <= 0; dy++) {
+          const q = (hr + 1) * (hr + 1) - dy * dy;
+          if (q < 0) continue;
+          const w = Math.round(Math.sqrt(q));
+          body.rect(X - w, Y + dy - 1, 2 * w + 1, 1, K3.helmet);
+        }
+        body.rect(Math.round(X + hr), Y - 2, 2, 1, K3.helmet);
+      }
+      if (look) helmet(body, look.helmet, X, Y, key.spoke);
+    } else hogHead2(body, X, Y, K3);
+    lateArm?.();
+    if (dressed) {
+      const toRider = (px3, py) => {
+        const dx = px3 - OX;
+        const dy = py - OY;
+        return [dx * cs + dy * sn, -dx * sn + dy * cs];
+      };
+      costume(body, dressed, toRider, hip, shoulder, look?.body.skin);
+    }
+    body.outline(NIGHT8);
+    if (look) {
+      helmetDetails(body, look.helmet, X, Y, K3, look.eyewear, faceStyle(look.jersey));
+      if (look.bike.frame === "chariot") horseEye({ body, P: P3, L: () => void 0 });
+    } else if (K3.head === "human") {
+      body.rect(X - 2, Y - 4, 3, 1, K3.stripe);
+      body.rect(X + 1, Y, 3, 1, NIGHT8);
+    } else hogFace(body, X, Y);
+    details?.(body);
+    const px2 = new Uint32Array(W3 * H3);
+    const part = new Uint8Array(W3 * H3);
+    for (let i = 0; i < W3 * H3; i++) {
+      const b2 = body.px[i] ?? 0;
+      const w = wheels2.px[i] ?? 0;
+      if (alpha(b2)) {
+        px2[i] = b2;
+        part[i] = body.part[i] ?? 0;
+      } else if (alpha(w)) {
+        px2[i] = w;
+        part[i] = PART.wheel;
+      }
+    }
+    if (turn) turnAbout(px2, part, P3(turn.axis, 0)[0], turn.angle);
+    let x0 = W3;
+    let y0 = H3;
+    let x1 = -1;
+    let y1 = -1;
+    for (let y = 0; y < H3; y++)
+      for (let x = 0; x < W3; x++)
+        if (alpha(px2[y * W3 + x] ?? 0)) {
+          x0 = Math.min(x0, x);
+          y0 = Math.min(y0, y);
+          x1 = Math.max(x1, x);
+          y1 = Math.max(y1, y);
+        }
+    const sprite2 = { w: W3, h: H3, ox: OX, oy: OY, px: px2, part, box: { x0: x0 - OX, y0: y0 - OY, x1: x1 - OX, y1: y1 - OY } };
+    if (photo) sprite2.photo = turn ? turnedPhoto(photo, P3(turn.axis, 0)[0] - OX, turn.angle) : photo;
+    return sprite2;
+  }
+  function turnedPhoto(p, axis, angle) {
+    const c = Math.cos(angle);
+    const k = Math.sign(c || 1) * Math.max(0.2, Math.abs(c));
+    const a = axis + (p.x - axis) * k;
+    const b2 = axis + (p.x + p.w - axis) * k;
+    const turned = { x: Math.min(a, b2), y: p.y, w: Math.abs(b2 - a), h: p.h };
+    if (k < 0) turned.back = true;
+    return turned;
+  }
+  function turnAbout(px2, part, axis, angle) {
+    const c = Math.cos(angle);
+    const k = Math.sign(c || 1) * Math.max(0.2, Math.abs(c));
+    const src = px2.slice();
+    const srcPart = part.slice();
+    px2.fill(0);
+    part.fill(0);
+    for (let x = 0; x < W3; x++) {
+      const from = Math.round(axis + (x - axis) / k);
+      if (from < 0 || from >= W3) continue;
+      for (let y = 0; y < H3; y++) {
+        px2[y * W3 + x] = src[y * W3 + from];
+        part[y * W3 + x] = srcPart[y * W3 + from];
+      }
+    }
+  }
+  var SPRITES_PER_RIDER = 48;
+  var SpriteCache = class {
+    constructor(least = 256) {
+      this.least = least;
+      __publicField(this, "map", /* @__PURE__ */ new Map());
+      __publicField(this, "max");
+      this.max = least;
+    }
+    get size() {
+      return this.map.size;
+    }
+    /** Room for a cast of `riders` (friends riding along make it bigger), never under what it started with. */
+    fit(riders) {
+      this.max = Math.max(this.least, riders * SPRITES_PER_RIDER);
+    }
+    /** Lets every sprite go, for when the view closes or the ride ends. */
+    clear() {
+      this.map.clear();
+    }
+    get(k) {
+      const look = wearsLook(k.kind) ? k.look : void 0;
+      const photo = k.photoHead && look && riderOf(look.jersey) === "clav" ? 1 : 0;
+      const key = `${k.kind}|${k.frame}|${k.spoke}|${k.tilt}|${k.standing ? 1 : 0}|${k.kind === "coach" ? Math.round(k.jerseyHue ?? 40) : ""}|${k.kind === "rider" ? k.gesture ?? "" : ""}|${look ? lookKey(look) : ""}|${k.phase ?? 0}|${photo}`;
+      let s = this.map.get(key);
+      if (s) {
+        this.map.delete(key);
+        this.map.set(key, s);
+        return s;
+      }
+      s = rasterSprite(k);
+      this.map.set(key, s);
+      if (this.map.size > this.max) {
+        const oldest = this.map.keys().next().value;
+        if (oldest !== void 0) this.map.delete(oldest);
+      }
+      return s;
+    }
+  };
+
+  // ../CrankHog/src/core/pixel-road/extras/costume.ts
+  var TAU2 = Math.PI * 2;
+
+  // ../CrankHog/src/core/pixel-road/extras/bikes.ts
+  var GLINT_PATH = [
+    [-5, -19],
+    [7, -18],
+    [8, -14],
+    [-1, -6],
+    [-5, -19]
+  ];
+  var GLINT_LENS = GLINT_PATH.slice(1).map((p, i) => Math.hypot(p[0] - GLINT_PATH[i][0], p[1] - GLINT_PATH[i][1]));
+  var GLINT_ROUND = GLINT_LENS.reduce((a, b2) => a + b2, 0);
+
+  // ../CrankHog/src/core/pixel-road/extras/compose.ts
+  var AFTERIMAGES = [
+    { dx: 42, alpha: 1 / 8, frame: 5 },
+    { dx: 28, alpha: 2 / 8, frame: 6 },
+    { dx: 14, alpha: 3 / 8, frame: 7 }
+  ];
+
+  // ../CrankHog/src/core/pixel-road/extras/latch.ts
+  var SPIN_OFF = BLUR_RPM * 0.95;
+
+  // ../CrankHog/src/core/avatar/shop-bikes.ts
+  var NIGHT9 = hex(BRAND.night);
+  var TYRE = hex("#171b26");
+  var HUB2 = hex("#c8cfdb");
+  var STEEL4 = hex("#c9ccd1");
+  var SADDLE = hex("#1b1d22");
+  var TAPE = hex("#2a2f3c");
+  var LEATHER3 = hex("#5a3a1e");
+  var WICKER2 = hex("#b98a4e");
+  var WICKER_D2 = hex("#8a6236");
+  var BREAD2 = hex("#d9a44a");
+  var CRUST2 = hex("#a8702e");
+  var GOLD3 = hex("#f2c230");
+  var ENAMEL_SHADE = hex("#8a94a8");
+
+  // ../CrankHog/src/core/avatar/costumes.ts
+  var P = (c) => hex(c);
+  var NIGHT10 = P(BRAND.night);
+  var shade3 = (c, t = 0.25) => mix(P(c), NIGHT10, t);
+  var mod3 = (n2, m2) => (n2 % m2 + m2) % m2;
+  function costumeTorso(p, x, o, arm2, skin, back = false) {
+    const X = Math.abs(x);
+    switch (p) {
+      case "tourist": {
+        const k = COSTUME_INK.tourist;
+        return P(mod3(o, 3) === 0 ? k.stripe : k.shirt);
+      }
+      case "farmer": {
+        const k = COSTUME_INK.farmer;
+        const check = P(mod3(x + 40, 3) === 0 || mod3(o, 3) === 0 ? k.shirtD : k.shirt);
+        if (arm2) return check;
+        if (o <= 27) return P(k.denim);
+        if (back) return o <= 44 && Math.abs(X - (o - 28) * 0.38) < 1 ? P(k.denim) : check;
+        if (X <= 5 && o <= 40) return X === 4 && o === 39 ? P(k.brass) : P(k.denim);
+        if (o > 40 && Math.abs(X - 5.5) < 1) return P(k.denim);
+        return check;
+      }
+      case "suit": {
+        const k = COSTUME_INK.suit;
+        if (arm2) return P(k.jacket);
+        if (back) return x === 0 && o <= 31 ? P(k.jacketD) : P(k.jacket);
+        if (o >= 32 && X <= (o - 32) * 0.45) return P(k.shirt);
+        if (o >= 32 && X <= (o - 32) * 0.45 + 1) return P(k.jacketD);
+        return x === 0 && (o === 28 || o === 31) ? P(k.jacketD) : P(k.jacket);
+      }
+      case "banana": {
+        const k = COSTUME_INK.banana;
+        if (mhash(x + 70, o + 13) < 0.06) return P(k.spot);
+        if (!arm2 && (X === 5 || o <= 25)) return P(k.ridge);
+        return P(k.peel);
+      }
+      case "hotdog": {
+        const k = COSTUME_INK.hotdog;
+        if (arm2) return P(k.bun);
+        if (x === -4) return P(k.sausageL);
+        return P(k.sausage);
+      }
+      case "dino": {
+        const k = COSTUME_INK.dino;
+        if (arm2) return P(k.green);
+        if (!back && X <= 4 && o <= 42) return mod3(o, 3) === 0 ? shade3(k.belly, 0.15) : P(k.belly);
+        return mhash(x + 9, o + 21) < 0.08 ? P(k.greenD) : P(k.green);
+      }
+      case "astro": {
+        const k = COSTUME_INK.astro;
+        if (arm2) return o === 38 ? P(k.seam) : P(k.suit);
+        if (o === 29 || o === 43) return P(k.seam);
+        if (!back && X <= 3 && o >= 33 && o <= 38) return X === 2 && o === 37 ? P(k.light) : P(k.panel);
+        return P(k.suit);
+      }
+      case "jester": {
+        const k = COSTUME_INK.jester;
+        if (arm2) return P(x < 0 ? k.red : k.gold);
+        return P(mod3(Math.floor((x + o) / 3) + Math.floor((x - o) / 3), 2) === 0 ? k.red : k.gold);
+      }
+      case "hogsuit": {
+        const k = COSTUME_INK.hogsuit;
+        if (!arm2 && !back && X <= 5 && o >= 27 && o <= 42) return P(k.belly);
+        return P(k.brown);
+      }
+      case "chef": {
+        const k = COSTUME_INK.chef;
+        if (arm2) return P(k.white);
+        if (o >= 45) return P(k.whiteD);
+        if (!back && X === 3 && (o === 31 || o === 35 || o === 39)) return P(k.button);
+        return P(k.white);
+      }
+      case "lifeguard": {
+        const k = COSTUME_INK.lifeguard;
+        if (arm2) return P(skin);
+        return o >= 44 ? P(k.red) : P(k.top);
+      }
+    }
+  }
+  function costumeCoversHelmet(look) {
+    const c = shopCostume(look.jersey);
+    return c !== null && c !== "banana" && c !== "hotdog" && c !== "suit" && c !== "lifeguard" && costumeHat(look);
+  }
+  function drawCostumeBehind(a, look, cx, U, back, pose) {
+    const c = shopCostume(look.jersey);
+    const s = back ? -1 : 1;
+    switch (c) {
+      case "farmer": {
+        const k = COSTUME_INK.farmer;
+        const B = [cx + s * 11, U(14)];
+        const T7 = [cx - s * 22, U(75)];
+        a.line(B[0], B[1], T7[0], T7[1], P(k.wood), 2);
+        const d = [T7[0] - B[0], T7[1] - B[1]];
+        const len = Math.hypot(d[0], d[1]);
+        const u = [d[0] / len, d[1] / len];
+        const n2 = [-u[1], u[0]];
+        a.line(T7[0] - n2[0] * 4, T7[1] - n2[1] * 4, T7[0] + n2[0] * 4, T7[1] + n2[1] * 4, P(k.tine), 1);
+        for (const o of [-4, 0, 4]) a.line(T7[0] + n2[0] * o, T7[1] + n2[1] * o, T7[0] + n2[0] * o + u[0] * 7, T7[1] + n2[1] * o + u[1] * 7, P(k.tine), 1);
+        if (back) for (const o of [32, 41]) a.line(cx - 9, U(o + 3), cx + 9, U(o - 3), P("#5a3a1e"), 1);
+        return;
+      }
+      case "banana": {
+        const k = COSTUME_INK.banana;
+        a.ellipse(cx, U(36), 12, 14, P(k.peel));
+        a.ellipse(cx, U(36), 12, 14, P(k.ridge), (x) => Math.abs(x - cx) >= 11);
+        a.ellipse(cx, U(21), 3, 2, P(k.tip));
+        return;
+      }
+      case "hotdog": {
+        const k = COSTUME_INK.hotdog;
+        a.ellipse(cx, U(70), 9, 13, P(k.sausage));
+        a.ellipse(cx - 4, U(78), 2, 3, P(k.sausageL));
+        a.ellipse(cx, U(35), 15, 21, P(k.bun));
+        a.ellipse(cx, U(35), 15, 21, P(k.bunL), (x, y) => x < cx - 11 && y < U(40));
+        a.ellipse(cx, U(35), 15, 21, P(k.bunD), (x) => x > cx + 13);
+        return;
+      }
+      case "dino": {
+        const k = COSTUME_INK.dino;
+        const sw = pose.swing;
+        a.poly(
+          [
+            [cx + s * 4, U(30)],
+            [cx + s * 14, U(18)],
+            [cx + s * (25 + sw), U(6)],
+            [cx + s * 12, U(16)],
+            [cx + s * 2, U(23)]
+          ],
+          P(k.green)
+        );
+        a.line(cx + s * 6, U(22), cx + s * (22 + sw), U(8), P(k.belly), 1);
+        if (back) for (const o of [30, 36, 42]) a.poly([[cx - 2, U(o)], [cx + 2, U(o)], [cx, U(o + 4)]], P(k.greenD));
+        return;
+      }
+      case "astro": {
+        const k = COSTUME_INK.astro;
+        a.rect(cx - 12, U(48), 25, 20, P(k.suitD));
+        a.rect(cx - 10, U(46), 21, 16, P(k.suit));
+        if (back) {
+          a.rect(cx - 6, U(42), 13, 2, P(k.seam));
+          a.dot(cx + 6, U(36), P(k.light));
+        }
+        const tx = cx + s * 12;
+        a.line(tx, U(30), tx + s * 10, U(18), P(k.seam), 1);
+        a.line(tx + s * 10, U(18), tx + s * 16, U(4), P(k.seam), 1);
+        a.line(tx + s * 16, U(4), tx + s * 24, U(1), P(k.seam), 1);
+        return;
+      }
+      case "hogsuit": {
+        const k = COSTUME_INK.hogsuit;
+        const x = back ? cx : cx + 10;
+        for (const [dx, dy] of [[0, 0], [1, -1], [2, -1], [3, 0], [3, 1], [2, 2], [1, 1]]) a.dot(x + dx, U(25) + dy, P(k.brownD));
+        return;
+      }
+      default:
+        return;
+    }
+  }
+  function drawCostumeFront(a, look, cx, U, back, pose) {
+    const c = shopCostume(look.jersey);
+    switch (c) {
+      case "tourist": {
+        const k = COSTUME_INK.tourist;
+        a.rect(cx - 9, U(28), 19, 1, P(k.strap));
+        if (back) return;
+        a.rect(cx - 5, U(29), 11, 4, P(k.bag));
+        a.rect(cx - 4, U(28), 9, 1, P(k.bagD));
+        a.rect(cx - 3, U(40), 7, 5, P(k.camera));
+        a.rect(cx - 3, U(40), 2, 1, P(k.silver));
+        return;
+      }
+      case "hotdog":
+        if (back) a.ellipse(cx, U(35), 13, 19, P(COSTUME_INK.hotdog.bun));
+        return;
+      case "farmer":
+      case "astro":
+        if (back) drawCostumeBehind(a, look, cx, U, true, pose);
+        return;
+      case "dino": {
+        if (back) {
+          drawCostumeBehind(a, look, cx, U, true, pose);
+          return;
+        }
+        const k = COSTUME_INK.dino;
+        const f = pose.breath + (pose.swing > 0 ? 1 : 0);
+        for (const s of [-1, 1]) {
+          a.line(cx + s * 4, U(39), cx + s * 7, U(37 - f), P(k.greenD), 2);
+          a.dot(cx + s * 8, U(37 - f), P(k.claw));
+        }
+        return;
+      }
+      case "jester": {
+        const k = COSTUME_INK.jester;
+        for (let i = -2; i <= 2; i++) a.poly([[cx + i * 4 - 2, U(46)], [cx + i * 4 + 2, U(46)], [cx + i * 4, U(41)]], P(i % 2 ? k.gold : k.red));
+        return;
+      }
+      case "chef": {
+        if (back) return;
+        const k = COSTUME_INK.chef;
+        a.rect(cx - 8, U(27), 17, 18, P(k.white));
+        a.rect(cx + 8, U(27), 1, 18, P(k.whiteD));
+        a.rect(cx - 9, U(27), 19, 1, P(k.whiteD));
+        return;
+      }
+      case "hogsuit":
+        if (back) drawCostumeBehind(a, look, cx, U, true, pose);
+        return;
+      default:
+        return;
+    }
+  }
+  function drawCostumeHat(a, look, hx, hy, back, pose) {
+    if (!costumeHat(look)) return;
+    const c = shopCostume(look.jersey);
+    switch (c) {
+      case "tourist": {
+        const k = COSTUME_INK.tourist;
+        a.ellipse(hx, hy - 14, 11, 7, P(k.hat), (_x, y) => y <= hy - 9);
+        a.rect(hx - 11, hy - 11, 23, 2, P(k.band));
+        a.poly(
+          [
+            [hx - 12, hy - 9],
+            [hx + 12, hy - 9],
+            [hx + 16, hy - 5],
+            [hx - 16, hy - 5]
+          ],
+          P(k.hat)
+        );
+        a.rect(hx - 15, hy - 5, 31, 1, P(k.hatD));
+        return;
+      }
+      case "farmer": {
+        const k = COSTUME_INK.farmer;
+        a.ellipse(hx, hy - 15, 13, 7, P(k.straw), (_x, y) => y <= hy - 10);
+        a.rect(hx - 13, hy - 12, 27, 2, P(k.band));
+        a.ellipse(hx, hy - 8, 20, 3, P(k.straw));
+        a.rect(hx - 19, hy - 7, 39, 1, P(k.strawD));
+        a.rect(hx - 13, hy - 6, 27, 2, P(k.strawD));
+        return;
+      }
+      case "banana": {
+        const k = COSTUME_INK.banana;
+        a.line(hx, hy - 16, hx - 1, hy - 23, P(k.peel), 5);
+        a.line(hx - 1, hy - 24, hx - 3, hy - 29, P(k.stalk), 3);
+        return;
+      }
+      case "dino": {
+        const k = COSTUME_INK.dino;
+        a.ellipse(hx, hy - 14, 14, 9, P(k.green), (_x, y) => y <= hy - 6);
+        a.rect(hx - 13, hy - 8, 27, 4, P(k.green));
+        for (const s of [-1, 1]) a.poly([[hx + s * 5, hy - 21], [hx + s * 13, hy - 19], [hx + s * 12, hy - 16]], P(k.greenD));
+        return;
+      }
+      case "astro": {
+        const k = COSTUME_INK.astro;
+        a.ellipse(hx, hy - 3, 16, 16, P(k.suit));
+        if (back) return;
+        a.ellipse(hx, hy, 11, 11, P(look.body.skin));
+        a.ellipse(hx, hy - 9, 11, 3, P(k.visor), (_x, y) => y <= hy - 8);
+        return;
+      }
+      case "jester": {
+        const k = COSTUME_INK.jester;
+        const bob = pose.breath;
+        a.ellipse(hx, hy - 9, 13, 10, P(k.red), (x, y) => y <= hy - 5 && x < hx);
+        a.ellipse(hx, hy - 9, 13, 10, P(k.gold), (x, y) => y <= hy - 5 && x >= hx);
+        a.line(hx - 9, hy - 14, hx - 17, hy - 17, P(k.gold), 4);
+        a.line(hx - 17, hy - 17, hx - 21, hy - 10 + bob, P(k.gold), 3);
+        a.line(hx + 9, hy - 14, hx + 17, hy - 17, P(k.red), 4);
+        a.line(hx + 17, hy - 17, hx + 21, hy - 10 + bob, P(k.red), 3);
+        a.line(hx, hy - 17, hx + 1, hy - 27, P(k.red), 4);
+        a.line(hx + 1, hy - 27, hx + 6, hy - 30 - bob, P(k.red), 3);
+        for (const [x, y] of [[hx - 21, hy - 8 + bob], [hx + 21, hy - 8 + bob], [hx + 8, hy - 30 - bob]]) a.ellipse(x, y, 2, 2, P(k.bell));
+        return;
+      }
+      case "hogsuit": {
+        const k = COSTUME_INK.hogsuit;
+        a.ellipse(hx, hy - 9, 13, 10, P(k.brown), (_x, y) => y <= hy - 4);
+        for (const s of [-1, 1])
+          a.poly(
+            [
+              [hx + s * 5, hy - 18],
+              [hx + s * 12, hy - 17],
+              [hx + s * 15, hy - 10]
+            ],
+            P(k.brownD)
+          );
+        if (!back) a.ellipse(hx, hy - 10, 5, 3, P(k.snout));
+        return;
+      }
+      case "chef": {
+        const k = COSTUME_INK.chef;
+        a.rect(hx - 9, hy - 36, 19, 18, P(k.white));
+        a.ellipse(hx, hy - 36, 11, 4, P(k.white));
+        a.rect(hx - 11, hy - 19, 23, 4, P(k.white));
+        return;
+      }
+      default:
+        return;
+    }
+  }
+  function drawCostumeDetails(a, look, cx, U, hx, hy, back, pose) {
+    const c = shopCostume(look.jersey);
+    const hat = costumeHat(look);
+    switch (c) {
+      case "tourist": {
+        const k = COSTUME_INK.tourist;
+        if (!back) {
+          for (const s of [-1, 1]) a.line(cx + s * 4, U(46), cx + s * 2, U(40), P(k.strap), 1);
+          a.ellipse(cx, U(38), 1, 1, P(k.lens));
+          a.rect(cx - 3, U(30), 7, 1, P(k.bagD));
+        }
+        return;
+      }
+      case "farmer":
+        if (hat) for (const [x, y] of [[-6, -17], [-1, -19], [4, -16], [7, -18], [-14, -8], [13, -8]]) a.dot(hx + x, hy + y, P(COSTUME_INK.farmer.strawD));
+        return;
+      case "suit": {
+        if (back) return;
+        const k = COSTUME_INK.suit;
+        const sw = Math.round(pose.swing * 0.5);
+        a.rect(cx - 1, U(46), 3, 2, P(k.tie));
+        a.line(cx, U(44), cx + sw, U(32), P(k.tie), 3);
+        a.dot(cx + sw, U(31), P(k.tie));
+        a.dot(cx + sw, U(38), P(k.stripe));
+        return;
+      }
+      case "banana":
+        if (hat) a.dot(hx - 4, hy - 30, P(COSTUME_INK.banana.stalkD));
+        return;
+      case "hotdog": {
+        if (back) return;
+        const k = COSTUME_INK.hotdog;
+        for (let o = 27; o <= 45; o++) a.dot(cx + [-2, -1, 0, 1, 2, 1, 0, -1][mod3(o, 8)], U(o), P(k.mustard));
+        a.dot(cx - 1, U(25), P(k.mustard));
+        a.dot(cx - 1, U(23), P(k.mustardD));
+        return;
+      }
+      case "dino": {
+        if (!hat || back) return;
+        const k = COSTUME_INK.dino;
+        for (const s of [-1, 1]) {
+          a.rect(hx + s * 9 - 1, hy - 16, 2, 2, P(k.eye));
+          a.dot(hx + s * 9, hy - 15, P(k.pupil));
+          a.rect(hx + s * 3 - (s < 0 ? 1 : 0), hy - 11, 2, 1, P(k.greenD));
+        }
+        for (let x = -12; x <= 12; x += 3) {
+          a.rect(hx + x, hy - 5, 2, 1, P(k.teeth));
+          a.dot(hx + x + (x < 0 ? 1 : 0), hy - 4, P(k.teeth));
+        }
+        return;
+      }
+      case "astro": {
+        if (!hat || back) return;
+        const k = COSTUME_INK.astro;
+        a.rect(hx - 8, hy - 10, 3, 1, P(k.visorL));
+        a.dot(hx - 9, hy - 5, P("#ffffff"));
+        a.dot(hx - 8, hy - 6, P("#ffffff"));
+        a.rect(cx - 8, U(47), 17, 1, P(k.seam));
+        return;
+      }
+      case "jester": {
+        const k = COSTUME_INK.jester;
+        if (!back) for (let i = -2; i <= 2; i++) a.dot(cx + i * 4, U(40) + pose.breath, P(k.bell));
+        if (hat) for (const [x, y] of [[hx - 21, hy - 7 + pose.breath], [hx + 21, hy - 7 + pose.breath], [hx + 8, hy - 29 - pose.breath]]) a.dot(x, y, P(k.bellD));
+        return;
+      }
+      case "hogsuit": {
+        if (!hat || back) return;
+        const k = COSTUME_INK.hogsuit;
+        a.rect(hx - 2, hy - 11, 1, 2, P(k.nostril));
+        a.rect(hx + 2, hy - 11, 1, 2, P(k.nostril));
+        a.dot(hx - 6, hy - 15, P(k.nostril));
+        a.dot(hx + 6, hy - 15, P(k.nostril));
+        return;
+      }
+      case "chef": {
+        const k = COSTUME_INK.chef;
+        if (hat) for (let x = -6; x <= 6; x += 3) a.rect(hx + x, hy - 33, 1, 13, P(k.whiteD));
+        if (hat) a.rect(hx - 11, hy - 16, 23, 1, P(k.whiteD));
+        if (!back) for (const s of [-1, 1]) a.dot(cx + s * 10, U(27), P(k.whiteD));
+        return;
+      }
+      case "lifeguard": {
+        if (back) return;
+        const k = COSTUME_INK.lifeguard;
+        for (const s of [-1, 1]) a.line(cx + s * 3, U(46), cx, U(37), P(k.cord), 1);
+        a.rect(cx - 1, U(36), 3, 2, P(k.whistle));
+        a.dot(cx - 1, U(35), P("#5b616b"));
+        a.rect(hx + pose.look - 1, hy + 3 + (pose.lookDown ? 1 : 0), 3, 2, P(k.zinc));
+        return;
+      }
+      default:
+        return;
+    }
+  }
+
+  // ../CrankHog/src/core/avatar/extras.ts
+  var P2 = (c) => hex(c);
+  var C3 = {
+    white: P2("#f4f4f0"),
+    shade: P2("#c9d1dc"),
+    ink: P2("#1b1d22"),
+    gold: P2("#f2c230"),
+    goldD: P2("#b8862b"),
+    red: P2("#e0383b"),
+    redD: P2("#a8212b"),
+    orange: P2("#ff7a1a"),
+    steel: P2("#d9dde3"),
+    steelD: P2("#9aa3ad"),
+    leather: P2("#5a3a1e"),
+    wood: P2("#b07a45"),
+    woodD: P2("#7a5230"),
+    green: P2("#37b858"),
+    cyan: P2("#5ff2ff"),
+    hair: P2("#3b2518"),
+    yellow: P2("#ffe27a")
+  };
+  var SWORDS = {
+    "sword-wood": { blade: C3.wood, edge: P2("#d9a46a"), grip: P2("#e8ecf0"), pommel: C3.woodD, guard: C3.woodD, len: 4, w: 3 },
+    sword: { blade: C3.steel, edge: C3.white, grip: C3.leather, pommel: C3.gold, guard: C3.goldD, len: 7, w: 3 },
+    greatsword: { blade: P2("#4a4f5c"), edge: P2("#ff8a3a"), grip: C3.ink, pommel: C3.red, guard: P2("#7a1520"), len: 10, w: 4 },
+    legend: { blade: P2("#e8fbff"), edge: C3.cyan, grip: P2("#2a2f3c"), pommel: C3.cyan, guard: C3.gold, len: 11, w: 4 }
+  };
+  function sword3(a, o, s, cx, U, t) {
+    const top = [cx + s * 9, U(57)];
+    const guard = [cx + s * 6, U(51)];
+    const tip = [cx - s * (13 + o.len * 0.3), U(22 - o.len)];
+    a.line(guard[0], guard[1], tip[0], tip[1], o.blade, o.w);
+    if (o.edge) a.line(guard[0] - s, guard[1] + 2, tip[0] + s, tip[1] - 2, o.edge, 1);
+    a.line(top[0], top[1], guard[0], guard[1], o.grip, 2);
+    a.rect(top[0] - 1, top[1] - 2, 3, 2, o.pommel);
+    a.line(guard[0] - 4, guard[1] - 2, guard[0] + 4, guard[1] + 2, o.guard, 2);
+    if (o === SWORDS.greatsword)
+      for (let k = 0; k < 6; k++) {
+        const x = tip[0] + s * k * 1.2;
+        const h = 2 + Math.floor(mhash(k, t) * 4);
+        a.line(x, tip[1] - 1, x, tip[1] - 1 - h, k % 2 ? C3.yellow : C3.orange, 1);
+      }
+    if (o === SWORDS.legend) for (let k = 0; k < 3; k++) a.dot(tip[0] + s * (k * 3 + 2), tip[1] - k * 3 - 2, (k + Math.floor(t / 13)) % 2 ? C3.white : C3.cyan);
+  }
+  function drawBackExtra(a, look, cx, U, back, t = 0) {
+    const k = look.back.kind;
+    const s = back ? -1 : 1;
+    switch (k) {
+      case "none":
+        return;
+      case "sword-wood":
+      case "sword":
+      case "greatsword":
+      case "legend":
+        sword3(a, SWORDS[k], s, cx, U, t);
+        return;
+      case "twin":
+        sword3(a, SWORDS.sword, 1, cx, U, t);
+        sword3(a, SWORDS.sword, -1, cx, U, t);
+        return;
+      case "bat":
+        a.line(cx + s * 11, U(62), cx - s * 3, U(42), C3.wood, 5);
+        a.line(cx - s * 3, U(42), cx - s * 11, U(25), C3.wood, 3);
+        a.dot(cx - s * 12, U(24), C3.woodD);
+        a.line(cx + s * 9, U(60), cx + s * 4, U(52), P2("#d9a46a"), 1);
+        return;
+      case "baguette":
+        a.line(cx + s * 10, U(60), cx - s * 12, U(24), P2("#d9a050"), 4);
+        for (let i = 0; i < 4; i++) a.rect(cx + s * (8 - i * 5), U(56 - i * 9), 2, 1, P2("#f2d29b"));
+        return;
+      case "shell":
+        a.ellipse(cx, U(36), 14, 13, P2("#4f7a3a"));
+        a.ellipse(cx, U(36), 14, 13, P2("#2f4f24"), (x, y) => (x + y) % 5 === 0);
+        for (const d of [-1, 1]) a.line(cx + d * 14, U(28), cx + d * 14, U(44), P2("#c9b37a"), 1);
+        return;
+      case "hero-cape": {
+        const w = Math.round(Math.sin(t * 0.7) * 1.5);
+        const cloth = P2("#5b2fa8");
+        a.poly(
+          [
+            [cx - 11, U(47)],
+            [cx + 11, U(47)],
+            [cx + 18 + w, U(2)],
+            [cx + 11, U(7)],
+            [cx + 6 + w, U(1)],
+            [cx, U(6)],
+            [cx - 6 + w, U(1)],
+            [cx - 11, U(7)],
+            [cx - 18 + w, U(2)]
+          ],
+          back ? cloth : P2("#3d1d78")
+        );
+        if (back) {
+          const y = U(32);
+          a.poly(
+            [
+              [cx, y - 6],
+              [cx + 6, y],
+              [cx, y + 6],
+              [cx - 6, y]
+            ],
+            C3.gold
+          );
+          a.line(cx + 2, y - 4, cx - 2, y, P2("#c8102e"), 2);
+          a.line(cx - 2, y, cx + 2, y, P2("#c8102e"), 1);
+          a.line(cx + 2, y, cx - 2, y + 4, P2("#c8102e"), 2);
+        }
+        for (const d of [-1, 1]) a.poly([[cx + d * 5, U(46)], [cx + d * 11, U(46)], [cx + d * 10, U(52)], [cx + d * 6, U(51)]], C3.gold);
+        return;
+      }
+      case "cape": {
+        const w = Math.sin(t * 0.7) * 1.5;
+        a.poly(
+          [
+            [cx - 10, U(46)],
+            [cx + 10, U(46)],
+            [cx + 15 + w, U(4)],
+            [cx + 5, U(6)],
+            [cx - 5 + w, U(4)],
+            [cx - 15, U(6)]
+          ],
+          back ? P2("#c8102e") : P2("#8f0b20")
+        );
+        return;
+      }
+      case "jetpack":
+        for (const d of [-1, 1]) {
+          a.rect(cx + d * 13 - 3, U(49), 6, 18, P2("#c9ccd1"));
+          a.rect(cx + d * 13 - 3, U(42), 6, 2, C3.red);
+          a.rect(cx + d * 13 - 2, U(31), 4, 2, P2("#2a2f3c"));
+          for (let i = 0; i < 4; i++) a.dot(cx + d * 13 + (mhash(i, t) > 0.5 ? 1 : -1) * (i % 2), U(29 - i), i < 2 ? C3.yellow : C3.orange);
+        }
+        return;
+      case "egg": {
+        const x = cx + s * 11;
+        const y = U(53);
+        a.ellipse(x, y, 5, 7, P2("#efe6cf"));
+        for (const [dx, dy] of [
+          [-2, -3],
+          [2, -1],
+          [-1, 2],
+          [2, 3]
+        ])
+          a.dot(x + dx, y + dy, P2("#5f8f4a"));
+        const cracks = 1 + Math.min(4, look.back.grow ?? 0);
+        for (let i = 0; i < cracks; i++) a.dot(x - 2 + i, y - 4 + i % 2 * 2 + i, P2("#6b5a3a"));
+        return;
+      }
+      case "wings": {
+        const f = Math.sin(t * 0.35) * 3;
+        for (const d of [-1, 1]) {
+          a.poly(
+            [
+              [cx + d * 6, U(46)],
+              [cx + d * 26, U(64 + f)],
+              [cx + d * 36, U(58 + f)],
+              [cx + d * 32, U(44)],
+              [cx + d * 26, U(34)],
+              [cx + d * 16, U(30)]
+            ],
+            C3.white
+          );
+          for (let i = 1; i < 4; i++) a.line(cx + d * 8, U(44), cx + d * (14 + i * 6), U(36 + i * 7 + f / 2), C3.shade, 1);
+        }
+        return;
+      }
+    }
+  }
+  function drawHatExtra(a, look, hx, hy, t = 0) {
+    const top = hy - 18;
+    switch (look.hat.kind) {
+      case "none":
+        return;
+      case "party":
+        for (let y = 0; y < 16; y++) {
+          const w = Math.round((16 - y) * 0.42);
+          a.rect(hx - w, top - y, w * 2 + 1, 1, Math.floor(y / 3) % 2 ? C3.gold : C3.red);
+        }
+        a.ellipse(hx, top - 17, 2, 2, C3.white);
+        return;
+      case "cone":
+        for (let y = 0; y < 20; y++) {
+          const w = Math.round(2 + (20 - y) * 0.38);
+          a.rect(hx - w, top + 1 - y, w * 2 + 1, 1, y === 7 || y === 8 || y === 13 || y === 14 ? C3.white : C3.orange);
+        }
+        a.rect(hx - 12, top + 1, 25, 2, P2("#c45a10"));
+        return;
+      case "foil":
+        for (let y = 0; y < 14; y++) {
+          const w = Math.round((14 - y) * 0.7);
+          for (let x = -w; x <= w; x++) a.dot(hx + x, top + 1 - y, mhash(x + 30, y) < 0.33 ? P2("#f4f4f0") : mhash(x, y + 9) < 0.5 ? P2("#c9ccd1") : P2("#8a94a8"));
+        }
+        return;
+      case "viking":
+        for (const d of [-1, 1]) {
+          a.line(hx + d * 10, hy - 11, hx + d * 16, hy - 15, P2("#efe6cf"), 3);
+          a.line(hx + d * 16, hy - 15, hx + d * 18, hy - 24, P2("#efe6cf"), 2);
+          a.dot(hx + d * 18, hy - 25, P2("#c9b37a"));
+        }
+        return;
+      case "mullet": {
+        const w = Math.round(Math.sin(t * 0.8));
+        for (const d of [-1, 1]) a.poly(
+          [
+            [hx + d * 9, hy + 2],
+            [hx + d * 13, hy + 2],
+            [hx + d * (15 + w), hy + 14],
+            [hx + d * 10, hy + 12]
+          ],
+          C3.hair
+        );
+        return;
+      }
+      case "chef":
+        a.rect(hx - 9, top - 9, 19, 10, C3.white);
+        a.ellipse(hx, top - 13, 12, 7, C3.white);
+        a.rect(hx - 9, top - 1, 19, 2, C3.shade);
+        for (const x of [-5, 0, 5]) a.dot(hx + x, top - 14, C3.shade);
+        return;
+      case "devil":
+        for (const d of [-1, 1]) {
+          a.poly(
+            [
+              [hx + d * 5, top + 2],
+              [hx + d * 10, top + 2],
+              [hx + d * 10, top - 7]
+            ],
+            P2("#d7263d")
+          );
+          a.dot(hx + d * 9, top - 3, P2("#8f0b20"));
+        }
+        return;
+      case "top":
+        a.rect(hx - 14, top, 29, 2, C3.ink);
+        a.rect(hx - 9, top - 20, 19, 20, C3.ink);
+        a.rect(hx - 9, top - 4, 19, 3, C3.red);
+        a.rect(hx - 7, top - 19, 1, 14, P2("#3a3d44"));
+        return;
+      case "unicorn":
+        for (let y = 0; y < 16; y++) {
+          const w = Math.max(0, Math.round((16 - y) * 0.16));
+          a.rect(hx - w, hy - 13 - y, w * 2 + 1, 1, y % 4 === 1 ? C3.gold : P2("#f4f1e6"));
+        }
+        return;
+      case "wizard": {
+        const f = Math.round(Math.sin(t * 0.6));
+        a.rect(hx - 16, top, 33, 2, P2("#3b2a7a"));
+        a.poly(
+          [
+            [hx - 10, top],
+            [hx + 10, top],
+            [hx + 4, top - 14],
+            [hx - 6 + f, top - 24],
+            [hx - 2, top - 12]
+          ],
+          P2("#3b2a7a")
+        );
+        a.rect(hx - 10, top - 2, 21, 1, C3.gold);
+        for (const [x, y] of [
+          [-3, -6],
+          [3, -9],
+          [-1, -14]
+        ])
+          a.dot(hx + x, top + y, C3.gold);
+        return;
+      }
+      case "crown":
+        a.rect(hx - 10, top - 3, 21, 4, C3.gold);
+        for (const x of [-10, -5, 0, 5, 10]) a.poly(
+          [
+            [hx + x - 2, top - 2],
+            [hx + x + 2, top - 2],
+            [hx + x, top - 8]
+          ],
+          C3.gold
+        );
+        a.rect(hx - 10, top, 21, 1, C3.goldD);
+        a.dot(hx, top - 2, C3.red);
+        for (const d of [-1, 1]) a.dot(hx + d * 6, top - 2, P2("#2997fe"));
+        return;
+      case "cappuccino":
+        a.rect(hx - 11, top - 1, 23, 2, P2("#e2e4e8"));
+        for (let y = 0; y < 6; y++) {
+          const w = 6 + Math.round(y * 0.4);
+          a.rect(hx - w, top - 2 - y, w * 2 + 1, 1, y === 0 ? C3.shade : C3.white);
+        }
+        a.ellipse(hx, top - 8, 8, 1, P2("#f3e3c6"));
+        for (const d of [-1, 1]) a.dot(hx + d * 8, top - 8, P2("#8a5a33"));
+        a.ring(hx + 10, top - 4, 2, C3.shade);
+        return;
+      case "halo": {
+        const b2 = Math.round(Math.sin(t * 0.4));
+        for (let x = -11; x <= 11; x++) {
+          const y = Math.round(Math.sqrt(Math.max(0, 1 - x * x / 121)) * 3);
+          a.dot(hx + x, top - 8 + b2 - y, C3.yellow);
+          a.dot(hx + x, top - 8 + b2 + y, C3.gold);
+        }
+        return;
+      }
+      case "duck": {
+        const wob = Math.round(Math.sin(t * 0.9));
+        a.ellipse(hx, top - 3, 9, 5, DUCK4.y);
+        a.ellipse(hx, top, 8, 2, DUCK4.d);
+        for (const d of [-1, 1]) a.ellipse(hx + d * 7, top - 3, 2, 3, DUCK4.d);
+        a.ellipse(hx + wob, top - 11, 5, 5, DUCK4.y);
+        a.ellipse(hx + wob, top - 9, 3, 1.5, DUCK4.o);
+        for (const d of [-1, 1]) a.dot(hx + wob + d * 2, top - 13, C3.ink);
+        return;
+      }
+      case "beanie":
+        beanie(a, hx, hy, t, false);
+        return;
+      case "googly": {
+        const roll = Math.round(Math.sin(t * 0.9) * 1.4);
+        for (const d of [-1, 1]) {
+          a.ellipse(hx + d * 6, top + 7, 4, 4, C3.ink);
+          a.ellipse(hx + d * 6, top + 7, 3, 3, C3.white);
+          a.ellipse(hx + d * 6 + roll, top + 8, 1, 1, C3.ink);
+        }
+        return;
+      }
+    }
+  }
+  var DUCK4 = { y: P2("#ffd23f"), d: P2("#e0a81e"), o: P2("#ec7a1c") };
+  var BEANIE_STRIPES = ["#e0383b", "#f2c230", "#2456c9", "#37b858"].map(P2);
+  function beanie(a, hx, hy, t, stripes) {
+    const stripe = (y) => y >= hy - 7 ? -1 : Math.floor((hy - 8 - y) / 2) % BEANIE_STRIPES.length;
+    a.ellipse(hx, hy - 7, 14, 12.5, P2("#1b2a4a"), (_x, y) => y <= hy - 6 && stripe(y) < 0);
+    BEANIE_STRIPES.forEach((c, i) => a.ellipse(hx, hy - 7, 14, 12.5, c, (_x, y) => y <= hy - 6 && stripe(y) === i));
+    if (stripes) return;
+    const top = hy - 20;
+    a.rect(hx - 1, top - 1, 3, 2, P2("#f2c230"));
+    a.rect(hx, top - 4, 1, 3, P2("#2a2f3c"));
+    const half = [14, 9, 2, 9][Math.floor(t * 0.3) % 4];
+    a.rect(hx - half, top - 6, half, 2, C3.red);
+    a.rect(hx + 1, top - 6, half, 2, P2("#2456c9"));
+    a.rect(hx - 1, top - 6, 3, 2, P2("#f2c230"));
+  }
+  function drawHatOver(a, look, hx, hy, t = 0) {
+    if (look.hat.kind === "beanie") beanie(a, hx, hy, t, true);
+  }
+  var FOAM = { foam: P2("#ffd23f"), shade: P2("#e0a81e"), print: P2("#1b2a4a") };
+  function foamFinger(a, el, x, y, lean) {
+    a.line(el[0], el[1], x, y, FOAM.foam, 4);
+    a.rect(x - 3, y - 3, 7, 7, FOAM.foam);
+    a.rect(x + 2, y - 2, 2, 5, FOAM.shade);
+    const tip = [x + lean * 5, y - 17];
+    a.line(x, y - 3, tip[0], tip[1], FOAM.foam, 3);
+    a.rect(x - 3, y + 1, 2, 2, FOAM.shade);
+    a.rect(x, y - 2, 1, 4, FOAM.print);
+    a.dot(x - 1, y - 1, FOAM.print);
+  }
+  function drawFaceShape(a, look, hx, hy, t = 0) {
+    if (look.face.kind !== "beard") return;
+    const w = Math.round(Math.sin(t * 0.8));
+    const L = 20 + (look.face.grow ?? 0);
+    a.poly(
+      [
+        [hx - 9, hy + 4],
+        [hx + 9, hy + 4],
+        [hx + 6, hy + L * 0.6],
+        [hx + w, hy + L],
+        [hx - 6, hy + L * 0.6]
+      ],
+      P2("#eef1f5")
+    );
+    a.line(hx - 2, hy + 9, hx + w, hy + L - 3, C3.shade, 1);
+  }
+  function drawMarkerMustache(a, hx, hy) {
+    const ink3 = P2("#1b1410");
+    a.rect(hx - 5, hy + 4, 11, 2, ink3);
+    a.rect(hx - 1, hy + 3, 3, 1, ink3);
+    for (const d of [-1, 1]) {
+      a.dot(hx + d * 6, hy + 3, ink3);
+      a.dot(hx + d * 7, hy + 3, ink3);
+      a.dot(hx + d * 7, hy + 2, ink3);
+      a.dot(hx + d * 8, hy + 1, ink3);
+    }
+  }
+  function drawFaceExtra(a, look, hx, hy, t = 0) {
+    switch (look.face.kind) {
+      case "handlebar":
+        a.rect(hx - 5, hy + 4, 11, 2, C3.hair);
+        for (const d of [-1, 1]) {
+          a.dot(hx + d * 6, hy + 3, C3.hair);
+          a.dot(hx + d * 7, hy + 2, C3.hair);
+        }
+        return;
+      case "3d":
+        a.rect(hx - 9, hy - 3, 19, 1, C3.white);
+        for (const d of [-1, 1]) {
+          a.rect(hx + d * 4 - (d < 0 ? 2 : 1), hy - 2, 4, 4, C3.white);
+          a.rect(hx + d * 4 - (d < 0 ? 1 : 0), hy - 1, 2, 2, d < 0 ? C3.red : P2("#2fc4e8"));
+        }
+        return;
+      case "monocle":
+        a.ring(hx + 4, hy, 3, C3.gold);
+        for (let i = 0; i < 6; i++) a.dot(hx + 7 + i % 2, hy + 3 + i * 2, C3.goldD);
+        return;
+      case "tape":
+        a.rect(hx - 4, hy + 4, 9, 3, P2("#eee7d6"));
+        a.line(hx - 4, hy + 4, hx + 4, hy + 6, P2("#cfc4ab"), 1);
+        return;
+      case "lasers":
+        for (const d of [-1, 1]) {
+          a.rect(hx + d * 4 - (d > 0 ? 1 : 0), hy - 1, 2, 3, P2("#e8231f"));
+          a.dot(hx + d * 4 - (d > 0 ? 1 : 0), hy - 1, Math.floor(t / 13) % 2 === 0 ? P2("#fff6e8") : C3.red);
+        }
+        return;
+      default:
+        return;
+    }
+  }
+  function costumeAt(j, x, o, arm2, skin = "#efb98f", back = false) {
+    const X = Math.abs(x);
+    switch (j.pattern) {
+      case "hivis":
+        if (arm2) return P2("#1e59cd");
+        return o >= 30 && o <= 31 || o >= 37 && o <= 38 ? P2("#e8ecf0") : P2("#c8f02a");
+      case "hawaiian": {
+        const h = mhash(x + 50, o + 80);
+        if (h < 0.14) return P2("#f2c230");
+        if (h < 0.24) return P2("#f4f4f0");
+        if (h < 0.32) return P2("#e0383b");
+        if (h < 0.42) return P2("#2fa35a");
+        return P2("#127f86");
+      }
+      case "muscles": {
+        const base = P2(skin);
+        const line2 = P2(darken(skin, 0.82));
+        if (arm2) return o % 5 === 0 ? line2 : base;
+        if (o === 39 - (X > 4 ? 1 : 0) && X < 8) return line2;
+        if (x === 0 && o >= 28 && o < 39) return line2;
+        if ((o === 31 || o === 34) && X <= 3) return line2;
+        return base;
+      }
+      case "tux":
+        if (arm2) return P2("#15161a");
+        if (o >= 43 && X <= 2) return x === 0 ? C3.ink : P2("#c8102e");
+        if (o >= 27 && X <= (o - 25) * 0.33) return x === 0 && o % 3 === 0 ? C3.ink : P2("#f4f4f0");
+        return P2("#15161a");
+      case "skeleton": {
+        if (arm2) return P2(BONE);
+        if (o === 26 && X >= 2 && X <= 7) return P2(BONE);
+        if (x === 0 && o >= 30 && o <= 44) return P2(BONE);
+        if (o >= 31 && o <= 43 && X >= 2 && X <= 8 - Math.max(0, 37 - o) * 0.25 && (o - X * 0.3 - 31) % 3 < 1) return P2(BONE);
+        return P2(SUIT);
+      }
+      case "hog-rider":
+        if (!arm2 && !back && (X / 6.5) ** 2 + ((o - 33) / 7.5) ** 2 < 1) return P2(BELLY);
+        return mhash(x + 40, o + (arm2 ? 90 : 0)) < 0.14 ? P2(HIDE_DARK) : P2(HIDE);
+      case "surcoat":
+        if (arm2) return (x + o) % 2 ? P2("#b9c0c8") : P2("#6d747c");
+        if (o === 26 || o === 27) return P2("#5a3a1e");
+        if (X <= 9 && Math.abs(o - (32 + X * 0.9)) < 1.3) return P2("#f2c230");
+        return P2("#7a1f2e");
+      // the Hogbucks shop's coach outfits (core/hogbucks/coach-shop.ts; colours in COACH_INK)
+      case "tracksuit": {
+        const k = COACH_INK.tracksuit;
+        if (arm2) return X >= 11 ? P2(k.stripe) : P2(k.base);
+        if (X === 6 && o >= 27 && o <= 44) return P2(k.stripe);
+        if (o <= 26 || o >= 45) return P2(k.dark);
+        if (x === 0 && !back) return P2(k.zip);
+        return P2(k.base);
+      }
+      case "toga": {
+        const k = COACH_INK.toga;
+        const left = back ? x > 0 : x < 0;
+        if (arm2) return left ? P2(k.cloth) : P2(skin);
+        const edge = (back ? -x : x) - (9 - (o - 25) * 0.75);
+        if (edge > 1.2) return P2(skin);
+        if (edge > -0.6) return P2(k.border);
+        if (o === 30 || o === 31) return P2(k.belt);
+        return (x + 40) % 3 === 0 ? P2(k.fold) : P2(k.cloth);
+      }
+      case "guard": {
+        const k = COACH_INK.guard;
+        if (arm2) return P2(skin);
+        if (o >= 44) return P2(k.red);
+        if (!back && o >= 37 && Math.abs(X - (o - 37) * 0.4) < 0.6) return P2(k.red);
+        if (!back && (o === 35 || o === 36) && X <= 1) return P2(k.whistle);
+        return P2(k.top);
+      }
+      case "santa": {
+        const k = COACH_INK.santa;
+        if (arm2) return P2(k.red);
+        if (o <= 27 || o >= 45) return P2(k.fur);
+        if (o === 29 || o === 30) return X <= 1 && !back ? P2(k.buckle) : P2(k.belt);
+        if (X <= 1 && !back) return P2(k.fur);
+        return P2(k.red);
+      }
+      default: {
+        const shop2 = shopCostume(j);
+        return shop2 ? costumeTorso(shop2, x, o, arm2, skin, back) : null;
+      }
+    }
+  }
+
+  // ../CrankHog/src/core/avatar/coach-face.ts
+  var NIGHT11 = hex(BRAND.night);
+  var WHITE = hex("#ffffff");
+  var EYE = hex("#1b1d22");
+  var MOUTH = hex("#7a3b2e");
+  var shade4 = (c, t = 0.28) => mix(c, NIGHT11, t);
+  var light = (c, t = 0.4) => mix(c, WHITE, t);
+  var coachHasHair = (f) => f.hair !== "bald" && f.hair !== "none";
+  function coachHead(body, f, hx, hy, rx, skin, hair2, back) {
+    const under = (rim) => (_x, y) => y <= rim;
+    if (f.chins && !back) body.ellipse(hx, hy + 9, 7, 3, skin);
+    if (f.ears === "trumpet")
+      for (const s of [-1, 1]) {
+        body.rect(s < 0 ? hx - rx - 2 : hx + rx, hy - 7, 3, 3, skin);
+        body.rect(s < 0 ? hx - rx - 4 : hx + rx + 2, hy - 10, 3, 3, skin);
+      }
+    if (f.hat === "none" || f.hat === "sweatband" || f.hat === "crown" || f.hat === "laurel") {
+      if (f.hair === "buzz") body.ellipse(hx, hy - 4, rx, 8, hair2, under(hy - 8));
+      else if (f.hair === "parting" || f.hair === "tidy") body.ellipse(hx, hy - 5, rx + 0.5, 8, hair2, under(hy - 6));
+    }
+    if (f.spikes) {
+      body.poly(
+        [
+          [hx - 9, hy - 8],
+          [hx - 7, hy - 15],
+          [hx - 4, hy - 10],
+          [hx - 1, hy - 17],
+          [hx + 1, hy - 10],
+          [hx + 4, hy - 16],
+          [hx + 6, hy - 10],
+          [hx + 8, hy - 14],
+          [hx + 10, hy - 8]
+        ],
+        hex(f.spikes)
+      );
+    }
+    const hat = hex(f.hatColour ?? "#5b616b");
+    switch (f.hat) {
+      case "campaign":
+        body.poly(
+          [
+            [hx - 7, hy - 8],
+            [hx - 6, hy - 16],
+            [hx - 2, hy - 14],
+            [hx, hy - 17],
+            [hx + 2, hy - 14],
+            [hx + 6, hy - 16],
+            [hx + 7, hy - 8]
+          ],
+          hat
+        );
+        body.ellipse(hx, hy - 7, 15, 1.8, hat);
+        return;
+      case "crown":
+        body.poly(
+          [
+            [hx - 9, hy - 8],
+            [hx - 9, hy - 16],
+            [hx - 5, hy - 11],
+            [hx, hy - 18],
+            [hx + 5, hy - 11],
+            [hx + 9, hy - 16],
+            [hx + 9, hy - 8]
+          ],
+          hat
+        );
+        return;
+      case "safari":
+        body.ellipse(hx, hy - 11, 8.5, 5.5, hat, under(hy - 7));
+        body.ellipse(hx, hy - 7, 14.5, 1.8, hat);
+        return;
+      case "bucket":
+        body.poly(
+          [
+            [hx - 9, hy - 6],
+            [hx - 7, hy - 15],
+            [hx + 7, hy - 15],
+            [hx + 9, hy - 6]
+          ],
+          hat
+        );
+        body.poly(
+          [
+            [hx - 13, hy - 3],
+            [hx - 10, hy - 7],
+            [hx + 10, hy - 7],
+            [hx + 13, hy - 3]
+          ],
+          hat
+        );
+        return;
+      case "sweatband":
+        body.rect(hx - rx, hy - 9, rx * 2 + 1, 3, hat);
+        return;
+      case "santa": {
+        const fur = hex(f.hatTrim ?? "#f4f4f0");
+        body.poly(
+          [
+            [hx - 10, hy - 8],
+            [hx - 7, hy - 15],
+            [hx - 1, hy - 19],
+            [hx + 6, hy - 19],
+            [hx + 12, hy - 15],
+            [hx + 13, hy - 11],
+            [hx + 9, hy - 13],
+            [hx + 8, hy - 8]
+          ],
+          hat
+        );
+        body.rect(hx - 11, hy - 9, 23, 4, fur);
+        body.ellipse(hx + 13, hy - 10, 2.5, 2.5, fur);
+        return;
+      }
+      case "laurel":
+        return;
+    }
+  }
+  function laurel(body, hx, hy, rx, leaf, dark, back) {
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        const x = hx + s * (rx - i * 2);
+        const y = hy - 8 - Math.round(i * 0.6) + (back ? 1 : 0);
+        body.rect(s < 0 ? x : x - 1, y, 2, 1, leaf);
+        body.dot(x, y - 1, i % 2 === 0 ? dark : leaf);
+      }
+    }
+    if (!back) body.dot(hx, hy - 11, hex("#d9a82a"));
+  }
+  function coachDetails(body, f, pose, hx, hy, rx, skin, hair2, neckY, back) {
+    const hat = hex(f.hatColour ?? "#5b616b");
+    const trim = f.hatTrim ? hex(f.hatTrim) : shade4(hat, 0.35);
+    if (f.hat === "campaign") {
+      body.rect(hx - 6, hy - 10, 13, 1, trim);
+      body.line(hx, hy - 16, hx, hy - 12, shade4(hat, 0.3));
+    } else if (f.hat === "crown") {
+      body.rect(hx - 8, hy - 10, 17, 1, shade4(hat, 0.3));
+      for (const dx of [-5, 0, 5]) body.dot(hx + dx, hy - 9 - (dx === 0 ? 3 : 0), trim);
+      body.dot(hx - 6, hy - 13, light(hat));
+    } else if (f.hat === "safari") body.rect(hx - 8, hy - 9, 17, 2, trim);
+    else if (f.hat === "bucket") body.rect(hx - 8, hy - 8, 17, 1, trim);
+    else if (f.hat === "sweatband") body.rect(hx - rx, hy - 8, rx * 2 + 1, 1, trim);
+    else if (f.hat === "santa") body.rect(hx - 10, hy - 6, 21, 1, shade4(hex(f.hatTrim ?? "#f4f4f0"), 0.18));
+    else if (f.hat === "laurel") laurel(body, hx, hy, rx, hat, trim, back);
+    if (f.hair === "parting" && f.hat === "none") body.line(hx - 4, hy - 13, hx - 3, hy - 7, shade4(hair2, 0.45));
+    if (f.hair === "bald" && f.hat === "none") body.rect(hx - 5, hy - 8, 2, 1, light(skin, 0.45));
+    if (back) return;
+    const lx = pose.look;
+    const dy = pose.lookDown ? 1 : 0;
+    const brow = f.hair === "bald" || f.hair === "none" ? shade4(skin, 0.45) : hair2;
+    for (const s of [-1, 1]) {
+      const ex = hx + s * 4 + lx - (s > 0 ? 1 : 0);
+      const ey = hy - 1 + dy;
+      switch (f.brows) {
+        case "flat":
+          body.rect(ex - (s < 0 ? 1 : 0), ey - 3, 3, 1, brow);
+          break;
+        case "up":
+          body.rect(ex - (s < 0 ? 1 : 0), ey - 5, 3, 1, brow);
+          break;
+        case "one-up":
+          body.rect(ex - (s < 0 ? 1 : 0), s > 0 ? ey - 5 : ey - 3, 3, 1, brow);
+          break;
+        case "heavy":
+          body.rect(ex - (s < 0 ? 2 : 0), ey - 4, 4, 2, brow);
+          break;
+        case "scowl":
+          body.line(ex - (s < 0 ? 1 : -2), ey - 5, ex + (s < 0 ? 2 : -1), ey - 3, brow);
+          break;
+      }
+      const shut = pose.eyes === "closed" && f.eyes !== "none";
+      switch (shut ? "closed" : f.eyes) {
+        case "open":
+          body.rect(ex, ey, 2, 3, EYE);
+          body.dot(ex, ey, WHITE);
+          break;
+        case "closed":
+          body.rect(ex - (s < 0 ? 1 : 0), ey + 2, 3, 1, EYE);
+          body.dot(ex - (s < 0 ? 1 : 0), ey + 1, EYE);
+          body.dot(ex + (s < 0 ? 1 : 2), ey + 1, EYE);
+          break;
+        case "half":
+          body.rect(ex, ey + 1, 2, 2, EYE);
+          body.rect(ex - 1, ey, 4, 1, shade4(skin, 0.35));
+          break;
+        case "slit":
+          body.rect(ex - (s < 0 ? 1 : 0), ey + 1, 3, 1, EYE);
+          break;
+        case "mismatched":
+          if (s < 0) {
+            body.rect(ex - 1, ey - 1, 3, 4, WHITE);
+            body.rect(ex, ey, 2, 2, EYE);
+          } else body.rect(ex + 1, ey - 1, 1, 2, EYE);
+          break;
+      }
+      if (f.specs) {
+        const frame = hex(f.specs.frame);
+        if (f.specs.shape === "round") body.ring(ex + 0.5, ey + 1, 2.5, frame);
+        else {
+          body.rect(ex - 2, ey - 1, 6, 1, frame);
+          body.rect(ex - 2, ey + 3, 6, 1, frame);
+          body.rect(ex - 2, ey - 1, 1, 5, frame);
+          body.rect(ex + 3, ey - 1, 1, 5, frame);
+        }
+      }
+    }
+    if (f.specs) body.rect(hx - 1 + lx, hy, 2, 1, hex(f.specs.frame));
+    const mx = hx + lx;
+    const my = hy + 7 + dy;
+    if (f.mouth !== "none") body.dot(hx + lx, hy + 4 + dy, shade4(skin, 0.25));
+    if (f.moustache) body.rect(mx - 3, my - 2, 7, 2, hex(f.moustache));
+    const mouth = f.mouth === "none" ? "none" : pose.mouth === "yawn" || pose.mouth === "open" || pose.mouth === "shout" ? pose.mouth : f.mouth;
+    switch (mouth) {
+      case "smile":
+        body.dot(mx - 2, my - 1, MOUTH);
+        body.dot(mx + 2, my - 1, MOUTH);
+        body.rect(mx - 1, my, 3, 1, MOUTH);
+        break;
+      case "grin":
+        body.rect(mx - 2, my - 1, 5, 1, MOUTH);
+        body.rect(mx - 1, my, 3, 1, MOUTH);
+        body.rect(mx - 1, my - 1, 3, 1, WHITE);
+        break;
+      case "beam":
+        body.rect(mx - 3, my - 1, 7, 2, MOUTH);
+        body.rect(mx - 2, my - 1, 5, 1, WHITE);
+        body.rect(mx - 1, my + 1, 3, 1, MOUTH);
+        break;
+      case "bellow":
+        body.rect(mx - 2, my - 1, 5, 3, MOUTH);
+        body.rect(mx - 1, my, 3, 1, shade4(MOUTH, 0.5));
+        break;
+      case "smirk":
+        body.rect(mx - 2, my, 3, 1, MOUTH);
+        body.dot(mx + 1, my - 1, MOUTH);
+        body.dot(mx + 2, my - 1, MOUTH);
+        break;
+      case "frown":
+        body.rect(mx - 1, my - 1, 3, 1, MOUTH);
+        body.dot(mx - 2, my, MOUTH);
+        body.dot(mx + 2, my, MOUTH);
+        break;
+      case "straight":
+        body.rect(mx - 2, my, 5, 1, MOUTH);
+        break;
+      case "scream":
+        body.ellipse(mx, my + 1, 2.5, 2.5, MOUTH);
+        for (const dx of [-2, 0, 2]) body.dot(mx + dx, my - 1, WHITE);
+        break;
+      case "snaggle":
+        body.rect(mx - 3, my, 7, 1, MOUTH);
+        body.dot(mx + 1, my - 1, WHITE);
+        break;
+      case "yawn":
+        body.ellipse(mx, my, 1.4, 2, MOUTH);
+        break;
+      case "open":
+        body.rect(mx - 1, my - 1, 3, 2, MOUTH);
+        break;
+      case "shout":
+        body.rect(mx - 2, my - 1, 5, 4, MOUTH);
+        body.rect(mx - 1, my, 3, 2, shade4(MOUTH, 0.55));
+        body.rect(mx - 1, my - 1, 3, 1, WHITE);
+        break;
+    }
+    if (f.chins) body.rect(hx - 4, hy + 10, 9, 1, shade4(skin, 0.25));
+    if (f.sweat) {
+      const drop = hex("#9fd0f0");
+      body.rect(hx + 8, hy - 5, 2, 2, drop);
+      body.dot(hx + 8, hy - 6, drop);
+    }
+    if (f.headset) {
+      const dark = hex("#1b1d22");
+      body.rect(hx - rx - 1, hy - 2, 2, 4, dark);
+      body.line(hx - rx, hy + 2, mx - 4, my - 1, dark);
+      body.rect(mx - 5, my - 2, 2, 2, dark);
+    }
+    if (f.neck) {
+      const c = hex(f.neck.colour);
+      if (f.neck.kind === "bowtie") {
+        body.poly(
+          [
+            [hx - 4, neckY - 1],
+            [hx, neckY + 1],
+            [hx - 4, neckY + 3]
+          ],
+          c
+        );
+        body.poly(
+          [
+            [hx + 4, neckY - 1],
+            [hx, neckY + 1],
+            [hx + 4, neckY + 3]
+          ],
+          c
+        );
+        body.rect(hx - 1, neckY, 2, 2, shade4(c, 0.3));
+      } else if (f.neck.kind === "tie") {
+        body.rect(hx - 1, neckY, 3, 2, c);
+        body.line(hx, neckY + 2, hx, neckY + 11, c, 2);
+        body.dot(hx, neckY + 12, c);
+      } else {
+        body.poly(
+          [
+            [hx - 2, neckY],
+            [hx + 2, neckY],
+            [hx, neckY + 4]
+          ],
+          skin
+        );
+        for (const s of [-1, 1])
+          body.poly(
+            [
+              [hx + s * 2, neckY - 1],
+              [hx + s * 5, neckY - 1],
+              [hx + s * 3, neckY + 3]
+            ],
+            c
+          );
+      }
+    }
+  }
+
+  // ../CrankHog/src/core/avatar/figure.ts
+  var AVATAR_W = 120;
+  var AVATAR_H = 120;
+  var GROUND = 113;
+  var CX = 80;
+  var NIGHT12 = hex(BRAND.night);
+  var WHITE2 = hex("#ffffff");
+  var EYE2 = hex("#1b1d22");
+  var MOUTH2 = hex("#7a3b2e");
+  var SHOE = hex("#1a2034");
+  var SADDLE2 = hex("#1b1d22");
+  var TAPE2 = hex("#2a2f3c");
+  var TYRE2 = hex("#171b26");
+  var RIM2 = hex("#3b4252");
+  var DISC2 = hex("#2a2f3c");
+  var HUB3 = hex("#c8cfdb");
+  var STEEL5 = hex("#c9ccd1");
+  var shade5 = (c, t = 0.28) => mix(c, NIGHT12, t);
+  var light2 = (c, t = 0.35) => mix(c, WHITE2, t);
+  function halfWidth(o, female) {
+    if (female) return o <= 26 ? 9 : o <= 29 ? 8 : o <= 33 ? 7 : o <= 37 ? 8 : 9;
+    return o <= 26 ? 8 : o <= 31 ? 7 : o <= 35 ? 8 : o <= 38 ? 9 : 10;
+  }
+  var ARMS = {
+    down: { e: [1, 10], h: [2, 19] },
+    rest: { e: [3, 9], h: [8, 16] },
+    hip: { e: [6, 8], h: [0, 15] },
+    wave1: { e: [6, -4], h: [9, -12] },
+    wave2: { e: [6, -4], h: [4, -13] },
+    up: { e: [3, -9], h: [5, -18] },
+    flex: { e: [8, 2], h: [7, -7] },
+    watch: { e: [2, 10], h: [-7, 12] },
+    chin: { e: [5, 6], h: [-4, -6] },
+    mouth: { e: [5, 7], h: [-7, -8] },
+    stretch: { e: [10, -1], h: [19, -3] },
+    // the shop's wave styles: a dab (one arm up and out, the other bent across the face), a salute to the brow
+    dabUp: { e: [8, -6], h: [16, -13] },
+    dabFace: { e: [8, -9], h: [-7, -13] },
+    salute: { e: [9, -8], h: [0, -17] },
+    // finger guns, pointed out at whoever's looking, and the kick of one going off
+    gun: { e: [6, 5], h: [12, 1] },
+    gunUp: { e: [6, 4], h: [12, -4] },
+    // a coach's hand signals (coach-talk.ts): hands cupped either side of the mouth, a megaphone held to it, a point out
+    // at the track and the jab that goes with it, a fist pump, a clap, a beckon, the "keep it rolling" roll, arms folded
+    cup: { e: [7, 4], h: [-5, -8] },
+    megaphone: { e: [6, 4], h: [-1, -5] },
+    point: { e: [7, -2], h: [16, -5] },
+    jab: { e: [6, 0], h: [12, -3] },
+    pump: { e: [4, -9], h: [3, -18] },
+    pumpLow: { e: [8, 0], h: [6, -9] },
+    clap: { e: [5, 9], h: [-8, 5] },
+    clapOpen: { e: [6, 8], h: [-3, 3] },
+    beckon: { e: [8, 2], h: [15, -3] },
+    beckonIn: { e: [8, 2], h: [10, -8] },
+    roll1: { e: [4, 9], h: [-5, 3] },
+    roll2: { e: [4, 9], h: [-7, 9] },
+    fold: { e: [2, 10], h: [-13, 8] }
+  };
+  var BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5]
+  ];
+  function jerseyAt(j, x, o, arm2, skin, back = false) {
+    const dressed = costumeAt(j, x, o, arm2, skin, back);
+    if (dressed !== null) return dressed;
+    const base = hex(j.base);
+    const t = j.trim.map(hex);
+    const v = (o - 25) / 21;
+    const X = x + 40;
+    switch (j.pattern) {
+      case "band":
+        return !arm2 && v > 0.5 && v < 0.78 ? t[0] : base;
+      case "hoops":
+        return Math.floor(o / 2) % 2 === 1 ? t[0] : base;
+      case "sash":
+        return !arm2 && Math.abs(x - (-9 + (1 - v) * 17)) < 1.8 ? t[0] : base;
+      case "dots": {
+        const row = Math.floor(o / 4);
+        return o % 4 < 2 && (X + row % 2 * 2) % 4 < 2 ? t[0] : base;
+      }
+      case "lanes": {
+        const i = 43 - o;
+        return !arm2 && i >= 0 && i < 4 ? t[i] ?? base : base;
+      }
+      case "cuirass":
+        return base;
+      case "stripes":
+        return X % 3 === 0 ? t[0] : base;
+      case "chevron":
+        return !arm2 && Math.abs(o - (34 + Math.abs(x) * 0.9)) < 1.6 ? t[0] : base;
+      case "halves":
+        return x >= 0 ? t[0] : base;
+      // the secret rider's brainrot kit is the deep-fried fade
+      case "clav":
+      case "fade":
+        return (BAYER4[o % 4][X % 4] + 0.5) / 16 < Math.max(0, Math.min(1, arm2 ? 0.85 : v * 1.15 - 0.05)) ? t[0] : base;
+      case "checker":
+        return (Math.floor(X / 3) + Math.floor(o / 3)) % 2 === 1 ? t[0] : base;
+      case "flames": {
+        if (arm2) return base;
+        const h = 4 + 3 * Math.abs(Math.sin(x * 0.8)) + 2.5 * Math.abs(Math.sin(x * 0.33 + 1.3));
+        const up = o - 25;
+        return up < h - 2.5 ? t[1] ?? t[0] : up < h ? t[0] : base;
+      }
+      default:
+        return base;
+    }
+  }
+  function legAt(p, o, skin) {
+    const base = hex(p.base);
+    const socks = hex(p.socks);
+    if (o <= 3) return p.pattern === "greaves" ? skin : p.shoes ? hex(p.shoes) : SHOE;
+    switch (p.pattern) {
+      case "tights":
+        return base;
+      case "warmers":
+        return o >= 11 ? base : o >= 8 ? skin : socks;
+      case "knickers":
+        return o >= 12 ? base : socks;
+      case "greaves":
+        return o >= 18 ? base : skin;
+      case "baggies":
+        return o >= 12 ? base : o >= 8 ? skin : socks;
+      case "jeans":
+        return o >= 6 ? base : socks;
+      default:
+        return o >= 16 ? base : o >= 8 ? skin : socks;
+    }
+  }
+  var SPRING_H = 4;
+  function drawFigure(look, pose, g, opts = {}) {
+    const { body, arms } = drawFigureLayers(look, pose, g, opts);
+    body.paste(arms);
+    return body;
+  }
+  function drawFigureLayers(look, pose, g, opts = {}) {
+    const back = !!opts.back;
+    const bobble = opts.bobble;
+    const coach = bobble ? void 0 : opts.face;
+    const female = look.body.sex === "female";
+    const hwAt = (o) => halfWidth(o, female) + (coach?.wide ? 2 : 0);
+    const skin = hex(look.body.skin);
+    const hair2 = hex(look.body.hair);
+    const j = look.jersey;
+    const p = look.pants;
+    const body = new Art(AVATAR_W, AVATAR_H);
+    const arms = new Art(AVATAR_W, AVATAR_H);
+    const cx = CX + pose.sway;
+    const lift = pose.breath;
+    const U = (o) => g - o - lift;
+    const bare2 = j.pattern === "cuirass";
+    const pantsBase = hex(p.base);
+    const rider = coach || bobble ? null : riderOf(j);
+    const shop2 = coach || bobble ? null : shopCostume(j);
+    if (!back && !coach) drawBackExtra(body, look, cx, U, false);
+    if (!back && shop2) drawCostumeBehind(body, look, cx, U, false, pose);
+    if (j.cape) {
+      const c = hex(j.cape);
+      body.poly(
+        [
+          [cx - 9, U(45)],
+          [cx + 9, U(45)],
+          [cx + 13, g - 5],
+          [cx + 6, g - 7],
+          [cx, g - 5],
+          [cx - 6, g - 7],
+          [cx - 13, g - 5]
+        ],
+        back ? c : shade5(c, 0.35)
+      );
+    }
+    const { hx, hy } = headAt(pose, g);
+    if (female && !back && !bobble && !rider && (!coach || coachHasHair(coach))) {
+      const s = pose.swing;
+      body.line(hx + 8, hy - 6, hx + 13 + s, hy + 1, hair2, 4);
+      body.line(hx + 13 + s, hy + 1, hx + 12 + s * 2, hy + 8, hair2, 3);
+      body.dot(hx + 11 + s * 2, hy + 10, hair2);
+    }
+    const legW = p.pattern === "baggies" ? 7 : 5;
+    for (const side of [-1, 1]) {
+      const lx = cx - pose.sway + side * 4;
+      const up = pose.step === side ? 2 : 0;
+      const hog = rider === "hog-rider";
+      for (let o = 0; o <= 24; o++) {
+        const c = hog && o <= 3 ? hex(HOOF) : legAt(p, o, skin);
+        const w = o <= 3 ? 6 : o > 11 || p.pattern !== "baggies" ? legW : 5;
+        const x0 = o <= 3 ? side < 0 ? lx - 4 : lx - 1 : lx - Math.floor(w / 2);
+        body.rect(x0, g - o - up, w, 1, c);
+        body.dot(x0 + w - 1, g - o - up, shade5(c, 0.18));
+      }
+      for (let o = 21; o <= 24; o++) body.rect(cx - hwAt(25), g - o, hwAt(25) * 2 + 1, 1, pantsBase);
+      if (p.pattern === "panel") for (let o = 16; o <= 23; o++) body.dot(lx + side * 2, g - o, hex(p.trim));
+      if (p.pattern === "baggies") body.rect(side < 0 ? lx - 3 : lx + 2, g - 19, 2, 4, hex(p.trim));
+      if (p.pattern === "jeans") {
+        body.rect(lx - 3, g - 7, 7, 2, hex(p.trim));
+        body.dot(lx + side, g - 15, shade5(pantsBase, 0.35));
+      }
+      if (p.pattern === "knickers")
+        for (const [dx, o] of [
+          [0, 6],
+          [-1, 9],
+          [1, 9]
+        ])
+          body.dot(lx + dx, g - o, hex(p.trim));
+      if (p.pattern === "greaves") {
+        body.rect(lx - 2, g - 13, 5, 8, hex(p.trim));
+        body.rect(lx - 2, g - 13, 1, 8, light2(hex(p.trim)));
+        body.rect(lx - 2, g - 3, 5, 1, hex(p.socks));
+        body.rect(lx - 1, g - 1, 3, 1, hex(p.socks));
+      }
+      if (hog) {
+        for (const [dx, o] of [
+          [-1, 8],
+          [1, 13],
+          [-1, 17],
+          [0, 21]
+        ])
+          body.dot(lx + dx * side, g - o - up, hex(HIDE_DARK));
+        body.rect(side < 0 ? lx - 1 : lx + 1, g - 1 - up, 1, 2, light2(hex(HOOF), 0.18));
+      } else if (p.pattern !== "greaves") body.rect(side < 0 ? lx - 3 : lx, g - 2, 3, 1, hex("#3a4256"));
+      if (rider === "skeleton") {
+        const up2 = pose.step === side ? 2 : 0;
+        for (let o = 5; o <= 23; o++) if (o !== 12) body.dot(lx, g - o - up2, o > 12 ? skin : shade5(skin, 0.1));
+        body.rect(lx - 1, g - 13 - up2, 3, 2, skin);
+      }
+    }
+    for (let o = 25; o <= 46; o++) {
+      const hw = hwAt(o);
+      for (let x = -hw; x <= hw; x++) body.dot(cx + x, U(o), jerseyAt(j, back ? -x : x, o, false, look.body.skin, back));
+      body.dot(cx + hw, U(o), shade5(body.get(cx + hw, U(o)), 0.2));
+    }
+    if (p.pattern === "greaves") {
+      for (let o = 17; o <= 26; o++) {
+        const hw = hwAt(26) + Math.round((26 - o) * 0.35);
+        for (let x = -hw; x <= hw; x++) if (o > 17 || (x + 40) % 3 !== 0) body.dot(cx + x, U(o), pantsBase);
+      }
+    }
+    if (bare2) cuirass(body, j, cx, U, back);
+    if (back) {
+      const hw = hwAt(28);
+      for (let x = -hw + 1; x <= hw - 1; x++) body.dot(cx + x, U(30), shade5(body.get(cx + x, U(30)), 0.3));
+      for (const x of [-hw + 1 + Math.round((2 * hw - 2) / 3), -hw + 1 + Math.round(2 * (2 * hw - 2) / 3)]) for (let o = 26; o <= 30; o++) body.dot(cx + x, U(o), shade5(body.get(cx + x, U(o)), 0.3));
+    }
+    if (j.cape && back) body.poly([[cx - 9, U(45)], [cx + 9, U(45)], [cx + 12, U(20)], [cx - 12, U(20)]], hex(j.cape));
+    if (shop2) drawCostumeFront(body, look, cx, U, back, pose);
+    if (rider === "hog-rider" && back) {
+      for (let o = 27; o <= 46; o++) body.rect(cx - (o > 32 && o < 44 ? 1 : 0), U(o), o > 32 && o < 44 ? 3 : 1, 1, hex(HIDE_DARK));
+      body.ring(cx + 1, U(23), 2, skin);
+      body.dot(cx + 3, U(26), skin);
+    }
+    const faceRx = female ? 10 : 11;
+    if (bobble) {
+      const steel = hex("#9aa3b2");
+      for (let i = 0; i < SPRING_H; i++) body.rect(hx - 2 + i % 2, U(47 + i), 4, 1, i % 2 ? steel : shade5(steel, 0.3));
+    } else if (rider === "clav") {
+      body.rect(hx - 3, U(49), 7, 4, shade5(skin, 0.22));
+      if (!opts.photoHead) clavHead2(body, hx, hy, back);
+    } else {
+      body.rect(hx - 3, U(49), 7, 4, shade5(skin, 0.22));
+      body.ellipse(hx, hy, faceRx, 11, skin);
+      for (const s of [-1, 1]) body.rect(s < 0 ? hx - faceRx - 1 : hx + faceRx, hy - 1, 2, 4, shade5(skin, 0.15));
+    }
+    if (bobble || rider) {
+    } else if (coach && !coachHasHair(coach)) {
+      if (coach.hair === "bald") {
+        if (back) body.ellipse(hx, hy - 1, faceRx, 8, hair2, (_x, y) => y >= hy - 3 && y <= hy + 4);
+        else for (const s of [-1, 1]) body.rect(s < 0 ? hx - faceRx : hx + faceRx - 1, hy - 4, 2, 4, hair2);
+      }
+    } else if (back) {
+      body.ellipse(hx, hy - 1, faceRx, female ? 10 : 8, hair2, (_x, y) => y <= hy + (female ? 9 : 5));
+      if (female) {
+        body.line(hx + pose.swing, hy - 3, hx + pose.swing * 2, hy + 14, hair2, 4);
+        body.dot(hx + pose.swing * 2, hy + 16, hair2);
+      }
+    } else if (female) {
+      for (const s of [-1, 1]) body.rect(s < 0 ? hx - faceRx - 2 : hx + faceRx - 1, hy - 5, 3, 11, hair2);
+    } else {
+      for (const s of [-1, 1]) body.rect(s < 0 ? hx - faceRx : hx + faceRx - 1, hy - 5, 2, 3, hair2);
+    }
+    if (back && !coach && !bobble) drawBackExtra(body, look, cx, U, true);
+    if (bobble || rider === "clav") {
+    } else if (coach) coachHead(body, coach, hx, hy, faceRx, skin, hair2, back);
+    else {
+      if (rider === "hog-rider") hogEars(body, hx, hy, skin);
+      helmetShape(body, look.helmet, hx, hy, hair2, back, pose);
+      drawHatExtra(body, look, hx, hy);
+      if (shop2) drawCostumeHat(body, look, hx, hy, back, pose);
+      if (!back) drawFaceShape(body, look, hx, hy);
+    }
+    body.outline(NIGHT12);
+    if (!bare2 && !back) {
+      for (let o = 37; o <= 46; o++) body.dot(cx, U(o), shade5(body.get(cx, U(o)), 0.25));
+      body.rect(cx - 2, U(46), 5, 1, shade5(body.get(cx - 2, U(46)), 0.3));
+    }
+    if (bobble) {
+      if (!back) body.poly([[hx - 3, U(46)], [hx + 3, U(46)], [hx, U(40)]], WHITE2);
+      if (bobble.tie && !back) {
+        const c = hex(bobble.tie.colour);
+        const len = Math.round(11 * bobble.tie.length);
+        body.rect(hx - 1, U(46), 3, 2, c);
+        body.line(hx, U(44), hx, U(44) + len, c, 2);
+        body.dot(hx, U(44) + len + 1, shade5(c, 0.2));
+      }
+    } else if (coach) coachDetails(body, coach, pose, hx, hy, faceRx, skin, hair2, U(46), back);
+    else if (rider === "clav") {
+    } else {
+      if (!back) face2(body, look, pose, hx, hy);
+      if (!back) drawFaceExtra(body, look, hx, hy);
+      if (!back && look.mustache) drawMarkerMustache(body, hx, hy);
+      if (!back && look.helmet.shape !== "crested") eyewear3(body, look.eyewear, hx, hy);
+      else if (back && look.eyewear.shape === "goggles") body.rect(hx - faceRx, hy, faceRx * 2 + 1, 2, shade5(hex(look.eyewear.frame), 0.2));
+      if (!costumeCoversHelmet(look)) helmetDetails2(body, look.helmet, hx, hy, back, hair2, skin);
+      if (shop2) drawCostumeDetails(body, look, cx, U, hx, hy, back, pose);
+      drawHatOver(body, look, hx, hy);
+    }
+    const mouthX = bobble ? bobble.mouthHalf : 3;
+    const mouthY = bobble ? U(bobble.mouthO) : hy + 7;
+    for (const side of [-1, 1]) {
+      const posed = back ? side < 0 ? pose.armR : pose.armL : side < 0 ? pose.armL : pose.armR;
+      const foam = look.bits.kind === "foam-finger" && !coach && !bobble && (back ? side < 0 : side > 0);
+      const pose1 = foam && posed !== "wave1" && posed !== "wave2" ? "up" : posed;
+      const a = bobble && pose1 === "cup" ? bobbleCup(hwAt(46), bobble, U(45) - mouthY) : ARMS[pose1];
+      const hw = hwAt(46);
+      const sh = [cx + side * (hw - 1), U(45)];
+      const el = [sh[0] + side * a.e[0], sh[1] + a.e[1]];
+      const hand = [sh[0] + side * a.h[0], sh[1] + a.h[1]];
+      if (pose1 === "megaphone") megaphone(arms, hx + side * mouthX, mouthY, side);
+      const arm2 = bobble ? hex(j.base) : skin;
+      arms.line(sh[0], sh[1], el[0], el[1], arm2, 3);
+      arms.line(el[0], el[1], hand[0], hand[1], arm2, 3);
+      if (bobble) {
+      } else if (bare2) {
+        arms.line(el[0] + (hand[0] - el[0]) * 0.3, el[1] + (hand[1] - el[1]) * 0.3, el[0] + (hand[0] - el[0]) * 0.75, el[1] + (hand[1] - el[1]) * 0.75, hex(j.base), 3);
+      } else {
+        const long = shop2 !== null && LONG_SLEEVES.has(shop2);
+        const sx = long ? hand[0] : sh[0] + (el[0] - sh[0]) * 0.5;
+        const sy = long ? hand[1] : sh[1] + (el[1] - sh[1]) * 0.5;
+        if (long) arms.line(el[0], el[1], sx, sy, WHITE2, 3);
+        arms.line(sh[0], sh[1], long ? el[0] : sx, long ? el[1] : sy, WHITE2, 4);
+        arms.each(
+          (_x, _y, c) => c === WHITE2 >>> 0,
+          (x, y) => jerseyAt(j, (back ? -1 : 1) * (x - cx), g - y - lift, true, look.body.skin, back)
+        );
+      }
+      if (pose1 === "flex") arms.rect(Math.round(el[0] - side * 3), Math.round(el[1] - 3), 3, 2, skin);
+      const hx0 = Math.round(hand[0]);
+      const hy0 = Math.round(hand[1]);
+      const palm = bobble ? hex(bobble.hands) : coach ? shade5(skin, 0.06) : rider === "hog-rider" ? hex(HOOF) : hex(GLOVES);
+      if (foam) foamFinger(arms, el, hx0, hy0, side * (pose1 === "wave1" ? 0.7 : pose1 === "wave2" ? -0.7 : 0.2));
+      else if (rider === "hog-rider") {
+        arms.rect(hx0 - 1, hy0 - 1, 3, 3, palm);
+        arms.rect(hx0, hy0, 1, 2, light2(palm, 0.18));
+      } else if (pose1 === "cup") arms.rect(hx0 - 1, hy0 - 2, 3, 5, palm);
+      else arms.rect(hx0 - 1, hy0 - 1, 3, 3, palm);
+      if (pose1 === "point" || pose1 === "jab" || pose1 === "gun" || pose1 === "gunUp") arms.rect(side < 0 ? hx0 - 4 : hx0 + 2, hy0 - 1, 2, 1, bobble ? palm : skin);
+      if (pose1 === "gun" || pose1 === "gunUp") arms.dot(hx0, hy0 - 2, bobble ? palm : skin);
+    }
+    arms.outline(NIGHT12);
+    return { body, arms };
+  }
+  function bobbleCup(hw, b2, up) {
+    const sh = hw - 1;
+    return { e: [8, 2 - Math.round(up / 3)], h: [b2.mouthHalf + 1 - sh, -up] };
+  }
+  function megaphone(art, x, y, side) {
+    const shell = hex(BRAND.board);
+    const band = hex(BRAND.sprinter);
+    const len = 12;
+    const at2 = (d) => x + side * d;
+    art.poly(
+      [
+        [at2(0), y - 1],
+        [at2(len), y - 5],
+        [at2(len), y + 5],
+        [at2(0), y + 1]
+      ],
+      shell
+    );
+    for (let d = 6; d <= 7; d++) art.line(at2(d), y - 1 - Math.round(d * 4 / len), at2(d), y + 1 + Math.round(d * 4 / len), band);
+    art.line(at2(len), y - 5, at2(len), y + 5, shade5(shell, 0.35));
+  }
+  function cuirass(body, j, cx, U, back) {
+    const shadow = hex(j.trim[0] ?? "#7a5a1e");
+    const shine = hex(j.trim[1] ?? "#e8c374");
+    if (back) {
+      for (let o = 28; o <= 44; o++) body.dot(cx, U(o), shine);
+      return;
+    }
+    for (let x = -6; x <= 6; x++) body.dot(cx + x, U(39 - Math.round(x * x * 0.08)), shadow);
+    for (let o = 29; o <= 38; o++) body.dot(cx, U(o), shadow);
+    for (const o of [31, 34]) body.rect(cx - 3, U(o), 7, 1, shadow);
+    body.rect(cx - 7, U(26), 15, 1, shadow);
+    for (let o = 40; o <= 44; o++) body.dot(cx - 6, U(o), shine);
+    body.dot(cx - 5, U(44), shine);
+  }
+  function headAt(pose, g) {
+    return { hx: CX + pose.sway, hy: g - 60 - pose.breath + (pose.slump ? 1 : 0) };
+  }
+  function clavHeadBox2(hx, hy, back = false) {
+    const { rows, chin } = CLAV_AVATAR;
+    const w = rows[0].length;
+    return { x: back ? hx + chin - (w - 1) : hx - chin, y: hy + 11 - rows.length, w, h: rows.length };
+  }
+  function clavHead2(body, hx, hy, back) {
+    const { rows, pal, chin } = CLAV_AVATAR;
+    const top = clavHeadBox2(hx, hy).y;
+    const hair2 = hex(CLAV_HAIR);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        const c = pal[row[i]];
+        if (!c) continue;
+        const x = back ? hx + chin - i : hx - chin + i;
+        body.dot(x, top + j, back ? j < rows.length * 0.78 ? hair2 : shade5(hex(c), 0.1) : hex(c));
+      }
+    });
+  }
+  function hogEars(body, hx, hy, skin) {
+    for (const s of [-1, 1]) {
+      body.poly(
+        [
+          [hx + s * 7, hy - 10],
+          [hx + s * 14, hy - 8],
+          [hx + s * 15, hy - 26]
+        ],
+        s < 0 ? skin : shade5(skin, 0.12)
+      );
+      body.poly(
+        [
+          [hx + s * 10, hy - 11],
+          [hx + s * 13, hy - 10],
+          [hx + s * 14, hy - 21]
+        ],
+        hex(HIDE_DARK)
+      );
+    }
+  }
+  function hogFace2(body, pose, hx, hy) {
+    const lx = pose.look;
+    const dy = pose.lookDown ? 1 : 0;
+    for (const s of [-1, 1]) {
+      const ex = hx + s * 6 + lx - (s > 0 ? 1 : 0);
+      const ey = hy - 2 + dy;
+      body.rect(ex - (s < 0 ? 1 : 0), ey - 2, 3, 1, hex(HIDE_DARK));
+      if (pose.eyes === "open") body.rect(ex, ey, 2, 2, EYE2);
+      else body.rect(ex, ey + 1, 2, 1, EYE2);
+    }
+    const sx = hx + lx;
+    const sy = hy + 4 + dy;
+    body.ellipse(sx, sy, 6.5, 5, hex(SNOUT));
+    body.ellipse(sx, sy, 5, 3.8, hex(SNOUT_DISC));
+    for (const s of [-1, 1]) body.rect(sx + s * 2 - (s < 0 ? 1 : 0), sy - 1, 2, 3, EYE2);
+    for (const s of [-1, 1]) {
+      const tx = sx + s * 7;
+      body.dot(tx, sy + 4, hex(TUSK));
+      body.dot(tx, sy + 3, hex(TUSK));
+      body.dot(tx + s, sy + 2, hex(TUSK));
+    }
+    const open = pose.mouth === "open" || pose.mouth === "yawn";
+    body.rect(sx - (open ? 1 : 2), sy + 6, open ? 3 : 5, open ? 2 : 1, MOUTH2);
+  }
+  function skull(body, pose, hx, hy) {
+    const lx = pose.look;
+    const dy = pose.lookDown ? 1 : 0;
+    for (const s of [-1, 1]) body.ellipse(hx + s * 4 + lx - (s > 0 ? 1 : 0), hy - 1 + dy, 2.5, 2.8, EYE2);
+    body.dot(hx + lx, hy + 3 + dy, EYE2);
+    body.rect(hx + lx - 1, hy + 4 + dy, 3, 1, EYE2);
+    const open = pose.mouth === "open" || pose.mouth === "yawn" || pose.mouth === "grin" ? 1 : 0;
+    const my = hy + 6 + dy;
+    body.rect(hx + lx - 4, my, 9, 1 + open, EYE2);
+    for (const x of [-3, -1, 1, 3]) body.dot(hx + lx + x, my + 1 + open, EYE2);
+  }
+  function face2(body, look, pose, hx, hy) {
+    const r = riderOf(look.jersey);
+    if (r === "skeleton") return skull(body, pose, hx, hy);
+    if (r === "hog-rider") return hogFace2(body, pose, hx, hy);
+    const lx = pose.look;
+    const dy = pose.lookDown ? 1 : 0;
+    const female = look.body.sex === "female";
+    const hair2 = hex(look.body.hair);
+    const skin = hex(look.body.skin);
+    for (const s of [-1, 1]) {
+      const ex = hx + s * 4 + lx - (s > 0 ? 1 : 0);
+      const ey = hy - 1 + dy;
+      body.rect(ex - (s < 0 ? 1 : 0), ey - 3, 3, 1, hair2);
+      if (pose.eyes === "open") {
+        body.rect(ex, ey, 2, 3, EYE2);
+        body.dot(ex, ey, WHITE2);
+        if (female) body.dot(s < 0 ? ex - 1 : ex + 2, ey - 1, EYE2);
+      } else if (pose.eyes === "half") {
+        body.rect(ex, ey + 1, 2, 2, EYE2);
+        body.rect(ex - 1, ey + 1, 4, 1, shade5(skin, 0.3));
+      } else {
+        body.rect(ex - (s < 0 ? 1 : 0), ey + 2, 3, 1, EYE2);
+      }
+    }
+    body.dot(hx + lx, hy + 4 + dy, shade5(skin, 0.25));
+    const my = hy + 7 + dy;
+    const mx = hx + lx;
+    switch (pose.mouth) {
+      case "smile":
+        body.dot(mx - 2, my - 1, MOUTH2);
+        body.dot(mx + 2, my - 1, MOUTH2);
+        body.rect(mx - 1, my, 3, 1, MOUTH2);
+        break;
+      case "grin":
+        body.rect(mx - 2, my - 1, 5, 1, MOUTH2);
+        body.rect(mx - 1, my, 3, 1, MOUTH2);
+        body.rect(mx - 1, my - 1, 3, 1, WHITE2);
+        break;
+      case "open":
+        body.rect(mx - 1, my - 1, 3, 2, MOUTH2);
+        body.dot(mx, my, shade5(MOUTH2, 0.4));
+        break;
+      case "yawn":
+        body.ellipse(mx, my, 1.4, 2, MOUTH2);
+        body.dot(mx, my + 1, shade5(MOUTH2, 0.5));
+        break;
+      case "flat":
+        body.rect(mx - 1, my, 3, 1, MOUTH2);
+        break;
+    }
+  }
+  function helmetShape(body, h, hx, hy, hair2, back, pose) {
+    const shell = hex(h.shell);
+    const trim = hex(h.trim);
+    const under = (rim) => (_x, y) => y <= rim;
+    switch (h.shape) {
+      case "aero":
+        body.ellipse(hx, hy - 7, 12, 12, shell, under(hy - 5));
+        break;
+      case "leather":
+        body.ellipse(hx, hy - 6, 12, 10, hair2, under(hy - 5));
+        break;
+      case "crested":
+        body.ellipse(hx, hy - 5, 13, 11, shell, under(hy - 3));
+        body.ellipse(hx, hy - 20, 3.5, 6.5, hex(h.crest ?? h.trim));
+        if (!back)
+          for (const s of [-1, 1])
+            body.poly(
+              [
+                [hx + s * 12, hy - 4],
+                [hx + s * 8, hy - 4],
+                [hx + s * 8, hy + 5],
+                [hx + s * 11, hy + 4]
+              ],
+              shell
+            );
+        break;
+      case "cap":
+        body.ellipse(hx, hy - 6, 11.5, 8, shell, under(hy - 5));
+        if (!back)
+          body.poly(
+            [
+              [hx - 6, hy - 8],
+              [hx + 6, hy - 8],
+              [hx + 5, hy - 13],
+              [hx - 5, hy - 13]
+            ],
+            trim
+          );
+        break;
+      case "propeller": {
+        body.ellipse(hx, hy - 6, 12, 9.5, shell, under(hy - 5));
+        body.rect(hx - 1, hy - 18, 3, 2, trim);
+        body.rect(hx, hy - 21, 1, 3, TAPE2);
+        const half = [6, 3, 0, 3][pose.spin % 4];
+        body.rect(hx - half, hy - 22, half * 2 + 1, 2, hex(h.crest ?? h.trim));
+        break;
+      }
+      case "mtb":
+        body.ellipse(hx, hy - 6, 13, 11, shell, under(hy - 5));
+        if (!back)
+          body.poly(
+            [
+              [hx - 12, hy - 7],
+              [hx + 12, hy - 7],
+              [hx + 13, hy - 4],
+              [hx - 13, hy - 4]
+            ],
+            trim
+          );
+        break;
+      default:
+        body.ellipse(hx, hy - 6, 13, 11, shell, under(hy - 5));
+    }
+    if (!back && (h.shape === "road" || h.shape === "aero" || h.shape === "visor" || h.shape === "mtb" || h.shape === "leather"))
+      for (const s of [-1, 1]) body.line(hx + s * 10, hy - 4, hx + s * 6, hy + 9, h.shape === "leather" ? shell : TAPE2);
+  }
+  function helmetDetails2(body, h, hx, hy, back, hair2, skin) {
+    const shell = hex(h.shell);
+    const trim = hex(h.trim);
+    const vents = (ys) => {
+      for (const [dx, dy] of ys) body.rect(hx + dx, hy + dy, 2, 3, shade5(shell, 0.55));
+    };
+    const shine = () => {
+      body.rect(hx - 8, hy - 13, 2, 1, light2(shell, 0.55));
+      body.rect(hx - 9, hy - 12, 1, 2, light2(shell, 0.45));
+    };
+    switch (h.shape) {
+      case "road":
+        if (h.dots) for (const [dx, dy] of [[-7, -10], [-2, -14], [3, -11], [7, -8], [-4, -7], [1, -8]]) body.rect(hx + dx, hy + dy, 2, 2, trim);
+        else body.rect(hx - 1, hy - 16, 2, 11, trim);
+        vents([
+          [-7, -13],
+          [5, -13],
+          [-5, -16],
+          [3, -16]
+        ]);
+        shine();
+        return;
+      case "aero":
+        body.rect(hx - 11, hy - 6, 23, 1, trim);
+        shine();
+        return;
+      case "leather":
+        for (const dx of [-8, -3, 2, 7]) for (let y = hy - 16; y <= hy - 5; y++) if (body.get(hx + dx, y) === hair2 >>> 0) body.rect(hx + dx, y, 2, 1, shell);
+        body.rect(hx - 11, hy - 6, 23, 1, shell);
+        return;
+      case "visor":
+        if (!back) {
+          body.poly(
+            [
+              [hx - 11, hy - 4],
+              [hx + 11, hy - 4],
+              [hx + 10, hy + 3],
+              [hx - 10, hy + 3]
+            ],
+            trim
+          );
+          body.line(hx - 6, hy + 2, hx - 2, hy - 3, light2(trim, 0.5));
+        }
+        shine();
+        return;
+      case "crested":
+        body.rect(hx - 12, hy - 5, 25, 1, trim);
+        body.dot(hx - 6, hy - 12, hex("#e8c374"));
+        body.dot(hx - 5, hy - 13, hex("#e8c374"));
+        return;
+      case "cap":
+        body.rect(hx - 11, hy - 7, 23, 2, trim);
+        return;
+      case "propeller":
+        body.rect(hx - 11, hy - 9, 23, 2, trim);
+        return;
+      case "mtb":
+        vents([
+          [-6, -14],
+          [4, -14]
+        ]);
+        if (!back) {
+          for (let x = hx - 9; x <= hx + 9; x++) if (body.get(x, hy - 3) === skin >>> 0) body.dot(x, hy - 3, shade5(skin, 0.3));
+        }
+        shine();
+        return;
+    }
+  }
+  function eyewear3(body, e, hx, hy) {
+    if (e.shape === "none") return;
+    const frame = hex(e.frame);
+    const lens = hex(e.lens);
+    const ey = hy - 1;
+    switch (e.shape) {
+      case "wrap":
+        body.rect(hx - 11, ey - 1, 23, 1, frame);
+        for (const s of [-1, 1]) {
+          body.rect(s < 0 ? hx - 10 : hx + 1, ey, 10, 3, lens);
+          body.rect(s < 0 ? hx - 9 : hx + 2, ey, 2, 1, light2(lens, 0.5));
+        }
+        body.dot(hx, ey, frame);
+        return;
+      case "shield":
+        body.rect(hx - 11, ey - 2, 23, 1, frame);
+        body.rect(hx - 11, ey - 1, 23, 4, lens);
+        body.rect(hx - 10, ey + 3, 21, 1, lens);
+        body.line(hx - 8, ey + 2, hx - 5, ey - 1, light2(lens, 0.5));
+        return;
+      case "round":
+      case "goggles": {
+        const r = e.shape === "round" ? 2.5 : 3;
+        for (const s of [-1, 1]) {
+          const ex = hx + s * 4 + (s < 0 ? 0 : -1) + 0.5;
+          body.each(
+            (x, y) => Math.hypot(x - ex, y - (ey + 1)) <= r - 0.3,
+            (_x, _y, c) => mix(c, lens, 0.5)
+          );
+          body.ring(ex, ey + 1, r, frame, e.shape === "goggles" ? 2 : 1);
+        }
+        body.rect(hx - 1, ey + 1, 2, 1, frame);
+        if (e.shape === "goggles") for (const s of [-1, 1]) body.rect(s < 0 ? hx - 12 : hx + 9, ey, 4, 2, shade5(frame, 0.2));
+        return;
+      }
+    }
+  }
+  var RIDING_GROUND = 55;
+  var sprites = new SpriteCache(96);
+  var RIDING_AT = { x: 30, y: RIDING_GROUND + 1 };
+
+  // ../CrankHog/src/renderer/src/features/battles/town/avatar-sprite.ts
+  var TOWN_FIGURE_H = 50;
+  var FIGURE_BODY_H = 78;
+  function townPose(dir, frame) {
+    return {
+      lift: 0,
+      breath: 0,
+      sway: frame === 1 ? -1 : frame === 3 ? 1 : 0,
+      look: dir === "left" ? -1 : dir === "right" ? 1 : 0,
+      lookDown: false,
+      eyes: frame === 5 ? "closed" : "open",
+      mouth: "smile",
+      armL: "down",
+      armR: "down",
+      turn: dir === "up" ? -1 : 1,
+      slump: false,
+      swing: frame === 1 ? -1 : frame === 3 ? 1 : 0,
+      spin: frame % 4,
+      step: frame === 1 ? -1 : frame === 3 ? 1 : 0
+    };
+  }
+  function avatarSprite(look, dir, frame) {
+    const art = drawFigure(look, townPose(dir, frame), GROUND, { back: dir === "up" });
+    let x0 = art.w;
+    let x1 = -1;
+    let y0 = art.h;
+    for (let y = 0; y < art.h; y++)
+      for (let x = 0; x < art.w; x++)
+        if (art.px[y * art.w + x]) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+        }
+    const full = document.createElement("canvas");
+    full.width = art.w;
+    full.height = art.h;
+    full.getContext("2d").putImageData(new ImageData(Uint8ClampedArray.from(new Uint8Array(art.px.buffer, art.px.byteOffset, art.px.byteLength)), art.w, art.h), 0, 0);
+    if (x1 < 0) return full;
+    const k = TOWN_FIGURE_H / FIGURE_BODY_H;
+    const w = Math.max(1, Math.round((x1 - x0 + 1) * k));
+    const h = Math.max(1, Math.round((GROUND + 1 - y0) * k));
+    const out = document.createElement("canvas");
+    out.width = w;
+    out.height = h;
+    const g = out.getContext("2d");
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(full, x0, y0, x1 - x0 + 1, GROUND + 1 - y0, 0, 0, w, h);
+    return out;
+  }
+
   // ../CrankHog/src/renderer/src/features/battles/town/looks.ts
   var pig = (name, look) => ({
     name,
@@ -12362,6 +17102,8 @@ var Battles = (() => {
       __publicField(this, "order", []);
       __publicField(this, "maps", /* @__PURE__ */ new Map());
       __publicField(this, "sprites", /* @__PURE__ */ new Map());
+      /** Riders drawn as their own avatars: 'you', and friends by their person id (friend:<user id>). */
+      __publicField(this, "looks", /* @__PURE__ */ new Map());
       __publicField(this, "paused", false);
       __publicField(this, "stopped", false);
       __publicField(this, "last", 0);
@@ -12424,6 +17166,12 @@ var Battles = (() => {
       });
       this.actors = [...fixed, ...kept2];
     }
+    /** Draws `key` ('you', or a friend's person id) as their own avatar in `look`; null goes back to the town's look. */
+    setLook(key, look) {
+      if (look) this.looks.set(key, look);
+      else this.looks.delete(key);
+      for (const k of [...this.sprites.keys()]) if (k.startsWith(`${key}|`)) this.sprites.delete(k);
+    }
     /** Holds the town still (a bout or a panel up), or lets it go. */
     pause(on) {
       this.paused = on;
@@ -12450,7 +17198,7 @@ var Battles = (() => {
       if (!place) return;
       this.place = place;
       this.me = standing(x, y, dir);
-      this.actors = place.people.map((p, i) => ({
+      this.actors = [...place.people, ...this.guests.get(mapId) ?? []].filter((p) => p.x !== x || p.y !== y).map((p, i) => ({
         p,
         w: standing(p.x, p.y, p.dir),
         next: 2 + i * 0.7
@@ -12505,9 +17253,14 @@ var Battles = (() => {
         else a.w = { ...a.w, dir: d };
       }
     }
-    spriteFor(who, dir, frame) {
-      const key = `${who}.${dir}.${frame}`;
+    spriteFor(who, dir, frame, id = who) {
+      const look = this.looks.get(id);
+      const key = look ? `${id}|${dir}.${frame}` : `${who}.${dir}.${frame}`;
       let s = this.sprites.get(key);
+      if (!s && look) {
+        s = avatarSprite(look, dir, frame);
+        this.sprites.set(key, s);
+      }
       if (!s) {
         const base = withGrid(S, () => sprite(LOOKS2[who] ?? LOOKS2.you, DIR_INDEX[dir], frame));
         if (dir === "right") {
@@ -12544,9 +17297,9 @@ var Battles = (() => {
       g.fillRect(0, 0, W2, H2);
       g.drawImage(art, ox, oy);
       const who = [];
-      const put = (look, wk, seed, name) => {
+      const put = (look, wk, seed, name, id = look) => {
         const pos = position(wk);
-        const s = this.spriteFor(look, wk.dir, this.frameOf(wk, seed));
+        const s = this.spriteFor(look, wk.dir, this.frameOf(wk, seed), id);
         const x = Math.round(ox + pos.x * TP2 + TP2 / 2 - s.width / 2);
         const y = Math.round(oy + pos.y * TP2 + TP2 - s.height + 1);
         who.push({
@@ -12561,7 +17314,7 @@ var Battles = (() => {
           }
         });
       };
-      this.actors.forEach((a, i) => put(a.p.who, a.w, i * 3.1, a.p.name));
+      this.actors.forEach((a, i) => put(a.p.who, a.w, i * 3.1, a.p.name, a.p.id));
       put("you", this.me, 0);
       who.sort((a, b2) => a.y - b2.y).forEach((q) => q.draw());
       if (this.fade > 0) {
