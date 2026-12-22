@@ -1,0 +1,11165 @@
+var Battles = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+
+  // town-entry.ts
+  var town_entry_exports = {};
+  __export(town_entry_exports, {
+    ARENA_THEMES: () => ARENA_THEMES,
+    BANKABLE: () => BANKABLE,
+    BATTLE_TYPES: () => BATTLE_TYPES,
+    BEATS: () => BEATS,
+    BOARDS: () => BOARDS,
+    CATCH_BONUS_LEVELS: () => CATCH_BONUS_LEVELS,
+    CHANCE_BASE: () => CHANCE_BASE,
+    CHANCE_MAX: () => CHANCE_MAX,
+    CHANCE_PER_NEW: () => CHANCE_PER_NEW,
+    CLEAN_BONUS_AT: () => CLEAN_BONUS_AT,
+    DAMAGE_SCALE: () => DAMAGE_SCALE,
+    DEFAULT_CLOCK: () => DEFAULT_CLOCK,
+    EMPTY_BANK_RECORD: () => EMPTY_BANK_RECORD,
+    EMPTY_PEN: () => EMPTY_PEN,
+    ENCOUNTER_FROM_KM: () => ENCOUNTER_FROM_KM,
+    ENCOUNTER_HOURS: () => ENCOUNTER_HOURS,
+    ERG_MAX_CLEAN: () => ERG_MAX_CLEAN,
+    FLOOR_DRAIN_A_SECOND: () => FLOOR_DRAIN_A_SECOND,
+    FLOOR_SHARE: () => FLOOR_SHARE,
+    GLANCE: () => GLANCE,
+    GRIT_A_ROUND: () => GRIT_A_ROUND,
+    GYMS: () => GYMS,
+    GYM_MAX_ROUNDS: () => GYM_MAX_ROUNDS,
+    HARDEST_UNLOCK_MIN: () => HARDEST_UNLOCK_MIN,
+    HubGame: () => HubGame,
+    K: () => K2,
+    KEPT_BOUTS: () => KEPT_BOUTS,
+    KEPT_RIDES: () => KEPT_RIDES,
+    LOOKS: () => LOOKS,
+    MAX_CHARGES: () => MAX_CHARGES,
+    MAX_CLEAN: () => MAX_CLEAN,
+    MAX_FIGHT_ROUNDS: () => MAX_FIGHT_ROUNDS,
+    MAX_GRIT: () => MAX_GRIT,
+    MAX_LEVEL: () => MAX_LEVEL,
+    MAX_OPEN: () => MAX_OPEN,
+    MAX_ROUNDS: () => MAX_ROUNDS,
+    MIN_CLEAN: () => MIN_CLEAN,
+    MIN_COVERAGE: () => MIN_COVERAGE,
+    MOVES: () => MOVES,
+    NO_GYMS: () => NO_GYMS,
+    OFF_BIKE_CLEAN: () => OFF_BIKE_CLEAN,
+    OVERCOOKED_OVER: () => OVERCOOKED_OVER,
+    OWNED_WEIGHT: () => OWNED_WEIGHT,
+    PASS_CLEAN: () => PASS_CLEAN,
+    PEN_KEPT_RIDES: () => PEN_KEPT_RIDES,
+    PET_KINDS: () => PET_KINDS2,
+    PUSH_ON: () => PUSH_ON,
+    RANKED_LEVEL: () => RANKED_LEVEL,
+    RESISTED: () => RESISTED,
+    STARTERS: () => STARTERS,
+    STARTER_LEVEL: () => STARTER_LEVEL,
+    START_GRIT: () => START_GRIT,
+    START_RATING: () => START_RATING,
+    STAT_KEYS: () => STAT_KEYS,
+    SUPER: () => SUPER,
+    TEAM_SIZE: () => TEAM_SIZE,
+    TIRED_RIDE_MIN: () => TIRED_RIDE_MIN,
+    TRAINERS: () => TRAINERS,
+    TURN_CLOCKS: () => TURN_CLOCKS,
+    WILD_LEGS: () => WILD_LEGS,
+    WILD_LEVEL_OVER: () => WILD_LEVEL_OVER,
+    WILD_POWER: () => WILD_POWER,
+    XP_CURVE: () => XP_CURVE,
+    activePet: () => activePet,
+    arenaBeats: () => arenaBeats,
+    arenaPet: () => arenaPet,
+    arenaPetArt: () => arenaPetArt,
+    askSeconds: () => askSeconds,
+    bankRide: () => bankRide,
+    bankSavedRide: () => bankSavedRide,
+    battleFtp: () => battleFtp,
+    boutView: () => boutView,
+    canUse: () => canUse,
+    cardOf: () => cardOf,
+    catchBonus: () => catchBonus,
+    charges: () => charges,
+    chargesFor: () => chargesFor,
+    clampLevel: () => clampLevel,
+    cleanFromInBand: () => cleanFromInBand,
+    costOf: () => costOf,
+    createArena: () => createArena,
+    defaultName: () => defaultName,
+    drainFloor: () => drainFloor,
+    effectiveness: () => effectiveness,
+    effortsIn: () => effortsIn,
+    encounterChance: () => encounterChance,
+    encounterFor: () => encounterFor,
+    enterGym: () => enterGym,
+    expected: () => expected,
+    fightWith: () => fightWith,
+    floorWatts: () => floorWatts,
+    gymById: () => gymById,
+    gymOpen: () => gymOpen,
+    isOpen: () => isOpen,
+    isTired: () => isTired,
+    judgeAsk: () => judgeAsk,
+    keepCaught: () => keepCaught,
+    leaderPets: () => leaderPets,
+    letGo: () => letGo,
+    levelForXp: () => levelForXp,
+    levelOneShare: () => levelOneShare,
+    lockerKind: () => lockerKind,
+    mergePens: () => mergePens,
+    moveById: () => moveById,
+    movesForType: () => movesForType,
+    newBout: () => newBout,
+    nextLook: () => nextLook,
+    onPoints: () => onPoints,
+    other: () => other2,
+    penAfterRide: () => penAfterRide,
+    petDef: () => petDef,
+    petForBout: () => petForBout,
+    petKind: () => petKind,
+    pickOf: () => pickOf,
+    pickStarter: () => pickStarter,
+    playRound: () => playRound,
+    playTurns: () => playTurns,
+    possibleKinds: () => possibleKinds,
+    practiceLevel: () => practiceLevel,
+    ratingSwing: () => ratingSwing,
+    readBankRecord: () => readBankRecord,
+    readBoardRows: () => readBoardRows,
+    readBoutRows: () => readBoutRows,
+    readGyms: () => readGyms,
+    readPen: () => readPen,
+    readTurn: () => readTurn,
+    renamePet: () => renamePet,
+    replay: () => replay,
+    replayGym: () => replayGym,
+    replayPractice: () => replayPractice,
+    replayWild: () => replayWild,
+    restAfterRide: () => restAfterRide,
+    samplesOf: () => samplesOf,
+    sortBoard: () => sortBoard,
+    spend: () => spend,
+    stagePet: () => stagePet,
+    startGym: () => startGym,
+    startMatch: () => startMatch,
+    startWildFight: () => startWildFight,
+    statAt: () => statAt,
+    statTotal: () => statTotal,
+    statsAt: () => statsAt,
+    streamOf: () => streamOf,
+    strikeDamage: () => strikeDamage,
+    swapIn: () => swapIn,
+    takeGymTurn: () => takeGymTurn,
+    takePracticeTurn: () => takePracticeTurn,
+    takeWildTurn: () => takeWildTurn,
+    teamProblem: () => teamProblem,
+    tireForLostBouts: () => tireForLostBouts,
+    tireTeam: () => tireTeam,
+    trainerById: () => trainerById,
+    turnProblem: () => turnProblem,
+    wildPet: () => wildPet,
+    wildTurn: () => wildTurn,
+    wildTurnProblem: () => wildTurnProblem,
+    xpForLevel: () => xpForLevel
+  });
+
+  // ../CrankHog/src/core/pixel-road/color.ts
+  function hex(h) {
+    const n = parseInt(h.slice(1), 16);
+    return pack(n >> 16 & 255, n >> 8 & 255, n & 255);
+  }
+  function pack(r, g, b2, a = 255) {
+    return (a & 255) << 24 | (b2 & 255) << 16 | (g & 255) << 8 | r & 255;
+  }
+  function alpha(p) {
+    return p >>> 24 & 255;
+  }
+  var SEEN = new Uint32Array(8);
+  var TIMES = new Uint32Array(8);
+
+  // ../CrankHog/src/core/avatar/art.ts
+  var Art = class {
+    constructor(w, h) {
+      this.w = w;
+      this.h = h;
+      __publicField(this, "px");
+      this.px = new Uint32Array(w * h);
+    }
+    get(x, y) {
+      const X = Math.round(x);
+      const Y = Math.round(y);
+      return X < 0 || Y < 0 || X >= this.w || Y >= this.h ? 0 : this.px[Y * this.w + X] ?? 0;
+    }
+    dot(x, y, c) {
+      const X = Math.round(x);
+      const Y = Math.round(y);
+      if (X < 0 || Y < 0 || X >= this.w || Y >= this.h) return;
+      this.px[Y * this.w + X] = c >>> 0;
+    }
+    rect(x, y, w, h, c) {
+      for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) this.dot(x + xx, y + yy, c);
+    }
+    /** A line with a square brush `th` px across. */
+    line(x0, y0, x1, y1, c, th = 1) {
+      let X0 = Math.round(x0);
+      let Y0 = Math.round(y0);
+      const X1 = Math.round(x1);
+      const Y1 = Math.round(y1);
+      const dx = Math.abs(X1 - X0);
+      const sx = X0 < X1 ? 1 : -1;
+      const dy = -Math.abs(Y1 - Y0);
+      const sy = Y0 < Y1 ? 1 : -1;
+      let err = dx + dy;
+      const o = Math.floor((th - 1) / 2);
+      for (; ; ) {
+        this.rect(X0 - o, Y0 - o, th, th, c);
+        if (X0 === X1 && Y0 === Y1) break;
+        const e2 = 2 * err;
+        if (e2 >= dy) {
+          err += dy;
+          X0 += sx;
+        }
+        if (e2 <= dx) {
+          err += dx;
+          Y0 += sy;
+        }
+      }
+    }
+    /** A filled ellipse; `keep` picks which of its pixels to paint. */
+    ellipse(cx, cy, rx, ry, c, keep) {
+      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+        for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+          const u = (x - cx) / (rx + 0.35);
+          const v = (y - cy) / (ry + 0.35);
+          if (u * u + v * v <= 1 && (!keep || keep(x, y))) this.dot(x, y, c);
+        }
+    }
+    /** A ring one pixel thick. */
+    ring(cx, cy, r, c, th = 1) {
+      for (let y = Math.floor(cy - r - th); y <= Math.ceil(cy + r + th); y++)
+        for (let x = Math.floor(cx - r - th); x <= Math.ceil(cx + r + th); x++) {
+          const d = Math.hypot(x - cx, y - cy);
+          if (d <= r + 0.5 && d > r + 0.5 - th) this.dot(x, y, c);
+        }
+    }
+    /** Fills a polygon, row by row. */
+    poly(pts, c) {
+      const ys = pts.map((p) => p[1]);
+      for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+        const xs = [];
+        for (let i = 0; i < pts.length; i++) {
+          const [x0, y0] = pts[i];
+          const [x1, y1] = pts[(i + 1) % pts.length];
+          if (y0 <= y && y < y1 || y1 <= y && y < y0) xs.push(x0 + (y - y0) / (y1 - y0) * (x1 - x0));
+        }
+        xs.sort((a, b2) => a - b2);
+        for (let i = 0; i + 1 < xs.length; i += 2) for (let x = Math.round(xs[i]); x <= Math.round(xs[i + 1]); x++) this.dot(x, y, c);
+      }
+    }
+    /** Repaints the opaque pixels `where` says, with what `paint` gives (null leaves one). */
+    each(where, paint) {
+      for (let y = 0; y < this.h; y++)
+        for (let x = 0; x < this.w; x++) {
+          const c = this.px[y * this.w + x];
+          if (!alpha(c) || !where(x, y, c)) continue;
+          const n = paint(x, y, c);
+          if (n !== null) this.px[y * this.w + x] = n >>> 0;
+        }
+    }
+    /** Rings every opaque pixel in `c`, on its four sides. */
+    outline(c) {
+      const src = this.px.slice();
+      const { w, h } = this;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = y * w + x;
+          if (alpha(src[i] ?? 0)) continue;
+          if (x > 0 && alpha(src[i - 1] ?? 0) || x < w - 1 && alpha(src[i + 1] ?? 0) || y > 0 && alpha(src[i - w] ?? 0) || y < h - 1 && alpha(src[i + w] ?? 0)) this.px[i] = c >>> 0;
+        }
+    }
+    /**
+     * Lays `src`'s opaque pixels over this one's, shifted by (dx, dy) and squeezed across by `sx` round column `about`
+     * (a negative `sx` mirrors it): how the avatar turns round.
+     */
+    paste(src, dx = 0, dy = 0, sx = 1, about = 0) {
+      if (Math.abs(sx) < 0.04) return;
+      if (sx === 1 && Number.isInteger(dx) && Number.isInteger(dy)) {
+        for (let fy = Math.max(0, -dy); fy < Math.min(src.h, this.h - dy); fy++)
+          for (let fx = Math.max(0, -dx); fx < Math.min(src.w, this.w - dx); fx++) {
+            const c = src.px[fy * src.w + fx];
+            if (alpha(c)) this.px[(fy + dy) * this.w + fx + dx] = c;
+          }
+        return;
+      }
+      for (let y = 0; y < this.h; y++)
+        for (let x = 0; x < this.w; x++) {
+          const fx = sx === 1 ? x - dx : Math.floor((x - dx - about) / sx + about + 0.5);
+          const fy = y - dy;
+          if (fx < 0 || fy < 0 || fx >= src.w || fy >= src.h) continue;
+          const c = src.px[fy * src.w + fx];
+          if (alpha(c)) this.px[y * this.w + x] = c;
+        }
+    }
+  };
+
+  // ../CrankHog/src/core/wardrobe/colours.ts
+  var EARLY_COLOURS = [
+    { unlock: { kind: "rides", count: 1 }, jersey: { id: "jersey.plain-red", name: "Red", colour: "#d7263d" }, pants: { id: "pants.plain-grey", name: "Grey", colour: "#5b616b" } },
+    { unlock: { kind: "rides", count: 3 }, jersey: { id: "jersey.plain-blue", name: "Blue", colour: "#2456c9" }, pants: { id: "pants.plain-white", name: "White", colour: "#ecebe6" } },
+    { unlock: { kind: "hours", hours: 5 }, jersey: { id: "jersey.plain-green", name: "Green", colour: "#1f9d55" }, pants: { id: "pants.plain-red", name: "Red", colour: "#b8232f" } },
+    { unlock: { kind: "distance", km: 100 }, jersey: { id: "jersey.plain-yellow", name: "Yellow", colour: "#f2c230" }, pants: { id: "pants.plain-blue", name: "Blue", colour: "#23408e" } },
+    { unlock: { kind: "rides", count: 10 }, jersey: { id: "jersey.plain-black", name: "Black", colour: "#1b1d22" }, pants: { id: "pants.plain-green", name: "Green", colour: "#1d6b3f" } },
+    { unlock: { kind: "hours", hours: 10 }, jersey: { id: "jersey.plain-white", name: "White", colour: "#f2f2ee" }, pants: { id: "pants.plain-brown", name: "Brown", colour: "#6b4a2e" } },
+    { unlock: { kind: "distance", km: 250 }, jersey: { id: "jersey.plain-orange", name: "Orange", colour: "#ec7a1c" }, pants: { id: "pants.plain-olive", name: "Olive", colour: "#5d6232" } },
+    { unlock: { kind: "hours", hours: 20 }, jersey: { id: "jersey.plain-purple", name: "Purple", colour: "#6b3fb3" }, pants: { id: "pants.plain-burgundy", name: "Burgundy", colour: "#6e1f2e" } }
+  ];
+
+  // ../CrankHog/src/core/wardrobe/look.ts
+  var EXTRA_SLOTS = ["hat", "face", "back", "bits", "wheels", "trail", "pet", "aura"];
+  var SLOTS = ["helmet", "jersey", "pants", "bike", "eyewear", ...EXTRA_SLOTS];
+  var ACCENT = "accent";
+  var SHOP_COSTUMES = ["tourist", "farmer", "suit", "banana", "hotdog", "dino", "astro", "jester", "hogsuit", "chef", "lifeguard"];
+  var COACH_COSTUMES = ["tracksuit", "toga", "santa", "guard"];
+  var COSTUME_PATTERNS = ["hivis", "hawaiian", "muscles", "tux", "surcoat", ...SHOP_COSTUMES, ...COACH_COSTUMES];
+
+  // ../CrankHog/src/core/wardrobe/costumes.ts
+  var COSTUME_INK = {
+    tourist: { shirt: "#efe6cf", shirtD: "#cbbf9f", stripe: "#6fa8d6", hat: "#c8b48a", hatD: "#a8946a", band: "#7a5230", bag: "#1fa59a", bagD: "#137a72", camera: "#1b1d22", lens: "#6b7380", silver: "#c9ccd1", strap: "#2a2f3c", socks: "#f4f4f0", sandal: "#8a5a33" },
+    farmer: { shirt: "#b8302a", shirtD: "#7a1f1a", denim: "#3d5a8a", denimD: "#2c4268", brass: "#d9a82a", straw: "#e2c46a", strawD: "#c4a24a", band: "#a8212b", wood: "#b07a45", woodD: "#7a5230", tine: "#c9ccd1", boots: "#5a3a1e" },
+    suit: { jacket: "#2b3a55", jacketD: "#1e2a40", shirt: "#cfe0f2", tie: "#9b1c2c", tieD: "#6e1220", stripe: "#f2c230", trousers: "#3a3f4a", shoes: "#15161a", case: "#6b4428", caseD: "#4a2e18", clasp: "#f2c230", rack: "#9aa3ad" },
+    banana: { peel: "#f5d33a", peelD: "#d4a92a", ridge: "#e0b52a", spot: "#8a5a2a", tip: "#5a3a1e", stalk: "#8a8a3a", stalkD: "#5a5a24" },
+    hotdog: { bun: "#d99a4e", bunD: "#b07a38", bunL: "#f0c27a", sausage: "#b8553a", sausageD: "#8f3d28", sausageL: "#d48a55", mustard: "#f2c230", mustardD: "#c9a227" },
+    dino: { green: "#3f9a4a", greenD: "#2c6e34", belly: "#b4dc78", teeth: "#f4f4f0", eye: "#f2c230", pupil: "#1b1d22", claw: "#efe6cf" },
+    astro: { suit: "#eef1f5", suitD: "#c9d1dc", seam: "#9aa3ad", visor: "#d9a82a", visorL: "#fff3b0", panel: "#2456c9", light: "#37b858", tether: "#c9d1dc", boots: "#b9c0c8" },
+    jester: { red: "#c8102e", redD: "#8f0b20", gold: "#f2c230", goldD: "#b8862b", green: "#2fa35a", bell: "#f2c230", bellD: "#8a6a1e" },
+    hogsuit: { brown: "#8a5a3a", brownD: "#6b4428", belly: "#b07a50", snout: "#c4946a", snoutEnd: "#a87850", nostril: "#3b2518", trotter: "#3b2518" },
+    chef: { white: "#f4f4f0", whiteD: "#c9d1dc", button: "#3a3d44", trousers: "#5b616b", check: "#3a3d44", whisk: "#aab3bd", handle: "#a8212b", cage: "#2a2f3c" },
+    lifeguard: { top: "#f2c230", topD: "#c9a227", red: "#c42a2a", redD: "#8f1d1d", zinc: "#f4f4f0", whistle: "#d9dde3", cord: "#c42a2a" }
+  };
+  var whole = (c, shoes) => ({ pattern: "knickers", base: c, trim: c, socks: c, shoes });
+  var COSTUME_PANTS = {
+    tourist: { pattern: "knickers", base: COSTUME_INK.tourist.hat, trim: COSTUME_INK.tourist.socks, socks: COSTUME_INK.tourist.socks, shoes: COSTUME_INK.tourist.sandal },
+    farmer: { pattern: "jeans", base: COSTUME_INK.farmer.denim, trim: "#5a7aaa", socks: "#e8ecf0", shoes: COSTUME_INK.farmer.boots },
+    suit: { pattern: "tights", base: COSTUME_INK.suit.trousers, trim: COSTUME_INK.suit.trousers, socks: "#1b1d22", shoes: COSTUME_INK.suit.shoes },
+    banana: whole(COSTUME_INK.banana.peel, COSTUME_INK.banana.tip),
+    dino: whole(COSTUME_INK.dino.green, COSTUME_INK.dino.greenD),
+    astro: whole(COSTUME_INK.astro.suit, COSTUME_INK.astro.boots),
+    jester: { pattern: "knickers", base: COSTUME_INK.jester.red, trim: COSTUME_INK.jester.gold, socks: COSTUME_INK.jester.gold, shoes: COSTUME_INK.jester.green },
+    hogsuit: whole(COSTUME_INK.hogsuit.brown, COSTUME_INK.hogsuit.trotter),
+    chef: { pattern: "tights", base: COSTUME_INK.chef.trousers, trim: COSTUME_INK.chef.trousers, socks: "#1b1d22", shoes: "#1b1d22" },
+    lifeguard: { pattern: "bibs", base: COSTUME_INK.lifeguard.red, trim: COSTUME_INK.lifeguard.red, socks: "#f4f4f0" }
+  };
+
+  // ../CrankHog/src/core/wardrobe/riders.ts
+  var DEEP = { purple: "#2b0046", violet: "#a83bff", yellow: "#fffb00", cyan: "#00ffea" };
+  var BONE = "#e9e4d4";
+  var SUIT = "#15161a";
+  var HIDE = "#8a5a3a";
+  var HIDE_DARK = "#5e3b24";
+  var BELLY = "#b08560";
+
+  // ../CrankHog/src/core/wardrobe/catalog.ts
+  var FREE = { kind: "free" };
+  var SPQR = { kind: "secret", id: "spqr" };
+  var MOG = { kind: "secret", id: "mog" };
+  var BRONZE = "#b8862b";
+  var ROMAN_RED = "#a8212b";
+  var GOLD = "#d4a72c";
+  var CHROME = "#c9ccd1";
+  var achievement = (...ids) => ({ kind: "achievement", ids });
+  var item = (slot, name, label2, look, unlock) => ({
+    id: `${slot}.${name}`,
+    slot,
+    name: label2,
+    look,
+    unlock
+  });
+  var helmets = [
+    // the Pixel Road rider's own helmet: white with a côte d'azur stripe
+    item("helmet", "road-white", "Road, white", { shape: "road", shell: "#f2f6fb", trim: "#77c3ff" }, FREE),
+    item("helmet", "road-black", "Road, black", { shape: "road", shell: "#1b1d22", trim: "#f3f3f0" }, FREE),
+    item("helmet", "aero", "Aero", { shape: "aero", shell: "#e8e8e4", trim: "#2456c9" }, { kind: "hours", hours: 100 }),
+    item("helmet", "leather", "Leather hairnet", { shape: "leather", shell: "#6b3f22", trim: "#2a1a10" }, { kind: "achievement", ids: ["ftp-test"] }),
+    item("helmet", "climber", "Climber's dots", { shape: "road", shell: "#f5f3ec", trim: "#d7263d", dots: true }, { kind: "month-goal", goal: "climb" }),
+    item("helmet", "visor", "Track visor", { shape: "visor", shell: "#1b1d22", trim: "#3a8fd6" }, { kind: "achievement", ids: ["wkg-4"] }),
+    item("helmet", "road-red", "Road, red", { shape: "road", shell: "#d7263d", trim: "#f2f2ee" }, { kind: "rides", count: 5 }),
+    item("helmet", "road-yellow", "Road, yellow", { shape: "road", shell: "#f2c230", trim: "#1b1d22" }, { kind: "hours", hours: 15 }),
+    // a cotton cap, the peak flipped up, a red band round it
+    item("helmet", "cap", "Cotton cap", { shape: "cap", shell: "#f2f2ee", trim: "#d7263d" }, { kind: "rides", count: 25 }),
+    item("helmet", "cap-navy", "Cotton cap, navy", { shape: "cap", shell: "#1b2a4a", trim: "#f2c230" }, achievement("week-5")),
+    item("helmet", "trail", "Trail", { shape: "mtb", shell: "#5d6232", trim: "#ec7a1c" }, { kind: "distance", km: 1500 }),
+    item("helmet", "propeller", "Propeller cap", { shape: "propeller", shell: "#2456c9", trim: "#f2c230", crest: "#d7263d" }, achievement("sprint-1000")),
+    item("helmet", "aero-gold", "Aero, gold", { shape: "aero", shell: GOLD, trim: "#1b1d22" }, { kind: "hours", hours: 250 }),
+    item("helmet", "visor-gold", "Track visor, gold", { shape: "visor", shell: "#1b1d22", trim: GOLD }, achievement("wkg-4.5")),
+    item("helmet", "chrome", "Chrome", { shape: "road", shell: CHROME, trim: "#3a3d44" }, { kind: "rides", count: 250 }),
+    // a full-face bronze helm with an eye slot and nose guard, and a tall plume front to back
+    item("helmet", "crested", "Centurion helm", { shape: "crested", shell: BRONZE, trim: "#7a5a1e", crest: ROMAN_RED }, SPQR)
+  ];
+  var jerseys = [
+    item("jersey", "plain", "Plain", { pattern: "plain", base: ACCENT, trim: [] }, FREE),
+    item("jersey", "band", "Club band", { pattern: "band", base: "#f2f2ee", trim: [ACCENT] }, FREE),
+    item("jersey", "hoops", "Hoops", { pattern: "hoops", base: "#1b2a4a", trim: ["#f2c230"] }, { kind: "distance", km: 1e3 }),
+    item("jersey", "sash", "Sash", { pattern: "sash", base: "#f2f2ee", trim: ["#d7263d"] }, { kind: "rides", count: 100 }),
+    item("jersey", "dots", "Polka dot", { pattern: "dots", base: "#f5f3ec", trim: ["#d7263d"] }, { kind: "month-goal", goal: "climb" }),
+    // the velodrome's four lines, top to bottom: stayers', sprinters', measurement, côte d'azur
+    item("jersey", "lanes", "Track lines", { pattern: "lanes", base: "#f2f2ee", trim: ["#1e59cd", "#e0383b", "#13213c", "#77c3ff"] }, { kind: "month-goal", goal: "time" }),
+    item("jersey", "stripes", "Pinstripes", { pattern: "stripes", base: "#f2f2ee", trim: ["#1b2a4a"] }, { kind: "rides", count: 20 }),
+    item("jersey", "chevron", "Chevron", { pattern: "chevron", base: "#1b1d22", trim: ["#f2c230"] }, { kind: "hours", hours: 30 }),
+    item("jersey", "halves", "Halves", { pattern: "halves", base: "#d7263d", trim: ["#f2f2ee"] }, { kind: "distance", km: 750 }),
+    item("jersey", "hoops-green", "Hoops, green", { pattern: "hoops", base: "#1d6b3f", trim: ["#f2f2ee"] }, { kind: "rides", count: 50 }),
+    // gold stars on the night sky
+    item("jersey", "starry", "Starry night", { pattern: "dots", base: "#13213c", trim: ["#f2c230"] }, achievement("night-owl")),
+    item("jersey", "sunrise", "Sunrise fade", { pattern: "fade", base: "#6b3fb3", trim: ["#ec7a1c"] }, achievement("early-bird")),
+    item("jersey", "ocean", "Ocean fade", { pattern: "fade", base: "#1b2a4a", trim: ["#4fb3d9"] }, { kind: "distance", km: 2e3 }),
+    item("jersey", "sunset-lines", "Sunset lines", { pattern: "lanes", base: "#1b1d22", trim: ["#f2c230", "#ec7a1c", "#d7263d", "#6b3fb3"] }, achievement("tss-100")),
+    item("jersey", "checker", "Chequered", { pattern: "checker", base: "#f2f2ee", trim: ["#1b1d22"] }, { kind: "journeys", count: 5 }),
+    item("jersey", "flames", "Flames", { pattern: "flames", base: "#1b1d22", trim: ["#d7263d", "#f2c230"] }, achievement("kj-1000")),
+    item("jersey", "gold", "Gold", { pattern: "band", base: GOLD, trim: ["#1b1d22"] }, { kind: "distance", km: 1e4 }),
+    // trims: the sculpting's shadow, then its shine
+    item("jersey", "cuirass", "Breastplate and cape", { pattern: "cuirass", base: BRONZE, trim: ["#7a5a1e", "#e8c374"], cape: ROMAN_RED }, SPQR)
+  ];
+  var pants = [
+    item("pants", "bibs-black", "Bibs, black", { pattern: "bibs", base: "#17191e", trim: "#17191e", socks: "#f1f1ee" }, FREE),
+    item("pants", "bibs-navy", "Bibs, navy", { pattern: "bibs", base: "#2e3a5c", trim: "#2e3a5c", socks: "#f1f1ee" }, FREE),
+    item("pants", "panel", "Side panel", { pattern: "panel", base: "#17191e", trim: "#d7263d", socks: "#f1f1ee" }, { kind: "hours", hours: 50 }),
+    item("pants", "tights", "Tights", { pattern: "tights", base: "#17191e", trim: "#3a3d44", socks: "#17191e" }, { kind: "distance", km: 2500 }),
+    item("pants", "knickers", "Knickers and argyles", { pattern: "knickers", base: "#6b4a2e", trim: "#d7263d", socks: "#1f9d55" }, { kind: "achievement", ids: ["early-bird", "night-owl"] }),
+    item("pants", "warmers", "Knee warmers", { pattern: "warmers", base: "#17191e", trim: "#17191e", socks: "#f1f1ee" }, { kind: "solo", id: "streak-7" }),
+    item("pants", "panel-blue", "Side panel, blue", { pattern: "panel", base: "#17191e", trim: "#2456c9", socks: "#f1f1ee" }, { kind: "hours", hours: 25 }),
+    item("pants", "jeans", "Rolled jeans", { pattern: "jeans", base: "#2e4a7a", trim: "#9fb4d0", socks: "#d7263d" }, achievement("week-3")),
+    item("pants", "trail", "Trail shorts", { pattern: "baggies", base: "#5d6232", trim: "#3a3d44", socks: "#1b1d22" }, { kind: "distance", km: 1500 }),
+    item("pants", "tweed", "Tweed knickers", { pattern: "knickers", base: "#6e6a60", trim: "#d7263d", socks: "#1f9d55" }, { kind: "distance", km: 3e3 }),
+    item("pants", "panel-gold", "Side panel, gold", { pattern: "panel", base: "#17191e", trim: GOLD, socks: "#f1f1ee" }, { kind: "hours", hours: 150 }),
+    item("pants", "tights-navy", "Tights, navy", { pattern: "tights", base: "#1b2a4a", trim: "#3a3d44", socks: "#1b2a4a" }, { kind: "distance", km: 4e3 }),
+    // a red tunic under bronze shin guards, and leather sandal straps
+    item("pants", "greaves", "Leg armour", { pattern: "greaves", base: ROMAN_RED, trim: BRONZE, socks: "#6b3f22" }, SPQR)
+  ];
+  var bikes = [
+    item("bike", "road", "Road", { frame: "road", colour: "#dfe5ee", trim: "#9aa6b8", wheels: "spoked" }, FREE),
+    item("bike", "steel", "Steel classic", { frame: "steel", colour: "#2a5a8c", trim: "#c9ccd1", wheels: "spoked" }, FREE),
+    item("bike", "aero", "Aero", { frame: "aero", colour: "#1b1d22", trim: "#d7263d", wheels: "deep" }, { kind: "distance", km: 5e3 }),
+    item("bike", "track", "Track", { frame: "track", colour: "#f2f2ee", trim: "#1b1d22", wheels: "deep" }, { kind: "solo", id: "journey" }),
+    item("bike", "tt", "Time trial", { frame: "tt", colour: "#1b1d22", trim: "#f2c230", wheels: "disc" }, { kind: "solo", id: "workout-2h" }),
+    item("bike", "gravel", "Gravel", { frame: "gravel", colour: "#5d6232", trim: "#c9a227", wheels: "spoked" }, { kind: "solo", id: "climb-2000" }),
+    item("bike", "road-red", "Road, red", { frame: "road", colour: "#d7263d", trim: "#f2f2ee", wheels: "spoked" }, { kind: "rides", count: 15 }),
+    item("bike", "steel-green", "Steel, racing green", { frame: "steel", colour: "#1d6b3f", trim: GOLD, wheels: "spoked" }, { kind: "hours", hours: 40 }),
+    item("bike", "aero-white", "Aero, white", { frame: "aero", colour: "#f2f2ee", trim: "#2456c9", wheels: "deep" }, achievement("wkg-3.5")),
+    item("bike", "mtb", "Mountain bike", { frame: "mtb", colour: "#ec7a1c", trim: "#1b1d22", wheels: "spoked" }, { kind: "climb", m: 1e4 }),
+    item("bike", "track-gold", "Track, gold", { frame: "track", colour: GOLD, trim: "#1b1d22", wheels: "deep" }, { kind: "journeys", count: 10 }),
+    item("bike", "chrome", "Chrome", { frame: "road", colour: CHROME, trim: "#1b1d22", wheels: "deep" }, { kind: "distance", km: 2e4 }),
+    item("bike", "chariot", "War chariot", { frame: "chariot", colour: "#3a2414", trim: BRONZE, wheels: "spoked", spokes: ROMAN_RED }, SPQR)
+  ];
+  var eyewear = [
+    item("eyewear", "none", "None", { shape: "none", frame: "#1b1d22", lens: "#1b1d22" }, FREE),
+    item("eyewear", "classic", "Classic shades", { shape: "wrap", frame: "#1b1d22", lens: "#2a2f3c" }, { kind: "rides", count: 2 }),
+    item("eyewear", "mirror-blue", "Mirrored, blue", { shape: "wrap", frame: "#f2f2ee", lens: "#3a8fd6" }, { kind: "hours", hours: 20 }),
+    item("eyewear", "round", "Round specs", { shape: "round", frame: "#6b3f22", lens: "#cfe0ec" }, achievement("workout")),
+    item("eyewear", "goggles", "Racing goggles", { shape: "goggles", frame: "#6b3f22", lens: "#7fb3c8" }, { kind: "hours", hours: 75 }),
+    item("eyewear", "mirror-gold", "Mirrored, gold", { shape: "wrap", frame: "#1b1d22", lens: GOLD }, { kind: "hours", hours: 100 }),
+    item("eyewear", "shield", "Shield", { shape: "shield", frame: "#f2f2ee", lens: "#ec7a1c" }, achievement("two-hours"))
+  ];
+  var minutes = (min) => ({ kind: "minutes", min });
+  var HATCH = { kind: "hatch", min: 3e4, rideMin: 90 };
+  function rung(slot, name, label2, look, min, blurb, more = {}) {
+    return { ...item(slot, name, label2, look, minutes(min)), blurb, ...more };
+  }
+  var extra = (slot, kind2, label2, min, blurb, more = {}) => rung(slot, kind2, label2, { kind: kind2 }, min, blurb, more);
+  var none = (slot, label2 = "None") => item(slot, "none", label2, { kind: "none" }, FREE);
+  var sword = (step) => ({ line: { name: "Sword", step } });
+  var dragon = (step) => ({ line: { name: "Dragon", step } });
+  var costumes = [
+    rung("jersey", "hivis", "Hi-vis vest", { pattern: "hivis", base: "#c8f02a", trim: ["#e8ecf0"] }, 600, "Ten hours in, and safety first. Two silver bands, visible from space."),
+    rung("jersey", "hawaiian", "Hawaiian shirt", { pattern: "hawaiian", base: "#127f86", trim: ["#f2c230", "#f4f4f0", "#e0383b", "#2fa35a"] }, 4500, "Loud flowers on a teal shirt. Recovery rides only, by law."),
+    rung("jersey", "muscles", "Muscle suit", { pattern: "muscles", base: "#efb98f", trim: ["#d9a07a"] }, 9999, "Painted-on abs and pecs. Velcro at the back. Fools nobody."),
+    rung("jersey", "tux", "Tuxedo", { pattern: "tux", base: "#15161a", trim: ["#f4f4f0", "#c8102e"] }, 11e3, "Black jacket, white shirt, bow tie. For racing at weddings."),
+    // a gold chevron on burgundy (never a cross: no flag, no emblem; Ray's call)
+    rung("jersey", "knight", "Knight's surcoat", { pattern: "surcoat", base: "#7a1f2e", trim: ["#f2c230", "#8d949c", "#b9c0c8"] }, 32e3, "Burgundy over chainmail, with a gold chevron. Wear it with the sword.")
+  ];
+  var hats = [
+    none("hat"),
+    extra("hat", "party", "Party hat", 120, "Two hours in. Somebody should celebrate, and the coach won't."),
+    extra("hat", "cone", "Traffic cone", 1e3, "For your first thousand minutes. You are now a road hazard, officially."),
+    extra("hat", "foil", "Tin foil hat", 1111, "They track your power anyway. At least this keeps the watts in."),
+    extra("hat", "viking", "Viking horns", 3500, "Bolted onto the helmet. Raid the caf\xE9 stop."),
+    extra("hat", "mullet", "Mullet", 4e3, "Business up front, party out the back of the helmet. Flows in the wind."),
+    extra("hat", "chef", "Chef's hat", 6e3, "You're cooking now. Tall, white and slightly floppy."),
+    extra("hat", "devil", "Devil horns", 6666, "Unlocks at exactly 6,666 minutes. Of course it does."),
+    extra("hat", "top", "Top hat", 9e3, "Very tall. Costs you aero, earns you respect."),
+    extra("hat", "unicorn", "Unicorn horn", 12345, "Pearl and gold, out the front of the helmet. Unlocks at 12,345 minutes, obviously."),
+    extra("hat", "wizard", "Wizard hat", 22e3, "Midnight blue with gold stars, the tip flopping back in the wind."),
+    extra("hat", "crown", "Crown", 35e3, "Gold, with three jewels. King of nothing in particular."),
+    extra("hat", "halo", "Halo", 65e3, "A gold ring floating over the helmet. You've earned it, whatever the coach says.")
+  ];
+  var faces = [
+    none("face"),
+    extra("face", "handlebar", "Handlebar moustache", 90, "The only handlebar upgrade that saves no watts. Curled at both ends."),
+    extra("face", "3d", "3D glasses", 3e3, "Red and blue cardboard specs. The Pixel Road is 2D, so this does nothing at all."),
+    extra("face", "monocle", "Monocle", 8e3, "A gold monocle on a chain. Pairs with the top hat for a gentleman's tempo."),
+    extra("face", "beard", "Wizard beard", 21e3, "Long, white and blowing back over your shoulder. Grows another pixel every 1,000 minutes.", { grows: { from: 21e3, per: 1e3, max: 12 } }),
+    extra("face", "lasers", "Laser eyes", 7e4, "Two red beams straight down the road. Switch on above threshold.")
+  ];
+  var backs = [
+    none("back"),
+    extra("back", "baguette", "Baguette", 300, "Strapped to your back like a sword. It is not a sword. Yet."),
+    extra("back", "shell", "Turtle shell", 1250, "Slow and steady. Mostly slow."),
+    extra("back", "sword-wood", "Wooden sword", 2500, "The first of five swords. Splintery. You have to start somewhere.", sword(1)),
+    extra("back", "sword", "The sword", 1e4, "A real longsword across your back, hilt over the shoulder. 10,000 minutes earns steel.", sword(2)),
+    extra("back", "cape", "Hero cape", 15e3, "Streams out behind you. Does nothing for your drag numbers. Looks incredible."),
+    extra("back", "jetpack", "Jetpack", 18e3, "Two tanks and a pair of nozzles. Purely decorative. The flames are real."),
+    extra("back", "twin", "Twin swords", 2e4, "Two blades, crossed in an X. Twice the sword, same FTP.", sword(3)),
+    extra("back", "egg", "Mysterious egg", 25e3, "Strapped to your back. It is warm. It wobbles when you do intervals. It cracks a little more every 1,000 minutes.", {
+      ...dragon(1),
+      grows: { from: 25e3, per: 1e3, max: 5 }
+    }),
+    extra("back", "greatsword", "Flaming greatsword", 5e4, "Bigger, darker, and on fire. Burns brighter the harder you push.", sword(4)),
+    extra("back", "wings", "Angel wings", 8e4, "Big feathered wings that beat slowly as you ride. They flap faster on descents."),
+    extra("back", "legend", "The legendary blade", 11e4, "Glowing runes, a winged guard, light pouring off the edge. The last sword. 1,833 hours.", sword(5))
+  ];
+  var bits = [
+    none("bits"),
+    extra("bits", "streamers", "Bar streamers", 60, "Tassels on the grips, like the bike you had at seven. They flap harder the faster you go."),
+    extra("bits", "card", "Card in the spokes", 200, "A playing card pegged to the seat stay. Brrrrrap, all the way round."),
+    extra("bits", "flag", "Safety flag", 420, "The tall orange flag off a kid's bike. Nobody will ever lose you in the bunch."),
+    extra("bits", "balloon", "Balloon", 750, "A red balloon tied to the saddle. Bobs on every pedal stroke, never pops."),
+    extra("bits", "chicken", "Rubber chicken", 2e3, "Hangs from the saddle by its feet and swings on every stroke. Squeaks on bumps."),
+    extra("bits", "cat", "Cat in the basket", 5e3, "A front basket with a cat in it. Unimpressed, ears back on descents."),
+    extra("bits", "stabilisers", "Stabilisers", 13e3, "Training wheels, at 216 hours of training. Earned, not needed."),
+    extra("bits", "boombox", "Boombox", 27e3, "On a rear rack, notes trailing behind. Your playlist, made everyone's problem."),
+    extra("bits", "pirate", "Pirate flag", 38e3, "Skull and crossed crank arms, on a pole off the saddle. Take no prisoners on the club ride.")
+  ];
+  var wheels = [
+    none("wheels", "Standard"),
+    extra("wheels", "neon", "Neon rims", 4e4, "Both wheels glow cyan and light the road under you. Best at night."),
+    extra("wheels", "flames", "Flame wheels", 62e3, "Both tyres on fire, flames licking back off the top. Your tyres are fine. Don't ask."),
+    extra("wheels", "hover", "Hover conversion", 9e4, "The wheels become glowing hover rings. Still counts as a bike, somehow.")
+  ];
+  var trails = [
+    none("trail"),
+    extra("trail", "dust", "Dust puffs", 30, "Little clouds off the back wheel. Proof you went somewhere."),
+    extra("trail", "bubbles", "Bubbles", 1500, "Soap bubbles stream off the back wheel and drift up behind you."),
+    extra("trail", "rainbow", "Rainbow", 12e3, "Six bands streaming off the back wheel, the full width of the road behind you."),
+    extra("trail", "flames", "Flame trail", 28e3, "The road behind you catches fire. Goes out by itself. Probably."),
+    extra("trail", "lightning", "Lightning", 55e3, "Bolts crackle off the back wheel and earth themselves in the road behind."),
+    extra("trail", "afterimage", "Afterimages", 75e3, "Fading copies of you, a bike length apart. You are going so fast you left yourself behind.")
+  ];
+  var pets = [
+    none("pet"),
+    extra("pet", "pigeon", "Pigeon", 500, "Your first follower. Walks most of the way, flaps when you sprint, judges your form."),
+    extra("pet", "dog", "Sausage dog", 2750, "Tiny legs, absolute blur. Somehow always right behind you, tongue out."),
+    extra("pet", "crab", "Crab", 5500, "Only moves sideways. Keeps up anyway. Nobody knows how."),
+    extra("pet", "goose", "The goose", 7500, "It is not following you. It is chasing you. Honks when you ease off."),
+    extra("pet", "ducks", "Duck family", 14e3, "Mum and a line of ducklings, waddling behind in single file. One duckling per 1,000 minutes after this.", {
+      grows: { from: 14e3, per: 1e3, max: 4 }
+    }),
+    extra("pet", "drone", "Paparazzi drone", 16e3, "Hovers behind and films you for content. Flashes when you sprint."),
+    extra("pet", "ghost", "Friendly ghost", 23e3, "Floats along behind you. Brighter at night. Says nothing, which is more than the coach manages."),
+    {
+      ...extra("pet", "hatchling", "Hatchling", 3e4, "The egg hatches. A tiny dragon with a bit of shell still on its head, hopping along behind you. You get to name it.", dragon(2)),
+      unlock: HATCH
+    },
+    extra("pet", "ufo", "UFO", 33333, "Hovers right over you, beaming you up a little on every climb. The aliens are just here for the watts."),
+    extra("pet", "drake", "Drake", 45e3, "It can fly now, low behind your back wheel. Puffs smoke when you nail an interval.", dragon(3)),
+    extra("pet", "geese", "Goose gang", 48e3, "The goose brought friends. Three of them now, in formation, very angry."),
+    extra("pet", "dragon", "Dragon", 6e4, "Full grown, flying above and behind you, wings beating with your cadence. Breathes fire whenever you go over your FTP.", dragon(4)),
+    extra("pet", "elder", "Elder dragon", 1e5, "At 100,000 minutes it turns gold and gets huge. The road shakes. Breathes fire on every climb.", dragon(5)),
+    extra("pet", "phoenix", "Phoenix", 15e4, "A bird made of fire, trailing flame across the sky. Burns up when the ride ends and is reborn at the next one.")
+  ];
+  var auras = [
+    none("aura"),
+    extra("aura", "raincloud", "Personal rain cloud", 4200, "A small grey cloud that rains on you and only you. For the days it isn't going well."),
+    extra("aura", "gold", "Golden aura", 125e3, "You glow. Sparks lift off you as you ride. 2,083 hours on the bike will do that."),
+    extra("aura", "ascended", "Ascended", 2e5, "The very top: a column of light from the sky that follows you down the road. 3,333 hours. Frame it.")
+  ];
+  var rot = (slot, name, label2, look, blurb) => ({ ...item(slot, name, label2, look, MOG), blurb });
+  var rotExtra = (slot, kind2, label2, blurb) => rot(slot, kind2, label2, { kind: kind2 }, blurb);
+  var brainrot = [
+    rot("helmet", "deep-fried", "Road, deep-fried", { shape: "road", shell: DEEP.yellow, trim: DEEP.violet }, "Highlighter yellow with a violet stripe. Visible from Ohio."),
+    rot("jersey", "deep-fried", "Deep-fried fade", { pattern: "fade", base: DEEP.purple, trim: [DEEP.violet] }, "Deep purple at the waist, electric violet at the shoulders, saturation at 400 %."),
+    rot("pants", "deep-fried", "Side panel, deep-fried", { pattern: "panel", base: DEEP.purple, trim: DEEP.cyan, socks: DEEP.yellow }, "Cyan panels, highlighter socks. Your legs are content now."),
+    rot("bike", "deep-fried", "Aero, deep-fried", { frame: "aero", colour: DEEP.violet, trim: DEEP.yellow, wheels: "deep" }, "Electric violet with yellow decals. Adds no speed. Adds aura."),
+    rotExtra("hat", "cappuccino", "Cappuccino cup", "A cappuccino balanced on your helmet, foam and all. A ballerina left it there."),
+    rotExtra("face", "tape", "Mouth tape", "Mewing for the whole ride. Tongue up, lips taped, breathe through your nose. Clav would."),
+    rotExtra("back", "bat", "Tung tung bat", "A wooden bat strapped across your back. Tung tung tung tung tung tung tung tung tung. Sahur."),
+    rotExtra("bits", "plate67", "Number 67", "A race plate on the bars. Six. Seven. Nobody knows why, and nobody can stop saying it."),
+    rotExtra("trail", "sixseven", "Six seven", "Sixes and sevens tumble off the back wheel. The road behind you has brainrot now."),
+    rotExtra("pet", "shark", "Tralalero", "A blue shark in three trainers, walking behind you. Tralalero tralala."),
+    rotExtra("pet", "croc", "Bombardiro", "A crocodile that is also a bomber, flying top cover. Drops nothing. Allegedly."),
+    rotExtra("aura", "farming", "Aura farming", "Purple light, and +1000 aura every few seconds. Farmed, not earned.")
+  ];
+  var swatches = (slot) => EARLY_COLOURS.map(({ unlock, ...c }) => {
+    const { id, name, colour } = c[slot];
+    const look = slot === "jersey" ? { pattern: "plain", base: colour, trim: [] } : { pattern: "bibs", base: colour, trim: colour, socks: "#f1f1ee" };
+    return { id, slot, name, look, unlock, swatch: true };
+  });
+  var bought = (price) => ({ kind: "bought", price });
+  var shopExtra = (slot, kind2, label2, price, blurb) => ({
+    ...item(slot, kind2, label2, { kind: kind2 }, bought(price)),
+    blurb
+  });
+  var shopBike = (name, label2, look, price, blurb) => ({
+    ...item("bike", name, label2, { frame: name, ...look }, bought(price)),
+    blurb
+  });
+  var shopCostume = (name, label2, price, base, trim, blurb) => ({
+    ...item("jersey", name, label2, { pattern: name, base, trim }, bought(price)),
+    blurb
+  });
+  var K = COSTUME_INK;
+  var shopRider = (name, label2, look, price, blurb) => ({ ...item("jersey", name, label2, look, bought(price)), blurb });
+  var shop = [
+    shopExtra("hat", "googly", "Googly eyes", 300, "Stuck on the helmet. They roll around on every bump."),
+    // purple and gold with a bolt on the back, cut in points: never the minutes ladder's red cape
+    shopExtra("back", "hero-cape", "Superhero cape", 900, "Purple and gold, a bolt on the back. Billows harder the faster you go."),
+    shopExtra("hat", "duck", "Rubber duck", 400, "Sitting on top of the helmet. Wobbles on every bump."),
+    // a beanie pulled over the helmet, never the minutes ladder's propeller cap (a helmet of its own)
+    shopExtra("hat", "beanie", "Propeller beanie", 500, "Big, striped and pulled over the helmet. The propeller spins with your speed."),
+    shopExtra("bits", "foam-finger", "Giant foam finger", 600, "Held up off the bars, and waved at your watchers instead of a hand."),
+    // the bikes (bike-kinds.ts says how each is ridden): black enamel and nickel, a long orange tandem, a teal BMX, a mint
+    // cruiser with cream whitewalls, a purple recumbent with its orange flag, a red unicycle, a chrome trolley with a red
+    // handle, a slate office chair on a chrome star, a red plastic trike in yellow and blue, a green mower with a yellow
+    // seat trim, a bay horse with a black mane on a teal saddle cloth, a yellow hoverboard glowing cyan, a red rocket bike with a white rocket, a
+    // white tub on gold claw feet, a green rickshaw under a charcoal hood, gold all over, and a brown war hog in steel
+    // with red banners (brown, never pink: only Sir Loin is pink)
+    shopBike("penny", "Penny-farthing", { colour: "#1b1d22", trim: "#c9ccd1", wheels: "spoked", spokes: "#c9ccd1" }, 6e3, "A huge front wheel and a tiny back one. You sit up high."),
+    shopBike("tandem", "Tandem", { colour: "#ec7a1c", trim: "#1b1d22", wheels: "spoked" }, 9e3, "An empty back seat. Your pet rides it."),
+    shopBike("bmx", "BMX", { colour: "#1fa6b8", trim: "#f2c230", wheels: "spoked", spokes: "#c9ccd1" }, 3750, "A tiny bike, knees up. Hops at the top of every climb."),
+    shopBike("cruiser", "Beach cruiser", { colour: "#8fd3c1", trim: "#f4ead2", wheels: "spoked" }, 4500, "Swept-back bars and a basket carrying your pet or a baguette."),
+    shopBike("recumbent", "Recumbent", { colour: "#6b3fb3", trim: "#ec7a1c", wheels: "spoked" }, 5250, "Lying back, feet first, a little flag on a pole."),
+    shopBike("unicycle", "Unicycle", { colour: "#d7263d", trim: "#1b1d22", wheels: "spoked" }, 7500, "No handlebars, so the arms are out for balance."),
+    shopBike("cart", "Shopping cart", { colour: CHROME, trim: "#d7263d", wheels: "spoked", spokes: "#1b1d22" }, 4500, "Sitting in the trolley, pedalling a bodged crank. One wheel squeaks."),
+    shopBike("chair", "Office chair", { colour: "#3b4a6b", trim: CHROME, wheels: "spoked", spokes: "#1b1d22" }, 5250, "A rolling desk chair, pushed along in time with your cadence."),
+    shopBike("bigwheel", "Big Wheel", { colour: "#d7263d", trim: "#f2c230", wheels: "spoked", spokes: "#2456c9" }, 3750, "A plastic trike, knees to chin."),
+    shopBike("mower", "Ride-on mower", { colour: "#3f8f3a", trim: "#f2c230", wheels: "spoked", spokes: "#1b1d22" }, 9e3, "Leaves a freshly cut stripe in the verge."),
+    shopBike("horse", "Horse", { colour: "#8b5a2b", trim: "#2a1d15", wheels: "spoked", spokes: "#1f6f8b" }, 12e3, "The gallop follows your cadence and the mane streams."),
+    shopBike("hover", "Hoverboard", { colour: "#ffd23f", trim: "#4fe3ff", wheels: "spoked", spokes: "#2a2f3c" }, 13500, "Floats with a faint glow while your legs pump at thin air."),
+    shopBike("rocket", "Rocket bike", { colour: "#d7263d", trim: "#f4f4f0", wheels: "deep" }, 24e3, "The flame grows with your power and smokes over FTP."),
+    shopBike("tub", "Bathtub on wheels", { colour: "#f4f4f0", trim: "#f2c230", wheels: "spoked", spokes: CHROME }, 10500, "Trails bubbles, with a rubber duck on the rim."),
+    shopBike("rickshaw", "Rickshaw with Sir Loin", { colour: "#2e8b57", trim: "#2a2f3c", wheels: "spoked" }, 13500, "Sir Loin rides in the back, waving at the crowds."),
+    shopBike("gold", "Gold-plated bike", { colour: GOLD, trim: "#fff2b0", wheels: "deep", spokes: GOLD }, 5e4, "Does nothing. Shines."),
+    shopBike("warhog", "Ride the Hog", { colour: "#6e4b30", trim: "#a8212b", wheels: "spoked", spokes: "#9aa3ad" }, 25e4, "A giant war hog instead of a bike. The top flex."),
+    // the costumes: jerseys that paint themselves and bring their props (costumes.ts), in the same words as the shop
+    shopCostume("tourist", "Tourist", 3750, K.tourist.shirt, [K.tourist.stripe, K.tourist.hat, K.tourist.bag], "Bum bag, socks with sandals, a bucket hat and a camera."),
+    shopCostume("farmer", "Farmer", 3750, K.farmer.denim, [K.farmer.shirt, K.farmer.straw, K.farmer.wood], "Dungarees, a straw hat and a pitchfork on the back."),
+    shopCostume("suit", "Business casual", 3750, K.suit.jacket, [K.suit.shirt, K.suit.tie, K.suit.case], "A tie that flaps in the wind and a briefcase on the rack."),
+    shopCostume("banana", "Banana suit", 2250, K.banana.peel, [K.banana.ridge, K.banana.tip, K.banana.stalk], "Full peel, the stalk sticking out of the helmet."),
+    shopCostume("hotdog", "Hot dog suit", 2250, K.hotdog.sausage, [K.hotdog.bun, K.hotdog.mustard], "Bun and mustard. The mustard drips in the red line."),
+    shopCostume("dino", "Inflatable dinosaur", 4500, K.dino.green, [K.dino.belly, K.dino.teeth], "The tiny arms can\u2019t reach the bars, so they flap."),
+    shopCostume("astro", "Astronaut", 6e3, K.astro.suit, [K.astro.visor, K.astro.panel, K.astro.seam], "Visor, backpack, a tether trailing behind."),
+    shopCostume("jester", "Jester", 3750, K.jester.red, [K.jester.gold, K.jester.green], "Bells that bob in time with your cadence."),
+    shopCostume("hogsuit", "Hog costume", 4500, K.hogsuit.brown, [K.hogsuit.belly, K.hogsuit.snout], "Dress as a hog. Brown, because only Sir Loin is pink."),
+    shopCostume("chef", "Chef", 3e3, K.chef.white, [K.chef.button, K.chef.trousers], "A tall hat, an apron and a whisk in the bottle cage."),
+    shopCostume("lifeguard", "Lifeguard", 2700, K.lifeguard.top, [K.lifeguard.red, K.lifeguard.zinc], "Whistle, red shorts, zinc on the nose."),
+    // the riders (riders.ts): a whole other body each, in the jersey slot
+    shopRider("skeleton", "Skeleton rider", { pattern: "skeleton", base: SUIT, trim: [BONE] }, 7500, "All bones. The jaw rattles on bumps."),
+    shopRider("hog-rider", "Hog rider", { pattern: "hog-rider", base: HIDE, trim: [HIDE_DARK, BELLY] }, 12e3, "You become a hog on a bike. Brown, because only Sir Loin is pink."),
+    // the brainrot set's: only for riders who found it, never on the iPhone (`secret`), in its kit with the approved head
+    { ...shopRider("clav", "Clav", { pattern: "clav", base: DEEP.purple, trim: [DEEP.violet] }, 6767, "The dumbest purchase in the app."), secret: "mog" }
+  ];
+  var CATALOG = [
+    ...helmets,
+    ...jerseys,
+    ...swatches("jersey"),
+    ...costumes,
+    ...pants,
+    ...swatches("pants"),
+    ...bikes,
+    ...eyewear,
+    ...hats,
+    ...faces,
+    ...backs,
+    ...bits,
+    ...wheels,
+    ...trails,
+    ...pets,
+    ...auras,
+    ...brainrot,
+    ...shop
+  ];
+
+  // ../CrankHog/src/core/community/boards.ts
+  var CHALLENGES = [
+    { kind: "distance", title: "500 km", blurb: "Ride 500 km this month.", goal: 5e5 },
+    { kind: "time", title: "20 hours", blurb: "Spend 20 hours in the saddle this month.", goal: 20 * 3600 },
+    { kind: "climb", title: "Everest", blurb: "Climb 8,849 m this month, the height of Everest.", goal: 8849 }
+  ];
+
+  // ../CrankHog/src/core/units.ts
+  var M_PER_FT = 0.3048;
+  var IMPERIAL_SCALE_M = [50, 100, 200, 500, 1e3, 2e3, 5280, 2 * 5280, 5 * 5280, 10 * 5280, 20 * 5280, 50 * 5280].map((ft) => ft * M_PER_FT);
+
+  // ../CrankHog/src/core/wardrobe/trough-cost.ts
+  var ACHIEVEMENT_MIN = {
+    "first-ride": 30,
+    workout: 60,
+    "ftp-test": 60,
+    "early-bird": 60,
+    "night-owl": 60,
+    "two-hours": 120,
+    "kj-1000": 120,
+    "tss-100": 150,
+    "week-3": 3 * 60,
+    "week-5": 5 * 60,
+    "rides-10": 10 * 60,
+    "rides-50": 50 * 60,
+    "rides-100": 100 * 60,
+    "ftp-up": 3e3,
+    "sprint-1000": 6e3,
+    "wkg-3": 4500,
+    "wkg-3.5": 9e3,
+    "wkg-4": 18e3,
+    "wkg-4.5": 36e3
+  };
+
+  // ../CrankHog/src/core/wardrobe/pet-growth.ts
+  var PET_FULL = 50;
+  var PET_STEP = 0.06;
+  function fedOf(v) {
+    const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+    return Number.isFinite(n) ? Math.max(0, Math.min(PET_FULL, Math.round(n))) : 0;
+  }
+  var petSize = (fed) => 1 + PET_STEP * fedOf(fed);
+  var petFull = (fed) => fedOf(fed) >= PET_FULL;
+  var CROWN_ART = {
+    rows: [
+      "y.......y.......y",
+      "yy.....yyy.....yy",
+      "yyy...yyhyy...yyy",
+      "yyyy.yyyyyyy.yyyy",
+      "yhyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyyy",
+      "yyrryyyyyyyyybbyy",
+      "yyrryyyyyyyyybbyy",
+      "yyyyyyyyyyyyyyyyy",
+      "ddddddddddddddddd"
+    ],
+    pal: { y: "#f2c230", h: "#ffe27a", r: "#e0383b", b: "#77c3ff", d: "#b8862b" }
+  };
+  var CROWN_K = 0.25;
+
+  // ../CrankHog/src/core/community/filter.ts
+  var ENTRIES = "shpx* | zbgureshpx* | shpxjvg* | fuvg* | fuvgr | fuvgurnq* | ohyyfuvg* | phag* | ovgpu* | nffubyr* | nefrubyr* | onfgneq* | qvpxurnq* | pbpxfhpx* | chffl | chffvrf | gjng* | jnax* | fyhg* | juber* | cbea* | cbeab* | oybjwbo* | unaqwbo* | qvyqb* | wvmm* | phzfubg* | gvggvrf | encr* | encvat | encvfg* | avttre* | avttn* | fnaqavttre* | puvax* | fcvp | fcvpf | xvxr* | jrgonpx* | tbbx* | enturnq* | gbjryurnq* | cnxv | cnxvf | snttbg* | snt | sntf | genaal | genaavrf | ergneq | ergneqf | ergneqrq | ornare* | xlf | xvyy lbhefrys | xvyy hefrys | xvyy lbhe frys | arpx lbhefrys";
+  var rot13 = (s) => s.replace(/[a-z]/g, (c) => String.fromCharCode((c.charCodeAt(0) - 97 + 13) % 26 + 97));
+  var ENDINGS = "(?:s|es|d|ed|er|ers|ing|in|y|ies|t(?:y|ies|ing|ed|er|ers))?";
+  function pattern(entry) {
+    const stem = entry.endsWith("*");
+    const words = (stem ? entry.slice(0, -1) : entry).split(" ");
+    const body = words.map((w) => [...w].map((c) => `${c}+`).join("")).join("[^a-z]+");
+    return body + (stem ? ENDINGS : "");
+  }
+  var WORDS = new RegExp(
+    `(?<![a-z])(?:${ENTRIES.split("|").map((e) => pattern(rot13(e.trim()))).join("|")})(?![a-z])`,
+    "g"
+  );
+
+  // ../CrankHog/src/core/pixel-road/palettes.ts
+  var GLASS = { lit: "#3a3448", dark: "#2a2a3a", light: "#e04848" };
+  var DAY = {
+    meadow: {
+      sky: ["#3f7fd9", "#5b97e6", "#7fb2f0", "#b4d6f8"],
+      sun: "#fff3b8",
+      sunRing: "#ffe27a",
+      cloud: "#ffffff",
+      cloudShade: "#cfe0f4",
+      far: "#7d9fd4",
+      farHi: "#a7c1e8",
+      farShade: "#6888c0",
+      snow: "#f4f8fc",
+      snowShade: "#c9d6ea",
+      mid: "#5fa64a",
+      midHi: "#8ccb5a",
+      midShade: "#3f8040",
+      field: "#d7c35a",
+      obj: "#3f8f3a",
+      objHi: "#78c24f",
+      objShade: "#2a6430",
+      trunk: "#6e4a2c",
+      trunkShade: "#4e3320",
+      accent: "#b5452f",
+      accentShade: "#86311f",
+      accent2: "#f4f0e2",
+      flower1: "#f2d24b",
+      flower2: "#9a7be0",
+      grass: "#6cbf4a",
+      grassShade: "#52a03c",
+      dirt: "#8a5a34",
+      dirtShade: "#6a4226",
+      dirtHi: "#a87444",
+      road: "#4d5260",
+      roadShade: "#3b3f4b",
+      roadLine: "#efe6c4",
+      curb: "#cfc8ae",
+      water: "#3f7fc6",
+      waterHi: "#bfe0ff",
+      waterShade: "#33689f",
+      rock: "#9a9488",
+      rockShade: "#76705f",
+      ...GLASS
+    },
+    mountains: {
+      sky: ["#2f62b0", "#4a7cc4", "#77a2d8", "#c4d9ee"],
+      sun: "#fffbe6",
+      sunRing: "#eef2e0",
+      cloud: "#ffffff",
+      cloudShade: "#c7d6e8",
+      far: "#8193bd",
+      farHi: "#a9b7d6",
+      farShade: "#6a7ca8",
+      snow: "#f4f8fc",
+      snowShade: "#c9d6ea",
+      mid: "#2f5a52",
+      midHi: "#43776a",
+      midShade: "#22443f",
+      field: "#3a6a5a",
+      obj: "#24553f",
+      objHi: "#3c7a55",
+      objShade: "#173d2e",
+      trunk: "#5a3e2a",
+      trunkShade: "#3f2b1d",
+      accent: "#7a4e2e",
+      accentShade: "#57361f",
+      accent2: "#f4f8fc",
+      flower1: "#f4f8fc",
+      flower2: "#e8d36a",
+      grass: "#5f8f4a",
+      grassShade: "#4a7540",
+      dirt: "#6e6258",
+      dirtShade: "#544a42",
+      dirtHi: "#8a7e72",
+      road: "#4a4e5a",
+      roadShade: "#383b45",
+      roadLine: "#e8ecf0",
+      curb: "#b8bcc4",
+      water: "#4f88c0",
+      waterHi: "#cfe6ff",
+      waterShade: "#3c6e9e",
+      rock: "#8d919b",
+      rockShade: "#6a6e78",
+      ...GLASS
+    },
+    canyon: {
+      sky: ["#e98a4a", "#f2a85c", "#f7c47a", "#fbe0a8"],
+      sun: "#fff6dc",
+      sunRing: "#ffe9b4",
+      cloud: "#fff2dc",
+      cloudShade: "#f3cfa0",
+      far: "#d98d63",
+      farHi: "#eaa77c",
+      farShade: "#c27550",
+      snow: "#f4f8fc",
+      snowShade: "#c9d6ea",
+      mid: "#b4532f",
+      midHi: "#d4733f",
+      midShade: "#8c3d22",
+      field: "#c46238",
+      obj: "#3f8a4a",
+      objHi: "#62ad62",
+      objShade: "#2b6636",
+      trunk: "#8a6a4a",
+      trunkShade: "#6a4e34",
+      accent: "#9a6a48",
+      accentShade: "#7a5034",
+      accent2: "#e9d3a8",
+      flower1: "#e85a4a",
+      flower2: "#f2d24b",
+      grass: "#e3b46c",
+      grassShade: "#d09a56",
+      dirt: "#c8864c",
+      dirtShade: "#a86a3a",
+      dirtHi: "#dda066",
+      road: "#6a5c54",
+      roadShade: "#54483f",
+      roadLine: "#f6e8c8",
+      curb: "#d8c09a",
+      water: "#3f7fc6",
+      waterHi: "#bfe0ff",
+      waterShade: "#33689f",
+      rock: "#a8704a",
+      rockShade: "#865636",
+      ...GLASS
+    },
+    coast: {
+      sky: ["#2e2a6a", "#6a3a86", "#c95a64", "#f0966a"],
+      sun: "#ffd47a",
+      sunRing: "#ffb45a",
+      cloud: "#ffb27a",
+      cloudShade: "#a8507a",
+      far: "#5a3c78",
+      farHi: "#7a4f8a",
+      farShade: "#46306a",
+      snow: "#f4f8fc",
+      snowShade: "#c9d6ea",
+      mid: "#4a3456",
+      midHi: "#6a4a6c",
+      midShade: "#382844",
+      field: "#4a3456",
+      obj: "#3f6a4a",
+      objHi: "#5f8a54",
+      objShade: "#2c4e3a",
+      trunk: "#6a4a3a",
+      trunkShade: "#4a3428",
+      accent: "#f2ece0",
+      accentShade: "#c9bfb0",
+      accent2: "#d9483a",
+      flower1: "#f2c46a",
+      flower2: "#e8e0f0",
+      grass: "#5a7a48",
+      grassShade: "#46623c",
+      dirt: "#5e4a52",
+      dirtShade: "#46363e",
+      dirtHi: "#76606a",
+      road: "#3e3a4a",
+      roadShade: "#2e2b38",
+      roadLine: "#f6d8a8",
+      curb: "#a89090",
+      water: "#3a4f8f",
+      waterHi: "#ffd9a0",
+      waterShade: "#2c3c74",
+      rock: "#6a5060",
+      rockShade: "#4e3a48",
+      ...GLASS
+    },
+    city: {
+      sky: ["#4a86d4", "#6a9fe0", "#93bdee", "#cfe2f6"],
+      sun: "#fff3b8",
+      sunRing: "#ffe27a",
+      cloud: "#ffffff",
+      cloudShade: "#cfe0f4",
+      far: "#8fa3c4",
+      farHi: "#aab9d6",
+      farShade: "#7a8db0",
+      snow: "#f4f8fc",
+      snowShade: "#c9d6ea",
+      mid: "#b8a890",
+      midHi: "#d4c6ac",
+      midShade: "#8e8474",
+      field: "#b0624e",
+      obj: "#3f8a4a",
+      objHi: "#62ad62",
+      objShade: "#2b6636",
+      trunk: "#6a5040",
+      trunkShade: "#4a3a30",
+      accent: "#a3a8b6",
+      accentShade: "#7f8494",
+      accent2: "#e6e8ee",
+      flower1: "#ffd47a",
+      flower2: "#ffe9b0",
+      grass: "#9aa0ae",
+      grassShade: "#878d9c",
+      dirt: "#a4aab6",
+      dirtShade: "#868c9a",
+      dirtHi: "#bcc1cb",
+      road: "#4a4e5a",
+      roadShade: "#383b45",
+      roadLine: "#f0e6c4",
+      curb: "#c4c8d2",
+      water: "#3f7fc6",
+      waterHi: "#bfe0ff",
+      waterShade: "#33689f",
+      rock: "#8a8f9c",
+      rockShade: "#6a6f7c",
+      lit: "#a9c6ea",
+      dark: "#4a5a78",
+      light: "#e04848"
+    }
+  };
+  var GREY_DAY = hex("#6c7482");
+  var GREY_NIGHT = hex("#1a2036");
+  var GOLDEN_WARM = hex("#ff9440");
+  var BRAND = {
+    night: "#111d36",
+    stayer: "#1e59cd",
+    azure: "#77c3ff",
+    sprinter: "#e0383b",
+    board: "#ebf1f7",
+    hog: "#e9a2ab",
+    hogShade: "#c8818d",
+    tusk: "#f4f1e6"
+  };
+  var ROLES = Object.keys(DAY.meadow).filter((k) => k !== "sky");
+
+  // ../CrankHog/src/core/pixel-road/extras/smooth.ts
+  function gridOf(rows) {
+    const w = rows.reduce((m2, r) => Math.max(m2, r.length), 0);
+    const h = rows.length;
+    const cells = new Uint16Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const r = rows[y];
+      for (let x = 0; x < r.length; x++) {
+        const ch = r[x];
+        if (ch !== "." && ch !== " ") cells[y * w + x] = ch.charCodeAt(0);
+      }
+    }
+    return { w, h, cells };
+  }
+  function scale2x(g) {
+    const { w, h, cells } = g;
+    const W3 = w * 2;
+    const out = new Uint16Array(W3 * h * 2);
+    const at2 = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : cells[y * w + x];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const p = cells[y * w + x];
+        const a = at2(x, y - 1);
+        const b2 = at2(x + 1, y);
+        const c = at2(x - 1, y);
+        const d = at2(x, y + 1);
+        const i = y * 2 * W3 + x * 2;
+        out[i] = c === a && c !== d && a !== b2 ? a : p;
+        out[i + 1] = a === b2 && a !== c && b2 !== d ? b2 : p;
+        out[i + W3] = d === c && d !== b2 && c !== a ? c : p;
+        out[i + W3 + 1] = b2 === d && b2 !== a && d !== c ? d : p;
+      }
+    return { w: W3, h: h * 2, cells: out };
+  }
+  var kept = /* @__PURE__ */ new WeakMap();
+  function doubled(rows, n) {
+    let list = kept.get(rows);
+    if (!list) {
+      list = [gridOf(rows)];
+      kept.set(rows, list);
+    }
+    while (list.length <= n) list.push(scale2x(list[list.length - 1]));
+    return list[n];
+  }
+  var doublingsFor = (k) => k <= 1 ? 0 : Math.min(4, Math.ceil(Math.log2(k) - 1e-9));
+
+  // ../CrankHog/src/core/pixel-road/extras/pen.ts
+  var LAYERS = ["pet", "petfx", "back", "backfx", "front", "fx"];
+  var OUTLINED = ["pet", "back", "front"];
+  var NIGHT = hex(BRAND.night) >>> 0;
+  var INKS = /* @__PURE__ */ new Map();
+  function ink(c) {
+    if (typeof c === "number") return c >>> 0;
+    let v = INKS.get(c);
+    if (v === void 0) {
+      const a = c.length >= 9 ? parseInt(c.slice(7, 9), 16) : 255;
+      v = (hex(c.slice(0, 7)) & 16777215) + a * 16777216;
+      INKS.set(c, v);
+    }
+    return v;
+  }
+  var fade = (c, a) => c.slice(0, 7) + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
+  var EXTENT = { x0: -170, x1: 100, y0: -110, y1: 12 };
+  var Pen = class {
+    /** `extent` is the space the layers cover, in the pen's own coordinates (a picture's own pixels, for the avatar). */
+    constructor(extent = EXTENT) {
+      __publicField(this, "w");
+      __publicField(this, "h");
+      /** Where the rider's anchor sits in the layers. */
+      __publicField(this, "ox");
+      __publicField(this, "oy");
+      __publicField(this, "layers");
+      /** What each layer has drawn on, so clearing, outlining and copying stay small. */
+      __publicField(this, "drawn");
+      __publicField(this, "cur");
+      __publicField(this, "box");
+      __publicField(this, "cs", 1);
+      __publicField(this, "sn", 0);
+      __publicField(this, "lift", 0);
+      __publicField(this, "dx", 0);
+      __publicField(this, "dy", 0);
+      __publicField(this, "attached", true);
+      /** The road's height a little behind or ahead, rider px up from the wheels' contact (positive is higher). */
+      __publicField(this, "ground", () => 0);
+      /**
+       * How far back what's drawn in the world starts, rider px (negative): a trail begins behind a bike longer than the
+       * road bike (the tandem, the rickshaw's cab), not under it. Set round the trails only; `reset` puts it back to 0.
+       */
+      __publicField(this, "shiftX", 0);
+      /**
+       * Where a pet's trick has taken it (pet-acts.ts), rider px, and whether it's facing the other way: what's drawn in the
+       * world moves by `offX, offY`, and pixel art faces back. Set round the pet only; `reset` puts them back.
+       */
+      __publicField(this, "offX", 0);
+      __publicField(this, "offY", 0);
+      __publicField(this, "turned", false);
+      /**
+       * Everything drawn goes behind the rider, onto the pet's own layers (`back` and `front` onto `pet`, in the order drawn,
+       * `backfx` and `fx` onto `petfx`): a pet grown by treats, which would otherwise cover them. Set round the pet only;
+       * `reset` puts it back.
+       */
+      __publicField(this, "behind", false);
+      /** Every colour drawn, for the tests (null when nobody's asking). */
+      __publicField(this, "inks", null);
+      this.w = extent.x1 - extent.x0;
+      this.h = extent.y1 - extent.y0;
+      this.ox = -extent.x0;
+      this.oy = -extent.y0;
+      const n = this.w * this.h;
+      this.layers = { back: new Uint32Array(n), backfx: new Uint32Array(n), front: new Uint32Array(n), fx: new Uint32Array(n), pet: new Uint32Array(n), petfx: new Uint32Array(n) };
+      this.drawn = { back: empty(), backfx: empty(), front: empty(), fx: empty(), pet: empty(), petfx: empty() };
+      this.cur = this.layers.front;
+      this.box = this.drawn.front;
+    }
+    /** Clears what was drawn last time, and sets the road's tilt (radians, nose up negative) and the rider's bob. */
+    reset(tilt = 0, bob = 0) {
+      for (const l of LAYERS) {
+        const b2 = this.drawn[l];
+        if (b2.x1 >= b2.x0) for (let y = b2.y0; y <= b2.y1; y++) this.layers[l].fill(0, y * this.w + b2.x0, y * this.w + b2.x1 + 1);
+        Object.assign(b2, empty());
+      }
+      this.cs = Math.cos(tilt);
+      this.sn = Math.sin(tilt);
+      this.lift = bob;
+      this.shiftX = 0;
+      this.offX = 0;
+      this.offY = 0;
+      this.turned = false;
+      this.behind = false;
+      this.attach();
+      this.use("front");
+    }
+    use(l) {
+      if (this.behind) l = l === "front" || l === "back" ? "pet" : l === "fx" || l === "backfx" ? "petfx" : l;
+      this.cur = this.layers[l];
+      this.box = this.drawn[l];
+      return this;
+    }
+    /** Draws on the rider or the bike from here: tilted with the road, moved by `dx, dy` (the standing pose). */
+    attach(dx = 0, dy = 0) {
+      this.attached = true;
+      this.dx = dx;
+      this.dy = dy;
+      return this;
+    }
+    /** Draws in the world from here: level, where `ground` says the road is. */
+    world() {
+      this.attached = false;
+      return this;
+    }
+    /** Where a rider-space point lands in the layers (fractional). */
+    at(x, y) {
+      if (!this.attached) return [this.ox + x + this.shiftX + this.offX, this.oy + y + this.offY];
+      const X = x + this.dx;
+      const Y = y + this.dy;
+      return [this.ox + X * this.cs - Y * this.sn, this.oy + X * this.sn + Y * this.cs - this.lift];
+    }
+    /** The rider-space point under a layer pixel: the inverse of `at`. */
+    back(px2, py) {
+      const x = px2 - this.ox;
+      const y = py - this.oy;
+      if (!this.attached) return [x - this.shiftX - this.offX, y - this.offY];
+      const Y = y + this.lift;
+      return [x * this.cs + Y * this.sn - this.dx, -x * this.sn + Y * this.cs - this.dy];
+    }
+    /** One pixel at a layer position, solid over what's there. */
+    put(X, Y, v) {
+      if (X < 0 || Y < 0 || X >= this.w || Y >= this.h || v >>> 24 === 0) return;
+      this.cur[Y * this.w + X] = v;
+      grow(this.box, X, Y);
+      this.inks?.add(v & 16777215);
+    }
+    /** One pixel at a layer position that keeps the stronger of two see-through colours. */
+    putSoft(X, Y, v) {
+      if (X < 0 || Y < 0 || X >= this.w || Y >= this.h) return;
+      const i = Y * this.w + X;
+      if ((this.cur[i] ?? 0) >>> 24 >= v >>> 24) return;
+      this.cur[i] = v;
+      grow(this.box, X, Y);
+      this.inks?.add(v & 16777215);
+    }
+    dot(x, y, c) {
+      const [X, Y] = this.at(x, y);
+      this.put(Math.round(X), Math.round(Y), ink(c));
+    }
+    /** A see-through dot at opacity `a`, kept only where nothing stronger is. */
+    soft(x, y, c, a) {
+      if (a <= 0.01) return;
+      const [X, Y] = this.at(x, y);
+      this.putSoft(Math.round(X), Math.round(Y), ink(fade(c, a)));
+    }
+    /** A filled rectangle from (x, y), a row of `w` at a time so a tilt leaves no gaps. */
+    rect(x, y, w, h, c) {
+      for (let j = 0; j < h; j++) this.line(x, y + j, x + w - 1, y + j, c);
+    }
+    line(x0, y0, x1, y1, c, th = 1) {
+      const A = this.at(x0, y0);
+      const B = this.at(x1, y1);
+      this.rawLine(A[0], A[1], B[0], B[1], ink(c), th);
+    }
+    rawLine(ax, ay, bx, by, v, th) {
+      let X0 = Math.round(ax);
+      let Y0 = Math.round(ay);
+      const X1 = Math.round(bx);
+      const Y1 = Math.round(by);
+      const dx = Math.abs(X1 - X0);
+      const sx = X0 < X1 ? 1 : -1;
+      const dy = -Math.abs(Y1 - Y0);
+      const sy = Y0 < Y1 ? 1 : -1;
+      let err = dx + dy;
+      const o = Math.floor((th - 1) / 2);
+      for (let guard = 0; guard < 2e3; guard++) {
+        for (let j = 0; j < th; j++) for (let i = 0; i < th; i++) this.put(X0 - o + i, Y0 - o + j, v);
+        if (X0 === X1 && Y0 === Y1) break;
+        const e2 = 2 * err;
+        if (e2 >= dy) {
+          err += dy;
+          X0 += sx;
+        }
+        if (e2 <= dx) {
+          err += dx;
+          Y0 += sy;
+        }
+      }
+    }
+    path(pts, c, th = 1) {
+      for (let i = 1; i < pts.length; i++) this.line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], c, th);
+    }
+    /** A filled disc, square to the screen. */
+    disc(cx, cy, r, c) {
+      const [X, Y] = this.at(cx, cy);
+      const v = ink(c);
+      const R2 = Math.ceil(r);
+      const x0 = Math.round(X);
+      const y0 = Math.round(Y);
+      for (let y = -R2; y <= R2; y++) for (let x = -R2; x <= R2; x++) if (x * x + y * y <= r * r + 0.3) this.put(x0 + x, y0 + y, v);
+    }
+    /** A filled ellipse, square to the screen. */
+    ell(cx, cy, rx, ry, c) {
+      const [X, Y] = this.at(cx, cy);
+      const v = ink(c);
+      const x0 = Math.round(X);
+      const y0 = Math.round(Y);
+      for (let y = -Math.ceil(ry); y <= Math.ceil(ry); y++)
+        for (let x = -Math.ceil(rx); x <= Math.ceil(rx); x++) if (x * x / (rx * rx + 0.2) + y * y / (ry * ry + 0.2) <= 1) this.put(x0 + x, y0 + y, v);
+    }
+    /** An ellipse's outline; a see-through colour stays see-through, kept only where nothing stronger is. */
+    ring(cx, cy, rx, ry, c, step = 0.04) {
+      const [X, Y] = this.at(cx, cy);
+      const v = ink(c);
+      const soft = v >>> 24 < 255;
+      let last = "";
+      for (let a = 0; a < Math.PI * 2; a += step) {
+        const x = Math.round(X + Math.cos(a) * rx);
+        const y = Math.round(Y + Math.sin(a) * ry);
+        const k = `${x},${y}`;
+        if (k === last) continue;
+        last = k;
+        if (soft) this.putSoft(x, y, v);
+        else this.put(x, y, v);
+      }
+    }
+    /** A filled polygon; `c` can be a colour for each pixel from its rider-space position. */
+    poly(pts, c) {
+      const P = pts.map((p) => this.at(p[0], p[1]));
+      const ys = P.map((p) => p[1]);
+      const flat = typeof c === "function" ? null : ink(c);
+      for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+        const yc = y + 0.5;
+        const xs = [];
+        for (let i = 0; i < P.length; i++) {
+          const [x0, y0] = P[i];
+          const [x1, y1] = P[(i + 1) % P.length];
+          if (y0 <= yc && yc < y1 || y1 <= yc && yc < y0) xs.push(x0 + (yc - y0) / (y1 - y0) * (x1 - x0));
+        }
+        xs.sort((a, b2) => a - b2);
+        for (let k = 0; k + 1 < xs.length; k += 2)
+          for (let x = Math.round(xs[k]); x <= Math.round(xs[k + 1]); x++) {
+            if (flat !== null) this.put(x, y, flat);
+            else {
+              const [rx, ry] = this.back(x, y);
+              this.put(x, y, ink(c(Math.round(rx), Math.round(ry))));
+            }
+          }
+      }
+    }
+    /** A soft round glow, strongest in the middle. */
+    glow(cx, cy, r, c, a) {
+      const R2 = Math.ceil(r);
+      for (let y = -R2; y <= R2; y++)
+        for (let x = -R2; x <= R2; x++) {
+          const d = Math.hypot(x, y);
+          if (d <= r) this.soft(cx + x, cy + y, c, a * (1 - d / r) * (1 - d / r));
+        }
+    }
+    /** A stroke along a path, `th0` thick at the start to `th1` at the end. */
+    taper(pts, c, th0, th1) {
+      const P = pts.map((p) => this.at(p[0], p[1]));
+      const v = ink(c);
+      for (let i = 1; i < P.length; i++) {
+        const [x0, y0] = P[i - 1];
+        const [x1, y1] = P[i];
+        const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2));
+        for (let k = 0; k <= n; k++) {
+          const s = (i - 1 + k / n) / (P.length - 1);
+          const r = Math.max(0.4, (th0 + (th1 - th0) * s) / 2);
+          const cx = Math.round(x0 + (x1 - x0) * k / n);
+          const cy = Math.round(y0 + (y1 - y0) * k / n);
+          const R2 = Math.ceil(r);
+          for (let y = -R2; y <= R2; y++) for (let x = -R2; x <= R2; x++) if (x * x + y * y <= r * r + 0.3) this.put(cx + x, cy + y, v);
+        }
+      }
+    }
+    /**
+     * Pixel art from rows of characters: (x, y) is where the art's (ax, ay) lands, '.' is clear, and `pal` names each
+     * character's colour. Square to the screen; `flip` mirrors it; `k` draws each of its pixels k across (the avatar's
+     * pets are twice the road's size), and `smooth` (or a `k` that isn't whole) smooths it up to that size instead.
+     */
+    art(rows, pal, x, y, ax, ay, flip = false, k = 1, smooth2 = false) {
+      const [X, Y] = this.at(x, y);
+      const x0 = Math.round(X);
+      const y0 = Math.round(Y);
+      if (this.turned && !this.attached) flip = !flip;
+      if (smooth2 && k !== 1 || !Number.isInteger(k)) {
+        this.smoothArt(rows, pal, X, Y, ax, ay, flip, k);
+        return;
+      }
+      for (let j = 0; j < rows.length; j++) {
+        const row = rows[j];
+        for (let i = 0; i < row.length; i++) {
+          const ch = row[i];
+          if (ch === "." || ch === " ") continue;
+          const c = pal[ch];
+          if (c === void 0) continue;
+          const v = ink(c);
+          const px2 = x0 + (flip ? ax - i : i - ax) * k;
+          const py = y0 + (j - ay) * k;
+          for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) this.put(px2 + dx, py + dy, v);
+        }
+      }
+    }
+    /**
+     * `art` at any size `k`, smoothed (smooth.ts): doubled by Scale2x until it's at least that big, then sampled down to it,
+     * so a pet four times its size has rounder edges rather than bigger blocks. The same box as `art` would fill.
+     */
+    smoothArt(rows, pal, X, Y, ax, ay, flip, k) {
+      const n = doublingsFor(k);
+      const g = doubled(rows, n);
+      const f = 2 ** n / k;
+      const cols = g.w / 2 ** n;
+      const x0 = Math.round(X);
+      const y0 = Math.round(Y);
+      const left = flip ? x0 + (ax - cols + 1) * k : x0 - ax * k;
+      const top = y0 - ay * k;
+      let inks = SMOOTH_INKS.get(pal);
+      if (!inks) {
+        inks = /* @__PURE__ */ new Map();
+        SMOOTH_INKS.set(pal, inks);
+      }
+      const tx1 = Math.round(left + cols * k);
+      const ty1 = Math.round(top + g.h / 2 ** n * k);
+      for (let ty = Math.round(top); ty < ty1; ty++) {
+        const v = Math.floor((ty + 0.5 - top) * f);
+        if (v < 0 || v >= g.h) continue;
+        for (let tx = Math.round(left); tx < tx1; tx++) {
+          let u = Math.floor((tx + 0.5 - left) * f);
+          if (u < 0 || u >= g.w) continue;
+          if (flip) u = g.w - 1 - u;
+          const ch = g.cells[v * g.w + u];
+          if (!ch) continue;
+          let c = inks.get(ch);
+          if (c === void 0) {
+            const p = pal[String.fromCharCode(ch)];
+            c = p === void 0 ? 0 : ink(p);
+            inks.set(ch, c);
+          }
+          if (c) this.put(tx, ty, c);
+        }
+      }
+    }
+    /**
+     * Clears a layer inside rectangles of the frame (art px), for the rider's anchor at (X, Y): what's on the road behind
+     * the rider never goes over someone else riding there.
+     */
+    clearIn(l, rects, X, Y) {
+      const px2 = this.layers[l];
+      for (const r of rects) {
+        const x0 = Math.max(0, Math.floor(r.x - X + this.ox));
+        const y0 = Math.max(0, Math.floor(r.y - Y + this.oy));
+        const x1 = Math.min(this.w, Math.ceil(r.x + r.w - X + this.ox));
+        const y1 = Math.min(this.h, Math.ceil(r.y + r.h - Y + this.oy));
+        for (let y = y0; y < y1; y++) px2.fill(0, y * this.w + x0, Math.max(y * this.w + x0, y * this.w + x1));
+      }
+    }
+    /** The Night outline round every solid shape on the outlined layers. */
+    outline() {
+      for (const l of OUTLINED) {
+        const b2 = this.drawn[l];
+        if (b2.x1 < b2.x0) continue;
+        const px2 = this.layers[l];
+        const x0 = Math.max(0, b2.x0 - 1);
+        const x1 = Math.min(this.w - 1, b2.x1 + 1);
+        const y0 = Math.max(0, b2.y0 - 1);
+        const y1 = Math.min(this.h - 1, b2.y1 + 1);
+        const src = px2.slice(y0 * this.w, (y1 + 1) * this.w);
+        const solid = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1 && (src[(y - y0) * this.w + x] ?? 0) >>> 24 === 255;
+        for (let y = y0; y <= y1; y++)
+          for (let x = x0; x <= x1; x++) {
+            if ((src[(y - y0) * this.w + x] ?? 0) !== 0) continue;
+            if (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1)) px2[y * this.w + x] = NIGHT;
+          }
+        Object.assign(b2, { x0, y0, x1, y1 });
+      }
+    }
+  };
+  var SMOOTH_INKS = /* @__PURE__ */ new WeakMap();
+  var empty = () => ({ x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+  function grow(b2, x, y) {
+    if (x < b2.x0) b2.x0 = x;
+    if (x > b2.x1) b2.x1 = x;
+    if (y < b2.y0) b2.y0 = y;
+    if (y > b2.y1) b2.y1 = y;
+  }
+  function mhash(a, b2) {
+    let h = a * 374761393 + b2 * 668265263 | 0;
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  }
+  var lerp = (a, b2, s) => [a[0] + (b2[0] - a[0]) * s, a[1] + (b2[1] - a[1]) * s];
+  var rad = (d) => d * Math.PI / 180;
+  function bez(p0, p1, p2, n) {
+    const out = [];
+    for (let i = 0; i <= n; i++) {
+      const s = i / n;
+      const u = 1 - s;
+      out.push([u * u * p0[0] + 2 * u * s * p1[0] + s * s * p2[0], u * u * p0[1] + 2 * u * s * p1[1] + s * s * p2[1]]);
+    }
+    return out;
+  }
+
+  // ../CrankHog/src/core/pixel-road/extras/shared.ts
+  var C = {
+    steel: "#d9dde3",
+    steelD: "#9aa3ad",
+    white: "#f4f4f0",
+    shade: "#c9d1dc",
+    grey: "#8a94a8",
+    dark: "#2a2f3c",
+    ink: "#1b1d22",
+    gold: "#f2c230",
+    goldD: "#b8862b",
+    red: "#e0383b",
+    redD: "#a8212b",
+    orange: "#ec7a1c",
+    yellow: "#ffe27a",
+    blue: "#2456c9",
+    azure: "#77c3ff",
+    wood: "#b07a45",
+    woodD: "#7a5230",
+    leather: "#5a3a1e",
+    green: "#37b858",
+    purple: "#6b3fb3"
+  };
+  var ART = {
+    cone: ["....ooo....", "....ooo....", "...ooooo...", "...wwwww...", "...ooooo...", "..ooooooo..", "..wwwwwww..", "..ooooooo..", ".ooooooooo.", "ddddddddddd"],
+    chef: ["..www.www..", ".wwwwwwwww.", "wwwwswwwsww", "wwwwwwwwwww", ".wwwwwwwww.", "..wwwwwww..", "..wwwwwww..", "..sssssss..", "..wwwwwww.."],
+    top: ["..kkkkkkk..", "..kgkkkkk..", "..kgkkkkk..", "..kgkkkkk..", "..kgkkkkk..", "..kgkkkkk..", "..kgkkkkk..", "..rrrrrrr..", "..kkkkkkk..", "kkkkkkkkkkk"],
+    crown: ["y...y...y", "yy.yry.yy", "yyyyyyyyy", "ybyyryyby", "ooooooooo"],
+    foil: ["....s....", "...sws...", "..swsgs..", "..gswsw..", ".swgswgs.", ".wsgwssw.", "sgswsgwsg"],
+    devil: ["r.......r", "rr.....rr", ".rd...dr.", "..r...r.."],
+    cloud: [".....ggg.....", "..gggwwwggg..", ".gggwwwwwggg.", "gggggggggggg.", ".ddddddddddd."],
+    pigeon: [
+      ["......gg.", ".....gogb", ".....nn..", ".ggggnn..", "dgwwwgg..", ".dgggg...", "...f.f..."],
+      [".........", "......gg.", ".....ngob", ".ggggnn..", "dgwwwgg..", ".dgggg...", "..f...f.."]
+    ],
+    /** The pigeon in the air, wings up then down: it flaps when you sprint. */
+    pigeonFly: [
+      ["..gg.....", "..dgg.gg.", "...dggogb", ".ggggnn..", "dgwwwgg..", ".dgggg...", "........."],
+      ["......gg.", ".....gogb", ".....nn..", ".ggggnn..", "dgwwwgg..", ".dggggg..", "...dgg..."]
+    ],
+    dog: [
+      [".............ee..", "............bbkbk", "...........ebbbb.", "dbbbbbbbbbbbbb.t.", ".bbbbbbbbbbbbb...", "..d.d......d.d..."],
+      ["..............e..", "............bbkbk", "............bbbb.", ".dbbbbbbbbbbbb.t.", "d.bbbbbbbbbbbb...", "...d.d....d.d...."]
+    ],
+    goose: [
+      ["..........ww..", ".........wwkw.", ".........wwwoo", "........ww....", ".......ww.....", "..sssswww.....", ".swwwwwwww....", "swwwwwwwww....", ".sswwwwww.....", "...o...o......", "..oo..oo......"],
+      ["..........ww..", ".........wwkwo", ".........www..", "........ww..oo", ".......ww.....", "..sssswww.....", ".swwwwwwww....", "swwwwwwwww....", ".sswwwwww.....", "....o.o.......", "...oo.oo......"]
+    ],
+    duck: [
+      [".....bb..", "....bbkbo", "....bb...", ".bbbbbb..", "bbdbbbb..", ".bbbbb...", "..o.o...."],
+      [".........", ".....bb..", "....bbkbo", ".bbbbbb..", "bbdbbbb..", ".bbbbb...", "...o.o..."]
+    ],
+    duckling: [
+      ["..yy.", ".ykyo", "yyyy.", ".yy..", ".o.o."],
+      [".....", "..yy.", ".ykyo", "yyyy.", "..oo."]
+    ],
+    crab: [
+      ["w.......w", "k.......k", "rr.....rr", ".rrrrrrr.", "rrrrrrrrr", ".d.d.d.d.", "d.d...d.d"],
+      ["w.......w", "k.......k", "rr.....rr", ".rrrrrrr.", "rrrrrrrrr", "d.d.d.d.d", ".d.d.d.d."]
+    ],
+    drone: [
+      ["gggg...gggg", ".g...k...g.", "...kkkkk...", "..kkcckkk..", "...kkkkk.r.", "....k.k...."],
+      [".gg.....gg.", ".g...k...g.", "...kkkkk...", "..kkcckkk..", "...kkkkk.r.", "....k.k...."]
+    ],
+    ghost: [
+      ["...wwwww...", "..wwwwwww..", ".wwwwwkwwk.", ".wwwwwwwww.", ".wwwwwwoww.", ".wwwwwwwww.", ".wwwwwwwww.", ".w.ww.ww.w."],
+      ["...wwwww...", "..wwwwwww..", ".wwwwwkwwk.", ".wwwwwwwww.", ".wwwwwwoww.", ".wwwwwwwww.", ".wwwwwwwww.", "w.ww.ww.ww."]
+    ],
+    ufo: [".....ccc.....", "....cwccc....", "..sssssssss..", ".sysdsysdsys.", "..ddddddddd.."],
+    chicken: [".o.o.", ".o.o.", "..y..", ".yyy.", "yyyyy", "yyyyy", ".yyy.", "..y..", ".ryr.", "..o.."],
+    cat: [".o...o...", ".oo.oo...", ".ooooo...", ".okook...", ".oonoo..t", "..ooo..t.", "bbbbbbbbb", "bwbwbwbwb", "bbbbbbbbb", ".bwbwbwb."],
+    /** The cat with its ears back, for a descent. */
+    catFlat: [".........", "oo...oo..", ".ooooo...", ".okook...", ".oonoo..t", "..ooo..t.", "bbbbbbbbb", "bwbwbwbwb", "bbbbbbbbb", ".bwbwbwb."],
+    boombox: ["...kkkkk...", "..k.....k..", "kkkkkkkkkkk", "kgggkkkgggk", "kgkgkrkgkgk", "kgggkkkgggk", "kkkkkkkkkkk"],
+    note: [".cc", ".c.", ".c.", "cc.", "cc."],
+    // the brainrot set's (a secret: core/rot/trigger.ts): a shark in three trainers, a crocodile that is also a bomber
+    // (its propellers turning), and a cappuccino with a saucer
+    shark: [
+      [".........b........", "........bb........", "b......bbbb.......", "bb...bbbbbbbbbbb..", ".bbbbbbbbbbbbbkbb.", "bb.bbbbbbbbbbbbbbb", "b...lllllllllllwww", ".....lllllllllll..", ".....g...g...g....", ".....g...g...g....", "....sss.sss.sss...", "....www.www.www..."],
+      [".........b........", "........bb........", "b......bbbb.......", "bb...bbbbbbbbbbb..", ".bbbbbbbbbbbbbkbb.", "bb.bbbbbbbbbbbbbbb", "b...lllllllllllwww", ".....lllllllllll..", ".....g...g...g....", "....g....g....g...", "...sss..sss..sss..", "...www..www..www.."]
+    ],
+    croc: [
+      [".ff.........................", ".fff.................wk.....", ".ffoooooooooooooo...gggg....", "fffooooooooooooooggggggggg..", ".ooooooooooooooogggggggggggg", ".oooooommmmmmmmoggwgwgwgwgw.", "..ooooommmmmmmmogrrrrrrrrr..", "......mmmmmmmm.ggwgwgwgwgg..", ".......enp......gggggggg....", "........p..................."],
+      [".ff.........................", ".fff.................wk.....", ".ffoooooooooooooo...gggg....", "fffooooooooooooooggggggggg..", ".ooooooooooooooogggggggggggg", ".oooooommmmmmmmoggwgwgwgwgw.", "..ooooommmmmmmmogrrrrrrrrr..", "......mmmmmmmm.ggwgwgwgwgg..", ".......pen......gggggggg....", "............................"]
+    ],
+    cup: ["....fff....", "..bfffffb..", ".hwwwwwwwd.", "h.wwwwwwwd.", "h.wwwwwwwd.", ".hwwwwwwd..", "...wwwwd...", ".sssssssss.", "..ddddddd.."],
+    // the Hogbucks shop's rubber duck, facing down the road (its head the first four rows, which rock furthest)
+    duckHat: [".....yy...", "....yyyy..", "....ykyyoo", ".....yyy..", "y..yyyyyy.", "yyyyddyyy.", "yyyyyyyyy.", ".ddddddd.."]
+  };
+  var SHARK = { b: "#3f7fd9", l: "#dfe9f2", k: "#1b1d22", w: "#f4f4f0", g: "#2f5fa8", s: "#2456c9" };
+  var CROC = { f: "#5d6b3a", o: "#6b7a3e", m: "#8a94a8", g: "#3f8f3a", k: "#1b1d22", w: "#f4f4f0", r: "#7a1f2e", e: "#3a3d44", n: "#5b616b", p: "#c9ccd1" };
+  function wing(g, Aa, R0, L, f, mem, bone, th, opts = {}) {
+    const t0 = rad(-160 + 52 * f) + (opts.dth ?? 0);
+    const W3 = [Aa[0] + L * Math.cos(t0), Aa[1] + L * Math.sin(t0)];
+    const E = [Aa[0] + 0.52 * L * Math.cos(t0 + 0.42), Aa[1] + 0.52 * L * Math.sin(t0 + 0.42)];
+    const pts = [Aa, E, W3];
+    const k = opts.scallops ?? 3;
+    const qs = [];
+    for (let i = 1; i <= k; i++) {
+      const mid = lerp(W3, R0, (i - 0.5) / k);
+      const q = lerp(W3, R0, i / k);
+      pts.push(lerp(mid, Aa, opts.feather ? 0.08 : 0.28));
+      pts.push(q);
+      qs.push(q);
+    }
+    g.poly(pts, mem);
+    if (bone) {
+      g.line(Aa[0], Aa[1], E[0], E[1], bone, th);
+      g.line(E[0], E[1], W3[0], W3[1], bone, 1);
+      for (const q of qs.slice(0, -1)) g.line(E[0], E[1], q[0], q[1], bone, 1);
+    }
+    return { W: W3, E };
+  }
+  var DRAGON = { body: "#2f9e5a", dark: "#1d6b3f", belly: "#f2e27a", wing: "#58c27f", far: "#24744a", farB: "#174f32", horn: "#f4f1e6", eye: "#f2c230" };
+  var ELDER = { body: "#d4a72c", dark: "#8a6a1e", belly: "#f4f1e6", wing: "#e8c374", far: "#a8822a", farB: "#6e5416", horn: "#fff8e0", eye: "#e0383b" };
+  function dragon2(g, cx, cy, s, P, t, o = {}) {
+    const S2 = (x, y) => [cx + x * s, cy + y * s];
+    const f = o.flap ?? Math.sin(t * (o.speed ?? 0.6));
+    const L = 13 * s * (o.wingK ?? 1);
+    g.use("back");
+    wing(g, S2(1.2, -3.2), S2(-5, -2.4), L * 0.96, f, P.far, P.farB, 1, { dth: -0.12 });
+    g.use("front");
+    const w = Math.sin(t * 0.35) * 1.4;
+    const tail = bez(S2(-5, 0.4), S2(-11, 3 + w), S2(-17, -1.5 - w), 14);
+    g.taper(tail, P.body, 2.8 * s, 0.9 * s);
+    const e = tail[tail.length - 1];
+    g.poly(
+      [
+        [e[0] + 0.6 * s, e[1] - 0.2 * s],
+        [e[0] - 1.8 * s, e[1] - 1.9 * s],
+        [e[0] - 3 * s, e[1] + 0.2 * s],
+        [e[0] - 1.4 * s, e[1] + 1.7 * s]
+      ],
+      P.dark
+    );
+    const legs = (a, b2, th) => g.line(a[0], a[1], b2[0], b2[1], P.dark, th);
+    if (o.walk) {
+      const st = [0, 1, 2, 1][t % 4];
+      legs(S2(4, 2), S2(4.6 + st * 0.5, 4.8), Math.max(1, Math.round(s)));
+      legs(S2(-3.5, 2), S2(-3.2 - st * 0.5, 4.8), Math.max(1, Math.round(s)));
+    } else {
+      legs(S2(4, 2), S2(2.4, 4.3), Math.max(1, Math.round(s * 1.2)));
+      legs(S2(-3.6, 2), S2(-6.2, 3.6), Math.max(1, Math.round(s * 1.2)));
+    }
+    g.ell(cx, cy, 7 * s, 3.3 * s, P.body);
+    g.ell(cx + 0.8 * s, cy + 1.5 * s, 5.2 * s, 1.5 * s, P.belly);
+    g.taper(bez(S2(4.5, -1), S2(9.5, -1.6), S2(10.8, -6.2), 10), P.body, 3.2 * s, 2.4 * s);
+    g.ell(...S2(12, -7), 2.7 * s, 2 * s, P.body);
+    g.ell(...S2(14.8, -6.4), 2.3 * s, 1.3 * s, P.body);
+    const ht = Math.max(1, Math.round(s * 0.9));
+    g.line(...S2(10.6, -8.3), ...S2(7.8, -10.9), P.horn, ht);
+    g.line(...S2(11.8, -8.8), ...S2(9.8, -11.6), P.horn, ht);
+    if (s >= 1)
+      for (let i = 0; i < 5; i++) {
+        const p = S2(-4 + i * 2.4, -3.2 - Math.sin(i / 4 * Math.PI) * 0.4);
+        g.poly(
+          [
+            [p[0] - 0.9 * s, p[1] + 0.4],
+            [p[0], p[1] - 1.5 * s],
+            [p[0] + 0.9 * s, p[1] + 0.4]
+          ],
+          P.dark
+        );
+      }
+    wing(g, S2(2, -2.8), S2(-4.2, -1.6), L, f, P.wing, P.dark, Math.max(1, Math.round(s)));
+    g.use("fx");
+    g.dot(...S2(12.8, -7.7), P.eye);
+    if (s >= 1.1) g.dot(...S2(12.8 + 1 / s, -7.7), P.eye);
+    g.dot(...S2(16.5, -7), P.dark);
+    g.line(...S2(13.6, -5.7), ...S2(16.6, -5.6), P.dark, 1);
+    if (o.shell) {
+      g.use("front");
+      g.art(["w.w.w", "wwwww"], { w: C.white }, ...S2(12, -9.6), 2, 1);
+    }
+    if (o.fire) breath(g, S2(17, -6.2), s, t, o.fire);
+    if (o.smoke) puff(g, S2(17, -6.4), t);
+  }
+  function breath(g, M0, s, t, len) {
+    g.use("fx");
+    const cyc = t % 36;
+    if (cyc > 18) return;
+    const reach = Math.min(cyc, 9) / 9;
+    const ang = rad(-14);
+    for (let k = 0; k < 46; k++) {
+      const d = k / 46 * len * s * reach;
+      const sp = (mhash(k, t) - 0.5) * (1.5 + d * 0.32);
+      const x = M0[0] + Math.cos(ang) * d - Math.sin(ang) * sp;
+      const y = M0[1] + Math.sin(ang) * d + Math.cos(ang) * sp;
+      const q = d / (len * s);
+      const c = q < 0.25 ? "#fff6c8" : q < 0.5 ? C.yellow : q < 0.75 ? "#ff9a3a" : C.red;
+      g.soft(x, y, c, 1 - q * 0.55);
+      if (q < 0.6) g.soft(x, y - 1, c, 0.6);
+    }
+    for (let k = 0; k < 6; k++) g.glow(M0[0] + Math.cos(ang) * k * 4 * s * reach, M0[1] + Math.sin(ang) * k * 4 * s * reach, 4 * s, "#ff9a3a", 0.25);
+  }
+  function puff(g, M0, t) {
+    g.use("fx");
+    for (let k = 0; k < 4; k++) {
+      const age = (t + k * 5) % 20;
+      g.glow(M0[0] + age * 0.9, M0[1] - age * 0.6, 1.5 + age * 0.15, "#c9ccd1", 0.75 - age / 26);
+    }
+  }
+  var LETTERS = {
+    H: ["1.1", "1.1", "111", "1.1", "1.1"],
+    O: ["111", "1.1", "1.1", "1.1", "111"],
+    N: ["1..1", "11.1", "1.11", "1..1", "1..1"],
+    K: ["1.1", "11.", "1..", "11.", "1.1"],
+    // a pet's howl and its treat (pet-acts.ts)
+    A: [".1.", "1.1", "111", "1.1", "1.1"],
+    W: ["1...1", "1...1", "1.1.1", "1.1.1", ".1.1."],
+    Y: ["1.1", "1.1", ".1.", ".1.", ".1."],
+    U: ["1.1", "1.1", "1.1", "1.1", "111"],
+    // a tossed treat's CHOMP and BURP (pet-acts.ts)
+    C: [".11", "1..", "1..", "1..", ".11"],
+    P: ["11.", "1.1", "11.", "1..", "1.."],
+    B: ["11.", "1.1", "11.", "1.1", "11."],
+    R: ["11.", "1.1", "11.", "1.1", "1.1"],
+    M: ["1...1", "11.11", "1.1.1", "1...1", "1...1"],
+    "0": ["111", "1.1", "1.1", "1.1", "111"],
+    "1": [".1.", "11.", ".1.", ".1.", "111"],
+    "6": ["111", "1..", "111", "1.1", "111"],
+    "7": ["111", "..1", "..1", ".1.", ".1."],
+    "+": ["...", ".1.", "111", ".1.", "..."]
+  };
+  function tinyWidth(word) {
+    let w = 0;
+    for (const ch of word) {
+      const r = LETTERS[ch];
+      if (r) w += r[0].length + 1;
+    }
+    return Math.max(0, w - 1);
+  }
+  function tinyText(g, word, x, y, c) {
+    let cx = x;
+    for (const ch of word) {
+      const r = LETTERS[ch];
+      if (!r) continue;
+      g.art(
+        r.map((s) => s.replace(/1/g, "c")),
+        { c },
+        cx,
+        y,
+        0,
+        0
+      );
+      cx += r[0].length + 1;
+    }
+  }
+
+  // ../CrankHog/src/core/pixel-road/extras/pet-acts.ts
+  var PET_ACT_S = { flip: 1.6, fetch: 4.4, howl: 2.6, treat: 3.2, toss: 4.5 };
+  var TOSS = { leap: 0.55, catch: 1, land: 1.45, swell: 1.6, burp: 3.05, settle: 3.3, sparkle: 3.4 };
+  var TOSS_SWELL = 0.8;
+  function tossSwell(s) {
+    if (s <= TOSS.swell || s >= TOSS.settle) return 1;
+    if (s >= TOSS.burp) return 1 + TOSS_SWELL * (1 - (s - TOSS.burp) / (TOSS.settle - TOSS.burp)) ** 2;
+    const u = (s - TOSS.swell) / (TOSS.burp - TOSS.swell);
+    return 1 + TOSS_SWELL * u * u * (3 - 2 * u) + 0.05 * u * Math.sin((s - TOSS.swell) * 9);
+  }
+  var tossFed = (fed, s) => s < TOSS.burp ? Math.max(0, fed - 1) : fed;
+  var FLYERS = /* @__PURE__ */ new Set(["drone", "ghost", "ufo", "drake", "dragon", "elder", "phoenix", "croc"]);
+  var petFlies = (kind2) => FLYERS.has(kind2);
+  var PET_HAT_ART = {
+    helmet: { rows: [".www.", "wbbww", "wwwwk"], pal: { w: C.white, b: C.blue, k: C.dark } },
+    crown: { rows: ["y.y.y", "yyyyy", "yrybr"], pal: { y: C.gold, r: C.red, b: C.azure } },
+    party: { rows: ["..w..", "..b..", ".byb.", ".yby.", "bybyb"], pal: { w: C.white, b: C.blue, y: C.yellow } },
+    top: { rows: [".kkk.", ".kkk.", ".rrr.", "kkkkk"], pal: { k: C.ink, r: C.red } }
+  };
+  var HEADS = /* @__PURE__ */ new Map([
+    [ART.pigeon[0], [7, 0]],
+    [ART.pigeon[1], [7, 1]],
+    [ART.pigeonFly[0], [7, 1]],
+    [ART.pigeonFly[1], [7, 0]],
+    [ART.dog[0], [14.5, 1]],
+    [ART.dog[1], [14.5, 1]],
+    [ART.goose[0], [11, 0]],
+    [ART.goose[1], [11, 0]],
+    [ART.duck[0], [6, 0]],
+    [ART.duck[1], [6, 1]],
+    [ART.crab[0], [4.5, 3]],
+    [ART.crab[1], [4.5, 3]],
+    [ART.drone[0], [5.5, 1]],
+    [ART.drone[1], [5.5, 1]],
+    [ART.ghost[0], [5.5, 0]],
+    [ART.ghost[1], [5.5, 0]],
+    [ART.ufo, [6.5, 0]],
+    [ART.shark[0], [14.5, 3]],
+    [ART.shark[1], [14.5, 3]],
+    [ART.croc[0], [22, 1]],
+    [ART.croc[1], [22, 1]]
+  ]);
+  var PET_MARK = { on: false, hx: 0, hy: 0, fx: 0, fy: 0, k: 1, upside: false, turned: false };
+  var upside = false;
+  var GROW = { size: 1, full: false, flyer: false, sky: -Infinity, ground: Infinity, hatRows: 0, pen: null, fitted: false };
+  var trickScale = (size) => size <= 1 ? size : 1 + (size - 1) * 0.35;
+  var petGrow = () => GROW.size;
+  var onTop = () => GROW.hatRows + (GROW.full ? CROWN_ART.rows.length * CROWN_K + 1 : 0);
+  function fitFlyer(y, up, down, k = 1, walks = false) {
+    let size = GROW.size;
+    if (size === 1 || !Number.isFinite(GROW.sky) || !Number.isFinite(GROW.ground)) return { size, y };
+    const above = up + onTop() * k;
+    const room2 = walks ? y - GROW.sky : GROW.ground - GROW.sky;
+    if ((above + (walks ? 0 : down)) * size > room2) size = Math.max(1, room2 / (above + (walks ? 0 : down)));
+    GROW.size = size;
+    const at2 = walks ? y : Math.max(Math.min(y, GROW.ground - down * size), Math.min(GROW.sky + above * size, GROW.ground - down * size));
+    const pen = GROW.pen;
+    if (pen) {
+      pen.offY = Math.max(pen.offY, Math.min(0, GROW.sky - (at2 - above * size)));
+      POSE.dy = pen.offY;
+    }
+    return { size, y: at2 };
+  }
+  var reversed = /* @__PURE__ */ new WeakMap();
+  var upsideDown = (rows) => {
+    let r = reversed.get(rows);
+    if (!r) {
+      r = [...rows].reverse();
+      reversed.set(rows, r);
+    }
+    return r;
+  };
+  function fitPicture(rows, y, ay, k = 1) {
+    if (GROW.size === 1 || GROW.fitted) return y;
+    GROW.fitted = true;
+    return fitFlyer(y, ay * k, (rows.length - ay) * k, k, !GROW.flyer).y;
+  }
+  function petArt(g, rows, pal, x, y, ax, ay, k = 1, mark = true) {
+    y = fitPicture(rows, y, ay, k);
+    const grown = GROW.size !== 1;
+    k *= GROW.size;
+    g.art(upside ? upsideDown(rows) : rows, pal, x, y, ax, ay, false, k, grown);
+    if (!mark) return;
+    const head2 = HEADS.get(rows);
+    if (!head2) return;
+    const turned = g.turned;
+    let hy = y + (head2[1] - ay) * k;
+    if (upside) hy = 2 * (y - ay * k) + rows.length * k - hy;
+    setMark(x + (turned ? -1 : 1) * (head2[0] - ax) * k, hy, x, y, k, upside, turned);
+  }
+  function markDragon(cx, cy, s) {
+    setMark(cx + 12.3 * s, cy - 9.1 * s, cx, cy + 4.8 * s, Math.max(1, Math.round(s * 0.9)), false, false);
+  }
+  function markPhoenix(cx, cy, s) {
+    setMark(cx + 5.4 * s, cy - 4.9 * s, cx, cy + 2.3 * s, Math.max(1, Math.round(s)), false, false);
+  }
+  function setMark(hx, hy, fx, fy, k, up, turned) {
+    PET_MARK.on = true;
+    PET_MARK.hx = hx;
+    PET_MARK.hy = hy;
+    PET_MARK.fx = fx;
+    PET_MARK.fy = fy;
+    PET_MARK.k = k;
+    PET_MARK.upside = up;
+    PET_MARK.turned = turned;
+  }
+  function onHead(g, a, k, lift, smooth2) {
+    const ax = Math.floor(a.rows[0].length / 2);
+    g.use("front");
+    if (PET_MARK.upside) g.art(upsideDown(a.rows), a.pal, PET_MARK.hx, PET_MARK.hy + lift, ax, 0, false, k, smooth2);
+    else g.art(a.rows, a.pal, PET_MARK.hx, PET_MARK.hy - lift, ax, a.rows.length, false, k, smooth2);
+  }
+  function drawPetHat(g, hat) {
+    if (!PET_MARK.on) return;
+    onHead(g, PET_HAT_ART[hat], PET_MARK.k, 0, GROW.size !== 1);
+  }
+  function drawPetCrown(g, hat) {
+    if (!PET_MARK.on) return;
+    const lift = hat ? PET_HAT_ART[hat].rows.length * PET_MARK.k : 0;
+    onHead(g, CROWN_ART, PET_MARK.k * CROWN_K, lift, true);
+  }
+  var POSE = { dx: 0, dy: 0, upside: false, turned: false, mouth: false };
+  var ease = (u) => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+  var clamp01 = (u) => Math.max(0, Math.min(1, u));
+  var hop = (s, from, len, h) => s > from && s < from + len ? h * Math.sin(Math.PI * (s - from) / len) : 0;
+  var FETCH = {
+    walk: { land: 0.7, go: [0.7, 1.7], pick: 1.85, back: [2, 3], drop: 4.1 },
+    fly: { land: 0.7, go: [0.2, 0.7], pick: 0.7, back: [0.9, 1.9], drop: 4.1 }
+  };
+  function poseOf(act, kind2, p) {
+    POSE.dx = 0;
+    POSE.dy = 0;
+    POSE.upside = false;
+    POSE.turned = false;
+    POSE.mouth = false;
+    if (!act || p.still) return;
+    const { s } = act;
+    const k = p.k * trickScale(GROW.size);
+    const flyer = FLYERS.has(kind2);
+    if (act.kind === "flip") {
+      const u = clamp01(s / PET_ACT_S.flip);
+      if (flyer) {
+        const th = u * Math.PI * 2;
+        POSE.dx = -p.away * 7 * Math.sin(th) * k;
+        POSE.dy = -7 * (1 - Math.cos(th)) * k;
+        POSE.upside = th > Math.PI * 0.65 && th < Math.PI * 1.35;
+      } else {
+        POSE.dy = -14 * Math.sin(Math.PI * u) * k;
+        POSE.upside = u > 0.32 && u < 0.68;
+      }
+    } else if (act.kind === "fetch") {
+      const f = flyer ? FETCH.fly : FETCH.walk;
+      const out = ease((s - f.go[0]) / (f.go[1] - f.go[0])) - ease((s - f.back[0]) / (f.back[1] - f.back[0]));
+      POSE.dx = p.away * p.back * k * out;
+      if (s > f.go[0] && s < f.go[1]) POSE.turned = p.away < 0;
+      else if (s > f.back[0] && s < f.back[1]) POSE.turned = p.away > 0;
+      POSE.mouth = s >= f.pick && s < f.drop;
+      POSE.dy = -hop(s, 3.2, 0.35, 2) * k;
+    } else if (act.kind === "howl") POSE.dy = -hop(s, 0, 0.3, 3) * k;
+    else if (act.kind === "toss") {
+      const leap = (flyer ? 12 : 26) * p.k * trickScale(GROW.size);
+      const float = 8 * p.k * Math.max(0, tossSwell(s) - 1) / TOSS_SWELL;
+      POSE.dy = -(hop(s, TOSS.leap, TOSS.land - TOSS.leap, leap) + float + hop(s, TOSS.settle, 0.3, 2 * p.k));
+      POSE.dx = s > TOSS.swell && s < TOSS.burp ? Math.sin((s - TOSS.swell) * 6) * 1.5 * p.k : 0;
+      POSE.mouth = false;
+    } else POSE.dy = -(hop(s, 0.8, 0.4, 5) + hop(s, 1.4, 0.3, 3) + hop(s, 1.9, 0.3, 3)) * k;
+  }
+  function beginAct(g, act, kind2, place, procedural = false, fed = 0, hat) {
+    PET_MARK.on = false;
+    GROW.fitted = false;
+    const tossing = act?.kind === "toss" && !place.still;
+    const shown = tossing ? tossFed(fed, act.s) : fed;
+    GROW.size = Math.min(place.most ?? Infinity, petSize(shown)) * (tossing ? tossSwell(act.s) : 1);
+    GROW.full = petFull(shown);
+    GROW.hatRows = hat && !(GROW.full && hat === "crown") ? PET_HAT_ART[hat].rows.length : 0;
+    GROW.flyer = FLYERS.has(kind2);
+    GROW.sky = place.sky ?? -Infinity;
+    GROW.ground = place.ground ?? Infinity;
+    GROW.pen = g;
+    g.behind = GROW.size !== 1;
+    poseOf(act, kind2, place);
+    g.offX = POSE.dx;
+    g.offY = POSE.dy;
+    g.turned = POSE.turned;
+    upside = POSE.upside && !procedural;
+  }
+  var STICK = { rows: ["dddddde"], pal: { d: C.wood, e: C.woodD } };
+  var BISCUIT = { rows: ["b...b", "bbbbb", "b...b"], pal: { b: "#d9a35b" } };
+  function endAct(g, act, kind2, hat, place) {
+    const worn = GROW.full && hat === "crown" ? void 0 : hat;
+    if (worn) drawPetHat(g, worn);
+    if (GROW.full) drawPetCrown(g, worn);
+    const size = GROW.size;
+    GROW.size = 1;
+    GROW.full = false;
+    GROW.pen = null;
+    props(g, act, kind2, place, size);
+    g.behind = false;
+  }
+  var petWordY = (g, y) => Math.max(GROW.sky + 1 - g.offY, y);
+  var underSky = (y, above = 1) => Math.max(GROW.sky + 1 + above, y);
+  function props(g, act, kind2, place, size) {
+    const m2 = PET_MARK;
+    const k = m2.k;
+    const km = place.k * trickScale(size);
+    if (act && m2.on && POSE.mouth) {
+      g.use("front").art(STICK.rows, STICK.pal, m2.hx + (m2.turned ? -2 : 2) * k, m2.hy + 2 * k, 3, 0, false, k);
+    }
+    const dx = g.offX;
+    const dy = g.offY;
+    g.offX = 0;
+    g.offY = 0;
+    g.turned = false;
+    upside = false;
+    if (!act || !m2.on) return;
+    const { s } = act;
+    const flyer = FLYERS.has(kind2);
+    const wordUp = k <= 2 ? 9 * k : 18 + 3 * (k - 2);
+    const word = (w) => tinyText(g.use("front"), w, Math.round(Math.max(1 - g.ox, Math.min(g.w - g.ox - tinyWidth(w) - 1, m2.hx + dx - tinyWidth(w) / 2))), Math.round(Math.max(GROW.sky + 1, m2.hy + dy - wordUp)), C.white);
+    if (act.kind === "howl") {
+      if (place.still || s > 0.3 && s < 2.4) word("AWOO");
+      return;
+    }
+    if (act.kind === "toss") {
+      tossProps(g, s, place, dx, dy, word, km);
+      return;
+    }
+    if (act.kind === "treat") {
+      if (place.still) {
+        g.use("front").art(BISCUIT.rows, BISCUIT.pal, m2.fx + place.away * 7 * km, m2.fy, 2, 3, false, k);
+        word("YUM");
+        return;
+      }
+      if (s < 0.8) {
+        const u = s / 0.8;
+        const to = [m2.hx, m2.hy - 4 * km];
+        g.use("front").art(BISCUIT.rows, BISCUIT.pal, place.hand[0] + (to[0] - place.hand[0]) * u, underSky(place.hand[1] + (to[1] - place.hand[1]) * u - Math.sin(Math.PI * u) * 12 * km, k), 2, 1, false, k);
+      }
+      if (s > 1 && s < 2.8) word("YUM");
+      g.use("fx");
+      const spots = [
+        [-6, -3],
+        [6, -5],
+        [0, -12]
+      ];
+      for (let i = 0; i < spots.length; i++) if (s > 1 + i * 0.3 && s < 3.1) sparkle(g, m2.hx + dx + spots[i][0] * km, underSky(m2.hy + dy + spots[i][1] * km));
+      return;
+    }
+    if (act.kind === "fetch" && !place.still) {
+      const f = flyer ? FETCH.fly : FETCH.walk;
+      const land = flyer ? [m2.hx + place.away * place.back * km, m2.hy + 2 * k] : [m2.fx + place.away * place.back * km, m2.fy - 1];
+      if (s < f.land) {
+        const u = s / f.land;
+        g.use("front").art(STICK.rows, STICK.pal, place.hand[0] + (land[0] - place.hand[0]) * u, underSky(place.hand[1] + (land[1] - place.hand[1]) * u - Math.sin(Math.PI * u) * 14 * km), 3, 0, false, k);
+      } else if (s < f.pick) g.use("front").art(STICK.rows, STICK.pal, land[0], land[1], 3, 0, false, k);
+    }
+  }
+  function tossProps(g, s, place, dx, dy, word, km) {
+    const m2 = PET_MARK;
+    const k = m2.k;
+    if (place.still) {
+      g.use("front").art(BISCUIT.rows, BISCUIT.pal, m2.fx + place.away * 7 * km, m2.fy, 2, 3, false, k);
+      word("BURP");
+      return;
+    }
+    const hx = m2.hx + dx;
+    const hy = m2.hy + dy;
+    if (s >= TOSS.catch && s < TOSS.catch + 0.25) g.use("front").art(BISCUIT.rows, BISCUIT.pal, hx + (m2.turned ? -3 : 3) * k, hy + 2 * k, 2, 1, false, k);
+    if (s >= TOSS.catch && s < TOSS.catch + 0.8) word("CHOMP");
+    if (s >= TOSS.burp && s < TOSS.burp + 0.9) {
+      word("BURP");
+      g.use("fx");
+      const a = s - TOSS.burp;
+      for (let i = 0; i < 4; i++) g.glow(hx + (4 + i * 2 + a * 6) * km * 0.6, underSky(hy - (a * 10 + i) * km * 0.5), (1.5 + a * 2 + i * 0.4) * Math.max(1, km * 0.6), "#dfe4ea", Math.max(0, 0.8 - a * 0.8 - i * 0.12));
+    }
+    g.use("fx");
+    const spots = [
+      [-6, -3],
+      [6, -5],
+      [0, -12]
+    ];
+    for (let i = 0; i < spots.length; i++) if (s > TOSS.sparkle + i * 0.25 && s < PET_ACT_S.toss) sparkle(g, hx + spots[i][0] * km, underSky(hy + spots[i][1] * km));
+  }
+  function sparkle(g, x, y) {
+    g.dot(x, y, C.yellow);
+    g.dot(x - 1, y, C.gold);
+    g.dot(x + 1, y, C.gold);
+    g.dot(x, y - 1, C.gold);
+    g.dot(x, y + 1, C.gold);
+  }
+
+  // ../CrankHog/src/core/avatar/pets.ts
+  var PAL = {
+    pigeon: { g: "#8a94a8", w: "#c9d1dc", n: "#3f8f86", o: C.orange, b: C.dark, f: "#c0604a", d: "#5b616b" },
+    dog: { b: "#8b4a22", e: "#5e2f14", d: "#5e2f14", k: C.ink, t: C.red },
+    crab: { w: C.white, k: C.ink, r: C.red, d: C.redD },
+    goose: { w: C.white, s: C.shade, o: C.orange, k: C.ink },
+    duck: { b: "#8a6a4a", d: "#5a3a1e", k: C.ink, o: C.orange },
+    duckling: { y: "#f5d33a", k: C.ink, o: C.orange },
+    drone: { g: "#8a94a8", k: C.dark, c: C.azure, r: C.red },
+    ghost: { w: "#eef3fa", k: C.ink, o: "#5b616b" },
+    ufo: { c: C.azure, w: C.white, s: "#c9ccd1", d: "#8a94a8", y: C.gold }
+  };
+  var F2 = (t, n = 2) => Math.floor(t / n) % 2;
+  var UFO_GOLD = { ...PAL.ufo, y: C.gold };
+  var UFO_PALE = { ...PAL.ufo, y: "#fff3b0" };
+  function dragonAt(g, x, y, s, P, t, o) {
+    const fit = fitFlyer(y, 15 * s, 5 * s, s * 0.9);
+    const X = grownX(x, 12.3 * s * fit.size, fit.size);
+    dragon2(g, X, fit.y, s * fit.size, P, t, o);
+    markDragon(X, fit.y, s * fit.size);
+  }
+  function phoenix(g, x, y, s0, t) {
+    const fit = fitFlyer(y, 18 * s0, 8 * s0, s0);
+    const s = s0 * fit.size;
+    const cx = grownX(x, 5.4 * s, fit.size);
+    const cy = fit.y;
+    const f = Math.sin(t * 0.55);
+    const S2 = (x2, y2) => [cx + x2 * s, cy + y2 * s];
+    g.use("backfx");
+    g.glow(cx, cy, 16 * s, "#ff9a3a", 0.25);
+    for (let k = 0; k < 18; k++) {
+      const age = (t * 1.2 + k * 1.7) % 22;
+      g.soft(cx - 6 * s - age * 1.8 * s, cy + 1 + Math.sin(age * 0.5 + k) * (1 + age * 0.12), age < 6 ? C.yellow : age < 13 ? "#ff9a3a" : C.red, 1 - age / 22);
+    }
+    g.use("back");
+    wing(g, S2(1, -1.6), S2(-3, -0.8), 15 * s, f, "#e0383b", null, 1, { dth: -0.14, scallops: 4, feather: true });
+    g.use("front");
+    g.taper(bez(S2(-4, 0.5), S2(-10, 3 + f), S2(-16, 2 - f), 10), C.red, 2.4 * s, 0.6);
+    g.taper(bez(S2(-4, 0), S2(-11, -2 - f), S2(-17, -3 + f), 10), C.orange, 2 * s, 0.6);
+    g.ell(cx, cy, 4.8 * s, 2.3 * s, C.orange);
+    g.disc(...S2(5.4, -3), 1.9 * s, "#ff9a3a");
+    g.poly([S2(7, -3.4), S2(9.4, -2.6), S2(7, -2)], C.gold);
+    wing(g, S2(1.6, -1.4), S2(-2.6, -0.4), 16 * s, f, "#ffb347", C.red, 1, { scallops: 4, feather: true });
+    g.use("fx");
+    g.dot(...S2(6, -3.4), C.ink);
+    markPhoenix(cx, cy, s);
+  }
+  var headTo = null;
+  var grownX = (x, head2, size) => size === 1 ? x : headTo === null ? x - head2 / size * 0.5 * (size - 1) : x + (headTo - head2 - x) * Math.min(1, (size - 1) / 3);
+  var DRAW = {
+    pigeon: (g, x, y, t, o) => petArt(g.use("front"), ART.pigeon[F2(t)], PAL.pigeon, x, y - [0, 1, 0, 0][t % 4] * o.k, 4, 6, o.k),
+    dog: (g, x, y, t, o) => petArt(g.use("front"), ART.dog[t % 2], PAL.dog, x, y, 8, 5, o.k),
+    crab: (g, x, y, t, o) => petArt(g.use("front"), ART.crab[t % 2], PAL.crab, x + Math.round(Math.sin(t * 0.3) * 2), y, 4, 6, o.k),
+    goose(g, x, y, t, o) {
+      petArt(g.use("front"), ART.goose[F2(t)], PAL.goose, x, y, 7, 10, o.k);
+      if (!o.quiet && t > 0 && t % 30 < 8) tinyText(g, "HONK", x - 8, petWordY(g, y - 11 * o.k * petGrow() - 8), C.white);
+    },
+    ducks(g, x, y, t, o) {
+      petArt(g.use("front"), ART.duck[F2(t)], PAL.duck, x, y, 4, 6, o.k);
+      for (let i = 0; i < 2; i++) petArt(g, ART.duckling[(F2(t) + i) % 2], PAL.duckling, x - (8 + i * 6) * o.k * petGrow(), y, 2, 4, o.k, false);
+    },
+    drone(g, x, y, t, o) {
+      const b2 = Math.round(Math.sin(t * 0.5) * 1.5);
+      petArt(g.use("front"), ART.drone[t % 2], PAL.drone, x, y + b2, 5, 3, o.k);
+      if (t > 0 && t % 40 < 2) g.use("fx").glow(x, y + b2, 8 * o.k, C.white, 0.9);
+    },
+    ghost(g, x, y, t, o) {
+      const b2 = Math.round(Math.sin(t * 0.4) * 2);
+      petArt(g.use("front"), ART.ghost[F2(t, 3)], PAL.ghost, x, y + b2, 5, 7, o.k);
+      g.use("backfx").glow(x, y - 4 * o.k + b2, 8 * o.k, "#bfe9ff", 0.25);
+    },
+    hatchling(g, x, y, t, o) {
+      const s = (o.s ?? 0.6) * fitFlyer(y, 21 * (o.s ?? 0.6), 0, (o.s ?? 0.6) * 0.9, true).size;
+      const hop2 = [0, 1, 2, 2, 1, 0, 0, 0][t % 8] * s / 0.6;
+      dragon2(g, x, y - 5.3 * s - hop2, s, DRAGON, t, { walk: true, shell: true, wingK: 0.5, speed: 1.6 });
+      markDragon(x, y - 5.3 * s - hop2, s);
+    },
+    ufo(g, x, y, t, o) {
+      const b2 = Math.round(Math.sin(t * 0.4) * 1.5);
+      petArt(g.use("front"), ART.ufo, Math.floor(t / 13) % 2 ? UFO_GOLD : UFO_PALE, x, y + b2, 6, 4, o.k);
+    },
+    drake: (g, x, y, t, o) => dragonAt(g, x, y + Math.round(Math.sin(t * 0.3) * 1.5), o.s ?? 0.5, DRAGON, t, { speed: 0.9 }),
+    geese(g, x, y, t, o) {
+      fitPicture(ART.goose[0], y - 3, 10, o.k);
+      if (o.gang) {
+        const far = o.gang;
+        far.pen.use("back");
+        [
+          [far.x, far.y],
+          [far.x - 11, far.y + 1]
+        ].forEach(([gx, gy], i) => far.pen.art(ART.goose[(F2(t) + i) % 2], PAL.goose, gx, gy, 7, 10));
+      } else
+        [
+          [x - 9 * o.k * petGrow(), y - 3],
+          [x + 8 * o.k * petGrow(), y - 2]
+        ].forEach(([gx, gy], i) => petArt(g.use("front"), ART.goose[(F2(t) + i + 1) % 2], PAL.goose, gx, gy, 7, 10, o.k, false));
+      petArt(g.use("front"), ART.goose[F2(t)], PAL.goose, x, y, 7, 10, o.k);
+      if (!o.quiet && t > 0 && t % 24 < 7) tinyText(g, "HONK", x - 8, petWordY(g, y - 11 * o.k * petGrow() - 8), C.white);
+    },
+    dragon: (g, x, y, t, o) => dragonAt(g, x, y + Math.round(Math.sin(t * 0.25) * 2), o.s ?? 0.75, DRAGON, t, { speed: 0.5 }),
+    elder: (g, x, y, t, o) => dragonAt(g, x, y + Math.round(Math.sin(t * 0.2) * 2), o.s ?? 1.05, ELDER, t, { speed: 0.35 }),
+    phoenix: (g, x, y, t, o) => phoenix(g, x, y + Math.round(Math.sin(t * 0.3) * 2), o.s ?? 0.7, t),
+    shark: (g, x, y, t, o) => petArt(g.use("front"), ART.shark[F2(t)], SHARK, x, y, 9, 11, o.k),
+    croc: (g, x, y, t, o) => petArt(g.use("front"), ART.croc[t % 2], CROC, x, y + Math.round(Math.sin(t * 0.35) * 1.5), 14, 5, o.k)
+  };
+  var BESIDE = {
+    pigeon: [107, 113, 0, 2],
+    crab: [107, 113, 0, 2],
+    goose: [106, 113, 0, 2],
+    dog: [44, 116, 0, 2],
+    ducks: [62, 116, 0, 2],
+    hatchling: [40, 116, 1, 1],
+    geese: [106, 113, 0, 2],
+    drone: [106, 36, 0, 2],
+    ghost: [107, 94, 0, 2],
+    ufo: [100, 13, 0, 2],
+    drake: [30, 46, 0.85, 1],
+    dragon: [34, 30, 1.1, 1],
+    elder: [38, 36, 1.45, 1],
+    phoenix: [32, 26, 1, 1],
+    shark: [46, 116, 0, 2],
+    croc: [40, 22, 0, 1]
+  };
+  var PODIUM_W = 144;
+  var PODIUM_CROP = { x: 50, y: 13, w: PODIUM_W - 50, h: 104 };
+  var PROCEDURAL = /* @__PURE__ */ new Set(["hatchling", "drake", "dragon", "elder", "phoenix"]);
+  function petAlone(pet, x, y, t, w, h, act, still, room2) {
+    if (pet.kind === "none") return null;
+    const id = pet.kind;
+    const [, , s, k] = BESIDE[id];
+    const pen = penFor(`alone:${w}x${h}`, w, h);
+    headTo = null;
+    const at2 = { k: k || 1, away: -1, back: 14, hand: [x + 24, y - 40], still, ...room2 };
+    beginAct(pen, act, id, at2, PROCEDURAL.has(id), pet.fed ?? 0, pet.hat);
+    DRAW[id](pen, x, y, Math.max(0, Math.floor(t)), { s: s || void 0, k: k || 1, quiet: true });
+    endAct(pen, act, id, pet.hat, at2);
+    pen.outline();
+    return pen;
+  }
+  var pens = /* @__PURE__ */ new Map();
+  function penFor(key, w, h) {
+    let pen = pens.get(key);
+    if (!pen) {
+      pen = new Pen({ x0: 0, x1: w, y0: 0, y1: h });
+      pens.set(key, pen);
+    }
+    pen.reset();
+    pen.world();
+    return pen;
+  }
+  function layPetBehind(art, pen) {
+    const { back, front, backfx, fx, pet, petfx } = pen.layers;
+    for (let y = 0; y < Math.min(art.h, pen.h); y++)
+      for (let x = 0; x < Math.min(art.w, pen.w); x++) {
+        const i = y * art.w + x;
+        if (alpha(art.px[i])) continue;
+        const j = y * pen.w + x;
+        const v = front[j] || back[j] || pet[j] || fx[j] || backfx[j] || petfx[j] || 0;
+        if (v) art.px[i] = v;
+      }
+  }
+
+  // ../CrankHog/src/core/battles/arena-pet.ts
+  var W = 160;
+  var H = 150;
+  var FEET = 140;
+  var FLY = 80;
+  function lockerKind(id) {
+    const k = id.startsWith("pet.") ? id.slice(4) : id;
+    const known = ["pigeon", "dog", "crab", "goose", "ducks", "drone", "ghost", "hatchling", "ufo", "drake", "geese", "dragon", "elder", "phoenix", "shark", "croc"];
+    return known.includes(k) ? k : null;
+  }
+  function arenaPetArt(id, t = 0) {
+    const kind2 = lockerKind(id);
+    if (!kind2) return null;
+    const flies = petFlies(kind2);
+    const pen = petAlone({ kind: kind2 }, W / 2, flies ? FLY : FEET, t, W, H, null, true, { sky: 0, ground: FEET });
+    if (!pen) return null;
+    const full = new Art(W, H);
+    layPetBehind(full, pen);
+    let x0 = W;
+    let y0 = H;
+    let x1 = -1;
+    let y1 = -1;
+    for (let y = 0; y < H; y++)
+      for (let x = 0; x < W; x++)
+        if (alpha(full.px[y * W + x] ?? 0)) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+    if (x1 < 0) return null;
+    const art = new Art(x1 - x0 + 1, y1 - y0 + 1);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) art.px[(y - y0) * art.w + (x - x0)] = full.px[y * W + x] ?? 0;
+    return { art, flies };
+  }
+
+  // ../CrankHog/src/core/battles/arena-script.ts
+  var other = (s) => s === "a" ? "b" : "a";
+  var pctOf = (p) => p.stats.legs > 0 ? Math.max(0, Math.min(100, p.legs / p.stats.legs * 100)) : 0;
+  function arenaPet(bout, side) {
+    const s = bout[side];
+    const p = s.pets[s.active];
+    return { id: p.id, name: p.name, type: p.type, level: p.level, pct: pctOf(p) };
+  }
+  function arenaBeats(before, log, after) {
+    const live = { a: before.a.pets.map((p) => ({ ...p })), b: before.b.pets.map((p) => ({ ...p })) };
+    const active = { a: before.a.active, b: before.b.active };
+    const pet = (side) => live[side][active[side]];
+    const show = (side) => {
+      const p = pet(side);
+      return { id: p.id, name: p.name, type: p.type, level: p.level, pct: pctOf(p) };
+    };
+    const hurt2 = (side, damage) => {
+      const p = pet(side);
+      live[side][active[side]] = { ...p, legs: Math.max(0, p.legs - damage) };
+      return pctOf(live[side][active[side]]);
+    };
+    const beats = [];
+    const later = [];
+    let open = null;
+    const close = () => {
+      if (open) beats.push(open);
+      open = null;
+      beats.push(...later);
+      later.length = 0;
+    };
+    const bringIn = (side, id) => {
+      if (pet(side).id === id && pet(side).legs > 0) return;
+      const i = live[side].findIndex((p) => p.id === id && p.legs > 0);
+      if (i < 0) return;
+      active[side] = i;
+      beats.push({ k: "in", side, pet: show(side) });
+    };
+    let won = false;
+    for (const e of log) {
+      switch (e.k) {
+        case "move":
+          close();
+          bringIn(e.side, e.pet);
+          open = { k: "move", side: e.side, move: e.move, clean: e.clean, hits: [], reflect: null, heal: null, effects: [] };
+          break;
+        case "rest":
+          close();
+          bringIn(e.side, e.pet);
+          beats.push({ k: "rest", side: e.side, why: e.why });
+          break;
+        case "hit": {
+          const pct = hurt2(other(e.side), e.damage);
+          open?.hits.push({ damage: e.damage, eff: e.eff, blocked: e.blocked, pct });
+          break;
+        }
+        case "reflect": {
+          const pct = hurt2(other(e.side), e.damage);
+          if (open) open.reflect = { damage: e.damage, pct };
+          break;
+        }
+        case "heal": {
+          live[e.side] = live[e.side].map((p) => p.legs <= 0 ? p : { ...p, legs: Math.min(p.stats.legs, p.legs + Math.round(p.stats.legs * 0.4)) });
+          if (open) open.heal = { amount: e.amount, pct: pctOf(pet(e.side)) };
+          break;
+        }
+        case "effect":
+          if (open && e.effect !== "teamHeal40") open.effects.push(e.effect);
+          break;
+        case "bonk":
+          ;
+          (open ? later : beats).push({ k: "bonk", side: e.side });
+          break;
+        case "extra": {
+          close();
+          const pct = hurt2(other(e.side), e.damage);
+          beats.push({ k: "extra", side: e.side, name: e.name, damage: e.damage, eff: e.eff, pct });
+          break;
+        }
+        case "in":
+          close();
+          bringIn(e.side, e.pet);
+          break;
+        case "win":
+          close();
+          won = true;
+          beats.push({ k: "win", side: e.side });
+          break;
+      }
+    }
+    close();
+    for (const side of ["a", "b"]) {
+      const s = after[side];
+      const p = s.pets[s.active];
+      if (p.legs > 0 && (active[side] !== s.active || pet(side).id !== p.id)) {
+        active[side] = s.active;
+        live[side] = s.pets.map((q) => ({ ...q }));
+        const i = won ? beats.findIndex((b2) => b2.k === "win") : -1;
+        const beat = { k: "in", side, pet: show(side) };
+        if (i >= 0) beats.splice(i, 0, beat);
+        else beats.push(beat);
+      }
+    }
+    if (after.winner && !won) beats.push({ k: "win", side: after.winner });
+    return beats;
+  }
+
+  // ../CrankHog/src/core/battles/clean.ts
+  var MIN_CLEAN = 0.5;
+  var MAX_CLEAN = 1.15;
+  var ERG_MAX_CLEAN = 1;
+  var MIN_COVERAGE = 0.6;
+  var OVERCOOKED_OVER = 0.1;
+  var CLEAN_BONUS_AT = 1.05;
+  var watts = (pct, ftp) => pct * ftp / 100;
+  function cleanFromInBand(inBand, erg = false) {
+    const f = Math.min(1, Math.max(0, inBand));
+    const c = MIN_CLEAN + (MAX_CLEAN - MIN_CLEAN) * f ** 1.5;
+    return Math.round(Math.min(erg ? ERG_MAX_CLEAN : MAX_CLEAN, c) * 100) / 100;
+  }
+  function partInBand(p, s, ftp) {
+    const w = s.watts;
+    if (w < watts(p.lo, ftp)) return false;
+    if (p.hi !== null && w > watts(p.hi, ftp)) return false;
+    const rpm = s.rpm;
+    if (rpm === null || rpm === void 0) return true;
+    if (p.rpmMin !== void 0 && rpm < p.rpmMin) return false;
+    if (p.rpmMax !== void 0 && rpm > p.rpmMax) return false;
+    return true;
+  }
+  function judgeAsk(move, samples, battleFtp2, opts = {}) {
+    let t = 0;
+    let seen = 0;
+    let read = 0;
+    let inBand = 0;
+    let over = 0;
+    let overN = 0;
+    let ergN = 0;
+    for (const p of move.ask) {
+      for (let i = 0; i < p.s; i++, t++) {
+        seen++;
+        const s = samples[t];
+        if (!s || s.watts === null || !Number.isFinite(s.watts)) continue;
+        read++;
+        if (s.erg) ergN++;
+        if (partInBand(p, s, battleFtp2)) inBand++;
+        if (p.hi !== null) {
+          over += s.watts / watts(p.hi, battleFtp2) - 1;
+          overN++;
+        }
+      }
+      t += p.restS ?? 0;
+    }
+    if (seen === 0 || battleFtp2 <= 0 || read / seen < MIN_COVERAGE) return { judged: false, clean: MIN_CLEAN, inBand: 0, overcooked: false };
+    const share = inBand / read;
+    return { judged: true, clean: cleanFromInBand(share, opts.erg || ergN * 2 > read), inBand: share, overcooked: overN > 0 && over / overN > OVERCOOKED_OVER };
+  }
+  function battleFtp(...candidates) {
+    let best = null;
+    for (const c of candidates) if (typeof c === "number" && Number.isFinite(c) && c > 0 && (best === null || c > best)) best = c;
+    return best === null ? null : Math.round(best);
+  }
+
+  // ../CrankHog/src/core/battles/moves.ts
+  var m = (id, name, type, kind2, power, grit, ask, effects, does) => ({ id, name, type, kind: kind2, power, grit, ask, effects, does });
+  var PUSH_ON = "push-on";
+  var MOVES = [
+    { ...m(PUSH_ON, "Push on", "diesel", "strike", 25, 0, [{ s: 30, lo: 75, hi: 90 }], ["hit"], "A light hit any pet can make, with no charge."), free: true },
+    m("snap", "Snap", "sprint", "strike", 40, 2, [{ s: 8, lo: 150, hi: null }], ["hit"], "Quick hit."),
+    m("jump", "Jump", "sprint", "strike", 65, 4, [{ s: 15, lo: 130, hi: null }], ["hit"], "Solid hit."),
+    m("double-kick", "Double kick", "sprint", "strike", 45, 6, [{ s: 8, lo: 150, hi: null, restS: 20 }, { s: 8, lo: 150, hi: null }], ["hit", "twoHits"], "Two hits."),
+    m("rattle", "Rattle", "sprint", "trick", 0, 3, [{ s: 12, lo: 140, hi: null }], ["foeGritUp2"], "Foe's next move costs 2 more Grit."),
+    m("root", "Root", "climb", "strike", 55, 3, [{ s: 40, lo: 105, hi: 115, rpmMax: 75 }], ["hit"], "Steady hit."),
+    m("grind-down", "Grind down", "climb", "strike", 80, 5, [{ s: 60, lo: 100, hi: 108, rpmMax: 70 }], ["hit", "foeGuardDown"], "Hit, and the foe's Guard down a step."),
+    m("dig-in", "Dig in", "climb", "guard", 0, 3, [{ s: 45, lo: 95, hi: 105, rpmMax: 75 }], ["blockHalf"], "Blocks half of this round."),
+    m("switchback", "Switchback", "climb", "trick", 0, 3, [{ s: 10, lo: 120, hi: null, restS: 0 }, { s: 10, lo: 85, hi: 95, restS: 0 }, { s: 10, lo: 120, hi: null, restS: 0 }, { s: 10, lo: 85, hi: 95, restS: 0 }, { s: 10, lo: 120, hi: null, restS: 0 }, { s: 10, lo: 85, hi: 95 }], ["foeSnapDown"], "The foe's Snap down for 2 rounds."),
+    m("steady-drip", "Steady drip", "diesel", "strike", 35, 1, [{ s: 60, lo: 85, hi: 92 }], ["hit", "gritBack1"], "Light hit, 1 Grit back."),
+    m("long-pull", "Long pull", "diesel", "strike", 75, 5, [{ s: 60, lo: 92, hi: 98 }], ["hit", "ignoresGuard"], "Hit that goes through a guard."),
+    m("draft", "Draft", "diesel", "guard", 0, 0, [{ s: 60, lo: 55, hi: 70 }], ["halfDamage", "gritBack2"], "Half damage this round, 2 Grit back."),
+    m("tempo-wall", "Tempo wall", "diesel", "guard", 0, 3, [{ s: 60, lo: 80, hi: 90 }], ["reflectQuarter"], "Sends back a quarter of the hit."),
+    m("whirl", "Whirl", "spin", "strike", 45, 2, [{ s: 30, lo: 75, hi: 90, rpmMin: 105 }], ["hit"], "Hit."),
+    m("cyclone", "Cyclone", "spin", "strike", 75, 5, [{ s: 45, lo: 85, hi: 95, rpmMin: 110 }], ["hit", "goesFirst"], "Hit, goes first."),
+    m("spin-up", "Spin-up", "spin", "trick", 0, 2, [{ s: 8, lo: 60, hi: null, rpmMin: 120, restS: 20 }, { s: 8, lo: 60, hi: null, rpmMin: 120, restS: 20 }, { s: 8, lo: 60, hi: null, rpmMin: 120 }], ["snapUp"], "Snap up for 2 rounds."),
+    m("smooth-operator", "Smooth operator", "spin", "guard", 0, 3, [{ s: 60, lo: 85, hi: 95, rpmMin: 95, rpmMax: 100 }], ["guardUp"], "Guard up for 2 rounds."),
+    // Power skills: earned by a riding feat, cost 8 Grit.
+    m("threshold-blast", "Threshold blast", "climb", "skill", 150, 8, [{ s: 120, lo: 100, hi: 105 }], ["hit", "ignoresGuard"], "150 power, goes through a guard."),
+    m("breakaway", "Breakaway", "sprint", "skill", 130, 8, [{ s: 15, lo: 160, hi: null }], ["hit", "goesFirst"], "130 power, always goes first."),
+    m("breakthrough", "Breakthrough", "sprint", "skill", 0, 8, [{ s: 60, lo: 110, hi: null }], ["nextTwoDouble"], "Your next two hits count double."),
+    m("second-wind", "Second wind", "diesel", "skill", 0, 8, [{ s: 120, lo: 75, hi: 85 }], ["teamHeal40"], "Every pet on your team gets 40 % of its Legs back."),
+    m("wall-of-legs", "Wall of legs", "climb", "skill", 0, 8, [{ s: 60, lo: 105, hi: null, rpmMax: 70 }], ["blockAll2"], "Blocks every hit for 2 rounds.")
+  ];
+  var BY_ID = new Map(MOVES.map((x) => [x.id, x]));
+  function moveById(id) {
+    return BY_ID.get(id);
+  }
+  function askSeconds(move) {
+    return move.ask.reduce((a, p) => a + p.s + (p.restS ?? 0), 0);
+  }
+
+  // ../CrankHog/src/core/battles/bank.ts
+  var MAX_CHARGES = 3;
+  var PASS_CLEAN = 0.85;
+  var charges = (bank, moveId) => Math.max(0, Math.min(MAX_CHARGES, bank[moveId] ?? 0));
+  function effortsIn(move, ride, ftp, opts = {}) {
+    const len = askSeconds(move);
+    const first = move.ask[0];
+    const out = [];
+    if (!first || len <= 0 || ftp <= 0) return out;
+    const floor2 = first.lo * ftp / 100;
+    for (let t = 0; t + len <= ride.length; t++) {
+      const w = ride[t]?.watts;
+      if (w === null || w === void 0 || w < floor2) continue;
+      const j = judgeAsk(move, ride.slice(t, t + len), ftp, opts);
+      if (j.judged && j.clean >= PASS_CLEAN) {
+        out.push({ moveId: move.id, atS: t, clean: j.clean });
+        t += len - 1;
+      }
+    }
+    return out;
+  }
+  function bankRide(bank, ride, ftp, moveIds, opts = {}) {
+    const next = { ...bank };
+    const banked = [];
+    for (const id of moveIds) {
+      const move = moveById(id);
+      if (!move || move.free) continue;
+      const room2 = MAX_CHARGES - charges(next, id);
+      if (room2 <= 0) continue;
+      const found = effortsIn(move, ride, ftp, opts).slice(0, room2);
+      if (found.length) next[id] = charges(next, id) + found.length;
+      banked.push(...found);
+    }
+    return { bank: next, banked };
+  }
+  function spend(bank, moveId) {
+    if (moveById(moveId)?.free) return bank;
+    const n = charges(bank, moveId);
+    return n > 0 ? { ...bank, [moveId]: n - 1 } : null;
+  }
+  function samplesOf(records) {
+    return records.map((r) => ({ watts: r.power, rpm: r.cadence, erg: r.targetW !== null }));
+  }
+  var BANKABLE = MOVES.filter((m2) => !m2.free).map((m2) => m2.id);
+  var KEPT_RIDES = 60;
+  var EMPTY_BANK_RECORD = { charges: {}, rides: {} };
+  var isBanked = (b2) => typeof b2 === "object" && b2 !== null && typeof b2.moveId === "string" && Number.isFinite(b2.atS) && Number.isFinite(b2.clean);
+  function readBankRecord(value) {
+    if (typeof value !== "object" || value === null) return EMPTY_BANK_RECORD;
+    const v = value;
+    const chargesOut = {};
+    if (typeof v.charges === "object" && v.charges !== null) {
+      for (const [id, n] of Object.entries(v.charges)) {
+        if (moveById(id) && typeof n === "number" && Number.isFinite(n)) chargesOut[id] = Math.max(0, Math.min(MAX_CHARGES, Math.floor(n)));
+      }
+    }
+    const rides = {};
+    if (typeof v.rides === "object" && v.rides !== null) {
+      for (const [id, list] of Object.entries(v.rides)) if (Array.isArray(list)) rides[id] = list.filter(isBanked);
+    }
+    return { charges: chargesOut, rides };
+  }
+  function bankSavedRide(record, rideId, ride, ftp) {
+    if (rideId in record.rides) return { record, banked: null };
+    const { bank, banked } = bankRide(record.charges, ride, ftp, BANKABLE);
+    const ids = [...Object.keys(record.rides), rideId].slice(-KEPT_RIDES);
+    const rides = {};
+    for (const id of ids) rides[id] = id === rideId ? banked : record.rides[id] ?? [];
+    return { record: { charges: bank, rides }, banked };
+  }
+
+  // ../CrankHog/src/core/battles/stats.ts
+  var MAX_LEVEL = 100;
+  var HARDEST_UNLOCK_MIN = 15e4;
+  var RANKED_LEVEL = 50;
+  var STAT_KEYS = ["legs", "punch", "guard", "snap"];
+  function levelOneShare(unlockMin) {
+    const m2 = Math.max(0, Number.isFinite(unlockMin) ? unlockMin : 0);
+    return Math.min(1, 0.07 + 0.6 * Math.sqrt(m2 / HARDEST_UNLOCK_MIN));
+  }
+  function clampLevel(level) {
+    if (!Number.isFinite(level)) return 1;
+    return Math.min(MAX_LEVEL, Math.max(1, Math.floor(level)));
+  }
+  function statAt(base, level, unlockMin) {
+    const share = levelOneShare(unlockMin);
+    const L = clampLevel(level);
+    return Math.round(2 * base * (share + (1 - share) * (L - 1) / (MAX_LEVEL - 1)));
+  }
+  function statsAt(base, level, unlockMin) {
+    return {
+      legs: statAt(base.legs, level, unlockMin),
+      punch: statAt(base.punch, level, unlockMin),
+      guard: statAt(base.guard, level, unlockMin),
+      snap: statAt(base.snap, level, unlockMin)
+    };
+  }
+  var statTotal = (s) => s.legs + s.punch + s.guard + s.snap;
+
+  // ../CrankHog/src/core/battles/types.ts
+  var BATTLE_TYPES = ["sprint", "climb", "diesel", "spin"];
+  var BEATS = { sprint: "diesel", diesel: "climb", climb: "spin", spin: "sprint" };
+  var SUPER = 1.5;
+  var RESISTED = 0.67;
+  function effectiveness(move, target) {
+    if (BEATS[move] === target) return SUPER;
+    if (BEATS[target] === move) return RESISTED;
+    return 1;
+  }
+
+  // ../CrankHog/src/core/battles/bout.ts
+  var TEAM_SIZE = 3;
+  var START_GRIT = 4;
+  var MAX_GRIT = 10;
+  var GRIT_A_ROUND = 2;
+  var DAMAGE_SCALE = 0.6;
+  var FLOOR_DRAIN_A_SECOND = 0.02;
+  var FLOOR_SHARE = 0.5;
+  var GLANCE = 0.5;
+  var NO_MODS = { guardUp: 0, snapUp: 0, snapDown: 0, guardDown: 0, gritTax: 0, doubleHits: 0, blockAll: 0 };
+  function petForBout(def, opts = {}) {
+    const level = opts.level ?? (opts.levelCap !== void 0 ? Math.min(def.level, opts.levelCap) : def.level);
+    const stats = statsAt(def.base, level, def.unlockMin);
+    return { id: def.id, name: def.name, type: def.type, level, stats, legs: stats.legs, moves: [...def.moves.filter((id) => id !== PUSH_ON).slice(0, 5), PUSH_ON] };
+  }
+  function newBout(a, b2) {
+    if (!a.length || !b2.length) throw new Error("A bout needs a pet on each side");
+    const side = (pets2) => ({ pets: pets2.slice(0, TEAM_SIZE), active: 0, grit: START_GRIT, mods: NO_MODS });
+    return { a: side(a), b: side(b2), round: 1, winner: null };
+  }
+  var other2 = (s) => s === "a" ? "b" : "a";
+  var activePet = (side) => side.pets[side.active];
+  var costOf = (side, move) => move.grit + side.mods.gritTax;
+  function canUse(side, moveId) {
+    const move = moveById(moveId);
+    return !!move && activePet(side).moves.includes(moveId) && side.grit >= costOf(side, move);
+  }
+  var effSnap = (s) => activePet(s).stats.snap * (s.mods.snapUp > 0 ? 1.5 : 1) * (s.mods.snapDown > 0 ? 0.67 : 1);
+  var effGuard = (s) => activePet(s).stats.guard * (s.mods.guardUp > 0 ? 1.5 : 1) * 0.85 ** s.mods.guardDown;
+  function strikeDamage(power, punch, guard, eff, clean) {
+    if (power <= 0) return 0;
+    return Math.max(1, Math.round(DAMAGE_SCALE * (power / 100) * punch * Math.sqrt(punch / Math.max(1, guard)) * eff * clean));
+  }
+  var thaw = (s) => ({ pets: s.pets.map((p) => ({ ...p })), active: s.active, grit: s.grit, mods: { ...s.mods } });
+  var freeze = (s) => ({ pets: s.pets, active: s.active, grit: s.grit, mods: { ...s.mods } });
+  function hurt(live, side, damage, log) {
+    const s = live[side];
+    const p = s.pets[s.active];
+    const legs = Math.max(0, p.legs - damage);
+    s.pets[s.active] = { ...p, legs };
+    if (legs === 0) log.push({ k: "bonk", side, pet: p.id });
+  }
+  function nextIn(live, side, log) {
+    const s = live[side];
+    if (s.pets[s.active].legs > 0) return true;
+    const i = s.pets.findIndex((p) => p.legs > 0);
+    if (i < 0) return false;
+    s.active = i;
+    s.mods = { ...NO_MODS, gritTax: s.mods.gritTax };
+    log.push({ k: "in", side, pet: s.pets[i].id });
+    return true;
+  }
+  function playRound(bout, actA, actB, opts = {}) {
+    if (bout.winner) return { bout, log: [] };
+    const log = [];
+    const live = { a: thaw(bout.a), b: thaw(bout.b) };
+    const acts = { a: null, b: null };
+    const cleanOf = { a: 0, b: 0 };
+    const said = { a: null, b: null };
+    for (const side of ["a", "b"]) {
+      const act = side === "a" ? actA : actB;
+      const s = freeze(live[side]);
+      const pet = activePet(s);
+      if (!act) continue;
+      const move = moveById(act.moveId);
+      if (!move || !pet.moves.includes(move.id)) {
+        log.push({ k: "rest", side, pet: pet.id, why: "unknown" });
+        continue;
+      }
+      if (!canUse(s, move.id)) {
+        log.push({ k: "rest", side, pet: pet.id, why: "grit" });
+        continue;
+      }
+      const clean = Math.min(1.15, Math.max(MIN_CLEAN, Number.isFinite(act.clean) ? act.clean : MIN_CLEAN));
+      live[side].grit -= costOf(s, move);
+      live[side].mods.gritTax = act.overcooked ? 1 : 0;
+      acts[side] = { move, clean, overcooked: !!act.overcooked };
+      cleanOf[side] = clean;
+      said[side] = { k: "move", side, pet: pet.id, move: move.id, clean };
+    }
+    const guard = { a: { half: false, blockHalf: false, reflect: false }, b: { half: false, blockHalf: false, reflect: false } };
+    for (const side of ["a", "b"]) {
+      const act = acts[side];
+      if (!act) continue;
+      for (const e of act.move.effects) {
+        if (e === "halfDamage") guard[side].half = true;
+        if (e === "blockHalf") guard[side].blockHalf = true;
+        if (e === "reflectQuarter") guard[side].reflect = true;
+        if (e === "gritBack2") live[side].grit += 2;
+        if (e === "guardUp") live[side].mods.guardUp = 3;
+        if (e === "blockAll2") live[side].mods.blockAll = 3;
+      }
+    }
+    const first = (() => {
+      const fa = acts.a?.move.effects.includes("goesFirst") ?? false;
+      const fb = acts.b?.move.effects.includes("goesFirst") ?? false;
+      if (fa !== fb) return fa ? "a" : "b";
+      const sa = effSnap(freeze(live.a));
+      const sb = effSnap(freeze(live.b));
+      if (sa !== sb) return sb > sa ? "b" : "a";
+      return bout.round % 2 === 1 ? "a" : "b";
+    })();
+    for (const side of [first, other2(first)]) {
+      const act = acts[side];
+      if (!act) continue;
+      const me = live[side];
+      if (me.pets[me.active].legs <= 0) continue;
+      if (said[side]) log.push(said[side]);
+      const foeId = other2(side);
+      const foe = live[foeId];
+      const { move, clean } = act;
+      const fx = move.effects;
+      if (move.power > 0) {
+        const hits = fx.includes("twoHits") ? 2 : 1;
+        for (let h = 0; h < hits; h++) {
+          const target = foe.pets[foe.active];
+          if (target.legs <= 0) break;
+          const atk = me.pets[me.active];
+          const pierce = fx.includes("ignoresGuard");
+          const eff = effectiveness(move.type, target.type) * (target.glances === move.type ? GLANCE : 1);
+          let dmg = strikeDamage(move.power, atk.stats.punch, pierce ? atk.stats.punch : effGuard(freeze(foe)), eff, clean);
+          if (me.mods.doubleHits > 0) {
+            dmg *= 2;
+            me.mods.doubleHits--;
+          }
+          let blocked = false;
+          if (foe.mods.blockAll > 0) {
+            dmg = 0;
+            blocked = true;
+          } else if (!pierce && (guard[foeId].half || guard[foeId].blockHalf)) {
+            dmg = Math.round(dmg / 2);
+            blocked = true;
+          }
+          log.push({ k: "hit", side, target: target.id, damage: dmg, eff, blocked });
+          hurt(live, foeId, dmg, log);
+          if (!pierce && guard[foeId].reflect && dmg > 0) {
+            const back = Math.round(dmg / 4);
+            log.push({ k: "reflect", side: foeId, target: atk.id, damage: back });
+            hurt(live, side, back, log);
+          }
+        }
+      }
+      for (const e of fx) {
+        if (e === "gritBack1") live[side].grit += 1;
+        else if (e === "foeGritUp2") foe.mods.gritTax += 2;
+        else if (e === "foeGuardDown") foe.mods.guardDown = Math.min(3, foe.mods.guardDown + 1);
+        else if (e === "foeSnapDown") foe.mods.snapDown = 3;
+        else if (e === "snapUp") me.mods.snapUp = 3;
+        else if (e === "nextTwoDouble") me.mods.doubleHits = 2;
+        else if (e === "teamHeal40") {
+          let healed = 0;
+          me.pets = me.pets.map((p) => {
+            if (p.legs <= 0) return p;
+            const legs = Math.min(p.stats.legs, p.legs + Math.round(p.stats.legs * 0.4));
+            healed += legs - p.legs;
+            return { ...p, legs };
+          });
+          log.push({ k: "heal", side, amount: healed });
+        } else continue;
+        log.push({ k: "effect", side, effect: e });
+      }
+    }
+    for (const x of opts.extra ?? []) {
+      const foeId = other2(x.side);
+      const target = live[foeId].pets[live[foeId].active];
+      if (target.legs <= 0) continue;
+      const eff = effectiveness(x.type, target.type);
+      const full = live[foeId].mods.blockAll > 0 ? 0 : strikeDamage(x.power, x.punch, effGuard(freeze(live[foeId])), eff, 1);
+      const damage = Math.round(full * (1 - Math.min(1, Math.max(0, x.deflected ?? 0))));
+      log.push({ k: "extra", side: x.side, name: x.name, target: target.id, damage, eff });
+      hurt(live, foeId, damage, log);
+    }
+    for (const side of ["a", "b"]) {
+      const s = live[side];
+      s.grit = Math.min(MAX_GRIT, s.grit + GRIT_A_ROUND + (acts[side] && cleanOf[side] >= CLEAN_BONUS_AT ? 1 : 0));
+      for (const k of ["guardUp", "snapUp", "snapDown", "blockAll"]) s.mods[k] = Math.max(0, s.mods[k] - 1);
+    }
+    let winner = null;
+    const aLeft = nextIn(live, "a", log);
+    const bLeft = nextIn(live, "b", log);
+    if (!aLeft || !bLeft) {
+      winner = aLeft ? "a" : bLeft ? "b" : first;
+      log.push({ k: "win", side: winner });
+    }
+    return { bout: { a: freeze(live.a), b: freeze(live.b), round: bout.round + 1, winner }, log };
+  }
+  function drainFloor(bout, side, seconds) {
+    if (bout.winner || !(seconds > 0)) return { bout, log: [] };
+    const log = [];
+    const live = { a: thaw(bout.a), b: thaw(bout.b) };
+    const pet = live[side].pets[live[side].active];
+    hurt(live, side, Math.round(pet.stats.legs * FLOOR_DRAIN_A_SECOND * seconds), log);
+    let winner = null;
+    if (!nextIn(live, side, log)) {
+      winner = other2(side);
+      log.push({ k: "win", side: winner });
+    }
+    return { bout: { ...bout, a: freeze(live.a), b: freeze(live.b), winner }, log };
+  }
+  var floorWatts = (ftp) => Math.round(ftp * FLOOR_SHARE);
+  function swapIn(bout, side, index) {
+    const s = bout[side];
+    const p = s.pets[index];
+    if (!p || p.legs <= 0 || index === s.active || bout.winner) return bout;
+    return { ...bout, [side]: { ...s, active: index, mods: { ...NO_MODS, gritTax: s.mods.gritTax } } };
+  }
+
+  // ../CrankHog/src/core/battles/pets.ts
+  var kind = (id, name, type, [legs, punch, guard, snap], unlockMin) => ({
+    id,
+    name,
+    type,
+    base: { legs, punch, guard, snap },
+    unlockMin
+  });
+  var PET_KINDS2 = [
+    kind("pet.elder", "Elder dragon", "climb", [150, 145, 130, 115], 1e5),
+    kind("pet.phoenix", "Phoenix", "sprint", [125, 140, 105, 150], 15e4),
+    kind("pet.dragon", "Dragon", "climb", [130, 125, 115, 100], 6e4),
+    kind("pet.geese", "Goose gang", "sprint", [110, 125, 95, 125], 48e3),
+    kind("pet.ufo", "UFO", "spin", [105, 115, 110, 120], 33333),
+    kind("pet.ghost", "Friendly ghost", "diesel", [115, 95, 115, 105], 23e3),
+    kind("pet.drone", "Paparazzi drone", "spin", [95, 105, 100, 130], 16e3),
+    kind("pet.ducks", "Duck family", "diesel", [120, 95, 110, 100], 14e3),
+    kind("pet.drake", "Drake", "climb", [105, 110, 95, 95], 45e3),
+    kind("pet.crab", "Crab", "climb", [110, 95, 125, 75], 5500),
+    kind("pet.dog", "Sausage dog", "sprint", [90, 115, 85, 115], 2750),
+    kind("pet.goose", "The goose", "sprint", [90, 110, 80, 110], 7500),
+    kind("pet.pigeon", "Pigeon", "spin", [85, 85, 80, 110], 500),
+    kind("pet.hatchling", "Hatchling", "climb", [75, 80, 70, 75], 3e4)
+  ];
+  var petKind = (id) => PET_KINDS2.find((k) => k.id === id);
+  var SKILL = { climb: "threshold-blast", sprint: "breakaway", diesel: "second-wind", spin: "wall-of-legs" };
+  var movesForType = (type) => [
+    ...MOVES.filter((m2) => m2.type === type && m2.kind !== "skill" && !m2.free).map((m2) => m2.id),
+    SKILL[type]
+  ];
+  function petDef(id, level) {
+    const k = petKind(id);
+    if (!k) return null;
+    return { ...k, level, moves: movesForType(k.type) };
+  }
+
+  // ../CrankHog/src/core/battles/match.ts
+  var OFF_BIKE_CLEAN = 1;
+  var TURN_CLOCKS = { quick: 60, sameDay: 3600, relaxed: 86400 };
+  var DEFAULT_CLOCK = "relaxed";
+  var CLOCK_SECONDS = Object.values(TURN_CLOCKS);
+  var MAX_ROUNDS = 60;
+  function teamProblem(team) {
+    if (team.length !== 3) return "Pick three pets.";
+    for (const p of team) if (!petDef(p.id, 1)) return "One of these pets is from a newer version of CrankHog.";
+    return null;
+  }
+  function startMatch(setup) {
+    const pets2 = (team) => team.slice(0, 3).map((p) => {
+      const def = petDef(p.id, clampLevel(p.level));
+      if (!def) throw new Error(`Unknown pet ${p.id}`);
+      return petForBout(def, setup.ranked ? { level: RANKED_LEVEL } : {});
+    });
+    return newBout(pets2(setup.a), pets2(setup.b));
+  }
+  function turnProblem(bout, side, turn, bank) {
+    if (bout.winner) return "The bout is over.";
+    const s = bout[side];
+    if (turn.kind === "rest") return null;
+    if (turn.kind === "swap") {
+      const p = s.pets[turn.to];
+      if (!p) return "No pet there.";
+      if (turn.to === s.active) return "Already in.";
+      return p.legs > 0 ? null : `${p.name} is bonked.`;
+    }
+    const move = moveById(turn.moveId);
+    if (!move || !activePet(s).moves.includes(turn.moveId)) return `${activePet(s).name} doesn't know that.`;
+    if (!canUse(s, turn.moveId)) return "Not enough Grit.";
+    if (bank && !move.free && charges(bank, turn.moveId) <= 0) return "No charge banked. Ride it to bank one.";
+    return null;
+  }
+  function playTurns(bout, ta, tb) {
+    let b2 = bout;
+    const act = (side, t) => {
+      if (!t || turnProblem(b2, side, t)) return null;
+      if (t.kind === "swap") {
+        b2 = swapIn(b2, side, t.to);
+        return null;
+      }
+      return t.kind === "move" ? { moveId: t.moveId, clean: OFF_BIKE_CLEAN } : null;
+    };
+    const aAct = act("a", ta);
+    const bAct = act("b", tb);
+    const played = playRound(b2, aAct, bAct);
+    if (played.bout.winner || played.bout.round <= MAX_ROUNDS) return played;
+    return { bout: { ...played.bout, winner: onPoints(played.bout) }, log: played.log };
+  }
+  function onPoints(bout) {
+    const left = (side) => {
+      const pets2 = bout[side].pets;
+      return pets2.reduce((a, p) => a + Math.max(0, p.legs), 0) / Math.max(1, pets2.reduce((a, p) => a + p.stats.legs, 0));
+    };
+    return left("a") > left("b") ? "a" : "b";
+  }
+  function replay(setup, rounds) {
+    let bout = startMatch(setup);
+    const logs = [];
+    for (const [ta, tb] of rounds) {
+      if (bout.winner) break;
+      const r = playTurns(bout, ta, tb);
+      bout = r.bout;
+      logs.push(r.log);
+    }
+    return { bout, logs };
+  }
+  function readTurn(value) {
+    if (typeof value !== "object" || value === null) return null;
+    const v = value;
+    if (v.kind === "rest") return { kind: "rest" };
+    if (v.kind === "move" && typeof v.moveId === "string") return { kind: "move", moveId: v.moveId };
+    if (v.kind === "swap" && Number.isInteger(v.to)) return { kind: "swap", to: v.to };
+    return null;
+  }
+  var STATUSES = ["asked", "on", "over", "declined", "disputed", "gone"];
+  function readTeam(v) {
+    if (!Array.isArray(v)) return null;
+    const team = v.flatMap((p) => {
+      const x = p;
+      return typeof x?.id === "string" && typeof x.level === "number" ? [{ id: x.id, level: x.level }] : [];
+    });
+    return team.length === v.length ? team : null;
+  }
+  function readBoutRows(value) {
+    if (!Array.isArray(value)) return [];
+    return value.flatMap((r) => {
+      const aTeam = readTeam(r?.a_team);
+      const status = STATUSES.find((s) => s === r?.status);
+      if (!r || typeof r.id !== "string" || typeof r.a !== "string" || typeof r.b !== "string" || !aTeam || !status) return [];
+      const rounds = Array.isArray(r.rounds) ? r.rounds.map((x) => Array.isArray(x) ? [readTurn(x[0]), readTurn(x[1])] : [null, null]) : [];
+      return [{
+        id: r.id,
+        a: r.a,
+        b: r.b,
+        aTeam,
+        bTeam: readTeam(r.b_team),
+        ranked: r.ranked === true,
+        turnS: typeof r.turn_s === "number" && CLOCK_SECONDS.includes(r.turn_s) ? r.turn_s : TURN_CLOCKS.relaxed,
+        status,
+        round: typeof r.round === "number" ? r.round : 1,
+        dueAt: typeof r.due_at === "string" ? Date.parse(r.due_at) : 0,
+        winner: r.winner === "a" || r.winner === "b" ? r.winner : null,
+        ended: r.ended === "won" || r.ended === "timeout" ? r.ended : null,
+        rounds,
+        mine: readTurn(r.mine),
+        theirsIn: r.theirs_in === true
+      }];
+    });
+  }
+  function boutView(row, me) {
+    const side = row.a === me ? "a" : row.b === me ? "b" : null;
+    if (!side) return null;
+    if (row.status === "asked") return { side, bout: null, logs: [], next: side === "b" ? "answer" : "wait" };
+    if (!row.bTeam || teamProblem(row.aTeam) || teamProblem(row.bTeam)) return { side, bout: null, logs: [], next: row.status === "on" ? "wait" : "done" };
+    const { bout, logs } = replay({ a: row.aTeam, b: row.bTeam, ranked: row.ranked }, row.rounds);
+    if (row.status !== "on") return { side, bout, logs, next: "done" };
+    if (bout.winner) return { side, bout, logs, next: "report" };
+    return { side, bout, logs, next: row.mine ? "wait" : "go" };
+  }
+
+  // ../CrankHog/src/core/battles/xp.ts
+  var XP_CURVE = 6.4;
+  function xpForLevel(level) {
+    const L = clampLevel(level);
+    return Math.round(XP_CURVE * (L - 1) ** 2);
+  }
+  function levelForXp(xp) {
+    if (!Number.isFinite(xp) || xp <= 0) return 1;
+    const L = Math.floor(Math.sqrt(xp / XP_CURVE)) + 1;
+    if (L < MAX_LEVEL && xp >= xpForLevel(L + 1)) return L + 1;
+    if (xp < xpForLevel(L)) return Math.max(1, L - 1);
+    return Math.min(MAX_LEVEL, L);
+  }
+
+  // ../CrankHog/src/core/battles/catching.ts
+  var ENCOUNTER_FROM_KM = 10;
+  var ENCOUNTER_HOURS = 24;
+  var MAX_OPEN = 3;
+  var CHANCE_BASE = 0.25;
+  var CHANCE_PER_NEW = 0.15;
+  var CHANCE_MAX = 0.9;
+  var OWNED_WEIGHT = 0.5;
+  var WILD_LEVEL_OVER = 4;
+  var WILD_LEGS = 2.5;
+  var WILD_POWER = 1;
+  var CATCH_BONUS_LEVELS = 5;
+  var STARTERS = ["pet.pigeon", "pet.dog", "pet.crab"];
+  var STARTER_LEVEL = 5;
+  var MAX_FIGHT_ROUNDS = 60;
+  var LOOKS = ["plain", "collar", "bandana", "bell", "bow", "cap", "scarf"];
+  var EMPTY_PEN = { pets: [], encounters: [], rides: [] };
+  var PEN_KEPT_RIDES = 120;
+  function hash(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    return h >>> 0;
+  }
+  function streamOf(seed2) {
+    let a = hash(seed2);
+    return () => {
+      a = a + 1831565813 >>> 0;
+      let t = a;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var possibleKinds = (minutes2) => PET_KINDS2.filter((k) => k.unlockMin <= minutes2);
+  function encounterChance(possible, owned) {
+    if (!possible.length) return 0;
+    const fresh = possible.filter((k) => !owned.has(k.id)).length;
+    return Math.min(CHANCE_MAX, CHANCE_BASE + CHANCE_PER_NEW * fresh);
+  }
+  var topLevel = (team) => team.reduce((a, p) => Math.max(a, clampLevel(p.level)), STARTER_LEVEL);
+  function encounterFor(ride, minutes2, owned, team) {
+    if (!ride.real || !(ride.km >= ENCOUNTER_FROM_KM)) return null;
+    const possible = possibleKinds(minutes2);
+    const r = streamOf(`catch:${ride.id}`);
+    if (r() >= encounterChance(possible, owned)) return null;
+    const weights = possible.map((k) => owned.has(k.id) ? OWNED_WEIGHT : 1);
+    let pick = r() * weights.reduce((a, w) => a + w, 0);
+    let kind2 = possible[possible.length - 1];
+    for (let i = 0; i < possible.length; i++) {
+      pick -= weights[i];
+      if (pick < 0) {
+        kind2 = possible[i];
+        break;
+      }
+    }
+    const atKm = Math.round((ENCOUNTER_FROM_KM + r() * (ride.km - ENCOUNTER_FROM_KM)) * 10) / 10;
+    return {
+      rideId: ride.id,
+      kind: kind2.id,
+      level: Math.min(MAX_LEVEL, topLevel(team) + WILD_LEVEL_OVER),
+      atKm,
+      endsAt: ride.endedAt + ENCOUNTER_HOURS * 36e5,
+      turns: [],
+      team: [],
+      state: "open"
+    };
+  }
+  var isOpen = (e, now) => (e.state === "open" || e.state === "won") && now < e.endsAt;
+  function penAfterRide(pen, ride, minutes2, team, now) {
+    if (pen.rides.includes(ride.id)) return { pen, met: null };
+    const rides = [...pen.rides, ride.id].slice(-PEN_KEPT_RIDES);
+    const waiting = pen.encounters.filter((e) => isOpen(e, now)).length;
+    const owned = new Set(pen.pets.map((p) => p.kind));
+    const met = waiting < MAX_OPEN ? encounterFor(ride, minutes2, owned, team) : null;
+    const rested = ride.real ? restAfterRide(pen, ride.endedAt, ride.movingMin ?? 0) : pen;
+    return { pen: { ...rested, rides, encounters: met ? [...pen.encounters, met] : pen.encounters }, met };
+  }
+  var TIRED_RIDE_MIN = 20;
+  function tireTeam(pen, uids, now) {
+    if (!uids.length) return pen;
+    return { ...pen, tired: { ...pen.tired ?? {}, ...Object.fromEntries(uids.map((u) => [u, now])) } };
+  }
+  function restAfterRide(pen, endedAt, movingMin) {
+    if (!pen.tired || movingMin < TIRED_RIDE_MIN) return pen;
+    const left = Object.entries(pen.tired).filter(([, at2]) => at2 >= endedAt);
+    if (left.length) return { ...pen, tired: Object.fromEntries(left) };
+    const { tired: _gone, ...rest } = pen;
+    return rest;
+  }
+  var isTired = (pen, uid) => uid in (pen.tired ?? {});
+  var KEPT_BOUTS = 200;
+  function tireForLostBouts(pen, rows, me, team, now) {
+    const over = rows.filter((r) => r.status === "over");
+    const seen = new Set(pen.bouts ?? []);
+    const fresh = over.filter((r) => !seen.has(r.id));
+    if (!fresh.length) return pen;
+    const bouts = [...pen.bouts ?? [], ...fresh.map((r) => r.id)].slice(-KEPT_BOUTS);
+    if (!pen.bouts) return { ...pen, bouts };
+    const uids = /* @__PURE__ */ new Set();
+    for (const r of fresh) {
+      const side = r.a === me ? "a" : "b";
+      if (r.ended !== "won" || !r.winner || r.winner === side) continue;
+      const kinds = (side === "a" ? r.aTeam : r.bTeam ?? []).map((p) => p.id);
+      for (const kind2 of kinds) {
+        const pet = team.find((m2) => m2.id === kind2 && !uids.has(m2.uid)) ?? pen.pets.find((p) => p.kind === kind2 && !uids.has(p.uid));
+        const uid = pet && ("uid" in pet ? pet.uid : void 0);
+        if (uid) uids.add(uid);
+      }
+    }
+    return tireTeam({ ...pen, bouts }, [...uids], now);
+  }
+  function wildPet(e, team) {
+    const def = petDef(e.kind, e.level);
+    if (!def || !team.length) return null;
+    const p = petForBout(def);
+    const mean = (s) => (s.punch + s.guard + s.snap) / 3;
+    const shape = mean(def.base);
+    const target = team.reduce((a, t) => a + mean(t.stats), 0) / team.length;
+    const scale = (n) => Math.max(1, Math.round(n / shape * target * WILD_POWER));
+    const legs = Math.round(team.reduce((a, t) => a + t.stats.legs, 0) / team.length * WILD_LEGS);
+    return { ...p, legs, stats: { legs, punch: scale(def.base.punch), guard: scale(def.base.guard), snap: scale(def.base.snap) } };
+  }
+  function startWildFight(e, team) {
+    if (team.length !== 3) return null;
+    const mine = [];
+    for (const t of team) {
+      const def = petDef(t.id, clampLevel(t.level));
+      if (!def) return null;
+      mine.push(petForBout(def));
+    }
+    const wild = wildPet(e, mine);
+    return wild ? newBout(mine, [wild]) : null;
+  }
+  function wildTurn(bout) {
+    const me = bout.b;
+    const foe = activePet(bout.a);
+    let best = null;
+    for (const id of activePet(me).moves) {
+      const move = moveById(id);
+      if (!move || !canUse(me, id) || move.power <= 0) continue;
+      const score = move.power * (move.effects.includes("twoHits") ? 2 : 1) * effectiveness(move.type, foe.type) * (move.effects.includes("ignoresGuard") ? 1.2 : 1);
+      if (!best || score > best.score) best = { id, score };
+    }
+    if (best && !moveById(best.id)?.free) return { kind: "move", moveId: best.id };
+    const real = activePet(me).moves.map((id) => moveById(id)).filter((m2) => !!m2 && m2.power > 0 && !m2.free);
+    const cheapest = Math.min(...real.map((m2) => costOf(me, m2)));
+    if (Number.isFinite(cheapest) && me.grit < cheapest && bout.round % 3 !== 0) return { kind: "rest" };
+    return best ? { kind: "move", moveId: best.id } : { kind: "rest" };
+  }
+  function replayWild(e) {
+    let bout = startWildFight(e, e.team);
+    if (!bout) return null;
+    const logs = [];
+    for (const t of e.turns) {
+      if (bout.winner) break;
+      const r = playTurns(bout, t, wildTurn(bout));
+      bout = r.bout;
+      logs.push(r.log);
+    }
+    return { bout, logs };
+  }
+  function wildTurnProblem(e, bout, turn, bank, now) {
+    if (!isOpen(e, now)) return "It has wandered off.";
+    if (e.state === "won") return "Already beaten: keep it with a Hog ball.";
+    if (bout.round > MAX_FIGHT_ROUNDS) return "Your team is worn out. Try again.";
+    return turnProblem(bout, "a", turn, bank);
+  }
+  function fightWith(e, team) {
+    return { ...e, team: team.slice(0, 3), turns: [] };
+  }
+  function takeWildTurn(e, turn, bank, now) {
+    const replay2 = replayWild(e);
+    if (!replay2) return { encounter: e, log: [], problem: "This pet is from a newer version of CrankHog.", lost: false };
+    const problem = wildTurnProblem(e, replay2.bout, turn, bank, now);
+    if (problem) return { encounter: e, log: [], problem, lost: false };
+    const r = playTurns(replay2.bout, turn, wildTurn(replay2.bout));
+    const turns = [...e.turns, turn];
+    if (r.bout.winner === "a") return { encounter: { ...e, turns, state: "won" }, log: r.log, problem: null, lost: false };
+    const lost = r.bout.winner === "b" || r.bout.round > MAX_FIGHT_ROUNDS;
+    return { encounter: lost ? { ...e, turns: [] } : { ...e, turns }, log: r.log, problem: null, lost };
+  }
+  function catchBonus(bout) {
+    const left = bout.a.pets.reduce((a, p) => a + p.legs, 0);
+    const full = bout.a.pets.reduce((a, p) => a + p.stats.legs, 0);
+    return full > 0 ? Math.round(CATCH_BONUS_LEVELS * left / full) : 0;
+  }
+  function nextLook(pets2, kind2) {
+    const used = new Set(pets2.filter((p) => p.kind === kind2).map((p) => p.look));
+    return LOOKS.find((l) => !used.has(l)) ?? LOOKS[pets2.filter((p) => p.kind === kind2).length % LOOKS.length];
+  }
+  function defaultName(pets2, kind2) {
+    const name = petKind(kind2)?.name ?? "Pet";
+    const n = pets2.filter((p) => p.kind === kind2).length;
+    return n ? `${name} ${n + 1}` : name;
+  }
+  function keepCaught(pen, rideId, now, name) {
+    const e = pen.encounters.find((x) => x.rideId === rideId);
+    if (!e) return { pen, caught: null, problem: "Nothing to catch." };
+    if (e.state === "caught") return { pen, caught: null, problem: "Already in your pen." };
+    if (!isOpen(e, now)) return { pen, caught: null, problem: "It has wandered off." };
+    if (e.state !== "won") return { pen, caught: null, problem: "Beat it first." };
+    const replay2 = replayWild(e);
+    if (!replay2 || replay2.bout.winner !== "a") return { pen, caught: null, problem: "Beat it first." };
+    const level = 1 + catchBonus(replay2.bout);
+    const given = name?.trim();
+    const caught = {
+      uid: rideId,
+      kind: e.kind,
+      name: given || defaultName(pen.pets, e.kind),
+      look: nextLook(pen.pets, e.kind),
+      xp: xpForLevel(level),
+      caughtAt: now
+    };
+    return {
+      pen: { ...pen, pets: [...pen.pets, caught], encounters: pen.encounters.map((x) => x === e ? { ...x, state: "caught" } : x) },
+      caught,
+      problem: null
+    };
+  }
+  function letGo(pen, rideId) {
+    return { ...pen, encounters: pen.encounters.map((x) => x.rideId === rideId && x.state !== "caught" ? { ...x, state: "gone" } : x) };
+  }
+  function pickStarter(pen, kind2, now, name) {
+    if (!STARTERS.includes(kind2)) return { pen, problem: "Pick one of the three." };
+    if (pen.pets.some((p) => p.uid === "starter")) return { pen, problem: "You have your starter." };
+    const caught = { uid: "starter", kind: kind2, name: name?.trim() || defaultName(pen.pets, kind2), look: nextLook(pen.pets, kind2), xp: xpForLevel(STARTER_LEVEL), caughtAt: now };
+    return { pen: { ...pen, pets: [...pen.pets, caught] }, problem: null };
+  }
+  function renamePet(pen, uid, name) {
+    const n = name.trim().slice(0, 24);
+    if (!n) return pen;
+    return { ...pen, pets: pen.pets.map((p) => p.uid === uid ? { ...p, name: n } : p) };
+  }
+  var pickOf = (p) => ({ id: p.kind, level: levelForXp(p.xp), uid: p.uid });
+  var isLook = (v) => typeof v === "string" && LOOKS.includes(v);
+  var num = (v) => typeof v === "number" && Number.isFinite(v);
+  function readCaught(v) {
+    if (typeof v !== "object" || v === null) return null;
+    const c = v;
+    if (typeof c.uid !== "string" || typeof c.kind !== "string" || typeof c.name !== "string" || !num(c.xp) || !num(c.caughtAt)) return null;
+    return { uid: c.uid, kind: c.kind, name: c.name, look: isLook(c.look) ? c.look : "plain", xp: Math.max(0, c.xp), caughtAt: c.caughtAt };
+  }
+  function readPick(v) {
+    if (typeof v !== "object" || v === null) return null;
+    const p = v;
+    return typeof p.id === "string" && num(p.level) ? { id: p.id, level: clampLevel(p.level) } : null;
+  }
+  function readEncounter(v) {
+    if (typeof v !== "object" || v === null) return null;
+    const e = v;
+    const states = ["open", "won", "caught", "gone"];
+    if (typeof e.rideId !== "string" || typeof e.kind !== "string" || !num(e.level) || !num(e.atKm) || !num(e.endsAt) || !states.includes(e.state)) return null;
+    const turns = Array.isArray(e.turns) ? e.turns.map(readTurn) : [];
+    const team = Array.isArray(e.team) ? e.team.map(readPick) : [];
+    if (turns.some((t) => !t) || team.some((t) => !t)) return { rideId: e.rideId, kind: e.kind, level: clampLevel(e.level), atKm: e.atKm, endsAt: e.endsAt, turns: [], team: [], state: e.state === "won" ? "open" : e.state };
+    return { rideId: e.rideId, kind: e.kind, level: clampLevel(e.level), atKm: e.atKm, endsAt: e.endsAt, turns, team, state: e.state };
+  }
+  function readPen(value) {
+    if (typeof value !== "object" || value === null) return EMPTY_PEN;
+    const v = value;
+    const pets2 = Array.isArray(v.pets) ? v.pets.map(readCaught).filter((p) => !!p) : [];
+    const encounters = Array.isArray(v.encounters) ? v.encounters.map(readEncounter).filter((e) => !!e) : [];
+    const rides = Array.isArray(v.rides) ? v.rides.filter((r) => typeof r === "string").slice(-PEN_KEPT_RIDES) : [];
+    const tired = typeof v.tired === "object" && v.tired !== null ? Object.entries(v.tired).filter(([, at2]) => num(at2)) : [];
+    const bouts = Array.isArray(v.bouts) ? v.bouts.filter((b2) => typeof b2 === "string").slice(-KEPT_BOUTS) : null;
+    return { pets: pets2, encounters, rides, ...tired.length ? { tired: Object.fromEntries(tired) } : {}, ...bouts ? { bouts } : {} };
+  }
+  function mergePens(a, b2) {
+    const pets2 = /* @__PURE__ */ new Map();
+    for (const p of [...a.pets, ...b2.pets]) {
+      const had = pets2.get(p.uid);
+      pets2.set(p.uid, !had || p.xp > had.xp ? p : had);
+    }
+    const rank = { caught: 4, gone: 3, won: 2, open: 1 };
+    const encounters = /* @__PURE__ */ new Map();
+    for (const e of [...a.encounters, ...b2.encounters]) {
+      const had = encounters.get(e.rideId);
+      if (!had || rank[e.state] > rank[had.state] || rank[e.state] === rank[had.state] && e.turns.length > had.turns.length) encounters.set(e.rideId, e);
+    }
+    const rides = [.../* @__PURE__ */ new Set([...a.rides, ...b2.rides])].slice(-PEN_KEPT_RIDES);
+    const tired = { ...a.tired ?? {} };
+    for (const [u, at2] of Object.entries(b2.tired ?? {})) tired[u] = Math.max(at2, tired[u] ?? 0);
+    const out = { pets: [...pets2.values()], encounters: [...encounters.values()], rides };
+    const bouts = a.bouts || b2.bouts ? [.../* @__PURE__ */ new Set([...a.bouts ?? [], ...b2.bouts ?? []])].slice(-KEPT_BOUTS) : null;
+    return { ...out, ...Object.keys(tired).length ? { tired } : {}, ...bouts ? { bouts } : {} };
+  }
+  var chargesFor = (bank, moveId) => moveById(moveId)?.free ? Infinity : charges(bank, moveId);
+
+  // ../CrankHog/src/core/battles/gyms.ts
+  var GYMS = [
+    { id: "gym.yard", leader: "Nell", place: "The farm yard", type: "spin", level: 5, team: ["pet.pigeon", "pet.pigeon", "pet.dog"], says: "Everyone starts here. Most leave in a hurry.", arena: "canyon" },
+    { id: "gym.quay", leader: "Rook", place: "The harbour wall", type: "climb", level: 10, team: ["pet.crab", "pet.crab", "pet.pigeon"], says: "My crabs don\u2019t move. You\u2019ll have to move them.", arena: "reef" },
+    { id: "gym.green", leader: "Mags", place: "The village green", type: "sprint", level: 16, team: ["pet.goose", "pet.dog", "pet.goose"], says: "The geese are not mine. They just follow me.", arena: "velodrome" },
+    { id: "gym.mill", leader: "Otto", place: "The old mill", type: "diesel", level: 22, team: ["pet.ducks", "pet.ghost", "pet.ducks"], says: "Slow and steady. Then slower. Then you lose.", arena: "scrap" },
+    { id: "gym.mast", leader: "Iris", place: "The radio mast", type: "spin", level: 30, team: ["pet.drone", "pet.ufo", "pet.drone"], says: "I\u2019ve been filming you since you turned in.", arena: "neon" },
+    { id: "gym.quarry", leader: "Brannock", place: "The quarry", type: "climb", level: 40, team: ["pet.hatchling", "pet.drake", "pet.crab"], says: "Everything here is uphill. Including me.", arena: "volcano" },
+    { id: "gym.flats", leader: "Wren", place: "The salt flats", type: "sprint", level: 52, team: ["pet.geese", "pet.dog", "pet.goose"], says: "Blink and it\u2019s over. I never blink.", arena: "ice" },
+    { id: "gym.peak", leader: "The Warden", place: "The summit hut", type: "climb", level: 65, team: ["pet.drake", "pet.ghost", "pet.dragon"], says: "Nobody rides up here by accident.", arena: "summit" }
+  ];
+  var gymById = (id) => GYMS.find((g) => g.id === id);
+  function leaderPets(gym) {
+    const pets2 = [];
+    for (const id of gym.team) {
+      const def = petDef(id, gym.level);
+      if (!def) return null;
+      pets2.push(petForBout(def));
+    }
+    return pets2;
+  }
+  var NO_GYMS = { badges: {}, run: null };
+  function gymOpen(gyms, id) {
+    const i = GYMS.findIndex((g) => g.id === id);
+    return i === 0 || i > 0 && GYMS[i - 1].id in gyms.badges;
+  }
+  function startGym(run) {
+    const gym = gymById(run.gymId);
+    if (!gym || run.team.length !== 3) return null;
+    const mine = [];
+    for (const t of run.team) {
+      const def = petDef(t.id, clampLevel(t.level));
+      if (!def) return null;
+      mine.push(petForBout(def));
+    }
+    const theirs = leaderPets(gym);
+    return theirs ? newBout(mine, theirs) : null;
+  }
+  function replayGym(run) {
+    let bout = startGym(run);
+    if (!bout) return null;
+    const logs = [];
+    for (const t of run.turns) {
+      if (bout.winner) break;
+      const r = playTurns(bout, t, wildTurn(bout));
+      bout = r.bout;
+      logs.push(r.log);
+    }
+    return { bout, logs };
+  }
+  var GYM_MAX_ROUNDS = 60;
+  function enterGym(gyms, gymId, team) {
+    if (!gymById(gymId)) return { gyms, problem: "No such gym." };
+    if (!gymOpen(gyms, gymId)) return { gyms, problem: "Beat the gym before it first." };
+    if (team.length !== 3) return { gyms, problem: "Pick your three first." };
+    return { gyms: { ...gyms, run: { gymId, team: team.slice(0, 3), turns: [] } }, problem: null };
+  }
+  function takeGymTurn(gyms, turn, bank, now) {
+    const run = gyms.run;
+    const replay2 = run ? replayGym(run) : null;
+    if (!run || !replay2) return { gyms, log: [], problem: "No fight on.", result: null };
+    const problem = turnProblem(replay2.bout, "a", turn, bank);
+    if (problem) return { gyms, log: [], problem, result: null };
+    const r = playTurns(replay2.bout, turn, wildTurn(replay2.bout));
+    if (r.bout.winner === "a") {
+      return { gyms: { badges: { ...gyms.badges, [run.gymId]: gyms.badges[run.gymId] ?? now }, run: null }, log: r.log, problem: null, result: "won" };
+    }
+    if (r.bout.winner === "b" || r.bout.round > GYM_MAX_ROUNDS) return { gyms: { ...gyms, run: null }, log: r.log, problem: null, result: "lost" };
+    return { gyms: { ...gyms, run: { ...run, turns: [...run.turns, turn] } }, log: r.log, problem: null, result: null };
+  }
+  function readGyms(value) {
+    if (typeof value !== "object" || value === null) return NO_GYMS;
+    const v = value;
+    const badges = {};
+    if (typeof v.badges === "object" && v.badges !== null) {
+      for (const [id, at2] of Object.entries(v.badges)) if (gymById(id) && typeof at2 === "number" && Number.isFinite(at2)) badges[id] = at2;
+    }
+    let run = null;
+    const r = v.run;
+    if (r && typeof r.gymId === "string" && gymById(r.gymId) && Array.isArray(r.team) && Array.isArray(r.turns)) {
+      const team = r.team.flatMap((p) => {
+        const q = p;
+        return typeof q?.id === "string" && typeof q.level === "number" ? [{ id: q.id, level: clampLevel(q.level) }] : [];
+      });
+      const turns = r.turns.map(readTurn);
+      if (team.length === 3 && turns.every((t) => t)) run = { gymId: r.gymId, team, turns };
+    }
+    return { badges, run };
+  }
+
+  // ../CrankHog/src/core/battles/board.ts
+  var BOARDS = [
+    { by: "rating", label: "Rating" },
+    { by: "wins", label: "Wins" },
+    { by: "badges", label: "Badges" },
+    { by: "caught", label: "Caught" }
+  ];
+  var int = (v) => typeof v === "number" && Number.isFinite(v) ? Math.round(v) : 0;
+  function readBoardRows(value) {
+    if (!Array.isArray(value)) return [];
+    return value.flatMap((r) => {
+      const x = r;
+      if (!x || typeof x.user_id !== "string") return [];
+      return [{
+        userId: x.user_id,
+        rating: int(x.rating) || 1200,
+        ranked: int(x.ranked),
+        wins: int(x.wins),
+        losses: int(x.losses),
+        topPet: typeof x.top_pet === "string" ? x.top_pet : null,
+        badges: Math.min(GYMS.length, int(x.badges)),
+        caught: int(x.caught),
+        kinds: int(x.kinds)
+      }];
+    });
+  }
+  function sortBoard(rows, by) {
+    const key = (r) => by === "rating" ? r.ranked ? r.rating : -Infinity : by === "wins" ? r.wins : by === "badges" ? r.badges : r.caught;
+    return [...rows].sort((a, b2) => key(b2) - key(a) || a.losses - b2.losses || b2.wins + b2.losses - (a.wins + a.losses) || a.userId.localeCompare(b2.userId));
+  }
+  function cardOf(pen, badges) {
+    const caught = pen.pets.filter((p) => p.uid !== "starter");
+    return { badges: Math.min(GYMS.length, badges), caught: caught.length, kinds: new Set(caught.map((p) => p.kind)).size };
+  }
+
+  // ../CrankHog/src/core/battles/rating.ts
+  var START_RATING = 1200;
+  var K2 = 32;
+  var expected = (mine, theirs) => 1 / (1 + 10 ** ((theirs - mine) / 400));
+  function ratingSwing(winner, loser, weight = 1) {
+    return Math.max(1, Math.round(K2 * weight * (1 - expected(winner, loser))));
+  }
+
+  // ../CrankHog/src/core/battles/trainers.ts
+  var TRAINERS = [
+    {
+      id: "tr.kit",
+      name: "Kit",
+      team: ["pet.pigeon", "pet.dog", "pet.pigeon"],
+      over: -3,
+      arena: "pen",
+      says: "I only do short ones. Sprint, sprint, home.",
+      won: "Told you. Short.",
+      lost: "Fine. Longer next time."
+    },
+    {
+      id: "tr.moss",
+      name: "Moss",
+      team: ["pet.crab", "pet.ducks", "pet.crab"],
+      over: -1,
+      arena: "reef",
+      says: "Crabs don\u2019t go round. They go through.",
+      won: "Through.",
+      lost: "Round, then. Noted."
+    },
+    {
+      id: "tr.vee",
+      name: "Vee",
+      team: ["pet.drone", "pet.pigeon", "pet.ufo"],
+      over: 0,
+      arena: "neon",
+      says: "Smile. The drone\u2019s filming.",
+      won: "Got that from three angles.",
+      lost: "Deleting that one."
+    },
+    {
+      id: "tr.gus",
+      name: "Gus",
+      team: ["pet.ducks", "pet.ghost", "pet.ducks"],
+      over: 1,
+      arena: "forest",
+      says: "Steady does it. Always has.",
+      won: "Steady.",
+      lost: "Too steady. Happens."
+    },
+    {
+      id: "tr.ash",
+      name: "Ash",
+      team: ["pet.goose", "pet.geese", "pet.dog"],
+      over: 3,
+      arena: "velodrome",
+      says: "The geese have had a long day. Good luck.",
+      won: "HONK.",
+      lost: "They\u2019ll be talking about this all week."
+    }
+  ];
+  var trainerById = (id) => TRAINERS.find((t) => t.id === id);
+  function practiceLevel(trainer, team) {
+    const avg = team.reduce((a, t) => a + t.level, 0) / Math.max(1, team.length);
+    return clampLevel(Math.round(avg) + trainer.over);
+  }
+  function startPractice(p) {
+    const tr = trainerById(p.trainerId);
+    if (!tr || p.team.length !== 3) return null;
+    const pets2 = (picks) => {
+      const out = [];
+      for (const t of picks) {
+        const def = petDef(t.id, clampLevel(t.level));
+        if (!def) return null;
+        out.push(petForBout(def));
+      }
+      return out;
+    };
+    const lvl = practiceLevel(tr, p.team);
+    const mine = pets2(p.team);
+    const theirs = pets2(tr.team.map((id) => ({ id, level: lvl })));
+    return mine && theirs ? newBout(mine, theirs) : null;
+  }
+  function replayPractice(p) {
+    let bout = startPractice(p);
+    if (!bout) return null;
+    const logs = [];
+    for (const t of p.turns) {
+      if (bout.winner) break;
+      const r = playTurns(bout, t, wildTurn(bout));
+      bout = r.bout;
+      logs.push(r.log);
+    }
+    return { bout, logs };
+  }
+  function takePracticeTurn(p, turn) {
+    const r = replayPractice(p);
+    if (!r) return { practice: p, problem: "No fight on." };
+    const problem = turnProblem(r.bout, "a", turn);
+    return problem ? { practice: p, problem } : { practice: { ...p, turns: [...p.turns, turn] }, problem: null };
+  }
+
+  // ../CrankHog/src/renderer/src/features/battles/arena/arenas.js
+  var ARENA_THEMES = /* @__PURE__ */ (() => {
+    const AW2 = 320, AH2 = 180;
+    const bands = (H3, cols, y0, y1) => {
+      const h = (y1 - y0) / cols.length;
+      cols.forEach((c, i) => H3.r(0, Math.floor(y0 + i * h), AW2, Math.ceil(h) + 1, c));
+    };
+    const stars = (H3, n, ymax, cols = ["#9fb3d8", "#4b5a80"]) => {
+      for (let i = 0; i < n; i++) H3.r(Math.floor(H3.rnd() * AW2), Math.floor(H3.rnd() * ymax), 1, 1, H3.rnd() < 0.3 ? cols[0] : cols[1]);
+    };
+    const ridge = (H3, base, amp, step, col, seedK = 1) => {
+      let y = base;
+      for (let x = 0; x < AW2; x += step) {
+        y += (H3.rnd() - 0.5) * amp * 2 * seedK;
+        y = Math.max(base - amp * 2, Math.min(base + amp, y));
+        H3.r(x, Math.floor(y), step, AH2 - Math.floor(y), col);
+      }
+    };
+    const floor2 = (H3, y0, fn) => {
+      for (let y = y0; y < AH2; y++) for (let x = 0; x < AW2; x++) H3.r(x, y, 1, 1, fn(x, y));
+    };
+    const ring2 = (x, y) => {
+      const ix = (x - 160) / 138, iy = (y - 140) / 40;
+      return Math.sqrt(ix * ix + iy * iy);
+    };
+    const crowdTiers = (H3, tiers, shirts, skins) => tiers.forEach(([y, h, f], t) => {
+      H3.r(0, y, AW2, h, f);
+      H3.r(0, y + h - 1, AW2, 1, "#0c1224");
+      for (let x = 2 + t % 2 * 2; x < AW2 - 2; x += 4) {
+        if (H3.rnd() < 0.08) continue;
+        H3.crowd(x, y + 3, H3.rnd() < 0.18 ? shirts[0][Math.floor(H3.rnd() * shirts[0].length)] : shirts[1][Math.floor(H3.rnd() * shirts[1].length)], skins[Math.floor(H3.rnd() * skins.length)]);
+      }
+    });
+    const SKINS = ["#c58c6a", "#8a5a3c", "#e8b38a", "#5b3a26", "#d9a07a"];
+    const THEMES = [
+      {
+        id: "pen",
+        name: "The Pen",
+        blurb: "The home stadium. Floodlights, a full house, pyro on the wall.",
+        crowd: true,
+        beams: true,
+        ribbon: true,
+        board: true,
+        pyro: true,
+        bg(H3) {
+          bands(H3, ["#070b18", "#0a1022", "#0d142c", "#111a36", "#151f40"], 0, 40);
+          stars(H3, 60, 26);
+          crowdTiers(H3, [[24, 12, "#141c33"], [36, 12, "#18213b"], [48, 12, "#1b2643"], [60, 14, "#1f2a4a"]], [["#1e59cd", "#e0383b", "#eff4fa", "#77c3ff", "#f2c23a"], ["#2b3550", "#33405f", "#3c2f4a", "#2f3b3a", "#45324a", "#283a52"]], SKINS);
+          H3.r(112, 2, 96, 30, "#05070f");
+          H3.r(113, 3, 94, 28, "#0b1430");
+          H3.r(112, 32, 4, 30, "#2a3352");
+          H3.r(204, 32, 4, 30, "#2a3352");
+          [10, 304].forEach((x) => {
+            H3.r(x + 2, 12, 3, 74, "#262f48");
+            H3.r(x + 3, 12, 1, 74, "#323d5c");
+            for (let i = 0; i < 9; i++) H3.r(x + 1, 16 + i * 8, 5, 1, "#1b2238");
+            H3.r(x - 5, 2, 17, 11, "#1c2338");
+            for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) H3.r(x - 4 + i * 4, 3 + j * 3, 3, 2, "#fff6d6");
+          });
+          H3.r(0, 74, AW2, 12, "#05070f");
+          H3.r(0, 74, AW2, 1, "#3a4664");
+          H3.r(0, 85, AW2, 1, "#3a4664");
+          floor2(H3, 86, (x, y) => {
+            const ex = (x - 160) / 176, ey = (y - 140) / 56, e = ex * ex + ey * ey, d = ring2(x, y);
+            if (d < 1) return Math.floor((x + (y - 86) * 1.6) / 14) % 2 ? "#14241f" : "#17291f";
+            if (e < 1) return d < 1.035 ? "#77c3ff" : d < 1.06 ? "#eff4fa" : d < 1.085 ? "#e0383b" : d < 1.11 ? "#1e59cd" : (x + y) % 9 === 0 ? "#323848" : "#2a2f3c";
+            return "#20252f";
+          });
+          H3.wheel("#13211b", "#77c3ff", "THE PEN");
+          [40, 110, 210, 280].forEach((x) => {
+            H3.r(x - 3, 80, 7, 6, "#2a2f3c");
+            H3.r(x - 2, 78, 5, 2, "#11141c");
+            H3.r(x - 2, 81, 5, 1, "#e0383b");
+          });
+        },
+        front(D) {
+          if (D.reduce) return;
+          D.a(0.07);
+          for (let i = 0; i < 6; i++) {
+            const x = (D.T * (6 + i * 2) + i * 70) % 400 - 40;
+            D.ell(x, 150 + i % 3 * 10, 50, 5, "#c9d6e6");
+          }
+          D.a(1);
+        }
+      },
+      {
+        id: "volcano",
+        name: "The Caldera",
+        blurb: "Rock pads on a lake of lava. It erupts when the hits get big.",
+        pad: ["#4a3a34", "#3a2c27", "#2b201c", "#140c0a"],
+        bg(H3) {
+          bands(H3, ["#1a0606", "#2a0a08", "#3d100a", "#5a1a0c", "#7a2a10", "#9a3c14"], 0, 70);
+          stars(H3, 20, 20, ["#ffb08a", "#7a2a10"]);
+          for (let y = 14; y < 76; y++) {
+            const w = 30 + (y - 14) * 2.4;
+            H3.r(Math.floor(160 - w / 2), y, Math.ceil(w), 1, y < 18 ? "#ff7a2a" : "#2a1614");
+          }
+          H3.r(146, 12, 28, 4, "#ffb347");
+          H3.r(150, 10, 20, 2, "#fff0a0");
+          for (let i = 0; i < 6; i++) {
+            const x = 152 + i * 3, len = 10 + i * 7 % 30;
+            H3.r(x, 18, 1, len, "#ff7a2a");
+          }
+          ridge(H3, 62, 6, 4, "#1c0f0e");
+          ridge(H3, 72, 4, 3, "#140a09");
+          floor2(H3, 78, (x, y) => {
+            const d = ring2(x, y), n = Math.sin(x * 0.21 + y * 0.6) + Math.sin(x * 0.07 - y * 0.3);
+            if (d < 0.86) return n > 1.1 ? "#2b1a16" : (x * 7 + y * 13) % 23 === 0 ? "#3c2420" : "#22130f";
+            if (d < 0.92) return "#ff7a2a";
+            return n > 1.2 ? "#fff0a0" : n > 0.4 ? "#ffb347" : n > -0.6 ? "#ff7a2a" : "#c23a10";
+          });
+          H3.wheel("#1c100d", "#ffb347", "THE CALDERA");
+        },
+        back(D) {
+          D.lighter();
+          const p = 0.5 + 0.5 * Math.sin(D.T * 1.3);
+          D.glow(160, 150, 160, "rgba(255,122,42,.35)", 0.4 + 0.3 * p);
+          D.glow(160, 12, 30, "rgba(255,179,71,.9)", 0.5 + 0.4 * p);
+          for (let i = 0; i < 7; i++) {
+            const k = (D.T * 0.6 + i * 0.37) % 1, x = (i * 53 + 17) % 300 + 10, y = i % 2 ? 168 : 96 + i % 3 * 4;
+            if (ring2(x, y) < 0.95) continue;
+            D.a(1 - k);
+            D.r(x, y - k * 3, 2 + k * 2, 2, "#fff0a0");
+          }
+          D.a(1);
+          D.normal();
+          for (let i = 0; i < 8; i++) {
+            const k = (D.T * 0.08 + i / 8) % 1;
+            D.a(0.25 * (1 - k));
+            D.ell(160 + Math.sin(i + D.T * 0.3) * 10 + k * 40, 10 - k * 30, 8 + k * 16, 4 + k * 6, "#3a2a28");
+          }
+          D.a(1);
+          if (D.hype > 0.6 && !D.reduce) for (let i = 0; i < 4; i++) D.P(158 + Math.random() * 4, 12, { vx: (Math.random() - 0.5) * 90, vy: -80 - Math.random() * 60, g: 160, c: ["#fff0a0", "#ffb347", "#ff7a2a"][i % 3], life: 1.2, s: 2, glow: true, drag: 0.995 });
+        },
+        front(D) {
+          if (D.reduce) return;
+          D.lighter();
+          for (let i = 0; i < 14; i++) {
+            const k = (D.T * 0.25 + i * 0.071) % 1, x = i * 97 % 320 + Math.sin(D.T + i) * 6, y = 180 - k * 190;
+            D.a(0.8 * (1 - k));
+            D.r(x, y, 1, 1, i % 3 ? "#ffb347" : "#fff0a0");
+          }
+          D.a(1);
+          D.normal();
+        }
+      },
+      {
+        id: "ice",
+        name: "Frozen lake",
+        blurb: "Northern lights over black ice. Snow comes down the whole bout.",
+        pad: ["#d7ecfa", "#b6d4ec", "#8fb4d4", "#3a5574"],
+        bg(H3) {
+          bands(H3, ["#040a18", "#06102a", "#0a1838", "#0e2046", "#122a54"], 0, 70);
+          stars(H3, 90, 50, ["#eff4fa", "#5a6e98"]);
+          ridge(H3, 58, 5, 5, "#1c2c48");
+          ridge(H3, 66, 3, 4, "#24385a");
+          for (let i = 0; i < 26; i++) {
+            const x = (i * 37 + i % 3 * 11) % 330 - 5, h = 10 + i * 13 % 14, base = 80;
+            for (let j = 0; j < h; j++) {
+              const w = Math.max(1, Math.floor(j / h * 7));
+              H3.r(x - w, base - h + j, w * 2 + 1, 1, "#0a1626");
+            }
+            H3.r(x, base, 1, 3, "#0a1626");
+          }
+          H3.r(0, 80, AW2, 6, "#e6f2fb");
+          for (let x = 0; x < AW2; x += 6) H3.r(x, 79 + (x % 12 ? 0 : -1), 6, 1, "#ffffff");
+          floor2(H3, 86, (x, y) => {
+            const c = Math.abs(Math.sin(x * 0.11 + y * 0.31) + Math.sin(x * 0.043 - y * 0.17) * 1.3);
+            if (c < 0.03) return "#b6d4ec";
+            const d = ring2(x, y);
+            if (d > 1.18) return (x + y) % 5 ? "#dcebf7" : "#eff7fd";
+            return y < 110 ? "#122a46" : (x * 3 + y) % 37 === 0 ? "#3a6a94" : "#0f2440";
+          });
+          H3.wheel("#0c1f36", "#9fd2ff", "FROZEN LAKE");
+        },
+        back(D) {
+          if (D.reduce) {
+            D.a(0.25);
+            D.r(0, 14, 320, 8, "#6add88");
+            D.a(1);
+            return;
+          }
+          D.lighter();
+          for (let b2 = 0; b2 < 3; b2++) for (let x = 0; x < 320; x += 2) {
+            const y = 16 + b2 * 8 + Math.sin(x * 0.03 + D.T * 0.6 + b2) * 6 + Math.sin(x * 0.011 - D.T * 0.3) * 4, a = 0.18 + 0.12 * Math.sin(x * 0.05 + D.T + b2 * 2);
+            D.a(Math.max(0, a));
+            D.r(x, y, 2, 10 + b2 * 3, b2 === 1 ? "#a26ad5" : "#6add88");
+          }
+          D.a(1);
+          D.normal();
+          D.a(0.15);
+          D.r(D.T * 40 % 380 - 40, 120, 30, 1, "#ffffff");
+          D.r((D.T * 40 + 140) % 380 - 40, 160, 40, 1, "#ffffff");
+          D.a(1);
+        },
+        front(D) {
+          if (D.reduce) return;
+          for (let i = 0; i < 60; i++) {
+            const k = (D.T * (0.08 + i % 5 * 0.02) + i * 0.137) % 1, x = (i * 61 + Math.sin(D.T * 0.8 + i) * 8) % 320, y = k * 190 - 5;
+            D.a(0.85);
+            D.r(x, y, i % 4 ? 1 : 2, i % 4 ? 1 : 2, "#eff4fa");
+          }
+          D.a(1);
+        }
+      },
+      {
+        id: "neon",
+        name: "Neon rooftop",
+        blurb: "A helipad above the city in the rain. Signs buzz, the floor shines.",
+        pad: ["#2a2a3c", "#1e1e2e", "#15151f", "#07070c"],
+        bg(H3) {
+          bands(H3, ["#0a0614", "#120a22", "#1a0e30", "#24123c", "#2e1646"], 0, 80);
+          const towers = [];
+          for (let x = 0; x < AW2; ) {
+            const w = 10 + Math.floor(H3.rnd() * 22), h = 20 + Math.floor(H3.rnd() * 56);
+            towers.push([x, w, h]);
+            x += w + 1;
+          }
+          towers.forEach(([x, w, h], i) => {
+            const top = 80 - h, col = i % 2 ? "#0d0a18" : "#120e20";
+            H3.r(x, top, w, h, col);
+            for (let yy = top + 3; yy < 78; yy += 4) for (let xx = x + 2; xx < x + w - 2; xx += 3) if (H3.rnd() < 0.35) H3.r(xx, yy, 1, 2, H3.rnd() < 0.7 ? "#fdc357" : "#77c3ff");
+            if (i % 5 === 0) {
+              H3.r(x + w / 2, top - 6, 1, 6, "#2a2440");
+              H3.r(x + w / 2, top - 7, 1, 1, "#e0383b");
+            }
+          });
+          H3.r(0, 78, AW2, 8, "#16131f");
+          H3.r(0, 78, AW2, 1, "#3a3450");
+          floor2(H3, 86, (x, y) => {
+            const d = ring2(x, y);
+            if (d < 1 && d > 0.96) return "#fdc357";
+            if (d < 0.62 && d > 0.58) return "#fdc357";
+            return (Math.floor(x / 16) + Math.floor((y - 86) / 8)) % 2 ? "#1c1a26" : "#201e2c";
+          });
+          const hx = 160, hy = 132;
+          H3.r(hx - 12, hy - 8, 3, 16, "#fdc357");
+          H3.r(hx + 9, hy - 8, 3, 16, "#fdc357");
+          H3.r(hx - 9, hy - 1, 18, 3, "#fdc357");
+        },
+        back(D) {
+          const signs = [[28, 30, "GRIT", "#ff4fa3"], [250, 22, "OPEN 24H", "#77c3ff"], [120, 40, "NOODLES", "#6add88"]];
+          signs.forEach(([x, y, t, c], i) => {
+            const on = D.reduce || Math.sin(D.T * (3 + i) + i * 9) > -0.85 || Math.random() > 0.3;
+            if (!on) return;
+            D.lighter();
+            D.glow(x + t.length * 3, y + 3, 26, c, 0.35);
+            D.normal();
+            D.text(t, x, y, c, 7);
+          });
+          D.lighter();
+          signs.forEach(([x, , , c], i) => {
+            for (let k2 = 0; k2 < 6; k2++) {
+              D.a(0.14 - k2 * 0.02);
+              D.r(x + 6 + Math.sin(D.T * 2 + k2 + i) * 2, 100 + k2 * 12, 12 - k2, 1, c);
+            }
+          });
+          D.a(1);
+          D.normal();
+          const k = D.T * 0.05 % 1;
+          D.r(k * 360 - 20, 8 + Math.sin(D.T) * 2, 2, 1, k * 20 % 2 > 1 ? "#e0383b" : "#77c3ff");
+        },
+        front(D) {
+          if (D.reduce) return;
+          D.a(0.5);
+          for (let i = 0; i < 90; i++) {
+            const k = (D.T * 1.6 + i * 0.113) % 1, x = i * 47 % 330 - k * 8, y = k * 200 - 10;
+            D.r(x, y, 1, 4, "#9fb3d8");
+          }
+          D.a(1);
+          for (let i = 0; i < 8; i++) {
+            const k = (D.T * 2 + i * 0.3) % 1;
+            if (k > 0.4) continue;
+            D.a(0.6 * (1 - k / 0.4));
+            const x = i * 83 % 300 + 10, y = 100 + i * 29 % 70;
+            D.ell(x, y, 2 + k * 10, 1 + k * 3, "#9fb3d8");
+          }
+          D.a(1);
+        }
+      },
+      {
+        id: "canyon",
+        name: "Red canyon",
+        blurb: "Sunset in the mesas. Heat haze, a tumbleweed, vultures waiting.",
+        pad: ["#c9905a", "#b07848", "#8a5a34", "#3a2414"],
+        bg(H3) {
+          bands(H3, ["#2a1440", "#5a1e4a", "#9a2e44", "#d4553a", "#f0883a", "#fbbd5a"], 0, 80);
+          H3.ell(220, 64, 18, 18, "#fff0b0");
+          H3.ell(220, 64, 14, 14, "#ffe08a");
+          const mesa = (x, w, top, col) => {
+            H3.r(x, top, w, 90 - top, col);
+            H3.r(x - 2, top + 3, w + 4, 2, col);
+            for (let i = 0; i < w; i += 5) H3.r(x + i, top + 6, 1, 90 - top, "#00000022");
+          };
+          mesa(10, 50, 38, "#7a2e22");
+          mesa(240, 70, 30, "#6a2a20");
+          mesa(110, 30, 52, "#8a3a26");
+          mesa(170, 22, 58, "#7e3424");
+          ridge(H3, 76, 3, 4, "#6a2c1c");
+          floor2(H3, 84, (x, y) => {
+            const d = ring2(x, y), n = Math.sin(x * 0.09 + y * 0.4) * Math.sin(y * 0.7);
+            if (d < 1) return n > 0.5 ? "#c58a52" : n < -0.6 ? "#a8703e" : "#b87e48";
+            return (x * 5 + y * 3) % 17 === 0 ? "#7a4a28" : "#9a6234";
+          });
+          for (let i = 0; i < 6; i++) {
+            const x = 14 + i * 58 + i % 2 * 20, y = 96 + i % 3 * 30;
+            if (ring2(x, y) < 1.05) continue;
+            H3.r(x, y - 10, 3, 10, "#3a6a2a");
+            H3.r(x - 3, y - 7, 3, 2, "#3a6a2a");
+            H3.r(x - 3, y - 9, 1, 3, "#3a6a2a");
+            H3.r(x + 3, y - 6, 3, 2, "#3a6a2a");
+            H3.r(x + 5, y - 9, 1, 4, "#3a6a2a");
+          }
+          H3.wheel("#a06a3c", "#fff0b0", "RED CANYON");
+        },
+        back(D) {
+          for (let i = 0; i < 3; i++) {
+            const an = D.T * 0.4 + i * 2.1, x2 = 160 + Math.cos(an) * (60 + i * 20), y2 = 22 + Math.sin(an) * 8 + i * 4, f = Math.sin(D.T * 6 + i) > 0 ? 1 : 0;
+            D.r(x2 - 4, y2 - f, 3, 1, "#1a0e10");
+            D.r(x2 - 1, y2, 3, 1, "#1a0e10");
+            D.r(x2 + 2, y2 - f, 3, 1, "#1a0e10");
+          }
+          if (!D.reduce) {
+            D.a(0.06);
+            for (let y2 = 86; y2 < 120; y2 += 3) D.r(Math.sin(D.T * 3 + y2) * 3, y2, 320, 1, "#fff0b0");
+            D.a(1);
+          }
+          const k = D.T * 0.07 % 1, x = -20 + k * 360, y = 170 - Math.abs(Math.sin(D.T * 3)) * 6;
+          D.a(0.9);
+          for (let a = 0; a < 6.28; a += 0.5) {
+            const rr = 5;
+            D.r(x + Math.cos(a + D.T * 4) * rr, y + Math.sin(a + D.T * 4) * rr, 1, 1, "#7a5a30");
+          }
+          D.ell(x, y, 3, 3, "#8a6a3a");
+          D.a(1);
+        }
+      },
+      {
+        id: "velodrome",
+        name: "The velodrome",
+        blurb: "Pine boards banked to 42 degrees, under the roof. Lap boards ticking.",
+        crowd: true,
+        beams: false,
+        ribbon: true,
+        board: true,
+        pad: ["#d9a86a", "#c99456", "#a87840", "#3a2814"],
+        bg(H3) {
+          bands(H3, ["#0c0e16", "#10131e", "#141826"], 0, 24);
+          for (let x = 0; x < AW2; x += 16) {
+            H3.r(x, 0, 2, 24, "#20263a");
+            for (let y = 0; y < 24; y += 6) H3.r(x, y, 16, 1, "#1a2030");
+          }
+          for (let x = 20; x < AW2; x += 50) {
+            H3.r(x, 18, 10, 3, "#2a3044");
+            H3.r(x + 1, 21, 8, 1, "#fff6d6");
+          }
+          crowdTiers(H3, [[24, 12, "#1a1e2c"], [36, 12, "#1e2232"], [48, 12, "#222638"], [60, 12, "#262a3e"]], [["#1e59cd", "#e0383b", "#eff4fa", "#f2c23a", "#37b858"], ["#2b3550", "#3a3448", "#2f3b3a", "#45324a", "#283a52", "#4a3a2a"]], SKINS);
+          H3.r(112, 2, 96, 30, "#05070f");
+          H3.r(113, 3, 94, 28, "#0b1430");
+          H3.r(0, 72, AW2, 14, "#05070f");
+          H3.r(0, 72, AW2, 1, "#3a4664");
+          H3.r(0, 85, AW2, 1, "#3a4664");
+          floor2(H3, 86, (x, y) => {
+            const d = ring2(x, y), ex = (x - 160) / 176, ey = (y - 140) / 56, e = ex * ex + ey * ey;
+            if (d < 0.92) return (x + Math.floor(y * 0.5)) % 7 === 0 ? "#1a3a6a" : "#1e4478";
+            if (e < 1.2) {
+              if (d < 0.95) return "#5ab0e0";
+              const band = d - 1;
+              if (Math.abs(band - 0.06) < 8e-3) return "#e0383b";
+              if (Math.abs(band - 0.14) < 8e-3) return "#1e59cd";
+              if (Math.abs(band - 0.02) < 6e-3) return "#111";
+              return Math.floor(y * 1.5 + x * 0.05) % 3 === 0 ? "#b88a52" : "#d4a464";
+            }
+            return "#20252f";
+          });
+          H3.wheel("#16345e", "#eff4fa", "250 M");
+        },
+        back(D) {
+          const an = D.T * 1.4, x = 160 + Math.cos(an) * 150, y = 140 + Math.sin(an) * 46, back = Math.sin(an) < 0;
+          if (back) {
+            D.r(x - 3, y - 6, 6, 3, "#e0383b");
+            D.r(x - 3, y - 3, 2, 2, "#111");
+            D.r(x + 1, y - 3, 2, 2, "#111");
+          }
+        },
+        front(D) {
+          const an = D.T * 1.4, x = 160 + Math.cos(an) * 150, y = 140 + Math.sin(an) * 46;
+          if (Math.sin(an) < 0) return;
+          D.r(x - 4, y - 8, 8, 4, "#e0383b");
+          D.r(x - 1, y - 11, 3, 3, "#f2c23a");
+          D.r(x - 5, y - 4, 3, 3, "#111");
+          D.r(x + 2, y - 4, 3, 3, "#111");
+        }
+      },
+      {
+        id: "summit",
+        name: "The col",
+        blurb: "Top of a mountain pass at dawn. Prayer flags, clouds below you.",
+        pad: ["#8a8f9a", "#74798a", "#5a5f6e", "#22252e"],
+        bg(H3) {
+          bands(H3, ["#1a2a5a", "#3a3a7a", "#7a4a8a", "#d46a7a", "#f4a26a", "#ffd38a"], 0, 70);
+          const peak = (cx, w, top, col, snow) => {
+            for (let y = top; y < 90; y++) {
+              const k = (y - top) / (90 - top), hw = w * k;
+              H3.r(Math.floor(cx - hw), y, Math.ceil(hw * 2), 1, col);
+              if (snow && k < 0.28) H3.r(Math.floor(cx - hw), y, Math.ceil(hw * 2), 1, (y + cx) % 3 ? "#eff4fa" : "#c9d6e6");
+            }
+          };
+          peak(40, 70, 20, "#3a3a5a", true);
+          peak(270, 80, 14, "#34345a", true);
+          peak(150, 60, 34, "#2a2c48", true);
+          peak(200, 40, 46, "#262840", false);
+          for (let i = 0; i < 9; i++) H3.ell(20 + i * 40, 78 + i % 2 * 3, 26, 5, "#f4e8f0");
+          floor2(H3, 84, (x, y) => {
+            const d = ring2(x, y), n = Math.sin(x * 0.3) * Math.sin(y * 0.9 + x * 0.1);
+            if (d < 1) return n > 0.6 ? "#5a5a62" : "#4a4a52";
+            return n > 0.3 ? "#3e5a32" : (x * 7 + y * 13) % 53 === 0 ? "#eff4fa" : "#344c2a";
+          });
+          H3.r(296, 92, 2, 18, "#5b4a36");
+          H3.r(282, 86, 30, 8, "#eff4fa");
+          H3.r(283, 87, 28, 6, "#e8e2d2");
+          H3.r(285, 89, 24, 1, "#1e59cd");
+          H3.r(285, 91, 16, 1, "#1e59cd");
+          H3.wheel("#3e3e46", "#ffd38a", "COL DU PEN");
+        },
+        back(D) {
+          const cols = ["#1e59cd", "#eff4fa", "#e0383b", "#37b858", "#f2c23a"];
+          for (let i = 0; i < 26; i++) {
+            const x2 = 8 + i * 12, sag = Math.sin(i / 25 * 3.14) * 10, y2 = 70 + sag, w = Math.sin(D.T * 3 + i * 0.7) * (D.reduce ? 0 : 1.5);
+            D.r(x2, y2, 1, 1, "#2a2440");
+            D.r(x2 - 3 + w, y2 + 1, 7, 6, cols[i % 5]);
+          }
+          for (let i = 0; i < 5; i++) {
+            const x2 = (D.T * (3 + i) + i * 80) % 400 - 40;
+            D.a(0.35);
+            D.ell(x2, 72 + i * 2, 30, 4, "#fff6f0");
+          }
+          D.a(1);
+          const x = 90 + Math.sin(D.T * 0.3) * 30, y = 30 + Math.sin(D.T * 0.7) * 3;
+          D.r(x - 5, y, 4, 1, "#1a1420");
+          D.r(x - 1, y - 1, 2, 2, "#1a1420");
+          D.r(x + 1, y, 4, 1, "#1a1420");
+        }
+      },
+      {
+        id: "scrap",
+        name: "Scrapyard dome",
+        blurb: "A cage of rebar over a junkyard. Sparks fly when anything lands.",
+        crowd: false,
+        board: true,
+        pad: ["#6a6a6a", "#555555", "#3e3e3e", "#141414"],
+        bg(H3) {
+          bands(H3, ["#140e0a", "#1a120c", "#22160e", "#2a1a10"], 0, 86);
+          for (let i = 0; i < 40; i++) {
+            const x = Math.floor(H3.rnd() * AW2), y = 50 + Math.floor(H3.rnd() * 30), w = 6 + Math.floor(H3.rnd() * 18), h = 4 + Math.floor(H3.rnd() * 10);
+            H3.r(x, y, w, h, ["#3a2a22", "#4a3a2e", "#2e2a2a", "#5a3a22", "#3a3a44"][i % 5]);
+            if (i % 4 === 0) {
+              H3.r(x + 2, y + 1, 3, 3, "#141414");
+              H3.r(x + w - 5, y + 1, 3, 3, "#141414");
+            }
+          }
+          H3.r(112, 2, 96, 30, "#05070f");
+          H3.r(113, 3, 94, 28, "#0b1430");
+          H3.r(158, 32, 4, 20, "#2a2222");
+          floor2(H3, 86, (x, y) => {
+            const d = ring2(x, y), n = Math.sin(x * 0.4 + y * 0.2) * Math.cos(y * 0.6);
+            if (d < 1) return (x + y) % 13 === 0 ? "#5a4a3a" : n > 0.6 ? "#3e352c" : "#332b24";
+            return d < 1.04 ? "#c8a030" : (Math.floor(x / 4) + Math.floor(y / 4)) % 2 ? "#2a2420" : "#241f1b";
+          });
+          H3.dome("#4a4038");
+          H3.wheel("#2a231e", "#f2c23a", "SCRAPYARD");
+        },
+        back(D) {
+          const sw = Math.sin(D.T * 0.5) * 14;
+          D.r(20, 10, 3, 70, "#5a4a2a");
+          D.r(20, 10, 70, 3, "#5a4a2a");
+          D.r(70 + sw * 0.3, 13, 1, 22, "#888");
+          D.r(62 + sw * 0.3, 35, 18, 7, "#7a2a22");
+          D.r(64 + sw * 0.3, 41, 4, 3, "#111");
+          D.r(74 + sw * 0.3, 41, 4, 3, "#111");
+          [[296, 74], [28, 82]].forEach(([x, y]) => {
+            D.r(x - 4, y, 8, 10, "#3a3a44");
+            D.lighter();
+            D.glow(x, y - 2, 16, "rgba(255,140,60,.8)", 0.6 + 0.3 * Math.sin(D.T * 9 + x));
+            D.normal();
+            if (!D.reduce && Math.random() < 0.5) D.P(x + (Math.random() - 0.5) * 6, y - 1, { vy: -30 - Math.random() * 30, vx: (Math.random() - 0.5) * 8, c: ["#ffb347", "#ff7a2a", "#fff0a0"][Math.floor(Math.random() * 3)], life: 0.5, s: 1, glow: true, drag: 0.98 });
+          });
+          if (!D.reduce && Math.random() < 0.06 + D.hype * 0.3) {
+            const x = 20 + Math.random() * 280, y = 10 + Math.random() * 60;
+            for (let i = 0; i < 6; i++) D.P(x, y, { vx: (Math.random() - 0.5) * 120, vy: (Math.random() - 0.5) * 80, g: 220, c: "#fff0a0", life: 0.4, s: 1, glow: true });
+          }
+        }
+      },
+      {
+        id: "moon",
+        name: "Moon base",
+        blurb: "Low gravity, Earth overhead. Dust hangs in the air after every hit.",
+        pad: ["#b0b4c0", "#9498a6", "#6a6e7c", "#1a1c24"],
+        bg(H3) {
+          bands(H3, ["#000004", "#02020a", "#04040e"], 0, 80);
+          stars(H3, 160, 80, ["#ffffff", "#6a6e8a"]);
+          for (let y = -14; y <= 14; y++) for (let x = -14; x <= 14; x++) {
+            if (x * x + y * y > 196) continue;
+            const n = Math.sin(x * 0.6 + y * 0.3) + Math.sin(x * 0.2 - y * 0.7);
+            H3.r(250 + x, 30 + y, 1, 1, x > 6 ? "#0a1a3a" : n > 0.6 ? "#37b858" : n > 0.4 ? "#eff4fa" : "#1e59cd");
+          }
+          H3.ell(60, 80, 26, 14, "#6a7a94");
+          H3.ell(60, 80, 22, 11, "#8a9ab4");
+          H3.r(30, 80, 60, 6, "#3a3e4a");
+          H3.r(84, 70, 2, 10, "#888");
+          H3.r(80, 66, 10, 4, "#aab");
+          ridge(H3, 80, 3, 6, "#4a4c56");
+          floor2(H3, 84, (x, y) => {
+            const d = ring2(x, y), cr = [[60, 100, 14], [270, 170, 18], [40, 160, 10], [290, 100, 9]].some(([cx, cy, r]) => {
+              const ex = (x - cx) / r, ey = (y - cy) / (r * 0.35);
+              const e = ex * ex + ey * ey;
+              return e < 1 && e > 0.6;
+            });
+            if (cr) return "#5a5c66";
+            if (d < 1) return (x * 3 + y * 7) % 19 === 0 ? "#7a7c86" : "#8a8c96";
+            return (x + y * 2) % 13 === 0 ? "#5a5c66" : "#6e707a";
+          });
+          H3.wheel("#7a7c86", "#eff4fa", "MOON BASE");
+        },
+        back(D) {
+          D.r(180, 78, 1, 14, "#ccc");
+          D.r(181, 78, 9, 6, "#1e59cd");
+          D.r(181, 81, 9, 1, "#eff4fa");
+          const x = D.T * 6 % 400 - 40;
+          D.r(x, 90, 14, 4, "#d8d8e0");
+          D.r(x + 1, 94, 3, 3, "#333");
+          D.r(x + 10, 94, 3, 3, "#333");
+          D.r(x + 6, 86, 1, 4, "#999");
+          D.r(x + 4, 85, 5, 2, "#bbb");
+          if (Math.sin(D.T * 2) > 0.9) D.r(x + 6, 84, 1, 1, "#e0383b");
+        },
+        front(D) {
+          if (D.reduce) return;
+          D.a(0.5);
+          for (let i = 0; i < 26; i++) {
+            const x = (i * 71 + Math.sin(D.T * 0.2 + i) * 20) % 320, y = 100 + i * 37 % 70 + Math.sin(D.T * 0.5 + i) * 4;
+            D.r(x, y, 1, 1, "#c9ccd8");
+          }
+          D.a(1);
+        },
+        lowg: true
+      },
+      {
+        id: "forest",
+        name: "Hollow wood",
+        blurb: "A clearing in a haunted forest. Fog, fireflies, eyes in the dark.",
+        pad: ["#4a5a3a", "#3a4a2e", "#2a3622", "#0c120a"],
+        bg(H3) {
+          bands(H3, ["#05080c", "#070c12", "#0a1018", "#0c141c"], 0, 86);
+          stars(H3, 30, 30);
+          H3.ell(70, 24, 12, 12, "#e8eadc");
+          H3.ell(74, 22, 10, 10, "#0a1018");
+          for (let i = 0; i < 18; i++) {
+            const x = i * 19 + Math.floor(H3.rnd() * 8), h = 60 + Math.floor(H3.rnd() * 30), w = 4 + Math.floor(H3.rnd() * 5), col = i % 2 ? "#0e1612" : "#121c16";
+            H3.r(x, 90 - h, w, h, col);
+            for (let b2 = 0; b2 < 4; b2++) {
+              const by = 90 - h + 8 + b2 * 12, dir = b2 % 2 ? 1 : -1;
+              for (let k = 0; k < 10; k++) H3.r(x + w / 2 + dir * k, by - Math.floor(k / 2) + (k > 6 ? 2 : 0), 1, 2, col);
+            }
+          }
+          floor2(H3, 86, (x, y) => {
+            const d = ring2(x, y), n = Math.sin(x * 0.5 + y) * Math.sin(y * 0.4 - x * 0.2);
+            if (d < 1) return n > 0.5 ? "#26321c" : "#1e2a16";
+            return n > 0.3 ? "#16200f" : (x * 7 + y) % 29 === 0 ? "#6a3a5a" : "#121a0c";
+          });
+          for (let i = 0; i < 16; i++) {
+            const a = i / 16 * 6.28, x = 160 + Math.cos(a) * 150, y = 140 + Math.sin(a) * 44;
+            if (y < 100) continue;
+            H3.r(x, y - 2, 1, 2, "#d8d0c0");
+            H3.r(x - 1, y - 3, 3, 1, i % 3 ? "#a83a3a" : "#a26ad5");
+          }
+          ;
+          [[20, 104], [300, 110], [268, 98]].forEach(([x, y]) => {
+            H3.r(x - 3, y - 9, 7, 9, "#4a4e56");
+            H3.r(x - 2, y - 10, 5, 1, "#4a4e56");
+            H3.r(x - 1, y - 7, 3, 1, "#2a2e36");
+          });
+          H3.wheel("#16200f", "#a8f0b8", "HOLLOW WOOD");
+        },
+        back(D) {
+          for (let i = 0; i < 7; i++) {
+            const x = 12 + i * 46 + i % 2 * 10, y = 40 + i * 13 % 34, open = D.reduce || Math.sin(D.T * (0.7 + i * 0.13) + i * 4) > -0.7;
+            if (!open) continue;
+            D.r(x, y, 1, 1, i % 3 ? "#f2c23a" : "#e0383b");
+            D.r(x + 3, y, 1, 1, i % 3 ? "#f2c23a" : "#e0383b");
+          }
+          D.lighter();
+          for (let i = 0; i < 16; i++) {
+            const x = 160 + Math.cos(D.T * 0.3 + i * 1.7) * (40 + i * 7), y = 110 + Math.sin(D.T * 0.5 + i * 2.3) * 20 + i % 4 * 8, on = 0.5 + 0.5 * Math.sin(D.T * 3 + i);
+            D.glow(x, y, 4, "rgba(200,255,120,.9)", on * 0.8);
+            D.r(x, y, 1, 1, "#eaffb0");
+          }
+          D.normal();
+        },
+        front(D) {
+          if (D.reduce) return;
+          D.a(0.12);
+          for (let i = 0; i < 8; i++) {
+            const x = (D.T * (4 + i) + i * 60) % 420 - 50;
+            D.ell(x, 140 + i % 4 * 10, 60, 6, "#c9d6c0");
+          }
+          D.a(1);
+        }
+      },
+      {
+        id: "reef",
+        name: "The reef dome",
+        blurb: "A glass dome on the sea floor. Light ripples, bubbles rise, kelp sways.",
+        pad: ["#d8c8a0", "#c4b48a", "#a09068", "#2a2414"],
+        bg(H3) {
+          bands(H3, ["#03182a", "#04223a", "#062c4a", "#08385a", "#0a4468"], 0, 90);
+          for (let i = 0; i < 22; i++) {
+            const x = (i * 29 + 7) % 330, h = 10 + i * 7 % 18;
+            H3.r(x, 86 - h, 6, h, ["#e05a6a", "#f2a03a", "#a26ad5", "#e8c060"][i % 4]);
+            H3.r(x + 1, 86 - h - 2, 2, 2, ["#e05a6a", "#f2a03a", "#a26ad5", "#e8c060"][i % 4]);
+          }
+          floor2(H3, 86, (x, y) => {
+            const d = ring2(x, y), n = Math.sin(x * 0.2 + y * 0.5) + Math.sin(x * 0.07);
+            if (d < 1) return n > 1 ? "#e8d8b0" : "#dccaa0";
+            return n > 0.6 ? "#c8b488" : (x + y * 3) % 23 === 0 ? "#f0e8d0" : "#bca87c";
+          });
+          H3.dome("#5aa8c8");
+          H3.wheel("#c8b488", "#08385a", "REEF DOME");
+        },
+        back(D) {
+          D.lighter();
+          for (let i = 0; i < 6; i++) {
+            const x = 30 + i * 55 + Math.sin(D.T * 0.4 + i) * 10;
+            D.a(0.06 + 0.04 * Math.sin(D.T + i));
+            D.poly([[x, 0], [x + 14, 0], [x + 40, 180], [x + 20, 180]], "#9fe6ff");
+          }
+          D.a(1);
+          D.normal();
+          for (let i = 0; i < 5; i++) {
+            const dir = i % 2 ? 1 : -1, k = (D.T * (0.04 + i * 0.01) + i * 0.3) % 1, x = dir > 0 ? -20 + k * 360 : 340 - k * 360, y = 20 + i * 11 + Math.sin(D.T * 2 + i) * 2, col = ["#f2c23a", "#e0383b", "#77c3ff", "#eff4fa", "#e88826"][i];
+            D.r(x, y, 5, 3, col);
+            D.r(x - dir * 2, y + 1 - 1, 2, 3, col);
+            D.r(x + (dir > 0 ? 4 : 0), y, 1, 1, "#111");
+          }
+          for (let i = 0; i < 8; i++) {
+            const bx = 10 + i * 42 + i % 2 * 14;
+            for (let j = 0; j < 18; j++) D.r(bx + Math.sin(D.T * 1.2 + j * 0.3 + i) * (j * 0.25), 86 - j * 2.4, 2, 3, j % 4 ? "#2a8a4a" : "#3aa85a");
+          }
+        },
+        front(D) {
+          if (D.reduce) return;
+          for (let i = 0; i < 30; i++) {
+            const k = (D.T * (0.1 + i % 4 * 0.03) + i * 0.17) % 1, x = i * 53 % 320 + Math.sin(D.T * 2 + i) * 3, y = 185 - k * 195;
+            D.a(0.7);
+            D.r(x, y, i % 3 ? 1 : 2, i % 3 ? 1 : 2, "#cff4ff");
+          }
+          D.a(1);
+        }
+      },
+      {
+        id: "storm",
+        name: "Storm cliff",
+        blurb: "A headland in a thunderstorm. The sky splits on every big hit.",
+        pad: ["#5a5e66", "#4a4e56", "#363a42", "#0e1014"],
+        bg(H3) {
+          bands(H3, ["#0e1016", "#141720", "#1a1e2a", "#20263a", "#262e44"], 0, 76);
+          for (let i = 0; i < 14; i++) H3.ell(i * 26, 10 + i % 3 * 8, 30, 9, i % 2 ? "#2a3040" : "#22283a");
+          H3.r(0, 66, AW2, 18, "#0a1a2a");
+          for (let x = 0; x < AW2; x += 3) H3.r(x, 66 + x * 7 % 16, 2, 1, "#2a4a6a");
+          floor2(H3, 80, (x, y) => {
+            const d = ring2(x, y), n = Math.sin(x * 0.17 + y * 0.6) * Math.sin(x * 0.05 - y * 0.2);
+            if (d < 1) return n > 0.4 ? "#3a3e46" : "#30343c";
+            return n > 0.2 ? "#2a4a2a" : "#22401f";
+          });
+          H3.r(286, 40, 10, 42, "#eff4fa");
+          for (let y = 46; y < 82; y += 10) H3.r(286, y, 10, 4, "#e0383b");
+          H3.r(284, 34, 14, 6, "#2a2e36");
+          H3.r(287, 35, 8, 4, "#fff6d6");
+          H3.wheel("#2a2e36", "#77c3ff", "STORM CLIFF");
+        },
+        back(D) {
+          const an = D.T * 1.2, dx = Math.cos(an);
+          D.lighter();
+          D.a(0.18 * Math.abs(dx));
+          D.poly([[291, 37], [291 + dx * 200, 20], [291 + dx * 200, 54]], "#fff6d6");
+          D.a(1);
+          D.normal();
+          D.bolt = D.bolt || { t: -9 };
+          if (!D.reduce && (Math.random() < 4e-3 || D.hype > 0.7 && D.T - D.bolt.t > 1.2)) D.bolt = { t: D.T, x: 30 + Math.random() * 240 };
+          const k = D.T - D.bolt.t;
+          if (k < 0.35 && !D.reduce) {
+            D.a(0.35 * (1 - k / 0.35));
+            D.r(0, 0, 320, 180, "#dfe8ff");
+            D.a(1);
+            D.zap(D.bolt.x, 0, D.bolt.x + 20, 70, "#ffffff");
+          }
+        },
+        front(D) {
+          if (D.reduce) return;
+          D.a(0.55);
+          for (let i = 0; i < 110; i++) {
+            const k = (D.T * 2.2 + i * 0.091) % 1, x = i * 43 % 360 - k * 40, y = k * 200 - 10;
+            D.r(x, y, 1, 5, "#a8b8d0");
+          }
+          D.a(1);
+        }
+      }
+    ];
+    return THEMES;
+  })();
+
+  // ../CrankHog/src/renderer/src/features/battles/arena/stage.js
+  var AW = 320;
+  var AH = 180;
+  var TC = { sprint: "#e88826", climb: "#37b858", diesel: "#2997fe", spin: "#a26ad5" };
+  var TL = { sprint: "#ffd08a", climb: "#a8f0b8", diesel: "#9fd2ff", spin: "#dcb8ff" };
+  var ME = { x: 92, y: 158, rx: 34, ry: 9, h: 62 };
+  var FOE = { x: 234, y: 112, rx: 24, ry: 6, h: 40 };
+  var seed = 11;
+  var rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  var PAD = ["#5d6a86", "#46516b", "#39435c", "#0d1120"];
+  var BUILT = {};
+  function stadium(id = "pen") {
+    if (BUILT[id]) return BUILT[id];
+    const th = ARENA_THEMES.find((t) => t.id === id) || ARENA_THEMES[0];
+    const c = document.createElement("canvas");
+    c.width = AW;
+    c.height = AH;
+    const g = c.getContext("2d");
+    seed = 11;
+    const crowd = [];
+    const H3 = {
+      rnd,
+      r: (x, y, w, h, f) => {
+        g.fillStyle = f;
+        g.fillRect(x, y, w, h);
+      },
+      ell: (x, y, rx, ry, f) => {
+        g.fillStyle = f;
+        g.beginPath();
+        g.ellipse(x, y, rx, ry, 0, 0, 7);
+        g.fill();
+      },
+      crowd: (x, y, shirt, skin) => crowd.push({ x, y, shirt, skin, ph: rnd() * 6.28, hype: rnd() }),
+      wheel: (bg, fg, label2) => {
+        for (let k = 0; k < 4; k++) {
+          g.globalAlpha = 0.22;
+          g.fillStyle = Object.values(TC)[k];
+          g.beginPath();
+          g.moveTo(160, 132);
+          g.ellipse(160, 132, 46, 13, 0, k * Math.PI / 2, (k + 1) * Math.PI / 2);
+          g.fill();
+        }
+        g.globalAlpha = 1;
+        g.fillStyle = bg;
+        g.beginPath();
+        g.ellipse(160, 132, 30, 8, 0, 0, 7);
+        g.fill();
+        g.globalAlpha = 0.55;
+        g.fillStyle = fg;
+        g.font = `700 ${label2.length > 9 ? 6 : 8}px Saira, sans-serif`;
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText(label2, 160, 132);
+        g.globalAlpha = 1;
+      },
+      dome: (col) => {
+        g.strokeStyle = col;
+        g.globalAlpha = 0.5;
+        g.lineWidth = 1;
+        for (let i = 0; i <= 10; i++) {
+          const x = i / 10 * AW;
+          g.beginPath();
+          g.moveTo(x, 86);
+          g.quadraticCurveTo(160 + (x - 160) * 0.3, -30, 160, -10);
+          g.stroke();
+        }
+        for (let j = 0; j < 4; j++) {
+          g.beginPath();
+          g.ellipse(160, 86, 170 - j * 30, 70 - j * 22, 0, Math.PI, 2 * Math.PI);
+          g.stroke();
+        }
+        g.globalAlpha = 1;
+      }
+    };
+    th.bg(H3);
+    const pad = th.pad || PAD;
+    [ME, FOE].forEach((p) => {
+      const k = p === ME ? 1 : 0.7;
+      g.fillStyle = pad[3];
+      g.beginPath();
+      g.ellipse(p.x, p.y + 6 * k, p.rx + 2, p.ry + 2, 0, 0, 7);
+      g.fill();
+      g.fillStyle = pad[2];
+      g.fillRect(p.x - p.rx, p.y, p.rx * 2, 6 * k);
+      g.fillStyle = pad[3];
+      for (let i = -p.rx; i < p.rx; i += 6) g.fillRect(p.x + i, p.y, 1, 6 * k);
+      g.fillStyle = pad[1];
+      g.beginPath();
+      g.ellipse(p.x, p.y + 6 * k, p.rx, p.ry, 0, 0, Math.PI);
+      g.fill();
+      g.fillStyle = pad[0];
+      g.beginPath();
+      g.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, 7);
+      g.fill();
+      g.fillStyle = pad[1];
+      g.beginPath();
+      g.ellipse(p.x, p.y, p.rx * 0.8, p.ry * 0.8, 0, 0, 7);
+      g.fill();
+    });
+    return BUILT[id] = { c, crowd, th };
+  }
+  var ribbon = (txt) => {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    g.font = "700 8px Saira, sans-serif";
+    const w = Math.ceil(g.measureText(txt).width) + 40;
+    c.width = w;
+    c.height = 10;
+    g.font = "700 8px Saira, sans-serif";
+    g.textBaseline = "middle";
+    g.fillStyle = "#f2c23a";
+    g.fillText(txt, 0, 5.5);
+    return c;
+  };
+  function createArena(cv2, opts = {}) {
+    const ctx = cv2.getContext("2d"), S2 = 3;
+    cv2.width = AW * S2;
+    cv2.height = AH * S2;
+    const layer = document.createElement("canvas");
+    layer.width = cv2.width;
+    layer.height = cv2.height;
+    let ARN = stadium(opts.theme || "pen"), BG = ARN.c, CROWD = ARN.crowd, th = ARN.th;
+    let visible = true, stopped = false;
+    const reduce = opts.reduce ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const BEATS2 = { sprint: "diesel", diesel: "climb", climb: "spin", spin: "sprint" };
+    const mk = (v, base, side) => {
+      const k = v.img.height ? v.img.height : 16, h = Math.round(k * (side > 0 ? 2.2 : 1.5));
+      return { k: v.id, img: v.img, at: { ...base, h }, lift: v.flies ? side > 0 ? 26 : 18 : 0, side, ox: 0, oy: 0, rot: 0, sc: 1, flash: 0, alpha: 1, legs: v.pct, shown: v.pct, lag: v.pct, n: v.name, sp: v.kind, t: v.type, lv: v.level, guard: 0, pending: [], clean: 1 };
+    };
+    let me = null, foe = null;
+    let clock = 0, speed = 1;
+    const waits = [], tws = [];
+    const wait = (ms) => new Promise((res) => waits.push([clock + ms / 1e3, res]));
+    const tween = (o, k, to, ms, ease2 = (t) => 1 - (1 - t) ** 3) => new Promise((res) => tws.push({ o, k, from: o[k], to, t0: clock, d: ms / 1e3, ease: ease2, res }));
+    const both = (...p) => Promise.all(p);
+    const parts = [], fx = [], texts = [];
+    let shake = 0, flashA = 0, flashC = "#fff", dark = 0, bars = 0, banner = null, hype = 0, pyroT = -9, ribbonX = 0;
+    const bump = (a) => {
+      if (!reduce) shake = Math.max(shake, a);
+    };
+    const flash = (c, a) => {
+      if (!reduce) {
+        flashC = c;
+        flashA = Math.min(0.22, a);
+      }
+    };
+    const P = (x, y, o = {}) => parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: (o.g || 0) * (th.lowg ? 0.3 : 1), life: o.life || 0.6, t: 0, s: o.s || 2, c: o.c || "#fff", drag: o.drag || 0.96, glow: o.glow, shrink: o.shrink !== false });
+    const burst = (x, y, n, col, sp = 80, o = {}) => {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * 6.28, v = sp * (0.3 + Math.random());
+        P(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * (o.flat || 1) - (o.up || 0), g: o.g || 0, life: 0.3 + Math.random() * (o.life || 0.6), s: o.s || 1 + Math.floor(Math.random() * 3), c: Array.isArray(col) ? col[i % col.length] : col, glow: o.glow });
+      }
+    };
+    const FX = (dur, draw, front = true) => new Promise((res) => fx.push({ t0: clock, dur, draw, front, res }));
+    const say = (txt, x, y, col = "#fff", size = 12, o = {}) => texts.push({ txt, x, y, col, size, t0: clock, dur: o.dur || 1.1, rise: o.rise ?? 14, pop: o.pop ?? true, stroke: o.stroke || "#05070f" });
+    const centre = (p) => [p.at.x + p.ox, p.at.y - p.lift - p.at.h * 0.45 * p.sc + p.oy];
+    async function hit(att, def, _power, type, o = {}) {
+      const h = att.pending.shift();
+      if (!h) return;
+      const d = h.damage, eff = h.eff, [cx, cy] = centre(def);
+      def.flash = 1;
+      def.legs = h.pct;
+      hype = Math.min(1, hype + 0.25 + d / 100);
+      bump(o.big ? 7 : 3 + Math.min(d, 60) / 15);
+      flash(o.big ? TL[type] : "#ffffff", o.big ? 0.35 : 0.12 + Math.min(d, 60) / 250);
+      burst(cx, cy, o.big ? 70 : 26, ["#fff", TL[type], TC[type]], o.big ? 160 : 100, { glow: true });
+      FX(0.35, (g, t) => {
+        g.globalCompositeOperation = "lighter";
+        ring2(g, cx, cy, 6 + t * (o.big ? 70 : 34), 1 - t, TL[type], 3);
+      });
+      tween(def, "ox", -def.side * -(o.big ? 14 : 7), 70).then(() => tween(def, "ox", 0, 380));
+      say(`${d}`, cx + (def.side > 0 ? 14 : -14), cy - 18, "#fff", o.big ? 22 : 16);
+      if (h.blocked) await wait(120), say(d ? "Blocked half" : "Blocked", cx, cy - 34, "#a8f0b8", 9, { dur: 1.2 });
+      else if (eff > 1) await wait(160), say("It hits hard", cx, cy - 34, TL[type], 9, { dur: 1.3 });
+      else if (eff < 1) await wait(160), say("It glances off", cx, cy - 34, "#9aadc4", 8, { dur: 1.2 });
+      if (att.clean !== 1) say(`Clean ${att.clean.toFixed(2)}`, att.at.x, att.at.y - att.at.h - 8, "#77c3ff", 8, { dur: 1.2 });
+      await wait(80);
+      def.flash = 0.6;
+      await wait(60);
+      def.flash = 1;
+      await wait(60);
+      def.flash = 0;
+    }
+    async function bonk(p) {
+      say("BONKED", p.at.x + p.ox, p.at.y - p.at.h - 18, "#ff8a88", 22, { dur: 1.8, rise: 4 });
+      pyroT = clock;
+      hype = 1;
+      flash("#fff", 0.4);
+      bump(8);
+      await both(tween(p, "rot", p.side * 1.4, 600), tween(p, "oy", 10, 600), tween(p, "alpha", 0, 900));
+      await wait(700);
+    }
+    const ring2 = (g, x, y, r, a, col, w = 2) => {
+      g.globalAlpha = Math.max(0, a);
+      g.strokeStyle = col;
+      g.lineWidth = w * S2;
+      g.beginPath();
+      g.ellipse(x * S2, y * S2, r * S2, r * 0.42 * S2, 0, 0, 7);
+      g.stroke();
+      g.globalAlpha = 1;
+    };
+    const glow = (g, x, y, r, col, a = 1) => {
+      const gr = g.createRadialGradient(x * S2, y * S2, 0, x * S2, y * S2, r * S2);
+      gr.addColorStop(0, col);
+      gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.globalAlpha = a;
+      g.fillStyle = gr;
+      g.fillRect((x - r) * S2, (y - r) * S2, 2 * r * S2, 2 * r * S2);
+      g.globalAlpha = 1;
+    };
+    const bolt = (g, x1, y1, x2, y2, col, w = 2, jit = 8) => {
+      g.strokeStyle = col;
+      g.lineWidth = w * S2;
+      g.beginPath();
+      g.moveTo(x1 * S2, y1 * S2);
+      const n = 7;
+      for (let i = 1; i < n; i++) {
+        const t = i / n;
+        g.lineTo((x1 + (x2 - x1) * t + (Math.random() - 0.5) * jit) * S2, (y1 + (y2 - y1) * t + (Math.random() - 0.5) * jit) * S2);
+      }
+      g.lineTo(x2 * S2, y2 * S2);
+      g.stroke();
+    };
+    const dash = async (a, d, type) => {
+      const [tx] = centre(d), dx = tx - a.at.x - a.side * 26, ty = d.at.y - a.at.y - (d.at.h - a.at.h) * 0.2;
+      let trail = true;
+      const ghosts = [];
+      const keep = async () => {
+        while (trail) {
+          ghosts.push([a.ox, a.oy, clock]);
+          await wait(16);
+        }
+      };
+      keep();
+      FX(0.4, (g, t) => {
+        g.globalCompositeOperation = "lighter";
+        for (let i = 0; i < 14; i++) {
+          const y = a.at.y - a.at.h * Math.random() + a.oy;
+          g.globalAlpha = (1 - t) * 0.6;
+          g.fillStyle = TL[type];
+          g.fillRect((a.at.x + a.ox - a.side * (10 + Math.random() * 60)) * S2, y * S2, (20 + Math.random() * 40) * S2, S2);
+        }
+        g.globalAlpha = 1;
+      }, false);
+      a.ghosts = ghosts;
+      await both(tween(a, "ox", dx, 170, (t) => t * t), tween(a, "oy", ty, 170, (t) => t * t), tween(a, "sc", 1 - (a === me ? 0.25 : -0.3), 170));
+      trail = false;
+      return async () => {
+        await both(tween(a, "ox", 0, 320), tween(a, "oy", 0, 320), tween(a, "sc", 1, 320));
+        a.ghosts = null;
+      };
+    };
+    const charge = (a, col, ms = 600) => FX(ms / 1e3, (g, t) => {
+      const [x, y] = centre(a);
+      g.globalCompositeOperation = "lighter";
+      glow(g, x, y, 20 + 20 * t, col, 0.6 * t);
+      for (let i = 0; i < 4; i++) {
+        const an = Math.random() * 6.28, r = 40 * (1 - t) + Math.random() * 10;
+        P(x + Math.cos(an) * r, y + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 60, vy: -Math.sin(an) * 40, life: 0.25, c: col, s: 2, glow: true });
+      }
+    }, false);
+    const MOVESET = {
+      Snap: async (a, d) => {
+        const back = await dash(a, d, "sprint");
+        await hit(a, d, 40, "sprint");
+        await back();
+      },
+      Jump: async (a, d) => {
+        const [tx] = centre(d);
+        a.ghosts = [];
+        await both(tween(a, "oy", -70, 260, (t) => 1 - (1 - t) ** 2), tween(a, "ox", (tx - a.at.x) * 0.55, 260));
+        await both(tween(a, "oy", d.at.y - a.at.y - 6, 140, (t) => t * t), tween(a, "ox", tx - a.at.x - a.side * 18, 140));
+        FX(0.5, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          ring2(g, d.at.x, d.at.y, 10 + t * 50, 1 - t, "#ffd08a", 3);
+        });
+        burst(d.at.x, d.at.y, 30, ["#9a8f7a", "#c9b48a"], 90, { flat: 0.4, up: 40, g: 200 });
+        await hit(a, d, 65, "sprint");
+        await both(tween(a, "ox", 0, 360), tween(a, "oy", 0, 360));
+        a.ghosts = null;
+      },
+      "Double kick": async (a, d) => {
+        let back = await dash(a, d, "sprint");
+        await hit(a, d, 45, "sprint");
+        await back();
+        await wait(80);
+        back = await dash(a, d, "sprint");
+        await hit(a, d, 45, "sprint");
+        await back();
+      },
+      Rattle: async (a, d) => {
+        const [x, y] = centre(d);
+        await charge(a, "#ffd08a", 400);
+        await FX(0.9, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 3; i++) {
+            const an = Math.random() * 6.28;
+            bolt(g, x + Math.cos(an) * 30, y + Math.sin(an) * 20 - 10, x, y, Math.random() < 0.5 ? "#ffd08a" : "#fff", 1.5, 10);
+          }
+          d.flash = Math.random() < 0.3 ? 1 : 0;
+        });
+        d.flash = 0;
+        bump(3);
+        say("Grit cost up", x, y - 30, "#ffd08a", 9);
+      },
+      Root: async (a, d) => {
+        await charge(a, "#a8f0b8", 500);
+        bump(4);
+        const crack = FX(1.1, (g, t) => {
+          g.fillStyle = "#0a0f0c";
+          for (let i = 0; i < 6; i++) {
+            const an = i * 1.05;
+            g.fillRect((d.at.x + Math.cos(an) * t * 26) * S2, (d.at.y + Math.sin(an) * t * 7) * S2, 3 * S2, S2);
+          }
+        }, false);
+        for (let i = 0; i < 5; i++) {
+          const sx = d.at.x - 18 + i * 9, h = 18 + i % 2 * 12;
+          FX(0.9, (g, t) => {
+            const k = t < 0.2 ? t / 0.2 : t > 0.75 ? (1 - t) / 0.25 : 1;
+            g.fillStyle = "#5b4a36";
+            g.beginPath();
+            g.moveTo((sx - 5) * S2, d.at.y * S2);
+            g.lineTo(sx * S2, (d.at.y - h * k) * S2);
+            g.lineTo((sx + 5) * S2, d.at.y * S2);
+            g.fill();
+            g.fillStyle = "#8a7656";
+            g.beginPath();
+            g.moveTo((sx - 1) * S2, d.at.y * S2);
+            g.lineTo(sx * S2, (d.at.y - h * k) * S2);
+            g.lineTo((sx + 2) * S2, d.at.y * S2);
+            g.fill();
+          });
+          burst(sx, d.at.y, 6, ["#8a7656", "#5b4a36"], 70, { up: 60, g: 260 });
+          await wait(50);
+        }
+        await hit(a, d, 55, "climb");
+        await crack;
+      },
+      "Grind down": async (a, d) => {
+        await charge(a, "#a8f0b8", 500);
+        const ball = { x: a.at.x + a.side * 20, y: a.at.y - 10, r: 0 };
+        FX(1, (g, t) => {
+          const k = Math.min(1, t * 1.6), x = ball.x + (d.at.x - ball.x) * k, y = ball.y + (d.at.y - 12 - ball.y) * k, R2 = 12 - 4 * k;
+          ball.r += 0.4;
+          g.save();
+          g.translate(x * S2, y * S2);
+          g.rotate(ball.r);
+          g.fillStyle = "#6a5a44";
+          g.beginPath();
+          g.arc(0, 0, R2 * S2, 0, 7);
+          g.fill();
+          g.fillStyle = "#8a7656";
+          g.fillRect(-R2 * 0.6 * S2, -R2 * 0.6 * S2, R2 * 0.5 * S2, R2 * 0.4 * S2);
+          g.fillStyle = "#4a3d2e";
+          g.fillRect(R2 * 0.1 * S2, R2 * 0.2 * S2, R2 * 0.5 * S2, R2 * 0.3 * S2);
+          g.restore();
+          if (k < 1) P(x, y + R2, { vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, g: 120, c: "#9a8f7a", life: 0.5 });
+        });
+        await wait(620);
+        await hit(a, d, 80, "climb", { big: false });
+        say("Guard down", d.at.x, d.at.y - d.at.h - 26, "#ff8a88", 9);
+      },
+      "Dig in": async (a) => {
+        a.guard = 1;
+        bump(3);
+        await FX(0.7, (g, t) => {
+          const h = 44 * Math.min(1, t * 2.5);
+          for (let i = -2; i <= 2; i++) {
+            const x = a.at.x + a.side * 34 + i * 2, y = a.at.y - 8 + Math.abs(i) * 4;
+            g.fillStyle = i % 2 ? "#5b4a36" : "#6a5a44";
+            g.fillRect((x - 4) * S2, (y - h) * S2, 8 * S2, h * S2);
+            g.fillStyle = "#8a7656";
+            g.fillRect((x - 4) * S2, (y - h) * S2, 8 * S2, 2 * S2);
+          }
+        });
+        say("Guard up", a.at.x, a.at.y - a.at.h - 12, "#a8f0b8", 10);
+        a.wall = true;
+      },
+      Switchback: async (a, d) => {
+        for (let i = 0; i < 3; i++) {
+          const [x, y] = centre(d), sx = a.at.x + a.side * 20, sy = a.at.y - 30;
+          await FX(0.22, (g, t) => {
+            const zx = sx + (x - sx) * t, zy = sy + (y - sy) * t + Math.sin(t * 9) * 12;
+            g.fillStyle = "#8a7656";
+            g.fillRect((zx - 3) * S2, (zy - 3) * S2, 6 * S2, 6 * S2);
+            P(zx, zy, { c: "#a8f0b8", life: 0.25, s: 2, glow: true });
+          });
+          bump(2);
+          burst(x, y, 10, ["#a8f0b8", "#8a7656"], 70);
+        }
+        d.flash = 1;
+        await wait(100);
+        d.flash = 0;
+        say("Snap down", d.at.x, d.at.y - d.at.h - 20, "#ff8a88", 9);
+      },
+      "Steady drip": async (a, d) => {
+        const [x, y] = centre(d), [sx, sy] = centre(a);
+        for (let i = 0; i < 6; i++) {
+          FX(0.4, (g, t) => {
+            const k = t, px2 = sx + (x - sx) * k, py = sy + (y - sy) * k - Math.sin(k * 3.14) * 30;
+            g.fillStyle = "#9fd2ff";
+            g.fillRect((px2 - 2) * S2, (py - 3) * S2, 4 * S2, 5 * S2);
+            g.fillStyle = "#fff";
+            g.fillRect((px2 - 1) * S2, (py - 2) * S2, S2, S2);
+          });
+          await wait(70);
+        }
+        await wait(260);
+        burst(x, y, 20, ["#9fd2ff", "#2997fe"], 70, { g: 200 });
+        await hit(a, d, 35, "diesel");
+        say("Grit +1", a.at.x, a.at.y - a.at.h - 20, "#9fd2ff", 9);
+      },
+      "Long pull": async (a, d) => {
+        await charge(a, "#9fd2ff", 900);
+        const [sx, sy] = centre(a), [x, y] = centre(d);
+        for (let i = 0; i < 12; i++) P(a.at.x - a.side * 10, a.at.y - 10, { vx: -a.side * 30, vy: -40 - Math.random() * 30, c: "#c9d6e6", life: 1, s: 4, drag: 0.98 });
+        await FX(0.7, (g, t) => {
+          const k = Math.min(1, t * 3);
+          g.globalCompositeOperation = "lighter";
+          const ex = sx + (x - sx) * k, ey = sy + (y - sy) * k;
+          for (let w = 10; w > 0; w -= 3) {
+            g.strokeStyle = w > 6 ? "#2997fe" : w > 3 ? "#9fd2ff" : "#fff";
+            g.lineWidth = w * S2 * (1 - t * 0.6);
+            g.beginPath();
+            g.moveTo(sx * S2, sy * S2);
+            g.lineTo(ex * S2, ey * S2);
+            g.stroke();
+          }
+          for (let i = 0; i < 3; i++) ring2(g, sx + (x - sx) * ((t * 3 + i / 3) % 1), sy + (y - sy) * ((t * 3 + i / 3) % 1), 8, 0.8, "#9fd2ff", 1.5);
+        });
+        await hit(a, d, 75, "diesel");
+      },
+      Draft: async (a) => {
+        a.guard = 1;
+        await FX(1, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 8; i++) {
+            const y = a.at.y - Math.random() * a.at.h, x = a.at.x + a.side * (40 - (t * 200 + i * 23) % 90);
+            g.globalAlpha = 0.5;
+            g.fillStyle = "#9fd2ff";
+            g.fillRect(x * S2, y * S2, 16 * S2, S2);
+          }
+          g.globalAlpha = 1;
+          glow(g, a.at.x, a.at.y - a.at.h / 2, 40, "rgba(41,151,254,.5)", 0.6);
+        });
+        say("Half damage \xB7 Grit +2", a.at.x, a.at.y - a.at.h - 12, "#9fd2ff", 9);
+      },
+      "Tempo wall": async (a) => {
+        a.guard = 1;
+        await FX(0.9, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          const x = a.at.x + a.side * 32;
+          g.globalAlpha = Math.min(1, t * 3) * 0.8;
+          for (let j = 0; j < 7; j++) for (let i = 0; i < 3; i++) {
+            const hx = x + i * 7 - 7 + j % 2 * 3.5, hy = a.at.y - 6 - j * 7;
+            g.strokeStyle = "#9fd2ff";
+            g.lineWidth = S2;
+            g.strokeRect((hx - 3) * S2, (hy - 3) * S2, 6 * S2, 6 * S2);
+          }
+          g.globalAlpha = 1;
+        });
+        say("Sends back a quarter", a.at.x, a.at.y - a.at.h - 12, "#9fd2ff", 9);
+        a.wall = "hex";
+      },
+      Whirl: async (a, d) => {
+        const [sx, sy] = centre(a), [x, y] = centre(d);
+        for (let i = 0; i < 3; i++) {
+          FX(0.45, (g, t) => {
+            const px2 = sx + (x - sx) * t, py = sy + (y - sy) * t;
+            g.globalCompositeOperation = "lighter";
+            g.save();
+            g.translate(px2 * S2, py * S2);
+            g.rotate(t * 20);
+            g.strokeStyle = "#dcb8ff";
+            g.lineWidth = 2 * S2;
+            g.beginPath();
+            g.arc(0, 0, 7 * S2, 0, 4.5);
+            g.stroke();
+            g.restore();
+          });
+          await wait(90);
+        }
+        await wait(300);
+        await hit(a, d, 45, "spin");
+      },
+      Cyclone: async (a, d) => {
+        await charge(a, "#dcb8ff", 400);
+        const [sx] = centre(a), base = { x: sx, y: a.at.y };
+        const tw = FX(1.6, (g, t) => {
+          const k = Math.min(1, t * 1.8), x = base.x + (d.at.x - base.x) * k, y = base.y + (d.at.y - base.y) * k;
+          g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 16; i++) {
+            const h = i * 4, w = 4 + i * 1.6, ph = clock * 18 + i * 0.7;
+            g.globalAlpha = 0.55;
+            g.fillStyle = i % 2 ? "#a26ad5" : "#dcb8ff";
+            g.fillRect((x + Math.sin(ph) * w - 3) * S2, (y - h) * S2, 6 * S2, 2 * S2);
+            g.fillRect((x - Math.sin(ph) * w * 0.7 - 2) * S2, (y - h - 2) * S2, 4 * S2, S2);
+          }
+          g.globalAlpha = 1;
+          if (Math.random() < 0.6) P(x + (Math.random() - 0.5) * 30, y - Math.random() * 60, { vx: (Math.random() - 0.5) * 80, vy: -30, c: "#dcb8ff", life: 0.4, glow: true });
+        });
+        await wait(560);
+        await both(tween(d, "oy", -36, 400), tween(d, "rot", 6.28 * 2, 900, (t) => t));
+        await hit(a, d, 75, "spin");
+        await both(tween(d, "oy", 0, 260, (t) => t * t));
+        d.rot = 0;
+        bump(4);
+        await tw;
+      },
+      "Spin-up": async (a) => {
+        await FX(1, (g, t) => {
+          const [x, y] = centre(a);
+          g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 3; i++) ring2(g, x, y + 10 - i * 14, 20 + i * 3, 0.9 - t * 0.5, "#dcb8ff", 1.5);
+          for (let i = 0; i < 6; i++) {
+            const an = clock * 10 + i;
+            P(x + Math.cos(an) * 24, y + Math.sin(an) * 9, { c: "#dcb8ff", life: 0.2, glow: true });
+          }
+        });
+        say("Snap up", a.at.x, a.at.y - a.at.h - 12, "#dcb8ff", 10);
+      },
+      "Smooth operator": async (a) => {
+        a.guard = 1;
+        await FX(1.1, (g, t) => {
+          const [x, y] = centre(a);
+          g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 10; i++) {
+            const an = clock * 4 + i * 6.28 / 10;
+            g.fillStyle = "#dcb8ff";
+            g.fillRect((x + Math.cos(an) * 30 - 2) * S2, (y + Math.sin(an) * 12 - 2) * S2, 4 * S2, 4 * S2);
+          }
+          glow(g, x, y, 36, "rgba(162,106,213,.5)", 0.5);
+        });
+        say("Guard up", a.at.x, a.at.y - a.at.h - 12, "#dcb8ff", 10);
+      }
+    };
+    async function cinema(a, d, name, type, body) {
+      await both(tween(api, "bars", 1, 300), tween(api, "dark", 0.75, 400));
+      banner = { txt: name, t0: clock, type };
+      hype = 1;
+      await wait(900);
+      await body();
+      await wait(500);
+      banner = null;
+      await both(tween(api, "bars", 0, 400), tween(api, "dark", 0, 500));
+    }
+    const SKILLMOVES = {
+      "Threshold blast": (a, d) => cinema(a, d, "Threshold blast", "climb", async () => {
+        const [sx, sy] = centre(a), [x, y] = centre(d);
+        await FX(1.2, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          glow(g, sx, sy, 30 + 50 * t, "rgba(242,194,58,.9)", t);
+          for (let i = 0; i < 6; i++) {
+            const an = Math.random() * 6.28, r = 70 * (1 - t) + 10;
+            P(sx + Math.cos(an) * r, sy + Math.sin(an) * r * 0.6, { vx: -Math.cos(an) * 90, vy: -Math.sin(an) * 54, c: i % 2 ? "#f2c23a" : "#fff", life: 0.3, s: 2, glow: true });
+          }
+          bump(1.5);
+        });
+        bump(9);
+        flash("#ffe08a", 0.4);
+        FX(1.1, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          const w = 26 * (1 - t) ** 0.5;
+          for (let k = w; k > 0; k -= 5) {
+            g.strokeStyle = k > 18 ? "#a8770f" : k > 9 ? "#f2c23a" : "#fff";
+            g.lineWidth = k * S2;
+            g.beginPath();
+            g.moveTo(sx * S2, sy * S2);
+            g.lineTo((x + (x - sx) * 0.4) * S2, (y + (y - sy) * 0.4) * S2);
+            g.stroke();
+          }
+          glow(g, x, y, 60, "rgba(255,224,138,.9)", 1 - t);
+        });
+        for (let i = 0; i < 3; i++) {
+          await wait(120);
+          burst(x, y, 40, ["#f2c23a", "#fff", "#a8f0b8"], 180, { glow: true, life: 0.8 });
+          bump(6);
+        }
+        pyroT = clock;
+        await hit(a, d, 150, "climb", { big: true, clean: 1.08 });
+      }),
+      Breakaway: (a, d) => cinema(a, d, "Breakaway", "sprint", async () => {
+        for (let i = 0; i < 4; i++) {
+          const back = await dash(a, d, "sprint");
+          bump(4);
+          burst(...centre(d), 20, ["#ffd08a", "#fff"], 140, { glow: true });
+          d.flash = 1;
+          await wait(50);
+          d.flash = 0;
+          await back();
+        }
+        const [x, y] = centre(d);
+        await FX(0.5, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 4; i++) bolt(g, x, 0, x + (Math.random() - 0.5) * 20, y, "#fff", 3, 24);
+          glow(g, x, y, 50, "rgba(255,208,138,.9)", 1 - t);
+        });
+        pyroT = clock;
+        await hit(a, d, 130, "sprint", { big: true, clean: 1.12 });
+      }),
+      "Second wind": (a) => cinema(a, a, "Second wind", "diesel", async () => {
+        await FX(1.6, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          const [x, y] = centre(a);
+          glow(g, x, y, 60, "rgba(106,221,136,.7)", Math.sin(t * 3.14));
+          for (let i = 0; i < 5; i++) P(a.at.x + (Math.random() - 0.5) * 60, a.at.y, { vy: -60 - Math.random() * 60, c: i % 2 ? "#6add88" : "#9fd2ff", life: 0.8, s: 2, glow: true, drag: 1 });
+        });
+        a.legs = a.heal ?? a.legs;
+        say("+40 % Legs, whole team", a.at.x, a.at.y - a.at.h - 16, "#6add88", 12, { dur: 1.6 });
+      }),
+      "Cadence storm": (a, d) => cinema(a, d, "Cadence storm", "spin", async () => {
+        const [x, y] = centre(d);
+        for (let i = 0; i < 3; i++) {
+          await FX(0.5, (g, t) => {
+            g.globalCompositeOperation = "lighter";
+            for (let r = 0; r < 4; r++) {
+              const rr = 50 * (1 - t) + r * 6;
+              g.strokeStyle = r % 2 ? "#a26ad5" : "#dcb8ff";
+              g.lineWidth = 2 * S2;
+              g.beginPath();
+              g.arc(x * S2, y * S2, rr * S2, clock * 12 + r, clock * 12 + r + 3.5);
+              g.stroke();
+            }
+          });
+          await hit(a, d, 40, "spin", { clean: 1.04 });
+        }
+        pyroT = clock;
+      })
+    };
+    Object.assign(MOVESET, {
+      "Push on": async (a, d) => {
+        const [sx, sy] = centre(a), [x, y] = centre(d);
+        await FX(0.35, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          const px2 = sx + (x - sx) * t, py = sy + (y - sy) * t;
+          glow(g, px2, py, 10, "rgba(159,210,255,.9)", 1);
+          ring2(g, px2, py, 6, 1 - t * 0.5, "#9fd2ff", 1.5);
+        });
+        await hit(a, d, 25, "diesel");
+      }
+    });
+    Object.assign(SKILLMOVES, {
+      Breakthrough: (a) => cinema(a, a, "Breakthrough", "sprint", async () => {
+        const [x, y] = centre(a);
+        await FX(1.2, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          glow(g, x, y, 24 + 30 * t, "rgba(255,208,138,.9)", 0.8);
+          for (let i = 0; i < 2; i++) bolt(g, x + (Math.random() - 0.5) * 50, y - 50, x, y, "#ffd08a", 1.5, 12);
+        });
+        bump(5);
+        say("Next two hits count double", a.at.x, a.at.y - a.at.h - 16, "#ffd08a", 11, { dur: 1.6 });
+      }),
+      "Wall of legs": (a) => cinema(a, a, "Wall of legs", "climb", async () => {
+        a.wall = true;
+        bump(6);
+        await FX(1, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          const [x, y] = centre(a);
+          glow(g, x, y, 40, "rgba(168,240,184,.8)", Math.sin(t * 3.14));
+        });
+        say("Blocks every hit for two rounds", a.at.x, a.at.y - a.at.h - 16, "#a8f0b8", 10, { dur: 1.6 });
+      })
+    });
+    const NAME = {
+      snap: "Snap",
+      jump: "Jump",
+      "double-kick": "Double kick",
+      rattle: "Rattle",
+      root: "Root",
+      "grind-down": "Grind down",
+      "dig-in": "Dig in",
+      switchback: "Switchback",
+      "steady-drip": "Steady drip",
+      "long-pull": "Long pull",
+      draft: "Draft",
+      "tempo-wall": "Tempo wall",
+      whirl: "Whirl",
+      cyclone: "Cyclone",
+      "spin-up": "Spin-up",
+      "smooth-operator": "Smooth operator",
+      "push-on": "Push on",
+      "threshold-blast": "Threshold blast",
+      breakaway: "Breakaway",
+      breakthrough: "Breakthrough",
+      "second-wind": "Second wind",
+      "wall-of-legs": "Wall of legs"
+    };
+    const GENERIC = { sprint: "Snap", climb: "Root", diesel: "Steady drip", spin: "Whirl" };
+    async function moveBeat(b2, a, d) {
+      a.pending = b2.hits.slice();
+      a.clean = b2.clean;
+      a.heal = b2.heal ? b2.heal.pct : null;
+      const name = NAME[b2.move] || opts.moveName?.(b2.move) || b2.move;
+      say(`${a.n} used ${name}`, 160, 60, "#eff4fa", 10, { rise: 0, dur: 1.2 });
+      await wait(reduce ? 250 : 450);
+      const fn = SKILLMOVES[NAME[b2.move]] || MOVESET[NAME[b2.move]] || (b2.hits.length ? MOVESET[GENERIC[a.t]] : null);
+      if (fn) await fn(a, d);
+      while (a.pending.length) await MOVESET["Push on"](a, d);
+      if (b2.reflect) {
+        const [x, y] = centre(a);
+        FX(0.4, (g, t) => {
+          g.globalCompositeOperation = "lighter";
+          ring2(g, x, y, 8 + t * 30, 1 - t, "#9fd2ff", 2);
+        });
+        a.flash = 1;
+        a.legs = b2.reflect.pct;
+        say(`${b2.reflect.damage} sent back`, x, y - 20, "#9fd2ff", 10);
+        await wait(300);
+        a.flash = 0;
+      }
+      if (b2.heal) a.legs = b2.heal.pct;
+      a.heal = null;
+    }
+    async function restBeat(a, why) {
+      const [x, y] = centre(a);
+      FX(0.9, (g, t) => {
+        g.globalCompositeOperation = "lighter";
+        for (let i = 0; i < 3; i++) ring2(g, a.at.x, a.at.y - 2, 8 + (t + i / 3) % 1 * 24, 1 - (t + i / 3) % 1, "#9aadc4", 1);
+      });
+      say(why === "grit" ? "Out of Grit: rests" : "Rests \xB7 Grit back", x, y - 26, "#9aadc4", 9, { dur: 1.2 });
+      await wait(900);
+    }
+    async function comeIn(side, v) {
+      const old = side > 0 ? me : foe;
+      if (old && old.alpha > 0.05) await both(tween(old, "ox", -side * 40, 300), tween(old, "alpha", 0, 300));
+      const p = mk(v, side > 0 ? ME : FOE, side);
+      p.alpha = 0;
+      p.ox = -side * 40;
+      if (side > 0) me = p;
+      else foe = p;
+      FX(0.5, (g, t) => {
+        g.globalCompositeOperation = "lighter";
+        ring2(g, p.at.x, p.at.y, 6 + t * p.at.rx, 1 - t, TC[p.t], 3);
+      });
+      say(`Go, ${p.n}`, p.at.x, p.at.y - p.at.h - 18, "#eff4fa", 11, { dur: 1.2 });
+      await both(tween(p, "alpha", 1, 350), tween(p, "ox", 0, 350));
+    }
+    async function winBeat(side) {
+      const w = side > 0 ? me : foe;
+      pyroT = clock;
+      hype = 1;
+      flash("#fff", 0.3);
+      say(side > 0 ? "You win" : "You lose", 160, 92, side > 0 ? "#f2c23a" : "#ff8a88", 22, { dur: 2.6, rise: 0 });
+      if (w && w.alpha > 0.5) for (let i = 0; i < 3; i++) {
+        await tween(w, "oy", -10, 160);
+        await tween(w, "oy", 0, 160);
+      }
+      await wait(1200);
+    }
+    const short = (n) => {
+      const w = n.split(" ")[0].toUpperCase();
+      return w.length > 9 ? w.slice(0, 8) : w;
+    };
+    let busy = Promise.resolve();
+    function play(beats, mine) {
+      busy = busy.then(async () => {
+        if (stopped) return;
+        for (const b2 of beats) {
+          if (stopped) return;
+          const side = b2.side === mine ? 1 : -1, a = side > 0 ? me : foe, d = side > 0 ? foe : me;
+          if (b2.k === "move" && a && d) await moveBeat(b2, a, d);
+          else if (b2.k === "rest" && a) await restBeat(a, b2.why);
+          else if (b2.k === "bonk" && a) await bonk(a);
+          else if (b2.k === "in") await comeIn(side, opts.petView(b2.pet));
+          else if (b2.k === "extra" && d) {
+            say(b2.name, 160, 60, "#eff4fa", 10, { rise: 0, dur: 1.2 });
+            a && (a.pending = [{ damage: b2.damage, eff: b2.eff, blocked: false, pct: b2.pct }]);
+            await wait(400);
+            if (a) await MOVESET[GENERIC[a.t]](a, d);
+            else {
+              d.legs = b2.pct;
+              d.flash = 1;
+              bump(4);
+              await wait(300);
+              d.flash = 0;
+            }
+          } else if (b2.k === "win") await winBeat(side);
+          await wait(reduce ? 150 : 300);
+        }
+        if (me) {
+          me.guard = 0;
+          me.wall = null;
+        }
+        if (foe) {
+          foe.guard = 0;
+          foe.wall = null;
+        }
+      });
+      return busy;
+    }
+    function setPets(mine, theirs) {
+      me = mk(mine, ME, 1);
+      foe = mk(theirs, FOE, -1);
+    }
+    function sync(mine, theirs) {
+      for (const [p, v] of [[me, mine], [foe, theirs]]) if (p && v && p.k === v.id) {
+        p.legs = v.pct;
+        p.alpha = v.pct > 0 ? 1 : p.alpha;
+        p.rot = 0;
+        p.oy = 0;
+      }
+    }
+    let rib = ribbon(opts.ribbon || "CRANKHOG PEN  \xB7  CLEAN WINS  \xB7  ");
+    const drawPet = (p) => {
+      if (!p.img.width) return;
+      const h = p.at.h * p.sc, w = p.img.width / p.img.height * h, x = p.at.x + p.ox, y = p.at.y - p.lift + p.oy;
+      if (p.ghosts) {
+        const n = p.ghosts.length;
+        p.ghosts.slice(-6).forEach(([gx, gy], i) => {
+          ctx.globalAlpha = 0.12 + i * 0.05;
+          ctx.save();
+          ctx.translate((p.at.x + gx) * S2, 0);
+          ctx.scale(p.side, 1);
+          ctx.drawImage(p.img, -w / 2 * S2, (p.at.y + gy - h) * S2, w * S2, h * S2);
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+      }
+      ctx.globalAlpha = 0.35 * p.alpha;
+      ctx.fillStyle = "#000";
+      ctx.beginPath();
+      ctx.ellipse(p.at.x * S2 + p.ox * S2, (p.at.y - 1) * S2, w / 2.6 * S2, 3 * S2, 0, 0, 7);
+      ctx.fill();
+      const L = layer.getContext("2d");
+      L.setTransform(1, 0, 0, 1, 0, 0);
+      L.clearRect(0, 0, layer.width, layer.height);
+      L.imageSmoothingEnabled = false;
+      L.save();
+      L.translate(x * S2, (y - h / 2) * S2);
+      L.rotate(p.rot);
+      L.scale(p.side, 1);
+      L.drawImage(p.img, -w / 2 * S2, -h / 2 * S2, w * S2, h * S2);
+      L.restore();
+      if (p.flash > 0) {
+        L.globalCompositeOperation = "source-atop";
+        L.globalAlpha = p.flash * 0.9;
+        L.fillStyle = "#fff";
+        L.fillRect(0, 0, layer.width, layer.height);
+        L.globalCompositeOperation = "source-over";
+        L.globalAlpha = 1;
+      }
+      ctx.globalAlpha = p.alpha;
+      ctx.save();
+      ctx.drawImage(layer, 0, 0);
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    };
+    const plate = (p, x, y, w, alignR) => {
+      ctx.save();
+      ctx.fillStyle = "rgba(11,20,40,.88)";
+      ctx.strokeStyle = "#32425a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x * S2, y * S2, w * S2, 27 * S2, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = TC[p.t];
+      ctx.fillRect((alignR ? x + w - 3 : x) * S2, y * S2, 3 * S2, 27 * S2);
+      ctx.fillStyle = "#eff4fa";
+      ctx.font = `700 ${9 * S2}px Saira, sans-serif`;
+      ctx.textBaseline = "top";
+      ctx.fillText(p.n, (x + 7) * S2, (y + 3) * S2);
+      ctx.font = `600 ${5 * S2}px "Atkinson Hyperlegible Next", sans-serif`;
+      ctx.fillStyle = "#9aadc4";
+      ctx.textAlign = "right";
+      ctx.fillText(p.sp && p.sp !== p.n ? `${p.sp} \xB7 Lv ${p.lv}` : `Lv ${p.lv}`, (x + w - 7) * S2, (y + 5) * S2);
+      ctx.textAlign = "left";
+      const bw = w - 14;
+      ctx.fillStyle = "#0b1428";
+      ctx.fillRect((x + 7) * S2, (y + 16) * S2, bw * S2, 4 * S2);
+      ctx.fillStyle = "#ff8a88";
+      ctx.fillRect((x + 7) * S2, (y + 16) * S2, bw * p.lag / 100 * S2, 4 * S2);
+      ctx.fillStyle = p.shown < 25 ? "#ff8a88" : p.shown < 50 ? "#fdc357" : "#6add88";
+      ctx.fillRect((x + 7) * S2, (y + 16) * S2, bw * p.shown / 100 * S2, 4 * S2);
+      ctx.fillStyle = "#9aadc4";
+      ctx.font = `600 ${4 * S2}px "Atkinson Hyperlegible Next", sans-serif`;
+      ctx.fillText(`Legs ${Math.round(p.shown)} %`, (x + 7) * S2, (y + 21.5) * S2);
+      ctx.restore();
+    };
+    let last = performance.now(), T7 = 0;
+    const frame = (now) => {
+      if (stopped) {
+        running = false;
+        return;
+      }
+      if (!me || !foe) {
+        last = now;
+        requestAnimationFrame(frame);
+        return;
+      }
+      const real = Math.min(0.05, (now - last) / 1e3);
+      last = now;
+      const dt = real * speed;
+      clock += dt;
+      T7 += real;
+      for (let i = waits.length - 1; i >= 0; i--) if (clock >= waits[i][0]) {
+        const r = waits[i][1];
+        waits.splice(i, 1);
+        r();
+      }
+      for (let i = tws.length - 1; i >= 0; i--) {
+        const w = tws[i], k = Math.min(1, (clock - w.t0) / w.d);
+        w.o[w.k] = w.from + (w.to - w.from) * w.ease(k);
+        if (k >= 1) {
+          tws.splice(i, 1);
+          w.res();
+        }
+      }
+      ;
+      [me, foe].forEach((p) => {
+        p.shown += (p.legs - p.shown) * Math.min(1, dt * 10);
+        p.lag += (p.shown - p.lag) * Math.min(1, dt * (p.lag > p.shown + 1 ? 1.6 : 20));
+      });
+      shake *= Math.pow(0.02, dt);
+      flashA *= Math.pow(4e-3, dt);
+      hype *= Math.pow(0.6, dt);
+      const sx = (Math.random() - 0.5) * shake * S2, sy = (Math.random() - 0.5) * shake * S2;
+      ctx.setTransform(1, 0, 0, 1, sx, sy);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(BG, 0, 0, AW * S2, AH * S2);
+      if (th.crowd) CROWD.forEach((c) => {
+        const up = !reduce && Math.sin(T7 * (4 + c.hype * 6) + c.ph) > 1 - hype * 1.4 - 0.08 ? 1 : 0;
+        ctx.fillStyle = c.shirt;
+        ctx.fillRect(c.x * S2, (c.y + 3 - up) * S2, 3 * S2, 4 * S2);
+        ctx.fillStyle = c.skin;
+        ctx.fillRect((c.x + 0.5) * S2, (c.y + 1 - up) * S2, 2 * S2, 2 * S2);
+        if (up && c.hype > 0.5) {
+          ctx.fillRect((c.x - 1) * S2, (c.y - 1) * S2, S2, 3 * S2);
+          ctx.fillRect((c.x + 3) * S2, (c.y - 1) * S2, S2, 3 * S2);
+        }
+      });
+      const nflash = reduce || !th.crowd ? 0 : Math.floor(hype * 8);
+      ctx.fillStyle = "#fff";
+      for (let i = 0; i < nflash; i++) if (Math.random() < 0.15) {
+        const fx2 = Math.random() * AW, fy = 26 + Math.random() * 46;
+        ctx.globalAlpha = 0.9;
+        ctx.fillRect(fx2 * S2, fy * S2, S2, S2);
+        ctx.globalAlpha = 0.25;
+        ctx.fillRect((fx2 - 1) * S2, (fy - 1) * S2, 3 * S2, 3 * S2);
+      }
+      ctx.globalAlpha = 1;
+      if (th.board) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(114 * S2, 4 * S2, 92 * S2, 26 * S2);
+        ctx.clip();
+        ctx.fillStyle = "#0b1430";
+        ctx.fillRect(114 * S2, 4 * S2, 92 * S2, 26 * S2);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = TC[me.t];
+        ctx.font = `700 ${7 * S2}px Saira, sans-serif`;
+        ctx.fillText(short(me.n), 136 * S2, 11 * S2);
+        ctx.fillStyle = TC[foe.t];
+        ctx.fillText(short(foe.n), 184 * S2, 11 * S2);
+        ctx.fillStyle = "#eff4fa";
+        ctx.fillText("VS", 160 * S2, 11 * S2);
+        ctx.font = `700 ${9 * S2}px Saira, sans-serif`;
+        ctx.fillStyle = "#f2c23a";
+        ctx.fillText(`${Math.round(me.shown)}  \xB7  ${Math.round(foe.shown)}`, 160 * S2, 22 * S2);
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = "#000";
+        for (let y = 4; y < 30; y += 1) ctx.fillRect(114 * S2, y * S2 + S2 - 1, 92 * S2, 1);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.textAlign = "left";
+      }
+      if (th.ribbon) {
+        ribbonX = (ribbonX + real * 30) % rib.width;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 76 * S2, AW * S2, 9 * S2);
+        ctx.clip();
+        for (let x = -ribbonX; x < AW; x += rib.width) ctx.drawImage(rib, x * S2, 75.5 * S2, rib.width * S2, 10 * S2);
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = "#05070f";
+        for (let x = 0; x < AW * S2; x += S2) ctx.fillRect(x, 76 * S2, 1, 9 * S2);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      }
+      ctx.globalCompositeOperation = "lighter";
+      if (th.beams) [[13, 1], [307, -1]].forEach(([x, d], i) => {
+        const sw = reduce ? 0 : Math.sin(T7 * 0.5 + i * 2) * 18;
+        const gr = ctx.createLinearGradient(0, 7 * S2, 0, AH * S2);
+        gr.addColorStop(0, "rgba(255,246,214,.26)");
+        gr.addColorStop(1, "rgba(255,246,214,0)");
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.moveTo((x - 6) * S2, 7 * S2);
+        ctx.lineTo((x + 6) * S2, 7 * S2);
+        ctx.lineTo((x + d * 160 + sw) * S2, AH * S2);
+        ctx.lineTo((x + d * 80 + sw) * S2, AH * S2);
+        ctx.fill();
+        glow(ctx, x, 7, 14, "rgba(255,246,214,.9)", 0.8);
+      });
+      [[ME, me], [FOE, foe]].forEach(([p, q]) => {
+        const pulse = 0.55 + 0.25 * Math.sin(T7 * 3 + p.x);
+        ctx.globalAlpha = pulse;
+        ctx.strokeStyle = TC[q.t];
+        ctx.lineWidth = 2 * S2;
+        ctx.beginPath();
+        ctx.ellipse(p.x * S2, p.y * S2, p.rx * S2, p.ry * S2, 0, 0, 7);
+        ctx.stroke();
+        glow(ctx, p.x, p.y, p.rx * 1.2, TC[q.t], 0.25 * pulse);
+      });
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      if (clock - pyroT < 1.4 && !reduce && th.pyro) [40, 110, 210, 280].forEach((x) => {
+        for (let i = 0; i < 3; i++) P(x + (Math.random() - 0.5) * 3, 78, { vy: -120 - Math.random() * 90, vx: (Math.random() - 0.5) * 20, c: ["#fff6d6", "#fdc357", "#e88826", "#e0383b"][Math.floor(Math.random() * 4)], life: 0.5, s: 3, glow: true, drag: 0.97 });
+      });
+      if (api.dark > 0) {
+        ctx.fillStyle = `rgba(3,5,12,${api.dark})`;
+        ctx.fillRect(-20, -20, cv2.width + 40, cv2.height + 40);
+      }
+      D.T = T7;
+      D.hype = hype;
+      if (th.back) {
+        ctx.save();
+        th.back(D);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+      }
+      fx.forEach((f) => {
+        if (f.front) return;
+        ctx.save();
+        f.draw(ctx, Math.min(1, (clock - f.t0) / f.dur));
+        ctx.restore();
+      });
+      drawPet(foe);
+      drawPet(me);
+      [me, foe].forEach((p) => {
+        if (!p.wall) return;
+        ctx.save();
+        ctx.globalAlpha = 0.85;
+        if (p.wall === "hex") {
+          ctx.globalCompositeOperation = "lighter";
+          ctx.strokeStyle = "#9fd2ff";
+          ctx.lineWidth = S2;
+          for (let j = 0; j < 7; j++) for (let i = 0; i < 3; i++) ctx.strokeRect((p.at.x + p.side * 32 + i * 7 - 10 + j % 2 * 3.5) * S2, (p.at.y - 9 - j * 7) * S2, 6 * S2, 6 * S2);
+        } else for (let i = -2; i <= 2; i++) {
+          const x = p.at.x + p.side * 34 + i * 2, y = p.at.y - 8 + Math.abs(i) * 4;
+          ctx.fillStyle = i % 2 ? "#5b4a36" : "#6a5a44";
+          ctx.fillRect((x - 4) * S2, (y - 44) * S2, 8 * S2, 44 * S2);
+          ctx.fillStyle = "#8a7656";
+          ctx.fillRect((x - 4) * S2, (y - 44) * S2, 8 * S2, 2 * S2);
+        }
+        ctx.restore();
+      });
+      fx.forEach((f) => {
+        if (!f.front) return;
+        ctx.save();
+        f.draw(ctx, Math.min(1, (clock - f.t0) / f.dur));
+        ctx.restore();
+      });
+      for (let i = fx.length - 1; i >= 0; i--) if (clock - fx[i].t0 >= fx[i].dur) {
+        const f = fx[i];
+        fx.splice(i, 1);
+        f.res();
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.t += dt;
+        if (p.t > p.life) {
+          parts.splice(i, 1);
+          continue;
+        }
+        p.vx *= Math.pow(p.drag, dt * 60);
+        p.vy = p.vy * Math.pow(p.drag, dt * 60) + p.g * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        const k = 1 - p.t / p.life, s = Math.max(1, Math.round(p.s * (p.shrink ? 0.4 + 0.6 * k : 1)));
+        if (p.glow) ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = Math.min(1, k * 1.6);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(Math.round(p.x) * S2, Math.round(p.y) * S2, s * S2, s * S2);
+        ctx.globalCompositeOperation = "source-over";
+      }
+      ctx.globalAlpha = 1;
+      if (th.front) {
+        ctx.save();
+        th.front(D);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+      }
+      plate(foe, 6, 4, 100, false);
+      plate(me, 202, 142, 110, true);
+      for (let i = texts.length - 1; i >= 0; i--) {
+        const t = texts[i], k = (clock - t.t0) / t.dur;
+        if (k >= 1) {
+          texts.splice(i, 1);
+          continue;
+        }
+        const pop = t.pop ? Math.min(1, k * 8) * (k < 0.15 ? 1 + (0.15 - k) * 3 : 1) : 1;
+        ctx.save();
+        ctx.globalAlpha = k > 0.75 ? (1 - k) / 0.25 : 1;
+        ctx.translate(t.x * S2, (t.y - t.rise * k) * S2);
+        ctx.scale(pop, pop);
+        ctx.font = `800 ${t.size * S2}px Saira, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 2.5 * S2;
+        ctx.strokeStyle = t.stroke;
+        ctx.strokeText(t.txt, 0, 0);
+        ctx.fillStyle = t.col;
+        ctx.fillText(t.txt, 0, 0);
+        ctx.restore();
+      }
+      if (api.bars > 0) {
+        ctx.fillStyle = "#000";
+        ctx.fillRect(-20, -20, cv2.width + 40, 22 * S2 * api.bars + 20);
+        ctx.fillRect(-20, cv2.height - 22 * S2 * api.bars, cv2.width + 40, 22 * S2 * api.bars + 20);
+      }
+      if (banner) {
+        const k = Math.min(1, (clock - banner.t0) / 0.35), x = -120 + 280 * (1 - (1 - k) ** 3);
+        ctx.save();
+        ctx.translate(x * S2, 40 * S2);
+        ctx.transform(1, 0, -0.25, 1, 0, 0);
+        ctx.fillStyle = TC[banner.type];
+        ctx.fillRect(-110 * S2, -12 * S2, 220 * S2, 24 * S2);
+        ctx.fillStyle = "#05070f";
+        ctx.fillRect(-110 * S2, 8 * S2, 220 * S2, 4 * S2);
+        ctx.font = `800 ${16 * S2}px Saira, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#05070f";
+        ctx.fillText(banner.txt.toUpperCase(), 1.5 * S2, -0.5 * S2);
+        ctx.fillStyle = "#fff";
+        ctx.fillText(banner.txt.toUpperCase(), 0, -2 * S2);
+        ctx.font = `700 ${5 * S2}px "Atkinson Hyperlegible Next", sans-serif`;
+        ctx.fillStyle = "#eff4fa";
+        ctx.fillText("POWER SKILL", 0, -17 * S2);
+        ctx.restore();
+      }
+      if (flashA > 0.01) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = flashA;
+        ctx.fillStyle = flashC;
+        ctx.fillRect(0, 0, cv2.width, cv2.height);
+        ctx.globalAlpha = 1;
+      }
+      if (visible && !stopped) requestAnimationFrame(frame);
+      else running = false;
+    };
+    let running = true;
+    const api = { dark: 0, bars: 0 };
+    const D = {
+      T: 0,
+      hype: 0,
+      reduce,
+      P: (x, y, o) => P(x, y, o),
+      r: (x, y, w, h, c) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(Math.round(x) * S2, Math.round(y) * S2, w * S2, h * S2);
+      },
+      a: (v) => {
+        ctx.globalAlpha = v;
+      },
+      lighter: () => {
+        ctx.globalCompositeOperation = "lighter";
+      },
+      normal: () => {
+        ctx.globalCompositeOperation = "source-over";
+      },
+      ell: (x, y, rx, ry, c) => {
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        ctx.ellipse(x * S2, y * S2, rx * S2, ry * S2, 0, 0, 7);
+        ctx.fill();
+      },
+      glow: (x, y, r, c, al) => glow(ctx, x, y, r, c, al),
+      poly: (pts, c) => {
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => i ? ctx.lineTo(x * S2, y * S2) : ctx.moveTo(x * S2, y * S2));
+        ctx.fill();
+      },
+      zap: (x1, y1, x2, y2, c) => bolt(ctx, x1, y1, x2, y2, c, 2, 16),
+      text: (t, x, y, c, size) => {
+        ctx.font = `700 ${size * S2}px Saira, sans-serif`;
+        ctx.textBaseline = "top";
+        ctx.textAlign = "left";
+        ctx.fillStyle = c;
+        ctx.fillText(t, x * S2, y * S2);
+      }
+    };
+    function setTheme(id) {
+      ARN = stadium(id);
+      BG = ARN.c;
+      CROWD = ARN.crowd;
+      th = ARN.th;
+      parts.length = 0;
+      D.bolt = null;
+    }
+    const wake = () => {
+      if (visible && !running && !stopped) {
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
+      }
+    };
+    const io = typeof IntersectionObserver === "function" ? new IntersectionObserver((es) => {
+      visible = es[0].isIntersecting && !document.hidden;
+      wake();
+    }) : null;
+    io?.observe(cv2);
+    const onVis = () => {
+      visible = !document.hidden;
+      wake();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    requestAnimationFrame(frame);
+    return {
+      play,
+      setPets,
+      sync,
+      setTheme,
+      setRibbon: (txt) => {
+        rib = ribbon(txt);
+      },
+      setSpeed: (k) => {
+        speed = k;
+      },
+      busy: () => busy,
+      destroy: () => {
+        stopped = true;
+        visible = false;
+        io?.disconnect();
+        document.removeEventListener("visibilitychange", onVis);
+      }
+    };
+  }
+
+  // ../CrankHog/src/renderer/src/features/battles/arena/pet-sprite.ts
+  var made = /* @__PURE__ */ new Map();
+  function picture(id) {
+    const had = made.get(id);
+    if (had) return had;
+    const c = document.createElement("canvas");
+    const a = arenaPetArt(id);
+    c.width = a?.art.w ?? 16;
+    c.height = a?.art.h ?? 16;
+    const ctx = c.getContext("2d");
+    if (ctx && a) {
+      const img = new ImageData(a.art.w, a.art.h);
+      new Uint32Array(img.data.buffer).set(a.art.px);
+      ctx.putImageData(img, 0, 0);
+    } else if (ctx) {
+      ctx.fillStyle = "#9aadc4";
+      ctx.fillRect(4, 4, 8, 8);
+    }
+    const got = { img: c, flies: a?.flies ?? false };
+    made.set(id, got);
+    return got;
+  }
+  function stagePet(p) {
+    const { img, flies } = picture(p.id);
+    return { ...p, kind: petKind(p.id)?.name ?? p.name, img, flies };
+  }
+
+  // ../CrankHog/src/core/campaign/world/types.ts
+  var DIRS = ["down", "left", "up", "right"];
+  var STEP = {
+    down: [0, 1],
+    left: [-1, 0],
+    up: [0, -1],
+    right: [1, 0]
+  };
+  var TILE = 16;
+
+  // ../CrankHog/src/core/campaign/world/map.ts
+  function mapSize(map) {
+    return { w: map.rows[0]?.length ?? 0, h: map.rows.length };
+  }
+  function tileAt(map, x, y) {
+    const ch = map.rows[y]?.[x];
+    return ch === void 0 ? void 0 : map.legend[ch];
+  }
+  function ahead(x, y, dir) {
+    const [dx, dy] = STEP[dir];
+    return [x + dx, y + dy];
+  }
+
+  // ../CrankHog/src/core/campaign/world/move.ts
+  var WALK_SPEED = 4;
+  function standing(x, y, dir = "down") {
+    return { x, y, fromX: x, fromY: y, t: 1, dir, steps: 0 };
+  }
+  var isWalking = (w) => w.t < 1;
+  function position(w) {
+    return { x: w.fromX + (w.x - w.fromX) * w.t, y: w.fromY + (w.y - w.fromY) * w.t };
+  }
+  function free(map, x, y, taken) {
+    const { w, h } = mapSize(map);
+    if (x < 0 || y < 0 || x >= w || y >= h) return false;
+    return !!tileAt(map, x, y)?.walk && !taken(x, y);
+  }
+  function tryStep(w, dir, map, taken, turnFirst = true) {
+    if (isWalking(w)) return w;
+    if (turnFirst && w.dir !== dir) return { ...w, dir };
+    const [nx, ny] = ahead(w.x, w.y, dir);
+    if (!free(map, nx, ny, taken)) return { ...w, dir };
+    return { x: nx, y: ny, fromX: w.x, fromY: w.y, t: 0, dir, steps: w.steps + 1 };
+  }
+  function advance(w, dt, speed = WALK_SPEED) {
+    if (!isWalking(w)) return w;
+    const t = Math.min(1, w.t + dt * speed);
+    return t >= 1 ? { ...w, t: 1, fromX: w.x, fromY: w.y } : { ...w, t };
+  }
+
+  // ../CrankHog/src/core/campaign/world/paint.ts
+  var Painter = class {
+    constructor(w, h, fill) {
+      this.w = w;
+      this.h = h;
+      __publicField(this, "grid");
+      this.grid = Array.from({ length: h }, () => Array.from({ length: w }, () => fill));
+    }
+    rect(x, y, w, h, ch) {
+      for (let j = y; j < y + h; j++) {
+        const row = this.grid[j];
+        if (row) for (let i = Math.max(0, x); i < Math.min(this.w, x + w); i++) row[i] = ch;
+      }
+      return this;
+    }
+    set(x, y, ch) {
+      return this.rect(x, y, 1, 1, ch);
+    }
+    /** A row of characters starting at (x, y). */
+    text(x, y, s) {
+      ;
+      [...s].forEach((ch, i) => this.set(x + i, y, ch));
+      return this;
+    }
+    rows() {
+      return this.grid.map((r) => r.join(""));
+    }
+  };
+
+  // ../CrankHog/src/core/battles/hub/town.ts
+  var T = (art, walk) => ({ art, walk });
+  var OUTSIDE = {
+    g: T("grass", true),
+    p: T("path", true),
+    c: T("cobble", true),
+    t: T("tree", false),
+    R: T("roof", false),
+    H: T("housewall", false),
+    W: T("housewindow", false),
+    d: T("housedoor", true),
+    f: T("fence", false),
+    w: T("water", false),
+    F: T("flowers", true),
+    s: T("sign", false),
+    K: T("barnroof", false),
+    B: T("barnwall", false),
+    o: T("barndoor", true),
+    h: T("hedge", false)
+  };
+  var INSIDE = {
+    "#": T("wall", false),
+    x: T("window", false),
+    ".": T("floor", true),
+    r: T("rug", true),
+    D: T("door", true),
+    b: T("bench", false),
+    T: T("table", false)
+  };
+  var bare = (id, name, rows, legend, indoors = false) => ({
+    id,
+    name,
+    rows,
+    legend,
+    warps: [],
+    npcs: [],
+    indoors
+  });
+  var TOWN_W = 44;
+  var TOWN_H = 28;
+  var GYM_X = [3, 13, 25, 35];
+  var gymDoor = (i) => [GYM_X[i % 4] + 2, i < 4 ? 4 : 25];
+  var town = new Painter(TOWN_W, TOWN_H, "g").rect(0, 0, TOWN_W, 1, "t").rect(0, TOWN_H - 1, TOWN_W, 1, "t").rect(0, 0, 1, TOWN_H, "t").rect(TOWN_W - 1, 0, 1, TOWN_H, "t").rect(2, 6, 40, 1, "p").rect(2, 26, 40, 1, "p").rect(2, 6, 1, 21, "p").rect(41, 6, 1, 21, "p").rect(1, 13, 13, 2, "p").rect(30, 13, 12, 2, "p").rect(21, 7, 2, 3, "p").rect(21, 18, 2, 8, "p").rect(14, 10, 16, 8, "c").rect(20, 12, 4, 3, "w").set(17, 10, "s").rect(4, 9, 7, 2, "R").rect(4, 11, 7, 2, "H").set(5, 12, "W").set(9, 12, "W").set(7, 12, "d").rect(32, 9, 9, 2, "K").rect(32, 11, 9, 2, "B").rect(35, 12, 2, 1, "o").rect(14, 9, 3, 1, "F").rect(27, 9, 3, 1, "F").rect(14, 18, 3, 1, "F").rect(27, 18, 3, 1, "F").rect(3, 17, 8, 1, "h").rect(33, 17, 8, 1, "h");
+  GYMS.forEach((_, i) => {
+    const x = GYM_X[i % 4];
+    const roof = i < 4 ? 1 : 22;
+    const [dx, dy] = gymDoor(i);
+    town.rect(x, roof, 6, 2, "R").rect(x, roof + 2, 6, 2, "H").set(x + 1, roof + 3, "W").set(x + 4, roof + 3, "W").set(dx, dy, "d").set(dx, dy + 1, "p").set(x + 5, dy + 1, "s");
+  });
+  var gymIdTail = (gymId) => gymId.replace(/^gym\./, "");
+  var gymMapId = (gymId) => `hub.gym.${gymIdTail(gymId)}`;
+  var trainerSays = (id) => trainerById(id)?.says ?? "";
+  var TOWN = {
+    map: bare("hub.town", "Pen Town", town.rows(), OUTSIDE),
+    doors: [
+      { x: 7, y: 12, to: { map: "hub.pen", x: 6, y: 7, dir: "up" } },
+      { x: 35, y: 12, to: { map: "hub.hall", x: 8, y: 9, dir: "up" } },
+      { x: 36, y: 12, to: { map: "hub.hall", x: 9, y: 9, dir: "up" } },
+      ...GYMS.map((g, i) => {
+        const [x, y] = gymDoor(i);
+        return {
+          x,
+          y,
+          to: { map: gymMapId(g.id), x: 7, y: 9, dir: "up" }
+        };
+      })
+    ],
+    people: [
+      {
+        id: "tr.kit",
+        who: "tr.kit",
+        name: "Kit",
+        x: 8,
+        y: 14,
+        dir: "right",
+        wander: 2,
+        says: trainerSays("tr.kit"),
+        action: { k: "trainer", trainerId: "tr.kit" }
+      },
+      {
+        id: "tr.moss",
+        who: "tr.moss",
+        name: "Moss",
+        x: 18,
+        y: 16,
+        dir: "up",
+        wander: 2,
+        says: trainerSays("tr.moss"),
+        action: { k: "trainer", trainerId: "tr.moss" }
+      },
+      {
+        id: "tr.vee",
+        who: "tr.vee",
+        name: "Vee",
+        x: 27,
+        y: 11,
+        dir: "left",
+        wander: 2,
+        says: trainerSays("tr.vee"),
+        action: { k: "trainer", trainerId: "tr.vee" }
+      },
+      {
+        id: "tr.gus",
+        who: "tr.gus",
+        name: "Gus",
+        x: 12,
+        y: 21,
+        dir: "down",
+        wander: 3,
+        says: trainerSays("tr.gus"),
+        action: { k: "trainer", trainerId: "tr.gus" }
+      },
+      {
+        id: "tr.ash",
+        who: "tr.ash",
+        name: "Ash",
+        x: 31,
+        y: 7,
+        dir: "down",
+        wander: 3,
+        says: trainerSays("tr.ash"),
+        action: { k: "trainer", trainerId: "tr.ash" }
+      }
+    ],
+    things: [
+      {
+        x: 17,
+        y: 10,
+        says: "The noticeboard: who\u2019s top among your friends.",
+        action: { k: "board" }
+      },
+      ...GYMS.map((g, i) => {
+        const x = GYM_X[i % 4] + 5;
+        return {
+          x,
+          y: gymDoor(i)[1] + 1,
+          says: `Gym ${i + 1}: ${g.leader}, ${g.place}. Level ${g.level}.`
+        };
+      })
+    ]
+  };
+  var room = (w, h, doorX) => new Painter(w, h, ".").rect(0, 0, w, 1, "#").rect(0, 0, 1, h, "#").rect(w - 1, 0, 1, h, "#").rect(0, h - 1, w, 1, "#").set(doorX, h - 1, "D");
+  function gymPlace(gymId, i) {
+    const g = GYMS[i];
+    const p = room(15, 11, 7).rect(4, 3, 7, 5, "r").set(3, 0, "x").set(11, 0, "x");
+    const [tx, ty] = gymDoor(i);
+    return {
+      map: bare(gymMapId(gymId), g.place, p.rows(), INSIDE, true),
+      doors: [{ x: 7, y: 10, to: { map: "hub.town", x: tx, y: ty + 1, dir: "down" } }],
+      people: [
+        {
+          id: `leader.${gymIdTail(gymId)}`,
+          who: `leader.${gymIdTail(gymId)}`,
+          name: g.leader,
+          x: 7,
+          y: 2,
+          dir: "down",
+          says: g.says,
+          action: { k: "gym", gymId }
+        }
+      ],
+      things: []
+    };
+  }
+  var PEN = {
+    map: bare("hub.pen", "Your pen", room(13, 9, 6).rect(1, 1, 3, 1, "b").rect(9, 1, 3, 1, "b").set(4, 0, "x").set(8, 0, "x").rows(), INSIDE, true),
+    doors: [{ x: 6, y: 8, to: { map: "hub.town", x: 7, y: 13, dir: "down" } }],
+    people: [
+      {
+        id: "keeper",
+        who: "keeper",
+        name: "Fen",
+        x: 6,
+        y: 2,
+        dir: "down",
+        says: "Your pets are fed and in. Want to see them?",
+        action: { k: "pen" }
+      }
+    ],
+    things: [
+      {
+        x: 1,
+        y: 1,
+        says: "Your pets\u2019 beds. Straw, mostly.",
+        action: { k: "pen" }
+      },
+      {
+        x: 9,
+        y: 1,
+        says: "The other beds. Room for plenty more.",
+        action: { k: "pen" }
+      }
+    ]
+  };
+  var HALL = {
+    map: bare(
+      "hub.hall",
+      "The live hall",
+      room(17, 11, 8).set(9, 10, "D").rect(5, 2, 7, 1, "T").rect(1, 6, 3, 1, "b").rect(13, 6, 3, 1, "b").set(4, 0, "x").set(12, 0, "x").rows(),
+      INSIDE,
+      true
+    ),
+    doors: [
+      { x: 8, y: 10, to: { map: "hub.town", x: 35, y: 13, dir: "down" } },
+      { x: 9, y: 10, to: { map: "hub.town", x: 36, y: 13, dir: "down" } }
+    ],
+    people: [
+      {
+        id: "clerk",
+        who: "clerk",
+        name: "Ivy",
+        x: 8,
+        y: 1,
+        dir: "down",
+        says: "Welcome to the live hall. Challenges from your friends wait here.",
+        action: { k: "desk" }
+      }
+    ],
+    things: [
+      ...[5, 6, 7, 9, 10, 11].map((x) => ({
+        x,
+        y: 2,
+        says: "The front desk.",
+        action: { k: "desk" }
+      }))
+    ]
+  };
+  var HUB = Object.fromEntries([TOWN, PEN, HALL, ...GYMS.map((g, i) => gymPlace(g.id, i))].map((p) => [p.map.id, p]));
+  var HUB_START = {
+    map: "hub.town",
+    x: 7,
+    y: 14,
+    dir: "down"
+  };
+  var doorAt = (place, x, y) => place.doors.find((d) => d.x === x && d.y === y);
+  function facing(place, x, y, dir, people) {
+    const [ax, ay] = ahead(x, y, dir);
+    const at2 = people.find((q) => q.x === ax && q.y === ay);
+    const person = at2 ? place.people.find((p) => p.id === at2.id) : void 0;
+    if (person) return { person };
+    const thing = place.things.find((t) => t.x === ax && t.y === ay);
+    if (thing) return { thing };
+    const [bx, by] = ahead(ax, ay, dir);
+    const over = people.find((q) => q.x === bx && q.y === by);
+    if (over && thing === void 0 && tileAt(place.map, ax, ay)?.art === "table") return { person: place.people.find((p) => p.id === over.id) };
+    return {};
+  }
+  var TRAINERS_IN_TOWN = TRAINERS.map((t) => t.id);
+
+  // ../CrankHog/src/core/campaign/boss.ts
+  var MAN_STAT = Math.round(100 / 0.6);
+
+  // ../CrankHog/src/core/campaign/fights.ts
+  var b = (name, type, level) => ({ name, type, level });
+  var pair = (name, type, level, type2 = type) => [b(`${name} 1`, type, level), b(`${name} 2`, type2, level)];
+  var FIGHTS = [
+    // Act I
+    { id: "c1-fox", chapter: 1, kind: "beast", name: "The fox in the hen house", beasts: [b("Fox", "sprint", 3)] },
+    { id: "c1-beans", chapter: 1, kind: "set", name: "The bean field" },
+    { id: "c2-badger", chapter: 2, kind: "beast", name: "The badger on the lane", beasts: [b("Badger", "climb", 5)], joins: ["mouse"] },
+    { id: "c2-lane", chapter: 2, kind: "set", name: "The lane" },
+    { id: "c2-hester", chapter: 2, kind: "man", name: "Hester's race to the bridge", man: { name: "Hester", legs: 330, grade: 1 } },
+    { id: "c3-coyle", chapter: 3, kind: "set", name: "Coyle's tricycle", sideQuest: true },
+    { id: "c3-fair", chapter: 3, kind: "boss", name: "The Lowfield Fair", beasts: [b("Bracken", "spin", 10)], man: { name: "Barnaby", legs: null, grade: 2, tss: 55 } },
+    { id: "c4-road-out", chapter: 4, kind: "set", name: "The road out" },
+    // Act II
+    { id: "c5-toll-riders", chapter: 5, kind: "man", name: "Toll-riders on the bridge", man: { name: "Family toll-rider", legs: 80, grade: 1, called: "a Family toll-rider" } },
+    { id: "c5-toll-dogs", chapter: 5, kind: "beast", name: "Toll dogs", beasts: pair("Yard dog", "sprint", 8) },
+    // Gristle on the bridge, four years on a chain and fed on scraps: beaten by Push on (Diesel), never by spinning at him
+    // (a spinner glances off his hide)
+    { id: "c5-brannock", chapter: 5, kind: "boss", name: "Brannock on the bridge", beastsName: "Gristle on the bridge", beasts: [{ ...b("Gristle", "climb", 8), glances: "spin" }], man: { name: "Brannock", legs: 240, grade: 2, tss: 45 } },
+    { id: "c5-counting-house", chapter: 5, kind: "man", name: "The counting house", man: { name: "Door guard", legs: 110, grade: 1, called: "the door guard" } },
+    { id: "c6-kidlet", chapter: 6, kind: "wild", name: "Kidlet on the switchbacks", beasts: [b("Kidlet", "climb", 13)] },
+    { id: "c6-climb", chapter: 6, kind: "set", name: "The climb up" },
+    { id: "c6-agathe", chapter: 6, kind: "boss", name: "Mother Agathe", beasts: [b("Bell", "climb", 17), b("Moss", "diesel", 17)], man: { name: "Mother Agathe", legs: 320, grade: 4, tss: 55 } },
+    { id: "c7-ambush", chapter: 7, kind: "man", name: "Night ambushes", man: { name: "Family night rider", legs: 80, grade: 2 } },
+    { id: "c7-hootlet", chapter: 7, kind: "wild", name: "Hootlets in the canopy", beasts: [b("Hootlet", "spin", 16)] },
+    { id: "c7-moth", chapter: 7, kind: "beast", name: "The lamp moth", beasts: [b("Lamp moth", "spin", 16)], joins: ["moth"] },
+    { id: "c7-shadow", chapter: 7, kind: "scripted", name: "The Hogfather, shadow", man: { name: "The Hogfather", legs: null, grade: 3 } },
+    { id: "c7-sable", chapter: 7, kind: "boss", name: "Sable", beasts: pair("Barn owl", "spin", 20), man: { name: "Sable", legs: 300, grade: 4, tss: 60 } },
+    { id: "c8-heath", chapter: 8, kind: "man", name: "The heath hold-up", man: { name: "Family rider", legs: 70, grade: 3 } },
+    { id: "c8-crab", chapter: 8, kind: "wild", name: "Pan crab under the start line", beasts: [b("Salt crab", "climb", 17)] },
+    { id: "c8-twins", chapter: 8, kind: "boss", name: "The Dacre twins", beasts: [b("Ivo's lurcher", "sprint", 21), b("Squall", "sprint", 21)], man: { name: "Fenn Dacre", legs: 260, grade: 4, tss: 45 }, joins: ["squall"] },
+    { id: "c9-vey", chapter: 9, kind: "boss", name: "Baron Lucan Vey", beasts: [b("Pride", "diesel", 24), b("Vanity", "diesel", 24)], man: { name: "Baron Lucan Vey", legs: 420, grade: 5, tss: 85 } },
+    // Act III
+    { id: "c10-fans", chapter: 10, kind: "man", name: "Fans on the road", man: { name: "A fan", legs: 90, grade: 2 } },
+    { id: "c11-raid", chapter: 11, kind: "set", name: "The dawn raid" },
+    { id: "c11-dogs", chapter: 11, kind: "beast", name: "The counting house dogs", beasts: [b("Yard dog", "sprint", 22), b("Yard dog", "sprint", 22), b("Yard dog", "sprint", 22)] },
+    { id: "c12-agathe-dogs", chapter: 12, kind: "beast", name: "Agathe's dogs, feral", beasts: [b("Bell", "climb", 25), b("Moss", "diesel", 25)] },
+    { id: "c12-quartermaster", chapter: 12, kind: "man", name: "The quartermaster's men", man: { name: "Quartermaster's guard", legs: 200, grade: 3 } },
+    { id: "c12-sawtooth", chapter: 12, kind: "set", name: "The Sawtooth, again" },
+    { id: "c13-duel", chapter: 13, kind: "boss", name: "The Hogfather, the duel", beasts: [b("Black lurcher", "sprint", 26), b("Black lurcher", "climb", 26)], man: { name: "The Hogfather", legs: null, grade: 6, tss: 85 } },
+    { id: "c14-hounds", chapter: 14, kind: "beast", name: "Warden war-hounds", beasts: [b("War-hound", "sprint", 28), b("War-hound", "climb", 28), b("War-hound", "diesel", 28)] },
+    { id: "c14-column", chapter: 14, kind: "scripted", name: "The Warden column", man: { name: "The Warden column", legs: null, grade: 6, tss: 60 } },
+    // Act IV: no team
+    { id: "c15-marsh", chapter: 15, kind: "set", name: "Halden to the marsh" },
+    { id: "c16-tide", chapter: 16, kind: "set", name: "The tide", joins: ["gosling"] },
+    { id: "c17-storm", chapter: 17, kind: "set", name: "The storm ride" },
+    // Act V
+    { id: "c18-rats", chapter: 18, kind: "beast", name: "Scrapyard rats", beasts: [b("Rat", "spin", 27), b("Rat", "spin", 27), b("Rat", "spin", 27)] },
+    { id: "c18-patrol", chapter: 18, kind: "man", name: "Warden patrol", man: { name: "Bridgewater Warden", legs: 150, grade: 3 } },
+    { id: "c19-perimeter", chapter: 19, kind: "set", name: "The perimeter road", joins: ["gristle"] },
+    { id: "c19-mastiffs", chapter: 19, kind: "beast", name: "The kennel master's mastiffs", beasts: pair("Mastiff", "climb", 31) },
+    { id: "c20-drain", chapter: 20, kind: "set", name: "Courthouse drain" },
+    { id: "c20-rats", chapter: 20, kind: "beast", name: "Drain rats", beasts: [b("Rat", "spin", 30), b("Rat", "spin", 30), b("Rat", "spin", 30)] },
+    { id: "c21-gaol", chapter: 21, kind: "man", name: "Sawtooth gaol", man: { name: "Gaoler", legs: 240, grade: 4 } },
+    { id: "c21-hootspin", chapter: 21, kind: "wild", name: "Gloamwood without the moths", beasts: [b("Hootspin", "spin", 32)] },
+    { id: "c21-vey", chapter: 21, kind: "boss", name: "Vey, the rematch", beasts: [b("Pride", "diesel", 35), b("Vanity", "diesel", 35)], man: { name: "Baron Lucan Vey", legs: 560, grade: 7, tss: 95 } },
+    { id: "c22-leopard", chapter: 22, kind: "wild", name: "Snow line leopard", beasts: [b("Snow Line Leopard", "climb", 35)] },
+    { id: "c22-spine", chapter: 22, kind: "set", name: "The Spine" },
+    // Act VI
+    { id: "c23-hogfather", chapter: 23, kind: "boss", name: "The Hogfather", beasts: [b("Black lurcher", "sprint", 35), b("Black lurcher", "climb", 35), b("Bracken", "spin", 40)], man: { name: "The Hogfather", legs: 700, grade: 9, tss: 115 } },
+    { id: "c24-descent", chapter: 24, kind: "set", name: "Barnaby's descent" },
+    { id: "c26-wardens", chapter: 26, kind: "man", name: "Wardens on every leg", man: { name: "Warden rider", legs: 150, grade: 4 } },
+    { id: "c26-merrow", chapter: 26, kind: "boss", name: "Warden-General Merrow", beasts: [b("Hawk", "sprint", 37), b("Hawk", "sprint", 37), b("Hawk", "sprint", 37)], man: { name: "Aldous Merrow", legs: 800, grade: 10, tss: 100 } }
+  ];
+
+  // ../CrankHog/src/core/pixel-road/noise.ts
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+
+  // ../CrankHog/src/core/pixel-road/road.ts
+  var ROAD_HEIGHT_MAX = 20;
+  var RELIEF_MAX = ROAD_HEIGHT_MAX - 2;
+
+  // ../CrankHog/src/core/physics/bike.ts
+  var G = 9.80665;
+  var DEFAULT_BIKE = {
+    riderKg: 75,
+    bikeKg: 8.5,
+    cda: 0.35,
+    crr: 33e-4,
+    drivetrainEff: 0.976,
+    airDensity: 1.225,
+    windMps: 0,
+    wheelInertiaKgM2: 0.14,
+    wheelRadiusM: 0.311
+  };
+  function forceModel(gradePct, p) {
+    const theta = Math.atan((Number.isFinite(gradePct) ? gradePct : 0) / 100);
+    const m2 = p.riderKg + p.bikeKg;
+    return { a: m2 * G * (Math.sin(theta) + p.crr * Math.cos(theta)), b: 0.5 * p.airDensity * p.cda, w: p.windMps };
+  }
+  function force(fm, v) {
+    const air = v + fm.w;
+    return fm.a + fm.b * air * Math.abs(air);
+  }
+  function wheelPower(powerW, p) {
+    return p.drivetrainEff * (Number.isFinite(powerW) ? Math.max(0, powerW) : 0);
+  }
+  function steadySpeedForPower(powerW, gradePct, p = DEFAULT_BIKE) {
+    const fm = forceModel(gradePct, p);
+    const target = wheelPower(powerW, p);
+    const v0 = zeroForceSpeed(fm);
+    if (!Number.isFinite(v0)) return Number.POSITIVE_INFINITY;
+    if (target === 0) return v0;
+    if (fm.b === 0) return target / fm.a;
+    const g = (v2) => force(fm, v2) * v2 - target;
+    let lo = v0;
+    let hi = Math.max(30, 2 * v0);
+    while (g(hi) < 0) hi *= 2;
+    let v = hi;
+    for (let i = 0; i < 100; i++) {
+      const gv = g(v);
+      if (Math.abs(gv) <= 1e-9 * Math.max(1, target)) return v;
+      if (gv > 0) hi = v;
+      else lo = v;
+      const slope = force(fm, v) + 2 * fm.b * Math.abs(v + fm.w) * v;
+      let next = slope > 0 ? v - gv / slope : Number.NaN;
+      if (!(next > lo && next < hi)) next = 0.5 * (lo + hi);
+      if (Math.abs(next - v) <= 1e-12 * Math.max(1, v)) return next;
+      v = next;
+    }
+    return v;
+  }
+  function zeroForceSpeed(fm) {
+    if (fm.b === 0) return fm.a > 0 ? 0 : Number.POSITIVE_INFINITY;
+    const c = -fm.a / fm.b;
+    const air = c >= 0 ? Math.sqrt(c) : -Math.sqrt(-c);
+    return Math.max(0, air - fm.w);
+  }
+
+  // ../CrankHog/src/core/campaign/world/ride-road.ts
+  var STAND_IN_FTP_W = 230;
+  var HILL_GRADE = 6;
+  var HILL_S = 8 * 60;
+  var HILL_LOW = 0.85;
+  var DIP_EVERY_M = 400;
+  var DIP_DOWN_M = 150;
+  var DIP_DOWN_PCT = -5;
+  var ROWS_M = 260;
+  var ROWS_PCT = 5;
+  var ROLLING = [
+    { m: 400, pct: 3 },
+    { m: 250, pct: 0 },
+    { m: 400, pct: -3 },
+    { m: 250, pct: 0 }
+  ];
+  var LEGS = {
+    climb: [{ m: 1e3, pct: HILL_GRADE }],
+    descents: [{ m: DIP_DOWN_M, pct: DIP_DOWN_PCT }, { m: DIP_EVERY_M - DIP_DOWN_M, pct: 0 }],
+    rows: [{ m: ROWS_M, pct: ROWS_PCT }, { m: ROWS_M, pct: -ROWS_PCT }],
+    rolling: ROLLING
+  };
+  var HILL_TOP_M = Math.round(Math.min(22, steadySpeedForPower(HILL_LOW * STAND_IN_FTP_W, HILL_GRADE)) * HILL_S);
+
+  // ../CrankHog/src/core/campaign/world/chapter1.ts
+  var T2 = (art, walk) => ({ art, walk });
+  var house = new Painter(20, 12, ".").rect(0, 0, 20, 1, "#").rect(0, 0, 1, 12, "#").rect(19, 0, 1, 12, "#").rect(0, 11, 20, 1, "#").set(4, 0, "w").set(10, 0, "w").set(15, 0, "w").rect(1, 1, 1, 2, "b").rect(17, 1, 1, 2, "b").rect(1, 8, 1, 2, "h").rect(7, 1, 2, 1, "S").rect(10, 1, 2, 1, "s").rect(5, 3, 5, 4, "r").rect(6, 4, 3, 2, "T").set(15, 4, "c").rect(8, 9, 2, 1, "k").rect(9, 11, 2, 1, "D");
+  var FARMHOUSE = {
+    id: "lowfield.house",
+    name: "The farmhouse",
+    indoors: true,
+    rows: house.rows(),
+    legend: {
+      "#": T2("wall", false),
+      w: T2("window", false),
+      ".": T2("floor", true),
+      r: T2("rug", true),
+      b: T2("bed", false),
+      h: T2("bed", false),
+      S: T2("dresser", false),
+      s: T2("stove", false),
+      T: T2("table", false),
+      c: T2("chair", false),
+      k: T2("boots", false),
+      D: T2("door", true)
+    },
+    warps: [
+      { x: 9, y: 11, to: { map: "lowfield.yard", x: 22, y: 6, dir: "down" } },
+      { x: 10, y: 11, to: { map: "lowfield.yard", x: 22, y: 6, dir: "down" } }
+    ],
+    npcs: [
+      // in the kitchen until the evening, when he takes his chair out to the beans (tusker.beans)
+      { id: "tusker", who: "tusker", x: 10, y: 4, dir: "left", when: ["!c1.slice"], talk: [{ when: ["!c1.tusker"], script: "c1.tusker" }, { when: ["c1.haul"], script: "c1.tusker.after" }, { script: "c1.tusker.again" }] },
+      { id: "marjoram", who: "marjoram", x: 11, y: 2, dir: "up", talk: [{ when: ["!c1.told"], script: "c1.marjoram" }, { when: ["!c1.haul"], script: "c1.marjoram.go" }, { when: ["c1.slice", "!c2", "c1.m.eve"], script: "c1.marjoram.evening2" }, { when: ["c1.slice", "!c2"], script: "c1.marjoram.evening" }, { script: "c1.marjoram.after" }] },
+      { id: "barnaby", who: "barnaby", x: 16, y: 4, dir: "left", when: ["!c1.told"], talk: [{ when: ["c1.barnaby.1"], script: "c1.barnaby.reading2" }, { script: "c1.barnaby.reading" }] }
+    ],
+    things: [
+      { x: 1, y: 1, talk: [{ script: "c1.bed" }] },
+      { x: 1, y: 2, talk: [{ script: "c1.bed" }] },
+      { x: 1, y: 8, talk: [{ script: "c1.hesterbed" }] },
+      { x: 1, y: 9, talk: [{ script: "c1.hesterbed" }] },
+      ...[10, 11].map((x) => ({ x, y: 1, talk: [{ when: ["c1.slice", "!c2"], script: "c1.stove.evening" }, { script: "c1.stove" }] })),
+      { x: 7, y: 1, talk: [{ script: "c1.dresser" }] },
+      { x: 8, y: 1, talk: [{ script: "c1.dresser" }] },
+      ...[4, 10, 15].map((x) => ({ x, y: 0, talk: [{ when: ["c1.slice", "!c2"], script: "c1.window.evening" }, { script: "c1.window" }] })),
+      ...[8, 9].map((x) => ({ x, y: 9, talk: [{ when: ["c1.slice", "!c2"], script: "c1.boots.evening" }, { when: ["c1.told"], script: "c1.boots.out" }, { script: "c1.boots" }] })),
+      { x: 15, y: 4, talk: [{ when: ["c1.told"], script: "c1.chair" }, { script: "c1.chair.reading" }] },
+      ...[1, 2].map((y) => ({ x: 17, y, talk: [{ when: ["c1.slice", "!c2"], script: "c1.barnabybed.evening" }, { script: "c1.barnabybed" }] })),
+      ...[[6, 4], [7, 4], [8, 4], [6, 5], [7, 5], [8, 5]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ script: "c1.table" }] }))
+    ],
+    triggers: [{ x: 3, y: 2, script: "c1.open", when: ["!c1.awake"], once: true }],
+    // the book Barnaby left on his chair when he went out to the barn
+    decor: [{ who: "book", x: 15, y: 4, when: ["c1.told"], dy: -5 }]
+  };
+  var yard = new Painter(32, 18, "g").rect(0, 0, 32, 1, "t").rect(0, 0, 1, 18, "t").rect(31, 0, 1, 18, "t").rect(2, 1, 10, 2, "K").rect(2, 3, 10, 3, "B").rect(5, 5, 2, 1, "o").rect(18, 1, 10, 2, "R").rect(18, 3, 10, 3, "H").set(20, 4, "W").set(25, 4, "W").set(22, 5, "d").rect(22, 6, 1, 5, "p").rect(15, 10, 8, 1, "p").rect(15, 11, 1, 7, "p").rect(5, 6, 2, 1, "p").rect(6, 7, 1, 3, "p").rect(6, 10, 10, 1, "p").rect(0, 14, 32, 1, "f").set(15, 14, "x").rect(24, 8, 6, 1, "v").rect(24, 10, 6, 1, "v").rect(24, 12, 6, 1, "v").rect(1, 15, 3, 3, "t").rect(28, 15, 3, 3, "t").set(19, 6, "F").set(26, 6, "F").set(27, 7, "F").set(1, 9, "t").set(1, 10, "t").rect(9, 6, 2, 1, "k").set(3, 7, "u").rect(13, 2, 3, 2, "L");
+  var FARMYARD = {
+    id: "lowfield.yard",
+    name: "Lowfield farm",
+    rows: yard.rows(),
+    legend: {
+      g: T2("grass", true),
+      p: T2("path", true),
+      t: T2("tree", false),
+      K: T2("barnroof", false),
+      B: T2("barnwall", false),
+      o: T2("barndoor", true),
+      R: T2("roof", false),
+      H: T2("housewall", false),
+      W: T2("housewindow", false),
+      d: T2("housedoor", true),
+      f: T2("fence", false),
+      x: T2("gate", true),
+      v: T2("beans", false),
+      F: T2("flowers", true),
+      k: T2("bike", false),
+      u: T2("tub", false),
+      L: T2("woodpile", false)
+    },
+    warps: [
+      { x: 22, y: 5, to: { map: "lowfield.house", x: 9, y: 10, dir: "up" } },
+      { x: 5, y: 5, to: { map: "lowfield.barn", x: 8, y: 9, dir: "up" } },
+      { x: 6, y: 5, to: { map: "lowfield.barn", x: 9, y: 9, dir: "up" } }
+    ],
+    npcs: [
+      { id: "barnaby.yard", who: "barnaby", x: 12, y: 7, dir: "left", when: ["c1.told", "!c1.haul"], talk: [{ when: ["c1.haul.asked"], script: "c1.barnaby.ready.again" }, { script: "c1.barnaby.ready" }] },
+      { id: "bracken", who: "bracken", x: 8, y: 9, dir: "down", wander: 3, when: ["!c1.bracken.barn"], talk: [{ when: ["c1.told", "!c1.haul"], script: "c1.bracken.near" }, { when: ["c1.home", "!c2", "!c1.loop"], script: "c1.bracken.near" }, { script: "c1.bracken" }] },
+      { id: "hester.yard", who: "hester", x: 18, y: 12, dir: "up", when: ["c1.home", "!c2"], wander: 2, talk: [{ when: ["c1.hester.1"], script: "c1.hester.after2" }, { script: "c1.hester.after" }] },
+      // after the loop he goes in to bed, as he says
+      { id: "barnaby.home", who: "barnaby", x: 14, y: 12, dir: "right", when: ["c1.home", "!c2", "!c1.loop"], talk: [{ when: ["c1.slice", "c1.loop.asked"], script: "c1.loop.ask.again" }, { when: ["c1.slice", "!c2"], script: "c1.loop.ask" }, { script: "c1.barnaby.home" }] },
+      { id: "marjoram.yard", who: "marjoram", x: 16, y: 11, dir: "down", when: ["c1.home", "!c1.slice"], talk: [{ script: "c1.marjoram.after" }] },
+      // the evening: Tusker in his chair at the bean rows, supervising
+      { id: "tusker.beans", who: "tusker", x: 23, y: 11, dir: "down", when: ["c1.slice", "!c2"], talk: [{ when: ["!c1.tusker"], script: "c1.tusker" }, { when: ["!c1.beans", "c1.beans.asked"], script: "c1.beans.ask.again" }, { when: ["!c1.beans"], script: "c1.beans.ask" }, { when: ["c1.tusker.yard"], script: "c1.tusker.yard2" }, { script: "c1.tusker.yard" }] },
+      // the hens: everyone's and no one's, never caught
+      { id: "hens", who: "hens", x: 20, y: 12, dir: "left", when: ["!c4"], wander: 2, talk: [{ script: "c1.hens" }] }
+    ],
+    // his chair, under him
+    decor: [{ who: "chair", x: 23, y: 11, dir: "down", when: ["c1.slice", "!c2"], dy: -3 }],
+    things: [
+      { x: 9, y: 6, talk: [{ when: ["!c1.told"], script: "c1.bike" }, { when: ["!c1.haul"], script: "c1.bike.full" }, { script: "c1.bike.after" }] },
+      { x: 10, y: 6, talk: [{ when: ["!c1.told"], script: "c1.bike" }, { when: ["!c1.haul"], script: "c1.bike.full" }, { script: "c1.bike.after" }] },
+      { x: 3, y: 7, talk: [{ script: "c1.tub" }] },
+      // one state a day: full, the near rows picked for Bramblecross, the far rows too, coming on again
+      ...[8, 10, 12].flatMap((y) => [24, 25, 26, 27, 28, 29].map((x) => ({ x, y, talk: [
+        { when: ["c4.dawn"], script: "c4.beans" },
+        { when: ["c2"], script: "c2.beans" },
+        { when: ["c1.beans"], script: "c1.beans.all" },
+        { when: ["c1.haul"], script: "c1.beans.picked" },
+        { script: "c1.beans" }
+      ] }))),
+      // the chalk on the barn wall, either side of the door: the heights, then the scores
+      ...[4, 7].map((x) => ({ x, y: 5, talk: [
+        { when: ["c4.dawn"], script: "c4.chalk" },
+        { when: ["c3-fair.done"], script: "c3.chalk" },
+        { when: ["c2-hester.done"], script: "c2.chalk" },
+        { script: "c1.chalk" }
+      ] })),
+      ...[[13, 2], [14, 2], [15, 2], [13, 3], [14, 3], [15, 3]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c4.dawn"], script: "c4.woodpile" }, { script: "c1.woodpile" }] })),
+      ...[[19, 6], [26, 6], [27, 7]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c4.dawn"], script: "c4.flowers" }, { script: "c1.flowers" }] }))
+    ],
+    triggers: [
+      { x: 15, y: 14, script: "c1.gate", when: ["!c1.haul"] },
+      { x: 15, y: 17, script: "c1.lane.end" },
+      // the bottom field's far edge: it answers, and steps you back
+      ...Array.from({ length: 24 }, (_, i) => i + 4).filter((x) => x !== 15).map((x) => ({ x, y: 17, script: "c1.field.edge" }))
+    ]
+  };
+  var barn = new Painter(18, 11, ":").rect(0, 0, 18, 1, "P").rect(0, 0, 1, 11, "P").rect(17, 0, 1, 11, "P").rect(0, 10, 18, 1, "P").rect(7, 0, 4, 1, "J").rect(1, 1, 3, 3, "Y").rect(1, 4, 2, 1, "Y").set(4, 1, "l").rect(8, 3, 2, 1, "Q").rect(14, 1, 3, 1, "E").rect(13, 7, 3, 1, "C").set(15, 6, "C").rect(2, 8, 2, 1, "Z").rect(10, 10, 2, 1, "N").rect(8, 10, 2, 1, "O");
+  var BARN = {
+    id: "lowfield.barn",
+    name: "The barn",
+    indoors: true,
+    rows: barn.rows(),
+    legend: {
+      P: T2("plank", false),
+      J: T2("hooks", false),
+      ":": T2("straw", true),
+      Y: T2("hay", false),
+      l: T2("ladder", false),
+      Q: T2("block", false),
+      E: T2("bench", false),
+      C: T2("crates", false),
+      Z: T2("sacks", false),
+      N: T2("rack", false),
+      O: T2("barndoorin", true)
+    },
+    warps: [
+      { x: 8, y: 10, to: { map: "lowfield.yard", x: 5, y: 6, dir: "down" } },
+      { x: 9, y: 10, to: { map: "lowfield.yard", x: 6, y: 6, dir: "down" } }
+    ],
+    // the post holding up the middle of the roof, under the hooks, facing the door
+    decor: [{ who: "post", x: 9, y: 5, block: true }],
+    // after the evening loop, at his bench, as he said
+    npcs: [
+      { id: "barnaby.loop", who: "barnaby", x: 15, y: 2, dir: "up", when: ["c1.loop", "!c2"], talk: [{ script: "c1.barnaby.bench" }] },
+      // Bracken padded in after him, and lies at the foot of his bench
+      { id: "bracken.bench", who: "bracken.lying", x: 14, y: 2, dir: "right", when: ["c1.bracken.barn", "!c2"], talk: [{ script: "c1.bracken.bench" }] }
+    ],
+    things: [
+      ...[[1, 1], [2, 1], [3, 1], [1, 2], [2, 2], [3, 2], [1, 3], [2, 3], [3, 3], [1, 4], [2, 4]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c4.dawn"], script: "c4.barn.hay" }, { script: "c1.barn.hay" }] })),
+      { x: 4, y: 1, talk: [{ script: "c1.barn.ladder" }] },
+      ...[7, 8, 9, 10].map((x) => ({ x, y: 0, talk: [{ script: "c1.barn.hooks" }] })),
+      { x: 8, y: 3, talk: [{ script: "c1.barn.block" }] },
+      { x: 9, y: 3, talk: [{ script: "c1.barn.block" }] },
+      ...[14, 15, 16].map((x) => ({ x, y: 1, talk: [{ script: "c1.barn.bench" }] })),
+      ...[[13, 7], [14, 7], [15, 7], [15, 6]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["!c1.haul"], script: "c1.barn.crates" }, { when: ["c4.dawn"], script: "c4.barn.crates" }, { when: ["c2"], script: "c2.barn.crates" }, { when: ["c1.beans"], script: "c1.barn.crates.full" }, { script: "c1.barn.crates.after" }] })),
+      { x: 2, y: 8, talk: [{ script: "c1.barn.sacks" }] },
+      { x: 3, y: 8, talk: [{ script: "c1.barn.sacks" }] },
+      { x: 9, y: 5, talk: [{ script: "c1.barn.post" }] },
+      { x: 10, y: 10, talk: [{ script: "c1.barn.rack" }] },
+      { x: 11, y: 10, talk: [{ script: "c1.barn.rack" }] }
+    ],
+    triggers: [
+      { x: 8, y: 9, script: "c1.barn.in", when: ["!c1.barn"] },
+      { x: 9, y: 9, script: "c1.barn.in", when: ["!c1.barn"] }
+    ]
+  };
+  var bridge = new Painter(24, 13, "g").rect(0, 0, 24, 1, "t").rect(0, 12, 24, 1, "t").rect(0, 11, 4, 1, "t").rect(20, 11, 4, 1, "t").rect(9, 0, 4, 13, "~").rect(9, 4, 4, 1, "=").rect(9, 7, 4, 1, "=").rect(9, 5, 4, 2, "b").rect(0, 5, 9, 2, "p").rect(13, 5, 11, 2, "p").rect(17, 7, 1, 4, "p").rect(15, 1, 4, 2, "R").rect(15, 3, 4, 1, "H").set(16, 3, "W").rect(20, 1, 4, 2, "R").rect(20, 3, 4, 1, "H").set(22, 3, "W").rect(19, 8, 2, 1, "M").rect(22, 8, 2, 1, "M").rect(19, 10, 2, 1, "M").set(7, 3, "s").set(3, 8, "F").set(5, 9, "F").set(14, 9, "F");
+  var BRIDGE = {
+    id: "bramblecross.bridge",
+    name: "The bridge at Bramblecross",
+    rows: bridge.rows(),
+    legend: {
+      g: T2("grass", true),
+      p: T2("path", true),
+      t: T2("tree", false),
+      "~": T2("water", false),
+      "=": T2("bridgerail", false),
+      b: T2("bridge", true),
+      R: T2("roof", false),
+      H: T2("housewall", false),
+      W: T2("housewindow", false),
+      M: T2("stall", false),
+      s: T2("sign", false),
+      F: T2("flowers", true)
+    },
+    // the road home
+    warps: [
+      { x: 0, y: 5, to: { map: "lowfield.yard", x: 15, y: 13, dir: "up" } },
+      { x: 0, y: 6, to: { map: "lowfield.yard", x: 15, y: 13, dir: "up" } }
+    ],
+    npcs: [
+      { id: "brannock", who: "brannock", x: 11, y: 5, dir: "left", keepsFacing: true, talk: [{ when: ["c1.brannock.talked"], script: "c1.brannock.again" }, { script: "c1.brannock" }] },
+      // on the bridge at Brannock's feet, on the chain
+      { id: "gristle", who: "gristle", x: 12, y: 5, dir: "left", talk: [{ when: ["c1.gristle.looked", "!c1.gristle.touched"], script: "c1.gristle.reach" }, { when: ["c1.gristle.touched"], script: "c1.gristle.after" }, { script: "c1.gristle" }] },
+      { id: "barnaby.bridge", who: "barnaby", x: 6, y: 5, dir: "right", when: ["c1.haul", "!c1.home"], talk: [{ when: ["c1.bridge.asked"], script: "c1.barnaby.bridge.again" }, { script: "c1.barnaby.bridge" }] },
+      // Ned Barrow and his cart of pears, past the stalls
+      { id: "ned", who: "ned", x: 21, y: 9, dir: "left", when: ["c1.haul", "!c1.home"], talk: [{ when: ["!c1.pear.shared", "!c1.pear.eaten"], script: "c1.ned" }, { script: "c1.ned.after" }] },
+      { id: "ama", who: "ama", x: 21, y: 4, dir: "down", when: ["c1.haul", "!c1.home"], talk: [{ when: ["c1.ama.1"], script: "c1.ama.again" }, { script: "c1.ama" }] }
+    ],
+    // walking west off the bridge is the road home: the rest of the day plays out
+    triggers: [
+      { x: 0, y: 5, script: "c1.home", when: ["c1.haul", "!c1.home"] },
+      { x: 0, y: 6, script: "c1.home", when: ["c1.haul", "!c1.home"] },
+      // the road on east, and the path down to the river: somewhere else, not today
+      { x: 23, y: 5, script: "c1.east" },
+      { x: 23, y: 6, script: "c1.east" },
+      { x: 17, y: 10, script: "c1.south" },
+      // the rest of the edges: fields to the west, the market round the corner to the east
+      ...[1, 2, 3, 4, 7, 8, 9, 10].map((y) => ({ x: 0, y, script: "c1.west.edge", when: ["!c1.home"] })),
+      ...[4, 7, 9, 10].map((y) => ({ x: 23, y, script: "c1.east.edge" }))
+    ],
+    things: [
+      { x: 7, y: 3, talk: [{ script: "c1.sign" }] },
+      ...[16, 22].map((x) => ({ x, y: 3, talk: [{ script: "c1.market.window" }] })),
+      ...[[19, 8], [20, 8], [22, 8], [23, 8], [19, 10], [20, 10]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ script: "c1.stall" }] }))
+    ]
+  };
+  var CHAPTER1_SCRIPTS = {
+    "c1.open": [
+      { chapter: 1, title: "The loudest house" },
+      { narrate: "Lowfield. Rain, beans, a river and a bridge, at the bottom of a valley where every road runs uphill." },
+      { narrate: "The farm is at the end of the lane past the bridge. You can hear it before you see it." },
+      { say: "marjoram", text: "LOIN." },
+      { say: "tusker", text: "LOIN, you lazy little shit. The sun\u2019s been up an hour.", mood: 2 },
+      { say: "barnaby", text: "Loin." },
+      { say: "hester", text: "LOIN! THE SLOW ONE\u2019S STILL ASLEEP! EVERYONE! LOIN\u2019S STILL ASLEEP!", mood: 1 },
+      { narrate: "That last one came from the roof of Old Coyle\u2019s pigeon loft, half a mile away." },
+      { fade: "in" },
+      { set: "c1.awake" },
+      { narrate: "Loin learns Last One In: 15 seconds, all out, the way you get down the stairs when four people are shouting." }
+    ],
+    "c1.bed": [{ narrate: "Still warm. You could get back in. Four people would kill you." }],
+    "c1.bed.sleep": [
+      { narrate: "Your bed. The day\u2019s done with you, if you\u2019re done with it." },
+      { if: ["!c1.beans"], then: [{ narrate: "Tusker\u2019s still out at the far rows, waiting for someone to carry the beans." }] },
+      { if: ["!c1.loop"], then: [{ narrate: "Barnaby\u2019s going round the loop before dark." }] },
+      { choice: ["Sleep", "Not yet"], start: 1, cancel: 1, then: [[{ run: "c2.open" }], [{ narrate: "Not yet." }]] }
+    ],
+    "c1.hesterbed": [{ narrate: "Hester\u2019s bed. Made with hospital corners, to make a point. There\u2019s a pigeon feather on the pillow." }],
+    "c1.stove": [{ narrate: "Porridge. Marjoram is guarding it." }],
+    "c1.stove.evening": [{ narrate: "Supper\u2019s pot, scraped clean. Hester scraped it. Hester always scrapes it." }],
+    "c1.dresser": [{ narrate: "Plates, a cracked jug, and twenty years of Tusker\u2019s race numbers pinned to the back of the cupboard door." }],
+    "c1.marjoram": [
+      { say: "marjoram", text: "Up. Finally. Your brother\u2019s done the milk, been for a ride, and read half a book." },
+      { say: "loin", text: "I was up. I was thinking." },
+      { say: "marjoram", text: "Think on the bike. Market haul with Barnaby. Beans in the crate, the crate on your bike.", mood: 0 },
+      { say: "marjoram", text: "And if Ned gives you a pear, you share it with your brother.", mood: 1 },
+      // he leaves the book on his chair (it's there all week) and walks out of the door, not out of the room's air
+      { set: "c1.told" },
+      { narrate: "Barnaby shuts his book, leaves it on his chair, and goes out to the barn without a word." },
+      { walk: "barnaby", path: ["down", "down", "down", "down", "down", "down", "left", "left", "left", "left", "left", "left"] },
+      { leave: "barnaby" }
+    ],
+    "c1.marjoram.go": [{ say: "marjoram", text: "Still here? Barnaby\u2019s at the barn, with your bike, being patient at it. Go." }],
+    "c1.marjoram.evening": [
+      { say: "marjoram", text: "Wash your hands. Your father\u2019s out at the beans in his chair, telling them about the bridge.", mood: 0 },
+      { say: "marjoram", text: "Then bed. Big week." },
+      { set: "c1.m.eve" }
+    ],
+    "c1.marjoram.evening2": [{ say: "marjoram", text: "Hands. I can see them from here.", mood: 1 }, { unset: "c1.m.eve" }],
+    "c1.marjoram.after": [{ say: "marjoram", text: "Wash your hands. Your father wants to hear about the bridge. Then he wants to tell you about it.", mood: 0 }],
+    "c1.tusker": [
+      { say: "tusker", text: "Son. Stand there. Did I ever tell you about the Halden Classic?" },
+      { choice: ["Every day.", "No?"], then: [
+        [{ say: "tusker", text: "Then you know it was robbed from me.", mood: 2 }],
+        [{ say: "tusker", text: "Liar. Stand there anyway.", mood: 1 }]
+      ] },
+      { say: "tusker", text: "Last year I rode it. Twenty kilometres out, I\u2019m on the front, legs like pistons." },
+      { say: "tusker", text: "And if the fucking road hadn\u2019t been wet on the descent I\u2019d have dropped the lot of them.", mood: 2 },
+      { say: "loin", text: "It wasn\u2019t wet. Barnaby said it wasn\u2019t wet." },
+      { say: "tusker", text: "It was wet in my heart, son.", mood: 1 },
+      { set: "c1.tusker" }
+    ],
+    "c1.tusker.again": [{ say: "tusker", text: "Go on, go. Your brother doesn\u2019t wait, and I\u2019m not explaining the descent twice." }],
+    "c1.tusker.after": [{ say: "tusker", text: "Brannock? On the bridge? Ha. In my day we\u2019d have had that chain off him and round his neck.", mood: 2 }, { say: "marjoram", text: "Tusker." }, { say: "tusker", text: "In a nice way.", mood: 1 }],
+    "c1.barnaby.reading": [{ say: "barnaby", text: "..." }, { say: "barnaby", text: "Bike\u2019s by the barn. Mum\u2019s got something to say to you first." }, { set: "c1.barnaby.1" }],
+    "c1.barnaby.reading2": [{ say: "barnaby", text: "Mum. Stove. Go." }, { narrate: "He turns a page he hasn\u2019t read." }],
+    "c1.barnaby.ready": [
+      { say: "barnaby", text: "Ready?" },
+      { set: "c1.haul.asked" },
+      { choice: ["Ride the market haul (45 min, Zone 2)", "Not yet"], then: [
+        [{ say: "barnaby", text: "Don\u2019t race me up the hill." }, { ride: "c1.haul" }],
+        [{ say: "barnaby", text: "..." }]
+      ] }
+    ],
+    "c1.barnaby.ready.again": [
+      { say: "barnaby", text: "Now?" },
+      { choice: ["Ride the market haul (45 min, Zone 2)", "Not yet"], then: [
+        [{ say: "barnaby", text: "Don\u2019t race me up the hill." }, { ride: "c1.haul" }],
+        [{ say: "barnaby", text: "The beans aren\u2019t getting younger." }]
+      ] }
+    ],
+    "c1.bike": [{ narrate: "Your bike. Barnaby\u2019s old frame, re-painted red, which came out brown. The crate is strapped on the back, empty." }],
+    "c1.bike.full": [{ narrate: "Somebody\u2019s filled the crate with beans and strapped it down. Barnaby, probably, ten minutes ago." }],
+    "c1.bike.after": [{ narrate: "Mud to the axles. You\u2019ll clean it tomorrow. You won\u2019t clean it tomorrow." }],
+    "c1.barn.in": [
+      { narrate: "The barn. Hay, dust, oil, and the smell of last autumn, which never quite goes." },
+      { set: "c1.barn" }
+    ],
+    "c1.barn.hay": [{ narrate: "Hay to the rafters. Barnaby stacks it so the bales lock together. Nobody else is allowed to stack it." }],
+    "c1.barn.ladder": [{ narrate: "The ladder to the loft. Hester\u2019s pigeons mutter up there. She knows every one of them by name, and which ones are liars." }],
+    "c1.barn.hooks": [{ narrate: "The hooks hang from the beam, clean and oiled. They come down once a year." }],
+    "c1.barn.block": [{ narrate: "The block. Scrubbed pale. It was Tusker\u2019s grandfather\u2019s, and his grandfather\u2019s before that." }],
+    "c1.barn.post": [{ narrate: "The post that holds up the middle of the barn. Barnaby\u2019s heights are notched into it too, a year above Tusker\u2019s." }],
+    "c1.barn.rack": [{ narrate: "The long knives, in a row on the rack by the door, their edges wrapped in oilcloth. For the autumn." }],
+    "c1.barn.bench": [{ narrate: "Barnaby\u2019s bench. Spokes, a chain soaking in a jar, and a list in his handwriting headed THINGS LOIN HAS BROKEN. It goes onto a second page." }],
+    "c1.barn.crates": [{ narrate: "Bean crates, stacked and waiting. One of them is for your bike. All of them are heavy." }],
+    "c1.barn.crates.after": [{ narrate: "Empty crates. Bramblecross took every bean." }],
+    "c1.barn.crates.full": [{ narrate: "Full again: the far rows, every bean of them, counted in out loud by Tusker. Bramblecross can have these next week." }],
+    "c2.barn.crates": [{ narrate: "Crates, some full, some empty, some with a badger\u2019s opinion of them scratched on the side. The beans keep coming." }],
+    "c4.barn.crates": [{ narrate: "The crates are where they were. Nobody has taken the beans to Bramblecross. Nobody is going to." }],
+    "c1.barnaby.bench.twice": [{ say: "barnaby", text: "Bed." }, { narrate: "He still doesn\u2019t look up." }],
+    "c1.bracken.bench.twice": [{ narrate: "Her eyes go from you to Barnaby and back. You are not Barnaby. Her tail stays where it is." }],
+    "c1.bracken.bench": [{ narrate: "Bracken is lying at the foot of Barnaby\u2019s bench, where she can see him and the door at once. Her tail thumps the straw, once. She doesn\u2019t get up." }],
+    "c1.barnaby.bench": [{ narrate: "Barnaby is at his bench, truing a wheel by lamplight. He doesn\u2019t look up." }, { say: "barnaby", text: "Bed, Loin." }],
+    "c1.barn.sacks": [{ narrate: "Bracken\u2019s bed: three sacks and somebody\u2019s old jumper. Yours, it turns out." }],
+    "c1.tub": [{ narrate: "The scalding tub, cold, with a board over it. It comes out once a year." }],
+    "c1.beans": [{ narrate: "Beans. Hundreds of beans, and every one of them is going to Bramblecross on the back of your bike." }],
+    "c1.bracken.twice": [{ narrate: "Bracken leans harder. That\u2019s all the conversation you\u2019re getting." }],
+    "c1.bracken": [{ narrate: "Bracken, Barnaby\u2019s sheepdog, leans her whole weight on your legs and looks past you for Barnaby." }],
+    "c1.bracken.near.twice": [{ narrate: "Bracken leans harder, still watching Barnaby. That\u2019s all the conversation you\u2019re getting." }],
+    "c1.bracken.near": [{ narrate: "Bracken, Barnaby\u2019s sheepdog, leans her whole weight on your legs and keeps one eye on Barnaby, in case he goes anywhere without her." }],
+    "c1.gate": [{ say: "loin", text: "Not without Barnaby. Or the beans. Or my bike, come to think of it." }, { warp: { map: "lowfield.yard", x: 15, y: 13, dir: "up" } }],
+    "c1.lane.end": [{ narrate: "The lane goes down to the bridge, and the bridge goes to the rest of the valley. Not today." }, { warp: { map: "lowfield.yard", x: 15, y: 15, dir: "up" } }],
+    "c1.brannock": [
+      { narrate: "Brannock stands across the bridge and doesn\u2019t move." },
+      { say: "brannock", text: "Toll." },
+      { say: "loin", text: "We paid." },
+      { say: "brannock", text: "Then keep walking, piglet.", mood: 2 },
+      { set: "c1.brannock.talked" }
+    ],
+    "c1.brannock.again": [{ say: "brannock", text: "You\u2019re still here. Why are you still here.", mood: 1 }, { say: "loin", text: "Public bridge." }, { say: "brannock", text: "Not today it isn\u2019t.", mood: 2 }],
+    "c1.gristle": [{ narrate: "The razorback on the chain looks at you. Not at Brannock. At you. For a long time." }, { set: "c1.gristle.looked" }],
+    "c1.gristle.reach": [
+      { narrate: "He\u2019s still looking. The chain\u2019s worn a ring of bare skin round his neck." },
+      { choice: ["Reach out a hand", "Leave him"], then: [
+        [{ narrate: "You hold out your hand. He doesn\u2019t bite it. He breathes on it, once, and looks away first." }, { face: "gristle", dir: "left" }, { say: "brannock", text: "Hands off the stock, piglet.", mood: 1 }, { set: "c1.gristle.touched" }],
+        [{ narrate: "You leave him. He watches you go." }]
+      ] }
+    ],
+    // he doesn't look up: turned to Brannock as he was, whatever side he's talked to from
+    "c1.gristle.after": [{ face: "gristle", dir: "left" }, { narrate: "The razorback doesn\u2019t look up this time. His ear turns your way, though." }],
+    "c1.ned": [
+      { say: "ned", text: "Loin. Here. Go on. Quick, before he looks." },
+      { narrate: "A pear. The good kind, from last week." },
+      { choice: ["Save half for Barnaby", "Eat it behind the cart"], cancel: null, then: [
+        [{ narrate: "You cut it with your thumbnail and put the bigger half in your pocket for Barnaby, by accident." }, { say: "ned", text: "Soft. You\u2019re soft, you are.", mood: 0 }, { set: "c1.pear.shared" }],
+        [{ narrate: "You eat it behind the cart, core and all. It\u2019s the best pear in the valley." }, { say: "ned", text: "Didn\u2019t see a thing." }, { set: "c1.pear.eaten" }]
+      ] }
+    ],
+    "c1.ned.after": [{ say: "ned", text: "That\u2019s your lot. I\u2019ve got a family to feed. Mostly on pears." }],
+    "c1.ama": [{ say: "ama", text: "Arms out. No, out." }, { narrate: "She measures you with a ribbon before you can stop her." }, { say: "ama", text: "You\u2019ve grown. Not up.", mood: 0 }, { set: "c1.ama.1" }],
+    "c1.ama.again": [{ say: "ama", text: "I\u2019ve got your numbers. I\u2019ll let them out a bit for next year.", mood: 0 }],
+    "c1.east": [{ say: "loin", text: "The road on to Halden. Dad\u2019s race. Not today; Barnaby\u2019s got the money." }, { warp: { map: "bramblecross.bridge", x: 22, y: 5, dir: "left" } }],
+    "c1.south": [
+      { if: ["c1.south.seen"], then: [{ narrate: "The river path. Not today." }], else: [{ narrate: "A path down to the river under the bridge. It smells of the Family\u2019s boats. You go back up." }, { set: "c1.south.seen" }] },
+      { back: true }
+    ],
+    "c1.field.edge": [{ narrate: "The bottom field runs down to the river, and the river runs off with the valley. Not today." }, { back: true }],
+    "c1.west.edge": [{ narrate: "Fields, and then more fields. Home is the road west, with Barnaby." }, { back: true }],
+    "c1.east.edge": [{ narrate: "The market goes on round the corner. Not today; Barnaby\u2019s got the money." }, { back: true }],
+    "c1.market.window": [{ narrate: "Shutters, painted Family gold. Somebody inside is counting." }],
+    "c1.barnaby.bridge": [
+      { if: ["c1.pear.shared"], then: [{ say: "barnaby", text: "You\u2019ve been to Ned\u2019s. I can smell it." }], else: [
+        { if: ["c1.pear.eaten"], then: [{ say: "barnaby", text: "You\u2019ve been to Ned\u2019s. You\u2019ve got it down your front." }], else: [{ say: "barnaby", text: "Ned\u2019s cart is past the stalls. Don\u2019t start." }] }
+      ] },
+      { set: "c1.bridge.asked" },
+      { run: "c1.barnaby.bridge.choice" }
+    ],
+    "c1.barnaby.bridge.again": [{ say: "barnaby", text: "Home?" }, { run: "c1.barnaby.bridge.choice" }],
+    "c1.barnaby.bridge.choice": [
+      { choice: ["Sell the beans and go home", "Look round first"], cancel: 1, then: [
+        [{ say: "barnaby", text: "Come on, then." }, { run: "c1.home" }],
+        [{ if: ["c1.pig.told"], then: [{ say: "barnaby", text: "Quick, then." }], else: [
+          { if: ["c1.gristle.touched"], then: [{ say: "barnaby", text: "You touched the pig. Don\u2019t touch the pig again." }], else: [{ say: "barnaby", text: "Don\u2019t touch the pig." }] },
+          { set: "c1.pig.told" }
+        ] }]
+      ] }
+    ],
+    "c1.sign": [{ narrate: "BRAMBLECROSS. Under it, newer paint: BRIDGE TOLL BY ORDER OF THE FAMILY. Under that, smaller, someone has written a word Marjoram would clip you for." }],
+    "c1.stall": [{ narrate: "Market stalls. Turnips, rope, and a hog selling one very old cabbage at a price he says is fair." }],
+    "c1.loop.ask": [
+      { say: "barnaby", text: "Going round the loop before dark. Coming?" },
+      { set: "c1.loop.asked" },
+      { run: "c1.loop.choice" }
+    ],
+    "c1.loop.ask.again": [{ say: "barnaby", text: "Loop?" }, { run: "c1.loop.choice" }],
+    "c1.loop.choice": [
+      { choice: ["Ride the evening loop (20 min, easy)", "Not tonight"], then: [
+        [{ say: "barnaby", text: "Easy, I said." }, { ride: "c1.loop" }],
+        [{ say: "barnaby", text: "..." }]
+      ] }
+    ],
+    "c1.loop.done": [
+      { if: ["c1.loop.easy"], then: [{ say: "barnaby", text: "That was easy. Good.", mood: 1 }], else: [
+        { if: ["c1.loop.under"], then: [{ say: "barnaby", text: "That was a walk, not a loop. Easy, I said. Not asleep." }], else: [{ say: "barnaby", text: "That wasn\u2019t easy. That was you racing a hedge." }] }
+      ] },
+      { say: "barnaby", text: "Bench, then bed. Don\u2019t touch my bench." },
+      // across the yard and in at the barn door to his bench, never fading where he stood (the camera on the two of
+      // them, then on Bracken once he's in)
+      { camera: "barnaby.home+bracken" },
+      { walk: "barnaby.home", to: [[6, 5], [5, 5]], off: true },
+      // and Bracken gets up and pads in after him: she doesn't let him go anywhere without her
+      { walk: "bracken", to: [[6, 5], [5, 5]], off: true },
+      { set: "c1.bracken.barn" },
+      { camera: null }
+    ],
+    "c1.beans.ask": [
+      { say: "tusker", text: "Son. The far rows want picking before the rain. I\u2019ll supervise.", mood: 1 },
+      { set: "c1.beans.asked" },
+      { run: "c1.beans.choice" }
+    ],
+    "c1.beans.ask.again": [{ say: "tusker", text: "The far rows, son. The rain won\u2019t wait and neither will I.", mood: 1 }, { run: "c1.beans.choice" }],
+    "c1.beans.choice": [
+      { choice: ["Carry beans to the barn (six runs, 7 min, 60 to 120 %)", "Not tonight"], then: [
+        [{ say: "tusker", text: "Crate on the bike. Up the rows and back. Six runs. Like I used to." }, { ride: "c1.beans" }],
+        [{ say: "tusker", text: "Your brother would.", mood: 2 }]
+      ] }
+    ],
+    "c1.beans.done": [
+      { if: ["c1.beans.fast"], then: [{ say: "tusker", text: "Six runs. Not bad. Not Halden, but not bad.", mood: 1 }], else: [{ if: ["c1.beans.over"], then: [{ say: "tusker", text: "Six runs. You nearly had the crate off on four of them. Hard isn\u2019t the same as good, son.", mood: 2 }], else: [{ say: "tusker", text: "Six runs. Two of them were walks. I counted.", mood: 2 }] }] },
+      { narrate: "Marjoram, from the kitchen window: \u201CBed. The pair of you.\u201D" },
+      { if: ["c1.beans.fast"], then: [{ narrate: "Loin\u2019s Bean Carry gets sharper: six runs with the crate full, and your legs remember. It rides clean from 100 to 120 % now." }], else: [{ if: ["c1.beans.over"], then: [{ narrate: "Six runs with the crate full. Bean Carry stays as it was. Steadier, and it would have sharpened." }], else: [{ narrate: "Six runs with the crate full. Bean Carry stays as it was. Harder, and it would have sharpened." }] }] }
+    ],
+    "c1.beans.picked": [{ narrate: "The near rows, picked bare for Bramblecross. The far rows are still on, and Tusker has views about them." }],
+    "c1.beans.all": [{ narrate: "Picked, the far rows too. Tusker counted every bean into the crates, out loud." }],
+    "c2.beans": [{ narrate: "Beans again, coming on. They never stop. Tusker says that\u2019s the point of beans." }],
+    "c1.chalk": [{ narrate: "Chalk marks on the barn wall: three children\u2019s heights, year by year. Yours stopped being the tallest four years ago. Hester\u2019s are on tiptoe." }],
+    "c2.chalk": [
+      { if: ["c2.hester.beaten"], then: [{ narrate: "New chalk under the heights: HESTER 5, LOIN 1. Next to the 1, in Hester\u2019s hand: CHAIN." }], else: [
+        { if: ["c2.hester.let"], then: [{ narrate: "New chalk under the heights: HESTER 6, LOIN 0. Under it, very small: HE LET ME." }], else: [{ narrate: "New chalk under the heights: HESTER 6, LOIN 0. The 6 has been gone over three times." }] }
+      ] }
+    ],
+    "c3.chalk": [{ narrate: "Under the heights and Hester\u2019s score, in Tusker\u2019s capitals: FAIR. BARNABY. TWENTY." }],
+    "c1.tusker.yard": [
+      { say: "tusker", text: "Brannock? On the bridge? Ha. In my day we\u2019d have had that chain off him and round his neck.", mood: 2 },
+      { narrate: "From the kitchen window: \u201CTusker.\u201D" },
+      { say: "tusker", text: "In a nice way.", mood: 1 },
+      { set: "c1.tusker.yard" }
+    ],
+    "c1.tusker.yard2": [{ say: "tusker", text: "Go to bed, son. I\u2019ll tell the beans about the bridge myself. They listen.", mood: 1 }],
+    "c1.woodpile": [{ narrate: "The woodpile. Barnaby split it, so it\u2019s straight. Tusker stacked the top row, so it isn\u2019t." }],
+    "c1.flowers": [{ narrate: "Marjoram\u2019s marigolds. They keep the flies off the beans, she says. They don\u2019t." }],
+    "c1.hens.twice": [{ narrate: "The hens have moved a yard to the left. On purpose." }],
+    "c1.hens": [{ narrate: "The hens. Everyone\u2019s and nobody\u2019s. You\u2019ve never caught one, and neither has Bracken." }],
+    "c1.window": [{ narrate: "Out of the window: the yard, the barn, and the beans going uphill in rows." }],
+    "c1.window.evening": [{ narrate: "Out of the window: the yard going gold, and Tusker in his chair at the bean rows, talking to them." }],
+    "c1.boots": [{ narrate: "Four pairs of boots. Hester\u2019s went before anyone was up. Tusker\u2019s are the muddiest and he hasn\u2019t been out." }],
+    "c1.boots.out": [{ narrate: "Three pairs of boots. Barnaby\u2019s have gone out to the barn, and Hester\u2019s went at dawn. Tusker\u2019s are still the muddiest." }],
+    "c1.boots.evening": [{ narrate: "Your boots and Marjoram\u2019s, all muddy now. Everyone else\u2019s are still out on their feet: Tusker\u2019s at the beans, which he will tell you about." }],
+    "c1.chair.reading": [{ narrate: "Barnaby\u2019s chair. He reads standing up when you\u2019re late, so he can say he\u2019s been standing there an hour." }],
+    "c1.chair": [{ narrate: "Barnaby\u2019s chair, with his book on it, face down to keep the page. Nobody touches it." }],
+    "c1.barnabybed": [{ narrate: "Barnaby\u2019s bed. Made before you were up. There\u2019s a training diary under the pillow, and you\u2019re in it, not kindly." }],
+    "c1.barnabybed.evening": [{ narrate: "Barnaby\u2019s bed, still made. The training diary has a new page. You\u2019re on it." }],
+    "c1.table": [{ narrate: "The kitchen table, scrubbed white. Tusker\u2019s race numbers have scratched their way into the end he sits at." }],
+    "c1.barnaby.home": [{ say: "barnaby", text: "Bike\u2019s filthy." }, { say: "loin", text: "I\u2019ll clean it tomorrow." }, { say: "barnaby", text: "...", mood: 1 }],
+    "c1.hester.after": [
+      { say: "hester", text: "Did you see Brannock? Did you fight him? You didn\u2019t, did you. Slow AND scared.", mood: 1 },
+      { say: "loin", text: "I nearly did." },
+      { say: "hester", text: "Nearly.", mood: 2 },
+      { set: "c1.hester.1" }
+    ],
+    "c1.hester.after2": [{ say: "hester", text: "When I\u2019m big I\u2019m going to fight Brannock AND his pig. On the same day. Before breakfast.", mood: 0 }, { unset: "c1.hester.1" }],
+    /** Runs when the haul is ridden. */
+    "c1.haul.done": [
+      { fade: "out" },
+      { warp: { map: "bramblecross.bridge", x: 8, y: 5, dir: "right" } },
+      { fade: "in" },
+      { narrate: "Bramblecross. The bridge. A heavy hog in Family black and gold stands across it, a razorback on a chain at his feet." },
+      { say: "brannock", text: "Toll." },
+      { narrate: "Barnaby pays without a word." },
+      { say: "loin", text: "Why did you pay him?" },
+      { say: "barnaby", text: "The Family keeps the bridge up. That\u2019s that." },
+      { say: "loin", text: "That\u2019s cowardice. That\u2019s what that is." },
+      { set: "c1.toll" },
+      { narrate: "Loin learns Market Haul and Bean Carry: what his legs found on the hills with a crate on the back." }
+    ],
+    /** The road home from the bridge: by Barnaby, or by walking west. */
+    "c1.home": [
+      { fade: "out" },
+      { narrate: "The beans go to market. You go on about the toll all the way home. Barnaby lets you." },
+      { if: ["c1.pear.shared"], then: [{ narrate: "Halfway up the valley you give him the bigger half of Ned\u2019s pear. He eats it without a word. That\u2019s thanks, from Barnaby." }] },
+      { if: ["c1.gristle.touched", "!c1.pig.told"], then: [{ say: "barnaby", text: "You touched the pig." }, { say: "loin", text: "He let me." }, { say: "barnaby", text: "...", mood: 1 }] },
+      { if: ["c1.gristle.touched", "c1.pig.told"], then: [{ say: "loin", text: "He let me, though. The pig." }, { say: "barnaby", text: "...", mood: 1 }] },
+      { if: ["c1.haul.steady"], then: [{ say: "barnaby", text: "Good. You rode the hills steady.", mood: 1 }, { narrate: "You\u2019ll remember that." }], else: [{ narrate: "Barnaby says nothing up the last hill home. Not until the yard." }] },
+      { set: "c1.home" },
+      { warp: { map: "lowfield.yard", x: 15, y: 12, dir: "up" } },
+      { fade: "in" },
+      { say: "barnaby", text: "You\u2019d have fought him, would you? Him and the pig on the chain?" },
+      { say: "barnaby", text: "With your mouth?", mood: 1 },
+      { say: "loin", text: "With my fucking mouth, yes." },
+      { shake: 0.3 },
+      { say: "marjoram", text: "Language." },
+      { narrate: "She clips you round the ear. Then Barnaby." },
+      { say: "barnaby", text: "...What did I do?" },
+      { say: "marjoram", text: "You laughed." },
+      { if: ["c1.pear.eaten"], then: [{ say: "marjoram", text: "And you\u2019ve got pear down your front. Did you share it?" }, { say: "loin", text: "Yes." }, { say: "marjoram", text: "Hm." }] },
+      // up the path and in at the house door while the line's up, as at the gate in Chapter 2
+      { camera: "marjoram.yard" },
+      { walk: "marjoram.yard", to: [[22, 5]], together: true, off: true },
+      { narrate: "She goes back in. Supper, then bed." },
+      { wait: 0, walks: true },
+      { camera: null },
+      { set: "c1.slice" }
+    ]
+  };
+
+  // ../CrankHog/src/core/campaign/world/chapter2.ts
+  var T3 = (art, walk) => ({ art, walk });
+  var lane = new Painter(20, 30, "g").rect(0, 0, 20, 1, "t").rect(0, 0, 1, 30, "t").rect(19, 0, 1, 30, "t").rect(0, 29, 20, 1, "t").rect(1, 7, 18, 1, "f").set(9, 7, "x").rect(9, 0, 1, 19, "p").rect(9, 19, 5, 1, "p").rect(13, 19, 1, 3, "p").rect(5, 9, 2, 2, "t").rect(12, 10, 2, 2, "t").rect(4, 14, 2, 2, "t").rect(14, 14, 2, 2, "t").set(7, 12, "t").set(11, 15, "t").rect(8, 16, 1, 5, "h").rect(8, 20, 5, 1, "h").rect(1, 22, 18, 2, "w").rect(12, 22, 3, 2, "=").rect(13, 24, 1, 5, "p").rect(0, 26, 13, 1, "p").set(13, 29, "p").set(0, 26, "p").set(11, 25, "S").rect(15, 24, 4, 2, "K").rect(15, 26, 4, 1, "B");
+  var LANE = {
+    id: "lowfield.lane",
+    name: "The lane",
+    rows: lane.rows(),
+    legend: {
+      g: T3("grass", true),
+      t: T3("tree", false),
+      p: T3("path", true),
+      f: T3("fence", false),
+      x: T3("gate", true),
+      h: T3("hedge", false),
+      w: T3("water", false),
+      "=": T3("bridge", true),
+      S: T3("waystone", false),
+      K: T3("barnroof", false),
+      B: T3("barnwall", false)
+    },
+    warps: [
+      { x: 9, y: 0, to: { map: "lowfield.yard", x: 15, y: 16, dir: "up" } },
+      { x: 0, y: 26, to: { map: "lowfield.green", x: 22, y: 8, dir: "left" } }
+    ],
+    npcs: [
+      { id: "tusker.bend", who: "tusker", x: 11, y: 18, dir: "left", when: ["c2", "!c2.lane"], talk: [{ when: ["c2.tusker.asked"], script: "c2.tusker.lane.again" }, { script: "c2.tusker.lane" }] },
+      { id: "hester.top", who: "hester", x: 8, y: 5, dir: "down", when: ["c2", "!c2.lane"], talk: [{ when: ["c2.h.top"], script: "c2.hester.top2" }, { script: "c2.hester.top" }] },
+      { id: "barnaby.top", who: "barnaby", x: 11, y: 5, dir: "down", when: ["c2", "!c2.lane"], talk: [{ when: ["c2.b.top"], script: "c2.barnaby.top2" }, { script: "c2.barnaby.top" }] },
+      { id: "badger", who: "badger", x: 9, y: 13, dir: "left", when: ["pip", "!c2-badger.won"], talk: [{ when: ["c2.badger.asked"], script: "c2.badger.again" }, { script: "c2.badger" }] },
+      // at his loft in Chapter 2; on Fair day he's on the green (coyle.fair), and back after it (coyle.loft4, a tile along, so the corner by the trike's bits stays open)
+      // a tile along from the corner by his loft, never on its ways in (15,27 and 16,27), so the corner always opens
+      { id: "coyle.loft", who: "coyle", x: 15, y: 28, dir: "up", when: ["c2", "!c3"], wander: 1, keepOff: [[15, 27], [16, 27]], talk: [{ when: ["!c2.coyle.toll"], script: "c2.coyle" }, { script: "c2.coyle.again" }] },
+      // he never stands on 15,27, the only way into the corner where the pram wheel leans and the trike's top side
+      { id: "coyle.loft4", who: "coyle", x: 14, y: 28, dir: "up", when: ["c3-fair.done", "!c4.lights"], wander: 1, keepOff: [[15, 27]], talk: [{ script: "c3.coyle.home" }] },
+      // fishing off the bridge, as he does every morning
+      { id: "jory", who: "jory", x: 14, y: 23, dir: "left", when: ["!c4.lights"], talk: [{ when: ["c3-fair.done"], script: "c3.jory" }, { when: ["c3.letter"], script: "c3.jory.morning" }, { when: ["c2.jory.1"], script: "c2.jory.2" }, { script: "c2.jory" }] },
+      { id: "jory.after", who: "jory", x: 14, y: 23, dir: "left", when: ["c4.dawn"], talk: [{ script: "c4.jory" }] }
+    ],
+    decor: [
+      { who: "soot.roof", x: 17, y: 24, when: ["!c4.lights"] },
+      // Coyle's tricycle by the loft; after the Fair it's in bits ("It'll be in bits till next year")
+      { who: "trike", x: 18, y: 28, dir: "left", when: ["c2", "!c3"], block: true },
+      // in bits a tile in from the corner, out of the trees' shade, under Coyle's eye; a pram wheel leans on the loft wall
+      { who: "trike.bits", x: 17, y: 28, dir: "left", when: ["c3-fair.done", "!c4.lights"], block: true },
+      { who: "pramwheel", x: 18, y: 27, when: ["c3-fair.done", "!c4.lights"], block: true }
+    ],
+    things: [
+      { x: 11, y: 25, talk: [{ when: ["c2.waystone"], script: "c2.waystone.known" }, { script: "c2.waystone" }] },
+      ...[8, 9, 10, 11, 12].map((x) => ({ x, y: 20, talk: [{ when: ["c4.dawn"], script: "c4.hedge" }, { script: "c2.hedge" }] })),
+      ...[16, 17, 18, 19].map((y) => ({ x: 8, y, talk: [{ when: ["c4.dawn"], script: "c4.hedge" }, { script: "c2.hedge" }] })),
+      ...[15, 16, 17, 18].map((x) => ({ x, y: 26, talk: [{ when: ["away"], script: "c3.coyle.loft" }, { when: ["c4.dawn"], script: "c4.loft" }, { script: "c2.loft" }] })),
+      ...[2, 4, 6, 8, 10, 16, 18].map((x) => ({ x, y: 22, talk: [{ when: ["c4.dawn"], script: "c4.river" }, { script: "c2.river" }] })),
+      { x: 18, y: 28, talk: [{ when: ["c3-fair.done", "!c4.lights"], script: "c3.trike.bits" }, { when: ["c2", "!c3"], script: "c2.trike" }] },
+      { x: 17, y: 28, talk: [{ when: ["c3-fair.done", "!c4.lights"], script: "c3.trike.bits" }] },
+      { x: 18, y: 27, talk: [{ when: ["c3-fair.done", "!c4.lights"], script: "c3.pramwheel" }] }
+    ],
+    triggers: [
+      { x: 13, y: 29, script: "c2.valley", when: ["!c4.dawn"] },
+      { x: 13, y: 29, script: "c4.valley", when: ["c4.dawn"] },
+      { x: 9, y: 8, script: "c2.lane.top", when: ["c2", "!c2.lane"], once: true }
+    ]
+  };
+  var CHAPTER2_ADDS = {
+    "lowfield.house": {
+      things: [
+        // the boots by the door: who's out, and who's been in the hedge
+        ...[8, 9].map((x) => ({ x, y: 9, talk: [{ when: ["c2", "!c3", "!c2.lane"], script: "c2.boots" }, { when: ["c2", "!c3"], script: "c2.boots.after" }] })),
+        // the stove through the day: porridge in the morning, supper on after the lane, banked down for the night
+        ...[10, 11].map((x) => ({ x, y: 1, talk: [
+          { when: ["c2-badger.won", "c2-hester.done", "!c3"], script: "c2.stove.bed" },
+          { when: ["pip", "!c3"], script: "c2.stove.day3" },
+          { when: ["c2.lane", "!c3"], script: "c2.stove.day" }
+        ] })),
+        // the evening before the Fair, after the badger: the window as the day goes
+        ...[4, 10, 15].map((x) => ({ x, y: 0, talk: [{ when: ["c2-badger.won", "c2-hester.done", "!c3"], script: "c2.window.evening" }] })),
+        ...[1, 2].map((y) => ({ x: 1, y, talk: [
+          { when: ["c1.slice", "!c2"], script: "c1.bed.sleep" },
+          { when: ["c2", "!c3", "c2-badger.won", "c2-hester.done"], script: "c2.bed.sleep" },
+          { when: ["c2", "!c3"], script: "c2.bed.notyet" }
+        ] }))
+      ],
+      // Chapter 1's kitchen is Chapter 1's: from here each chapter puts them where they are
+      hide: { tusker: ["!c2"], marjoram: ["!c2"] },
+      npcs: [
+        { id: "marjoram.c2", who: "marjoram", x: 11, y: 2, dir: "up", when: ["c2", "!c3"], talk: [
+          { when: ["!c2.lane", "c2.m.1"], script: "c2.marjoram.window2" },
+          { when: ["!c2.lane"], script: "c2.marjoram.window" },
+          { when: ["c2-badger.won", "c2-hester.done"], script: "c2.marjoram.bed" },
+          // the next morning: yesterday's man at the gate is yesterday's
+          { when: ["pip", "c2.m.3"], script: "c2.marjoram.day3b" },
+          { when: ["pip"], script: "c2.marjoram.day3" },
+          { when: ["c2.m.2"], script: "c2.marjoram.collector2" },
+          { script: "c2.marjoram.collector" }
+        ] },
+        { id: "tusker.c2", who: "tusker", x: 10, y: 4, dir: "left", when: ["c2.lane", "!c3"], talk: [{ when: ["pip"], script: "c2.tusker.day3" }, { when: ["c2.t.1"], script: "c2.tusker.hedge2" }, { script: "c2.tusker.hedge" }] }
+      ]
+    },
+    "lowfield.barn": {
+      npcs: [{ id: "barnaby.bench", who: "barnaby", x: 15, y: 2, dir: "up", when: ["c2.lane", "!c3"], talk: [{ script: "c2.barnaby.bench" }] }]
+    },
+    "lowfield.yard": {
+      triggers: [{ x: 15, y: 17, script: "c2.to.lane", when: ["c2"] }],
+      things: [9, 10].map((x) => ({ x, y: 6, talk: [{ when: ["c2-badger.won", "!c3.packet"], script: "c2.bike.mouse" }] })),
+      hide: { "hester.yard": ["!c2"], bracken: ["!c3.letter"] },
+      npcs: [
+        { id: "collector", who: "collector", x: 15, y: 15, dir: "up", when: ["c2.lane", "!c2.collector"], talk: [{ script: "c2.collector.again" }] },
+        // his black bike, leant by the gate a tile off while he talks; he wheels it back down the lane
+        { id: "collector.bike", who: "bike.rider", x: 17, y: 15, dir: "left", when: ["c2.lane", "!c2.collector"], talk: [{ script: "c2.collector.bike" }] },
+        { id: "marjoram.gate", who: "marjoram", x: 15, y: 13, dir: "down", when: ["c2.lane", "!c2.collector"], talk: [{ script: "c2.collector.again" }] },
+        { id: "hester.race", who: "hester", x: 17, y: 12, dir: "left", when: ["c2.collector", "!c2-hester.done"], talk: [{ when: ["c2.hester.asked"], script: "c2.hester.race.again" }, { script: "c2.hester.race" }] },
+        { id: "hester.c2", who: "hester", x: 18, y: 9, dir: "left", when: ["c2-hester.done", "!c3"], wander: 2, talk: [{ when: ["c2.hester.let", "c2.h.let"], script: "c2.hester.let.after2" }, { when: ["c2.hester.let"], script: "c2.hester.let.after" }, { when: ["c2.hester.beaten", "c2.h.chain"], script: "c2.hester.beaten.after2" }, { when: ["c2.hester.beaten"], script: "c2.hester.beaten.after" }, { script: "c2.hester.after" }] },
+        // kept for old saves' sake but never shown: Pip follows Loin from the night she joins (guide.ts)
+        { id: "pip.yard", who: "pip", x: 19, y: 8, dir: "left", when: ["pip", "!pip"], talk: [{ script: "c2.pip" }] }
+      ],
+      // Hester's night: Pip on her hand, gone with the note, and back with Coyle's answer. Her arm is held out from her
+      // shoulder while Pip is on it (the cast sprite has none to raise), and Pip stands on its forearm
+      decor: [
+        { who: "arm.hester", x: 18, y: 9, dir: "left", dx: 8, when: ["night", "!pip", "!c2.note.out"], held: true },
+        { who: "arm.hester", x: 18, y: 9, dir: "left", dx: 8, when: ["night", "!pip", "c2.note.back"], held: true },
+        { who: "pip", x: 18, y: 9, dir: "left", dx: 14, dy: -9, when: ["night", "!pip", "!c2.note.out"], held: true },
+        { who: "pip", x: 18, y: 9, dir: "left", dx: 14, dy: -9, when: ["night", "!pip", "c2.note.back"], held: true }
+      ]
+    }
+  };
+  var CHAPTER2_SCRIPTS = {
+    "c2.open": [
+      { fade: "out" },
+      { narrate: "You sleep like the dead. Barnaby says you snore like a hedge trimmer. Hester says like a hedge trimmer in a hedge." },
+      { chapter: 2, title: "The lane" },
+      { set: "c2" },
+      { unset: "c1.bracken.barn" },
+      { warp: { map: "lowfield.lane", x: 9, y: 6, dir: "down" } },
+      { fade: "in" },
+      { narrate: "The farm lane drops from the top field to the bridge. Three hundred metres, steep, with a bend at the bottom that Marjoram has forbidden twice." },
+      { narrate: "Tusker is standing at the bend on his bad hip. He teaches all his children to descend here anyway, one at a time." }
+    ],
+    "c2.bed.notyet": [
+      { narrate: "Not tired. Not yet." },
+      { if: ["!c2.lane"], then: [{ narrate: "Tusker\u2019s waiting at the bend in the lane." }] },
+      { if: ["c2.lane", "!c2-hester.done"], then: [{ narrate: "Hester wants a race. She will not stop wanting a race." }] },
+      { if: ["pip", "!c2-badger.won"], then: [{ narrate: "And there\u2019s a badger sitting in the lane, in everybody\u2019s way." }] }
+    ],
+    "c2.bed.sleep": [
+      { narrate: "Your bed. You could sleep for a week. Tomorrow\u2019s the Fair." },
+      { choice: ["Sleep", "Not yet"], start: 1, cancel: 1, then: [[{ run: "c3.open" }], [{ narrate: "Not yet." }]] }
+    ],
+    "c2.boots": [{ narrate: "Marjoram\u2019s boots by the door, and nobody else\u2019s. Everyone else is out on the lane in theirs, being shouted at." }],
+    "c2.boots.after": [{ narrate: "Boots by the door. Yours have hedge in the laces." }],
+    "c2.to.lane": [{ warp: { map: "lowfield.lane", x: 9, y: 1, dir: "down" } }],
+    "c2.lane.top": [{ say: "hester", text: "Me first. I\u2019m going first. Nobody\u2019s going before me.", mood: 0 }],
+    "c2.hester.top": [{ say: "hester", text: "I don\u2019t brake. Braking is for people who want to live. Barnaby brakes.", mood: 1 }, { set: "c2.h.top" }],
+    "c2.hester.top2": [{ say: "hester", text: "Why are you still up here? Dad\u2019s at the bend. GO. No, wait, ME first.", mood: 2 }],
+    "c2.barnaby.top": [{ say: "barnaby", text: "Brake before the bend. Never in it." }, { say: "barnaby", text: "He\u2019ll tell you. He tells everyone." }, { set: "c2.b.top" }],
+    "c2.barnaby.top2": [{ say: "barnaby", text: "Dad\u2019s at the bend. Go and be told." }],
+    "c2.tusker.lane": [
+      { say: "tusker", text: "Right. Three rules. Look where you want to go, not where you\u2019re afraid to go." },
+      { say: "tusker", text: "Brake before the bend, never in it. And when in doubt, be heavier." },
+      { say: "loin", text: "How do I be heavier?" },
+      { say: "tusker", text: "You\u2019re halfway there, son.", mood: 1 },
+      { say: "tusker", text: "And don\u2019t tell your fucking mother.", mood: 2 },
+      { narrate: "Marjoram is standing at the kitchen window. She can see the whole lane from there. Everyone knows she can see the whole lane from there." },
+      { set: "c2.tusker.asked" },
+      { run: "c2.tusker.choice" }
+    ],
+    "c2.tusker.lane.again": [{ say: "tusker", text: "Look where you want to go. Brake before the bend. Be heavier. Ready, son?", mood: 1 }, { run: "c2.tusker.choice" }],
+    "c2.tusker.choice": [
+      { choice: ["Ride the lane (30 min of short descents, stay smooth)", "Not yet"], then: [
+        [{ say: "tusker", text: "Hester first. Then Barnaby. Then you. Then the hedge, probably." }, { ride: "c2.lane" }],
+        [{ say: "tusker", text: "The bend\u2019s not going anywhere. Neither\u2019s my hip." }]
+      ] }
+    ],
+    "c2.lane.done": [
+      { narrate: "Hester goes first and doesn\u2019t brake at all. Barnaby goes perfectly. You go into the hedge." },
+      { if: ["c2.lane.steady"], then: [
+        { say: "tusker", text: "Into the hedge. Every time. But smooth going in, and smooth coming out.", mood: 1 }
+      ], else: [{ if: ["c2.lane.under"], then: [
+        // too easy: rode it like a hill, braking all the way down
+        { say: "tusker", text: "Into the hedge, and slowly. You rode it like it was a hill, son. Pedal. Be heavier. Let it carry you.", mood: 0 }
+      ], else: [
+        { say: "tusker", text: "Into the hedge. Again. You looked at the hedge, son. Look where you want to go.", mood: 0 }
+      ] }] },
+      { narrate: "Loin learns Lane Drop, Be Heavier and Hedge Line." },
+      { fade: "out" },
+      { narrate: "That afternoon a rider in Family colours comes up the lane. A collector, with a ledger." },
+      { warp: { map: "lowfield.yard", x: 13, y: 12, dir: "right" } },
+      { camera: "collector" },
+      { fade: "in" },
+      { narrate: "You see your mother meet him at the gate. You see her give him something." },
+      { say: "collector", text: "...", mood: 1 },
+      // his hat comes off as the line says so, and he carries it from here
+      { look: "collector", as: "collector.bare" },
+      { narrate: "The collector looks at it for a long time. Then he crosses a line out of his book, and takes his hat off, and doesn\u2019t put it back on." },
+      { say: "collector", text: "Mrs Lowfield.", mood: 2 },
+      { face: "collector", dir: "down" },
+      { narrate: "He goes back down the lane with his hat in his hand." },
+      // down the lane and out of sight past the bottom of the field, never fading in plain view
+      // he takes his bike from by the gate, and wheels it down the lane beside him
+      { walk: "collector.bike", path: ["left"] },
+      { walk: "collector.bike", path: ["down", "down", "down", "down"], together: true, off: true },
+      { walk: "collector", path: ["down", "down", "down", "down"], off: true },
+      { say: "loin", text: "What did you give him?" },
+      { say: "marjoram", text: "Mind your own beans.", mood: 0 },
+      { narrate: "She goes back in." },
+      // up the path to the house, and in at the door
+      { camera: "marjoram.gate" },
+      { walk: "marjoram.gate", to: [[22, 5]], off: true },
+      { camera: null },
+      { set: "c2.collector" },
+      // the choice is a checkpoint of its own: a reload there opens just the choice, not the whole verdict again
+      { run: "c2.collector.follow" }
+    ],
+    "c2.collector.follow": [
+      { checkpoint: true },
+      { choice: ["Follow him at a distance (20 min under 70 %, optional)", "Leave it"], then: [
+        [{ narrate: "You give him a minute\u2019s start, and then you go." }, { ride: "c2.road" }],
+        [{ narrate: "Your own beans. Right." }]
+      ] }
+    ],
+    // a reload at the choice: a line to say who "him" is, then the choice
+    "c2.collector.follow.resumed": [
+      { narrate: "The collector\u2019s going down the lane, slowly." },
+      { run: "c2.collector.follow" }
+    ],
+    "c2.collector.again": [{ narrate: "Whatever this is, it isn\u2019t yours." }],
+    "c2.road.done": [
+      { narrate: "He rides slowly, the way people ride when they\u2019re thinking." },
+      { if: ["c2.road.unseen"], then: [
+        { narrate: "At the Lowfield waystone, the old carved stone by the bridge, he puts out a hand and touches it as he passes." },
+        { narrate: "That\u2019s all. You don\u2019t learn anything else. You ride home." },
+        { set: "c2.waystone" }
+      ], else: [{ if: ["c2.road.under"], then: [
+        { narrate: "He pulls away round the bend by the river and is gone. When you get to the waystone there\u2019s nobody there." },
+        { narrate: "You were never close enough for him to look round. You ride home not knowing anything at all." }
+      ], else: [
+        { narrate: "At the waystone he stops, and turns in the saddle, and looks straight at you. Then he touches his bare head where the hat was, to you, and rides on." },
+        { say: "loin", text: "Blackberries. I was picking blackberries." },
+        { narrate: "There are no blackberries. It\u2019s the wrong month. You ride home with your ears hot." }
+      ] }] },
+      { warp: { map: "lowfield.yard", x: 15, y: 12, dir: "up" } }
+    ],
+    "c2.waystone": [{ narrate: "The Lowfield waystone. Old, carved, mossy on the north side. Nobody can read what it says. Brother Ebb says it says \u201Cbe kind\u201D, but Brother Ebb says that about everything." }],
+    "c2.waystone.known": [{ narrate: "The waystone. The collector touched it as he passed, the way you\u2019d touch a doorframe in a house you grew up in." }],
+    "c2.hedge": [{ narrate: "The hedge at the bend. There is a Loin-shaped hole in it. There has been for years." }],
+    "c4.hedge": [{ narrate: "The hedge at the bend. Beside the Loin-shaped hole there\u2019s a new gap, bike-wide, low down, with the twigs snapped the wrong way." }],
+    "c2.loft": [{ narrate: "Old Coyle\u2019s pigeon loft. A hundred birds muttering. Somewhere in there is a pigeon who thinks you\u2019re the slow one." }],
+    "c2.coyle": [
+      { if: ["pip"], then: [{ say: "coyle", text: "Hester\u2019s pigeon. Pip. Best bird I ever bred, and she knows it.", mood: 1 }, { say: "coyle", text: "Don\u2019t let her ride in the crate. She\u2019ll want to steer." }], else: [{ say: "coyle", text: "Morning, Loin. Hester was on my roof at six, training a bird. The bird was training her back.", mood: 1 }] },
+      { if: ["pip"], then: [{ set: "c2.coyle.pip" }] },
+      { say: "loin", text: "Brannock makes people pay to cross the bridge at Bramblecross." },
+      { say: "coyle", text: "Toll? Forty years I\u2019ve kept this bridge and never taken a penny. A bridge doesn\u2019t need paying. It needs walking over.", mood: 0 },
+      { set: "c2.coyle.toll" }
+    ],
+    "c2.coyle.again": [{ if: ["pip"], then: [
+      { if: ["c2.coyle.pip"], then: [{ say: "coyle", text: "Still here? She\u2019s brought you to me, has she. She does that. Go on home.", mood: 1 }], else: [
+        { say: "coyle", text: "Hester\u2019s pigeon. Pip. Best bird I ever bred, and she knows it.", mood: 1 },
+        { say: "coyle", text: "Your sister sent me a note with her last night. I wrote back. I KNOW, I put. I\u2019ve seen you on that hill.", mood: 1 },
+        { say: "coyle", text: "Don\u2019t let her ride in the crate. She\u2019ll want to steer." },
+        { set: "c2.coyle.pip" }
+      ] }
+    ], else: [{ say: "coyle", text: "Walk over it, Loin. That\u2019s what it\u2019s for.", mood: 1 }] }],
+    "c3.coyle.home.twice": [{ narrate: "Coyle is sorting the trike\u2019s bits into the order they came off. He hums. He doesn\u2019t look up." }],
+    "c3.coyle.home": [{ say: "coyle", text: "Back on my bridge. The trike\u2019s in bits. It\u2019ll be in bits till next year, and then it\u2019ll go round once more.", mood: 1 }],
+    "c3.jory.twice": [{ say: "jory", text: "Quiet as anything. Even the fish went to the Fair." }],
+    "c3.jory.morning": [{ say: "jory", text: "Fair day. The whole valley\u2019s on the green but me and the fish." }],
+    "c3.jory.morning.twice": [{ say: "jory", text: "Go on. They won\u2019t ring the bell for you twice." }],
+    "c3.jory": [{ say: "jory", text: "Nothing today either. They were all at the Fair." }],
+    "c4.jory.twice": [{ narrate: "Jory reels in. There\u2019s nothing on the line. He casts again." }],
+    "c4.jory": [{ narrate: "Old Jory is on the bridge with his line in the water. He doesn\u2019t say they\u2019re down there. He looks at the bend, where the current goes round, and then he doesn\u2019t look at it." }],
+    "c4.loft": [{ narrate: "The loft is shut. Coyle\u2019s at the farm. He goes every day." }],
+    "c2.trike": [{ narrate: "Coyle\u2019s tricycle, by the loft. He built it in his twenties. The back wheels are from a pram. Don\u2019t ask whose." }],
+    "c3.pramwheel": [{ narrate: "One of the trike\u2019s pram wheels, leaning on the loft wall to dry. Coyle has washed it. Nobody washes a wheel." }],
+    "c3.trike.bits": [{ narrate: "Coyle\u2019s tricycle, in bits on a sack. In bits till next year, he says, and then it\u2019ll go round once more." }],
+    "c2.river": [{ narrate: "The river. Brown and quick, round the bend and away down the valley." }],
+    "c4.river": [{ narrate: "The river. You don\u2019t look at the bend." }],
+    "c4.valley": [{ narrate: "Not on foot. The bike\u2019s in the yard." }, { warp: { map: "lowfield.lane", x: 13, y: 27, dir: "up" } }],
+    "c2.marjoram.window": [{ say: "marjoram", text: "I can see the whole lane from this window. Tell your father that. He knows. Tell him anyway.", mood: 0 }, { set: "c2.m.1" }],
+    "c2.marjoram.collector": [
+      { say: "marjoram", text: "Don\u2019t ask me about the man at the gate.", mood: 0 },
+      { if: ["!c2-hester.done"], then: [{ say: "marjoram", text: "Your sister wants a race. Give her one, or she\u2019ll give one to the hens." }] },
+      { if: ["pip", "!c2-badger.won"], then: [{ say: "marjoram", text: "And there\u2019s a badger in my lane. Shift it." }] },
+      { set: "c2.m.2" }
+    ],
+    "c2.marjoram.bed.twice": [{ say: "marjoram", text: "Bed, I said. I\u2019m not saying it a third time.", mood: 0 }],
+    "c2.marjoram.bed": [{ say: "marjoram", text: "The badger\u2019s out of my lane, your sister\u2019s had her race, and you\u2019re still in one piece. That\u2019s a day. Bed.", mood: 1 }],
+    "c2.marjoram.window2": [{ say: "marjoram", text: "Still here? The lane\u2019s that way. I\u2019ll be watching it.", mood: 0 }],
+    "c2.stove.day": [{ narrate: "A pot on the stove for supper. Marjoram won\u2019t say what\u2019s in it, which means it\u2019s whatever the collector didn\u2019t take." }],
+    "c2.stove.day3": [{ narrate: "Porridge again. There\u2019s a saucer of oats on the side for Pip, and Marjoram is pretending she didn\u2019t put it there." }],
+    "c2.stove.bed": [{ narrate: "The stove\u2019s banked down for the night. Something for the Fair is in the oven, and you\u2019re not to touch it." }],
+    "c2.marjoram.day3": [
+      { say: "marjoram", text: "Morning. There\u2019s a pigeon on your shoulder and a badger in my lane, and only one of them was invited.", mood: 1 },
+      { if: ["!c2-badger.won"], then: [{ say: "marjoram", text: "Shift the badger." }] },
+      { if: ["!c2-hester.done"], then: [{ say: "marjoram", text: "And your sister still wants her race." }] },
+      { set: "c2.m.3" }
+    ],
+    "c2.marjoram.day3b": [{ if: ["!c2-badger.won"], then: [{ say: "marjoram", text: "The badger won\u2019t shift itself. I\u2019ve asked it.", mood: 0 }], else: [{ say: "marjoram", text: "Your sister. Her race. Go on.", mood: 0 }] }],
+    "c2.marjoram.collector2": [{ say: "marjoram", text: "I said don\u2019t ask.", mood: 0 }, { narrate: "She goes on stirring something that doesn\u2019t need stirring." }],
+    "c2.tusker.hedge": [
+      { say: "tusker", text: "There\u2019s a hole in that hedge your shape. Your brother\u2019s never been in it. Your sister\u2019s been through it.", mood: 1 },
+      { say: "tusker", text: "Don\u2019t tell your mother about the hip. She knows. Don\u2019t tell her.", mood: 0 },
+      { set: "c2.t.1" }
+    ],
+    // the next day: his daughter's race, and the badger on his lane
+    "c2.tusker.day3": [
+      { if: ["c2.hester.beaten"], then: [{ say: "tusker", text: "Your sister says her chain slipped. Her chain has never slipped in its life. Well ridden, son.", mood: 1 }], else: [
+        { if: ["c2.hester.let"], then: [{ say: "tusker", text: "Six out of six, your sister says. She held your hand the last bit home. I saw. I\u2019m saying nothing.", mood: 1 }], else: [
+          { say: "tusker", text: "Six out of six. She\u2019s told the hens. She\u2019s told me twice.", mood: 1 }
+        ] }
+      ] },
+      { if: ["c2-badger.won"], then: [{ say: "tusker", text: "And a badger off my lane, with a pigeon. I\u2019ve been asking that badger to move since Easter.", mood: 1 }], else: [
+        { say: "tusker", text: "There\u2019s a badger sat halfway down my lane like it\u2019s paying rent. Take the bird.", mood: 0 }
+      ] }
+    ],
+    "c2.tusker.day3.twice": [{ say: "tusker", text: "Don\u2019t tell your mother about the hip. She knows. Don\u2019t tell her.", mood: 0 }],
+    // the bike after the badger: the field mouse moved into the crate, until the packet goes in under her
+    "c2.bike.mouse": [{ narrate: "Mud to the axles, and a field mouse asleep in the crate on a bean sack. You\u2019ll clean it tomorrow, round her." }],
+    "c2.tusker.hedge2": [{ say: "tusker", text: "Still picking hedge out of you? Leave a bit in. It\u2019s character.", mood: 1 }, { unset: "c2.t.1" }],
+    "c2.barnaby.bench.twice": [{ narrate: "Barnaby turns the page over so you can\u2019t read it." }],
+    "c2.barnaby.bench": [
+      { narrate: "Barnaby is at his bench, adding to the list headed THINGS LOIN HAS BROKEN." },
+      { if: ["c2-badger.won"], then: [{ say: "barnaby", text: "A badger. Pip did that? Put it on the other list.", mood: 1 }], else: [{ if: ["pip"], then: [{ say: "barnaby", text: "Hester\u2019s lent you her bird. Don\u2019t put her on the list." }], else: [{ say: "barnaby", text: "The hedge counts." }] }] }
+    ],
+    "c2.hester.beaten.after": [{ say: "hester", text: "My chain slipped. Everybody knows my chain slipped.", mood: 2 }, { say: "hester", text: "Five out of six. Say it. Say FIVE.", mood: 0 }, { set: "c2.h.chain" }],
+    "c2.hester.beaten.after2": [{ say: "hester", text: "I\u2019m not talking to you. I\u2019m talking to the hens.", mood: 2 }, { unset: "c2.h.chain" }],
+    "c2.jory": [{ say: "jory", text: "They\u2019re down there. I hear them." }, { set: "c2.jory.1" }],
+    "c2.jory.2": [{ say: "jory", text: "Fish. Big ones. They go quiet when I put the line in. They know.", mood: 0 }, { unset: "c2.jory.1" }],
+    "c2.valley": [{ narrate: "The valley road goes up toward Bramblecross, and the Family, and everything else. Not today." }, { warp: { map: "lowfield.lane", x: 13, y: 27, dir: "up" } }],
+    "c2.hester.race": [
+      { say: "hester", text: "Race me to the bridge. Six times. Short and hard, every time.", mood: 0 },
+      { say: "loin", text: "You always win." },
+      { say: "hester", text: "I know. That\u2019s why it\u2019s fun.", mood: 1 },
+      { set: "c2.hester.asked" },
+      { run: "c2.hester.choice" }
+    ],
+    "c2.hester.race.again": [{ say: "hester", text: "Race me. SIX TIMES. Or are you scared.", mood: 1 }, { run: "c2.hester.choice" }],
+    "c2.hester.choice": [
+      { choice: ["Race her (six heats to the bridge, short and hard)", "Not now"], then: [
+        [{ fight: "c2-hester", phase: 2 }],
+        [{ say: "hester", text: "SLOW. AND. SCARED.", mood: 1 }]
+      ] }
+    ],
+    "c2-hester.after": [
+      { if: ["c2-hester.won"], then: [
+        { narrate: "She takes heat after heat by a wheel, and you\u2019re still there at the end of every one." },
+        { narrate: "Five to her. The sixth is yours, if you want it. You can feel her legs going." },
+        // both are real answers: the cancel key picks neither
+        { choice: ["Take it", "Let her have it"], cancel: null, then: [
+          [{ set: "c2.hester.beaten" }, { say: "hester", text: "That doesn\u2019t count. My chain slipped. It doesn\u2019t COUNT.", mood: 2 }, { narrate: "She doesn\u2019t speak to you until supper. At supper she tells everyone her chain slipped." }],
+          [{ set: "c2.hester.let" }, { narrate: "You ease off a length from the line. She wins the sixth." }, { say: "hester", text: "You let me win.", mood: 2 }, { say: "loin", text: "I didn\u2019t." }, { say: "hester", text: "You LET me WIN.", mood: 2 }, { narrate: "She is furious. She is furious all the way home. She holds your hand the last bit of the way, and is furious about that too." }]
+        ] }
+      ], else: [
+        { narrate: "Six to her. Six out of six." },
+        { say: "hester", text: "SIX. Six out of SIX. I\u2019m telling the whole valley.", mood: 1 },
+        { narrate: "She tells the whole valley." }
+      ] },
+      { narrate: "Loin learns Hester\u2019s Race." },
+      { fade: "out" },
+      { set: "night" },
+      { warp: { map: "lowfield.yard", x: 17, y: 10, dir: "right" } },
+      { fade: "in" },
+      { narrate: "That night Hester teaches Pip to carry a note from the farm to the bridge loft." },
+      { say: "hester", text: "Pip. Coyle\u2019s. Go on.", mood: 0 },
+      { say: "pip", text: "...", mood: 2 },
+      { set: "c2.note.out" },
+      { narrate: "The note says LOIN IS THE SLOW ONE. Pip goes like a thrown stone." },
+      { set: "c2.note.back" },
+      { narrate: "Twenty minutes later she\u2019s back on Hester\u2019s hand with Old Coyle\u2019s answer. It says I KNOW." },
+      { say: "hester", text: "Take her down the lane tomorrow. She\u2019ll tell me everything.", mood: 1 },
+      { set: "pip" },
+      { narrate: "Pip rides with you now. She looks at you as if you\u2019re a map she\u2019s been given that she doesn\u2019t trust." },
+      { fade: "out" },
+      { unset: "night" },
+      { warp: { map: "lowfield.yard", x: 22, y: 6, dir: "down" } },
+      { fade: "in" },
+      { narrate: "Morning. Pip is waiting on the step when you come out, and she\u2019s been waiting a while." }
+    ],
+    "c2.hester.after": [{ say: "hester", text: "Six out of six. Say it.", mood: 1 }],
+    "c2.hester.after.twice": [{ narrate: "Hester holds up six fingers. When you still don\u2019t say it, she holds up the other hand as well, for luck." }],
+    "c2.collector.bike": [{ narrate: "His bike, leant by the gate. Black all over: no colours, no bell, no crate." }],
+    "c2.window.evening": [{ narrate: "Out of the window: the yard going dark. Down on the green the stalls are up for tomorrow, and the bunting in a heap, waiting for dawn." }],
+    "c2.hester.let.after": [{ say: "hester", text: "Don\u2019t you EVER do that again.", mood: 2 }, { say: "hester", text: "...Thanks.", mood: 0 }, { set: "c2.h.let" }],
+    "c2.hester.let.after2": [{ narrate: "Hester is pretending you\u2019re not there. She\u2019s doing it very loudly." }],
+    "c2.pip.after": [{ say: "pip", text: "...", mood: 1 }, { narrate: "Pip turns her head and looks at you with one eye, then the other. Neither eye is impressed." }],
+    "c3.pip": [{ say: "pip", text: "...", mood: 1 }, { narrate: "Pip has a ribbon from the Fair in her beak. Nobody knows where she got it. She won\u2019t give it back." }],
+    "c3.pip.after": [{ say: "pip", text: "...", mood: 1 }, { narrate: "Pip wants to go back to the loft for the night. She keeps looking toward the bridge, and then at you, and staying." }],
+    "c2.pip": [{ say: "pip", text: "...", mood: 0 }, { narrate: "Pip looks at the lane, then at you, then at the lane. There\u2019s something down there she wants you to deal with." }],
+    "c2.badger": [
+      { narrate: "A badger is sitting in the middle of the lane, halfway down. It has been there since breakfast. It doesn\u2019t intend to move." },
+      { say: "pip", text: "...", mood: 0 },
+      { set: "c2.badger.asked" },
+      { run: "c2.badger.choice" }
+    ],
+    "c2.badger.again": [{ narrate: "The badger. Still there. It looks at Pip as if it\u2019s been expecting her." }, { run: "c2.badger.choice" }],
+    "c2.badger.choice": [
+      { narrate: "Badgers dig in, and spinning mostly glances off them. Guarding just gives it time. Push, and push, and once it\u2019s tired, one Cyclone still gets through." },
+      { choice: ["Send Pip in", "Leave it for now"], then: [
+        [{ fight: "c2-badger", phase: 1 }],
+        [{ narrate: "The badger watches you. It has all day." }]
+      ] }
+    ],
+    "c2-badger.after": [
+      { if: ["c2-badger.won"], then: [
+        { narrate: "The badger gives up, all at once, and walks back into the hedge as if this was its idea." },
+        // round whichever side of it Loin isn't, to the top of the hedge, and into it
+        { walk: "badger", to: [[8, 15]], path: ["down"], off: true },
+        { narrate: "When you get back to the bike there\u2019s a field mouse in the crate. It has made a nest out of a bean sack. It refuses to leave." },
+        { say: "mouse", text: "...", mood: 2 },
+        { narrate: "The field mouse rides with you now." },
+        { narrate: "Pip goes up a level. She\u2019s learned what a badger\u2019s for." }
+      ], else: [
+        { narrate: "Pip comes back with her feathers on end and says nothing, loudly. The badger hasn\u2019t moved." },
+        { narrate: "You can try again. The badger isn\u2019t going anywhere. That\u2019s the problem." }
+      ] }
+    ]
+  };
+
+  // ../CrankHog/src/core/campaign/world/chapter3.ts
+  var T4 = (art, walk) => ({ art, walk });
+  var green2 = new Painter(24, 16, "g").rect(0, 0, 24, 1, "t").rect(0, 15, 24, 1, "t").rect(0, 0, 1, 16, "t").rect(23, 0, 1, 16, "t").rect(2, 1, 5, 1, "R").rect(2, 2, 5, 2, "H").set(3, 3, "W").set(5, 3, "d").rect(9, 1, 6, 1, "R").rect(9, 2, 6, 2, "H").set(10, 3, "W").set(13, 3, "W").set(12, 3, "d").rect(17, 1, 5, 1, "R").rect(17, 2, 5, 2, "H").set(18, 3, "W").set(20, 3, "d").rect(1, 8, 23, 1, "p").set(23, 8, "p").set(6, 8, "|").set(6, 7, "|").set(6, 9, "|").rect(3, 11, 2, 1, "A").rect(8, 11, 2, 1, "A").rect(14, 11, 2, 1, "A").rect(18, 11, 2, 1, "C").rect(10, 13, 6, 1, "f").set(2, 13, "t").set(21, 13, "t").set(8, 5, "t").set(16, 5, "t");
+  var GREEN = {
+    id: "lowfield.green",
+    name: "Lowfield green",
+    rows: green2.rows(),
+    legend: {
+      g: T4("grass", true),
+      t: T4("tree", false),
+      p: T4("path", true),
+      R: T4("roof", false),
+      H: T4("housewall", false),
+      W: T4("housewindow", false),
+      // the start line and the cheese are fair-day dressing (decor below); the tiles under them are the road and a stall
+      d: T4("shutdoor", false),
+      "|": T4("path", true),
+      A: T4("stall", false),
+      C: T4("stall", false),
+      f: T4("stonewall", false)
+    },
+    warps: [{ x: 23, y: 8, to: { map: "lowfield.lane", x: 1, y: 26, dir: "right" } }],
+    npcs: [
+      { id: "ebb", who: "ebb", x: 7, y: 6, dir: "down", when: ["c3.letter", "!c3-fair.done"], talk: [{ when: ["c3.ebb.asked"], script: "c3.ebb.again" }, { script: "c3.ebb" }] },
+      { id: "mags", who: "mags", x: 18, y: 10, dir: "down", talk: [{ when: ["c4.dawn"], script: "c4.mags" }, { when: ["c3-fair.done"], script: "c3.mags.after" }, { when: ["c3.letter"], script: "c3.mags" }, { script: "c2.mags" }] },
+      { id: "pell", who: "pell", x: 4, y: 7, dir: "right", when: ["c3.letter", "!c3-fair.done"], talk: [{ script: "c3.pell" }] },
+      { id: "hob", who: "hob", x: 12, y: 12, dir: "up", when: ["!c4.lights"], talk: [{ when: ["c3-fair.done"], script: "c3.hob.after" }, { when: ["c3.letter"], script: "c3.hob" }, { when: ["pip"], script: "c2.hob.eve" }, { script: "c2.hob" }] },
+      { id: "lark", who: "lark", x: 9, y: 9, dir: "up", when: ["c3.letter", "!c3-fair.done"], wander: 2, talk: [{ script: "c3.lark" }] },
+      // beside their doors, not in front of them, so the doors can be read (Ottery round the school's end, so its door is
+      // clear on both sides)
+      { id: "dot", who: "dot", x: 6, y: 4, dir: "down", when: ["!c4.dot.loaf"], talk: [{ when: ["c4.dawn"], script: "c4.dot" }, { when: ["c3-fair.done"], script: "c3.dot.supper" }, { when: ["c3.letter"], script: "c3.dot.fair" }, { when: ["pip"], script: "c2.dot.eve" }, { script: "c3.dot" }] },
+      { id: "bess", who: "bess", x: 13, y: 4, dir: "down", talk: [{ when: ["c4.dawn"], script: "c4.bess" }, { when: ["c3-fair.done"], script: "c3.bess.supper" }, { when: ["c3.letter"], script: "c3.bess.fair" }, { when: ["pip"], script: "c2.bess.eve" }, { script: "c3.bess" }] },
+      { id: "ottery", who: "ottery", x: 22, y: 3, dir: "down", talk: [{ when: ["c4.dawn"], script: "c4.ottery" }, { when: ["c3-fair.done"], script: "c3.ottery.supper" }, { when: ["c3.letter"], script: "c3.ottery.fair" }, { when: ["pip"], script: "c2.ottery.eve" }, { script: "c3.ottery" }] },
+      // the twins, both of them, never far apart
+      { id: "tam", who: "tam", x: 15, y: 9, dir: "left", wander: 3, when: ["!c4.dawn", "!c3.prize"], talk: [{ when: ["c3-fair.done"], script: "c3.tam.supper" }, { when: ["c3.letter"], script: "c3.tam.fair" }, { when: ["pip"], script: "c2.tam.eve" }, { script: "c3.tam" }] },
+      { id: "tibb", who: "tibb", x: 16, y: 9, dir: "left", wander: 2, when: ["!c4.dawn", "!c3.prize"], talk: [{ when: ["c3-fair.done"], script: "c3.tibb.supper" }, { when: ["c3.letter"], script: "c3.tibb.fair" }, { when: ["pip"], script: "c2.tibb.eve" }, { script: "c3.tibb" }] },
+      { id: "tam.after", who: "tam", x: 15, y: 6, dir: "down", when: ["c4.dawn"], talk: [{ script: "c4.tam" }] },
+      { id: "tibb.after", who: "tibb", x: 16, y: 6, dir: "down", when: ["c4.dawn"], talk: [{ script: "c4.tibb" }] },
+      // the family and Coyle at the fair, and at the supper after it, until midsummer
+      { id: "coyle.fair", who: "coyle", x: 18, y: 6, dir: "right", when: ["c3.letter", "!c3-fair.done"], talk: [{ when: ["c3.coyle.ridden", "!c3.coyle.steady"], script: "c3.coyle.retry" }, { when: ["!c3.coyle", "c3.coyle.asked"], script: "c3.coyle.again" }, { when: ["!c3.coyle"], script: "c3.coyle" }, { script: "c3.coyle.after" }] },
+      { id: "hester.fair", who: "hester", x: 7, y: 10, dir: "left", when: ["c3.letter", "!c4", "!c3.prize", "!c3-fair.done"], talk: [{ when: ["c3-fair.done", "!c3.attack"], script: "c3.hester.scared" }, { when: ["c3-fair.done"], script: "c3.hester.supper" }, { script: "c3.hester" }] },
+      { id: "barnaby.fair", who: "barnaby", x: 5, y: 9, dir: "right", when: ["c3.letter", "!c4", "!c3.prize", "!c3-fair.done"], talk: [{ when: ["c3-fair.done"], script: "c3.barnaby.supper" }, { when: ["c3.b.1"], script: "c3.barnaby2" }, { script: "c3.barnaby" }] },
+      { id: "tusker.fair", who: "tusker", x: 13, y: 7, dir: "down", when: ["c3.letter", "!c4", "!c3-fair.done"], talk: [{ when: ["c3-fair.done"], script: "c3.tusker.supper" }, { script: "c3.tusker" }] },
+      // the prize-giving: where he stood all day, telling the whole green
+      { id: "tusker.prize", who: "tusker", x: 13, y: 7, dir: "down", when: ["c3.prize"], talk: [{ script: "c3.tusker.supper" }] },
+      // the supper: at the family's stall, at the end of it, by the cheese he cut
+      { id: "tusker.supper", who: "tusker", x: 11, y: 10, dir: "left", when: ["c3-fair.done", "!c4", "!c3.prize"], talk: [{ script: "c3.tusker.supper" }] },
+      { id: "bracken.fair", who: "bracken.lying", x: 5, y: 10, dir: "down", when: ["c3.letter", "!c4", "!c3-fair.done"], talk: [{ when: ["!c3-fair.done"], script: "c3.bracken" }, { when: ["c3-fair.p1.lost"], script: "c3.bracken.supper.lost" }, { script: "c3.bracken.supper" }] },
+      // the supper: the family at their own stall with the cheese, Bracken's paw on Barnaby's boot, Hester beyond her
+      { id: "barnaby.supper", who: "barnaby", x: 8, y: 10, dir: "down", when: ["c3-fair.done", "!c4", "!c3.prize"], talk: [{ script: "c3.barnaby.supper" }] },
+      { id: "bracken.supper", who: "bracken.lying", x: 7, y: 10, dir: "right", when: ["c3-fair.done", "!c4", "!c3.prize"], talk: [{ when: ["c3-fair.p1.lost"], script: "c3.bracken.supper.lost" }, { script: "c3.bracken.supper" }] },
+      { id: "hester.supper", who: "hester", x: 6, y: 10, dir: "right", when: ["c3-fair.done", "!c4", "!c3.prize"], talk: [{ when: ["!c3.attack"], script: "c3.hester.scared" }, { script: "c3.hester.supper" }] },
+      { id: "marjoram.supper", who: "marjoram", x: 10, y: 10, dir: "down", when: ["c3.packet", "!c4"], talk: [{ script: "c3.marjoram.supper" }] },
+      // the prize-giving, for its own few lines: Barnaby goes up to Mags's stall for the cheese, a tile from her, facing
+      // the green with it at his chest; Hester below Loin
+      { id: "barnaby.prize", who: "barnaby", x: 16, y: 10, dir: "down", when: ["c3.prize"], talk: [{ script: "c3.barnaby.supper" }] },
+      { id: "hester.prize", who: "hester", x: 14, y: 10, dir: "up", when: ["c3.prize"], talk: [{ script: "c3.hester.supper" }] },
+      // Bracken goes where Barnaby goes: lying on the grass in front of him, past the gap between the stalls (she's longer
+      // than a tile, so in the gap her ends would lie on the stalls), facing Mags, clear of the cheese he holds and of
+      // Mags's rosette, so her face shows
+      { id: "bracken.prize", who: "bracken.lying", x: 16, y: 12, dir: "right", when: ["c3.prize"], talk: [{ when: ["c3-fair.p1.lost"], script: "c3.bracken.supper.lost" }, { script: "c3.bracken.supper" }] },
+      { id: "nettle", who: "nettle", x: 20, y: 13, dir: "left", wander: 2, when: ["!c4.lights"], talk: [{ when: ["c3-fair.done"], script: "c3.nettle.supper" }, { when: ["c3.letter"], script: "c3.nettle.fair" }, { script: "c3.nettle" }] }
+    ],
+    // fair day: the start line, the bunting, the hay bikes, and the cheese at Mags's stall until it's won, then on the
+    // family's table at the supper
+    decor: [
+      { who: "startline", x: 6, y: 8, when: ["c3.letter", "!c3-fair.done"] },
+      ...[3, 8, 14, 19].map((x) => ({ who: "bunting", x, y: 6, when: ["c3.letter", "!c4"] })),
+      { who: "haybike", x: 2, y: 7, when: ["c3.letter", "!c3-fair.done"], block: true },
+      { who: "haybike", x: 1, y: 10, when: ["c3.letter", "!c3-fair.done"], block: true },
+      // Coyle's tricycle, until the race: up on the open grass by the school with him, where nobody stands near enough
+      // to touch it (it's wider than a tile) and its pram wheels and basket show
+      { who: "trike", x: 21, y: 6, dir: "left", when: ["c3.letter", "!c3-fair.done"], block: true },
+      { who: "cheese", x: 18, y: 11, dx: 8, when: ["c3.letter", "!c3-fair.done"] },
+      // on the family's stall from the evening: not while it's still being handed over at Mags's
+      { who: "cheese", x: 8, y: 11, dx: 8, when: ["c3-fair.done", "!c4", "!c3.prize"] },
+      // the supper's lanterns, as the house window says: either side of the family's stall and by the trestle at the
+      // west end, on open grass with nobody standing over them
+      ...[[2, 11], [7, 12], [10, 12]].map(([x, y]) => ({ who: "lantern", x: x ?? 0, y: y ?? 0, when: ["c3-fair.done", "!c4", "!c3.prize"], block: true })),
+      // the prize-giving: on Mags's stall, then in Barnaby's arms
+      { who: "cheese", x: 18, y: 11, dx: 8, when: ["c3.prize", "!c3.prize.given"] },
+      { who: "cheese", x: 16, y: 10, dx: 0, dy: 4, when: ["c3.prize.given"], held: true }
+    ],
+    things: [
+      // the supper's lanterns, looked at
+      ...[[2, 11], [7, 12], [10, 12]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c3-fair.done", "!c4", "!c3.prize"], script: "c3.lantern" }] })),
+      ...[18, 19].map((x) => ({ x, y: 11, talk: [{ when: ["c4.dawn"], script: "c4.cheese.stall" }, { when: ["c3-fair.done"], script: "c3.cheese.after" }, { when: ["c3.letter"], script: "c3.cheese" }, { when: ["pip"], script: "c2.stall.eve" }, { script: "c2.stall" }] })),
+      ...[8, 9].map((x) => ({ x, y: 11, talk: [{ when: ["c4.dawn"], script: "c4.stall" }, { when: ["c3-fair.done", "!c4"], script: "c3.cheese.won" }, { when: ["c3.letter"], script: "c3.stall" }, { when: ["pip"], script: "c2.stall.eve" }, { script: "c2.stall" }] })),
+      ...[3, 4, 14, 15].map((x) => ({ x, y: 11, talk: [{ when: ["c4.dawn"], script: "c4.stall" }, { when: ["c3.letter", "!c4"], script: "c3.stall" }, { when: ["pip"], script: "c2.stall.eve" }, { script: "c2.stall" }] })),
+      ...[[3, 3], [10, 3], [13, 3], [18, 3]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c4.dawn"], script: "c4.green.window" }, { when: ["c3-fair.done"], script: "c3.window.evening" }, { script: "c3.window" }] })),
+      ...[5, 12, 20].map((x) => ({ x, y: 3, talk: [{ when: ["c4.dawn"], script: "c4.green.door" }, ...x === 5 ? [{ when: ["c3.letter", "!c3-fair.done"], script: "c3.door.5.fair" }, { when: ["c3-fair.done", "!c4"], script: "c3.door.5.supper" }] : [], { script: `c3.door.${x}` }] })),
+      ...[10, 11, 12, 13, 14, 15].map((x) => ({ x, y: 13, talk: [{ when: ["c4.lights"], script: "c4.wall" }, { script: "c3.wall" }] })),
+      { x: 21, y: 6, talk: [{ when: ["c3.letter", "!c3-fair.done"], script: "c3.trike" }] },
+      ...[7, 8, 9].map((y) => ({ x: 6, y, talk: [{ when: ["c3.letter", "!c3-fair.done"], script: "c3.startline" }] }))
+    ],
+    triggers: [{ x: 22, y: 8, script: "c3.green.in", when: ["c3.letter", "!c3.green"] }]
+  };
+  var CHAPTER3_ADDS = {
+    "lowfield.house": {
+      things: [
+        ...[1, 2].map((y) => ({ x: 1, y, talk: [
+          { when: ["c3", "!c3.packet"], script: "c3.bed.notyet" }
+        ] })),
+        // the evening after the Fair: everyone at the supper on the green
+        ...[10, 11].map((x) => ({ x, y: 1, talk: [{ when: ["c3-fair.done", "!c4"], script: "c3.stove.evening" }] })),
+        ...[8, 9].map((x) => ({ x, y: 9, talk: [{ when: ["c3-fair.done", "!c4"], script: "c3.boots.evening" }, { when: ["c3", "!c3.letter"], script: "c3.boots.morning" }, { when: ["c3.letter", "!c4"], script: "c3.boots.out" }] })),
+        ...[10, 11].map((x) => ({ x, y: 1, talk: [{ when: ["c3.letter", "!c3-fair.done"], script: "c3.stove.left" }] })),
+        ...[4, 10, 15].map((x) => ({ x, y: 0, talk: [{ when: ["c3-fair.done", "!c4"], script: "c3.window.house" }] }))
+      ],
+      // at the fair all day
+      hide: { tusker: ["!away"], marjoram: ["!away"] },
+      // Barnaby's letter first: nobody goes anywhere until he's said it
+      triggers: [9, 10].map((x) => ({ x, y: 11, script: "c3.door.notyet", when: ["c3", "!c3.letter"] })),
+      npcs: [
+        // at the table's top, a tile clear of Barnaby's end, so nobody stands in a pile round the letter
+        { id: "tusker.c3", who: "tusker", x: 7, y: 3, dir: "down", when: ["c3", "!c3.letter"], talk: [{ script: "c3.tusker.breakfast" }] },
+        { id: "marjoram.c3", who: "marjoram", x: 11, y: 2, dir: "up", when: ["c3", "!c3.letter"], talk: [{ script: "c3.marjoram.breakfast" }] },
+        { id: "barnaby.letter", who: "barnaby", x: 9, y: 4, dir: "left", when: ["c3", "!c3.letter"], talk: [{ script: "c3.letter" }] },
+        { id: "hester.letter", who: "hester", x: 7, y: 6, dir: "up", when: ["c3", "!c3.letter"], talk: [{ script: "c3.hester.breakfast" }] }
+      ]
+    },
+    "lowfield.barn": {
+      npcs: [{ id: "marjoram.barn", who: "marjoram", x: 12, y: 6, dir: "left", when: ["c3-fair.done", "!c3.packet", "!c3.bike.out"], talk: [{ script: "c3.packet" }] }]
+    },
+    "lowfield.yard": {
+      // she takes you out to the bike against the barn wall for the packet
+      npcs: [{ id: "marjoram.bike", who: "marjoram", x: 11, y: 6, dir: "left", when: ["c3.bike.out", "!c3.packet"], talk: [{ script: "c3.marjoram.bike" }] }],
+      things: [9, 10].map((x) => ({ x, y: 6, talk: [{ when: ["c3.packet", "!c4"], script: "c3.bike.packet" }] })),
+      // the packet's corner over the crate's edge, from the moment it goes in until the road out (an older save with the
+      // packet in has it too)
+      decor: [
+        { who: "packet", x: 9, y: 6, when: ["c3.packet.in", "!c4.road"] },
+        { who: "packet", x: 9, y: 6, when: ["c3.packet", "!c3.packet.in", "!c4.road"] }
+      ],
+      // the supper waits until Marjoram has had her word: she's in the barn
+      triggers: [{ x: 15, y: 14, script: "c3.gate.packet", when: ["c3-fair.done", "!c3.packet", "!c4"] }]
+    }
+  };
+  function counted(way, words, plain) {
+    const say = (text) => ({ say: "coyle", text, mood: 0 });
+    return { if: [`c3.coyle.${way}.all`], then: [say(words.all)], else: [{ if: [`c3.coyle.${way}.once`], then: [say(words.once)], else: [
+      { if: [`c3.coyle.${way}.twice`], then: [say(words.twice)], else: [{ if: [`c3.coyle.${way}.often`], then: [say(words.often)], else: [say(plain)] }] }
+    ] }] };
+  }
+  var CHAPTER3_SCRIPTS = {
+    "c3.open": [
+      { fade: "out" },
+      { chapter: 3, title: "The Fair" },
+      { set: "c3" },
+      // across the table from Barnaby, so nobody stands in front of anybody
+      { warp: { map: "lowfield.house", x: 5, y: 4, dir: "right" } },
+      { fade: "in" },
+      { narrate: "Fair day. The one day a year the village races. The course is the valley loop, the prize is a cheese, and the Lowfield family has won it nineteen years running." },
+      { narrate: "Barnaby is standing at the table with a letter. It came yesterday with the post rider, and he hasn\u2019t said a word about it." }
+    ],
+    "c3.bed.notyet": [{ narrate: "Not now." }, { if: ["!c3.letter"], then: [{ narrate: "Barnaby\u2019s got something to say. He\u2019s been trying to say it since yesterday." }] }, { if: ["c3.letter", "!c3-fair.done"], then: [{ narrate: "The Fair. On the green, over the bridge." }] }, { if: ["c3-fair.done", "!c3.packet"], then: [{ narrate: "Marjoram wants you in the barn." }] }],
+    "c3.hester.breakfast.twice": [{ say: "hester", text: "Ask Barnaby what it says. He won\u2019t tell ME.", mood: 2 }],
+    "c3.hester.breakfast": [{ say: "hester", text: "I\u2019m riding it this year. The proper race. Not the children\u2019s start.", mood: 0 }, { say: "marjoram", text: "The children\u2019s start." }, { say: "hester", text: "MUM.", mood: 2 }],
+    "c3.letter": [
+      { say: "barnaby", text: "It\u2019s from Halden." },
+      { narrate: "He reads it out. He\u2019s been invited to try out for the Wardens\u2019 road company. In Halden. In the spring." },
+      { narrate: "Tusker cries, and pretends he isn\u2019t, and blows his nose on a tea towel." },
+      { say: "tusker", text: "Dust. There\u2019s dust in here. Marjoram, this house is filthy.", mood: 1 },
+      { say: "marjoram", text: "The Wardens are a lot of banners with nobody under them.", mood: 0 },
+      // she comes round to him, to whichever side of him Loin isn't
+      { walk: "marjoram.c3", to: [[10, 4], [9, 3], [9, 5], [10, 3]], toward: "barnaby.letter" },
+      { narrate: "Then she hugs Barnaby for much longer than usual." },
+      { say: "barnaby", text: "Loin. On the hill today. Breathe out." },
+      { say: "loin", text: "I do." },
+      { say: "barnaby", text: "You don\u2019t.", mood: 1 },
+      { narrate: "Loin learns Breathe Out." },
+      { set: "c3.letter" },
+      { set: "away" },
+      { narrate: "Then they\u2019re all out of the door at once, Hester first, shouting." },
+      { walk: "hester.letter", to: [[9, 11], [10, 11]], together: true, off: true },
+      { wait: 0.35 },
+      { walk: "barnaby.letter", to: [[10, 11], [9, 11]], together: true, off: true },
+      { wait: 0.35 },
+      { walk: "marjoram.c3", to: [[10, 11], [9, 11]], together: true, off: true },
+      { wait: 0.35 },
+      { walk: "tusker.c3", to: [[9, 11], [10, 11]], together: true, off: true },
+      { wait: 0.3, walks: true },
+      { narrate: "The Fair is on the green, over the bridge and west. You\u2019re last. You\u2019re always last." }
+    ],
+    "c3.green.in": [{ narrate: "Lowfield green, on Fair day. Bunting, hay bikes, a cheese the size of a cartwheel, and the whole village shouting at once." }, { narrate: "Brother Ebb has the bell. He starts it when you\u2019re ready." }, { set: "c3.green" }],
+    "c3.ebb": [
+      { say: "ebb", text: "Bless the road, and all who ride it. Sheepdog trial first, Loin, then the race. Ready?" },
+      { set: "c3.ebb.asked" },
+      { run: "c3.ebb.choice" }
+    ],
+    "c3.ebb.again": [{ say: "ebb", text: "Ready now?" }, { run: "c3.ebb.choice" }],
+    "c3.ebb.choice": [
+      { choice: ["Ride the Fair (the trial, then about 12 minutes of race and the last kilometre)", "Not yet"], then: [
+        [{ say: "ebb", text: "Then I\u2019ll ring the bell." }, { narrate: "Before the race, the sheepdog trial. Barnaby says Bracken will go easy on your pets. Bracken has never gone easy on anything." }, { fight: "c3-fair", phase: 1 }],
+        [{ say: "ebb", text: "The bell will wait. Gaffer Pell won\u2019t." }]
+      ] }
+    ],
+    "c3-fair.p1": [
+      { if: ["c3-fair.p1.won"], then: [
+        { narrate: "Bracken lies down at Barnaby\u2019s feet and rolls over, which in sheepdog means you won. Barnaby looks at her as if she\u2019s betrayed the family." }
+      ], else: [
+        { narrate: "Bracken herds your pets into a corner of the green and sits on them. The whole village claps. She\u2019ll be at Barnaby\u2019s wheel all race." }
+      ] },
+      { fade: "out" },
+      { narrate: "Then Brother Ebb rings the bell, and the whole village goes off together. The children\u2019s start is a hundred metres up the road; they go at the same bell." },
+      { narrate: "THE START. Three minutes hard to get clear of the hay bikes. Gaffer Pell is already shouting \u201Cthis is my year\u201D." },
+      { ride: "c3.start" }
+    ],
+    "c3.start.done": [
+      { fade: "out" },
+      { if: ["c3.start.under"], then: [{ narrate: "Gaffer Pell\u2019s hay bike goes past you on the way out of the green. He\u2019s still shouting \u201Cmy year\u201D. It might be." }] },
+      { narrate: "THE LONG HILL. Eight minutes. The children\u2019s race turns off at the bottom of it. Tusker drops here, on his bad hip, and spends the rest of the race heckling." },
+      { ride: "c3.hill" }
+    ],
+    "c3.hill.done": [
+      { fade: "out" },
+      { if: ["c3.hill.under"], then: [{ narrate: "Barnaby waits for you at the top. He doesn\u2019t say anything. Tusker, from the verge at the bottom, says it for him." }] },
+      { narrate: "The children\u2019s race was meant to turn off at the bottom of the hill. Hester didn\u2019t. She\u2019s ridden straight out of her own race into the big one, and at the top of the hill, she attacks." },
+      { choice: ["Go with her (30 s at 130 to 150 %)", "Let her go"], then: [
+        [{ ride: "c3.attack" }],
+        [{ narrate: "You let her go. She rides off up the road in a race she isn\u2019t entered in, and tells everyone after that you were scared." }, { run: "c3.lastkm" }]
+      ] }
+    ],
+    "c3.attack.done": [
+      { fade: "out" },
+      { if: ["c3.with.hester"], then: [
+        { narrate: "You go with her. She looks back and sees you there and laughs out loud, the whole way, thrilled." },
+        { say: "hester", text: "SLOW ONE. YOU CAME.", mood: 1 }
+      ], else: [
+        { narrate: "You go after her, and she goes again, and that\u2019s that. She looks back once, delighted." }
+      ] },
+      { run: "c3.lastkm" }
+    ],
+    "c3.lastkm": [
+      // Bracken rides at Barnaby's wheel unless the trial put her down (story.ts: a beast joins unless `<id>.down.<i>`)
+      { if: ["!c3-fair.down.0"], then: [
+        { narrate: "Ebb\u2019s marshals pull Hester out at the top, kicking. THE LAST KILOMETRE. It\u2019s you and Barnaby, and Bracken at his wheel. For the first time in your life you think you might win." }
+      ], else: [
+        { narrate: "Ebb\u2019s marshals pull Hester out at the top, kicking. THE LAST KILOMETRE. It\u2019s you and Barnaby, alone. For the first time in your life you think you might win." }
+      ] },
+      { fight: "c3-fair", phase: 2 }
+    ],
+    "c3-fair.after": [
+      { fade: "out" },
+      { if: ["c3-fair.close"], then: [{ narrate: "Barnaby wins by a length. A length." }], else: [
+        { if: ["c3-fair.dropped"], then: [{ narrate: "Barnaby wins by the length of the green. You finish with your head on the bars." }], else: [{ narrate: "Barnaby wins by a few lengths." }] }
+      ] },
+      { say: "barnaby", text: "..." },
+      { if: ["c3-fair.dropped"], then: [
+        { say: "barnaby", text: "You breathed out. Halfway up.", mood: 1 },
+        { narrate: "It isn\u2019t much. From Barnaby it\u2019s a speech." }
+      ], else: [{ if: ["c3-fair.close"], then: [
+        { say: "barnaby", text: "Well ridden.", mood: 1 },
+        { narrate: "He\u2019s never said that before. Not to anyone." }
+      ], else: [
+        // a few lengths: not a ride he'll praise, but he waited at the line (and if he waited on the hill too, it's again)
+        { if: ["c3-fair.easy"], then: [{ narrate: "You never once got on his wheel. He noticed." }] },
+        { say: "barnaby", text: "Next year.", mood: 0 },
+        { if: ["c3.hill.under"], then: [{ narrate: "He waits for you at the line again, though, the way he did on the hill. Twice in one day." }], else: [
+          { narrate: "He waits for you at the line, though. He\u2019s never done that before." }
+        ] }
+      ] }] },
+      // the prize-giving on the green, the Fair's last look before the evening: Barnaby at Mags's stall for the cheese,
+      // the camera on the two of them, then on Loin and Hester beside him
+      { set: "c3.prize" },
+      { warp: { map: "lowfield.green", x: 14, y: 8, dir: "down" } },
+      { face: "mags", dir: "left" },
+      { camera: "barnaby.prize+mags" },
+      { fade: "in" },
+      { set: "c3.prize.given" },
+      { narrate: "Twenty years running, now. Mags Tolley gives Barnaby the cheese as if she\u2019s handing over a child." },
+      { if: ["c3.start.under", "c3.hill.under"], then: [{ narrate: "Tusker tells the whole green you were saving yourself for next year. Nobody believes him, and they all say they do." }] },
+      { camera: null },
+      { if: ["c3.with.hester"], then: [{ say: "hester", text: "I beat you up the hill. Write that down. Somebody write it down.", mood: 1 }] },
+      { narrate: "Loin learns Fair Day." },
+      { fade: "out" },
+      { unset: "c3.prize" },
+      { unset: "c3.prize.given" },
+      { narrate: "That evening, while everyone is at the Fair supper, Marjoram takes you aside." },
+      { unset: "away" },
+      { set: "c1.barn" },
+      { set: "dusk" },
+      { warp: { map: "lowfield.barn", x: 9, y: 6, dir: "right" } },
+      { fade: "in" }
+    ],
+    "c3.packet": [
+      { narrate: "She has an oilcloth packet, flat, tied with string. She takes you out to your bike against the barn wall." },
+      { fade: "out" },
+      { set: "c3.bike.out" },
+      { leave: "marjoram.barn" },
+      // a tile back from the bike, so the crate and what goes in it can be seen past his snout
+      { warp: { map: "lowfield.yard", x: 7, y: 6, dir: "right" } },
+      { fade: "in" },
+      { set: "c3.packet.in" },
+      { narrate: "She puts the packet in the crate on the back, under the mouse, and straps it in." },
+      { say: "marjoram", text: "Don\u2019t open it. Don\u2019t lose it.", mood: 2 },
+      { say: "marjoram", text: "If anyone asks, you don\u2019t know anything about it. Which is true.", mood: 2 },
+      { say: "loin", text: "What is it?" },
+      { say: "marjoram", text: "It\u2019s the reason I\u2019m tired.", mood: 2 },
+      // round the bike to his free side, facing him (and he turns to her)
+      { walk: "marjoram.bike", to: [[7, 7], [8, 6], [6, 6]], toward: "loin" },
+      { narrate: "She kisses the top of your head, which she hasn\u2019t done since you were small, and goes back to the supper." },
+      // down the yard, out of the gate and off down the lane toward the green, never fading where she stood
+      { camera: "marjoram.bike" },
+      { walk: "marjoram.bike", to: [[15, 16]], path: ["down", "down"], together: true, off: true },
+      { set: "c3.packet" },
+      { narrate: "The supper\u2019s on the green. Bed after, if you can sleep." },
+      { wait: 0, walks: true },
+      { camera: null }
+    ],
+    "c3.coyle": [
+      { say: "coyle", text: "One more year, Loin. I built this trike in my twenties and I\u2019ll ride it round the loop if it kills me. Which it might.", mood: 1 },
+      { say: "coyle", text: "Pace me? Not a wheel ahead of me, mind. I\u2019ll know." },
+      { set: "c3.coyle.asked" },
+      { run: "c3.coyle.choice" }
+    ],
+    "c3.coyle.again": [{ say: "coyle", text: "Changed your mind? Not a wheel ahead, mind.", mood: 1 }, { run: "c3.coyle.choice" }],
+    "c3.coyle.choice": [
+      { choice: ["Pace Coyle round the loop (40 min at 55 %, the band tight)", "Not now"], then: [
+        [{ ride: "c3.coyle" }],
+        [{ say: "coyle", text: "Suit yourself. I\u2019ll be here. I\u2019m always here." }]
+      ] }
+    ],
+    "c3.coyle.done": [
+      { if: ["c3.coyle.steady"], then: [
+        { if: ["c3.coyle.ahead"], then: [{ say: "coyle", text: "Ahead of me once, on the flat. I saw. I\u2019ll let it go. Your dad never came back level.", mood: 1 }], else: [{ say: "coyle", text: "Not once ahead of me. Not once. Your dad couldn\u2019t do that.", mood: 1 }] },
+        { say: "coyle", text: "Here. Low gear, high heart. You hold a wall up like that, nobody gets past it." },
+        { narrate: "Loin learns Low Gear Guard." }
+      ], else: [{ if: ["c3.coyle.mixed"], then: [{ say: "coyle", text: "Ahead of me, then behind me. Pick one. Come back if you want another go.", mood: 0 }], else: [
+        { if: ["c3.coyle.over"], then: [counted("ahead", {
+          all: "You were a wheel ahead of me the whole way round. The one thing I asked.",
+          once: "You went ahead of me on the flat. Once. I saw.",
+          twice: "You went ahead of me on the flat. Twice. I saw.",
+          often: "You kept going ahead of me on the flat. I stopped counting."
+        }, "You went ahead of me on the flat. I saw.")], else: [counted("behind", {
+          all: "You were behind me the whole way round. I had to wait for you, and I don\u2019t wait.",
+          once: "You fell back on the flat. Once. I had to wait for you, and I don\u2019t wait.",
+          twice: "You fell back on the flat. Twice. I had to wait for you, and I don\u2019t wait.",
+          often: "You kept falling back on the flat. I had to keep waiting, and I don\u2019t wait."
+        }, "You fell back on the flat. I had to wait for you, and I don\u2019t wait.")] },
+        { say: "coyle", text: "Come back if you want another go." }
+      ] }] },
+      { set: "c3.coyle" }
+    ],
+    "c3.coyle.retry": [
+      { if: ["c3.coyle.mixed"], then: [{ say: "coyle", text: "Back again? Ahead, behind. Make your mind up this time. I\u2019ve got another loop in me. Just.", mood: 1 }], else: [
+        { if: ["c3.coyle.over"], then: [{ say: "coyle", text: "Back again? Behind my wheel this time, not in front of it. I\u2019ve got another loop in me. Just.", mood: 1 }], else: [{ say: "coyle", text: "Back again? On my wheel this time, not off the back of it. I\u2019ve got another loop in me. Just.", mood: 1 }] }
+      ] },
+      { choice: ["Pace Coyle again (40 min at 55 %, the band tight)", "Not now"], then: [[{ ride: "c3.coyle" }], [{ say: "coyle", text: "I\u2019ll be here." }]] }
+    ],
+    "c3.trike": [{ narrate: "Coyle\u2019s tricycle, polished for the Fair. A big front wheel, a pigeon basket, and two back wheels from a pram. Don\u2019t ask whose." }],
+    "c3.coyle.after": [{ say: "coyle", text: "Same time next year. If I\u2019m spared.", mood: 1 }],
+    "c3.coyle.loft": [{ narrate: "The loft\u2019s shut. Coyle\u2019s at the Fair, on that tricycle." }],
+    "c3.tusker.breakfast.twice": [{ say: "tusker", text: "Not now, son. Your brother. Go and sit by him.", mood: 1 }],
+    "c3.tusker.breakfast": [{ say: "tusker", text: "Fair day. Twenty in a row, son. Barnaby\u2019s got a letter. Let him tell it.", mood: 1 }],
+    "c3.marjoram.breakfast.twice": [{ say: "marjoram", text: "Sit. Down. By your brother.", mood: 0 }],
+    "c3.marjoram.breakfast": [{ say: "marjoram", text: "Your brother\u2019s got something to say. Sit down and let him.", mood: 0 }],
+    "c3.bracken.twice": [{ narrate: "Bracken hasn\u2019t moved. Her eyes have. They follow your pets wherever they go." }],
+    // whichever of the two you talk to first gives the advice; the other moves on from it
+    // (c3.b.1 comes and goes as Barnaby's two lines take turns; c3.barnaby.advised stays once he's said it)
+    "c3.bracken": [{ narrate: "Bracken is lying very still and watching your pets. She is not going to go easy on them." }, { if: ["c3.barnaby.advised"], then: [
+      { say: "barnaby", text: "She heard every word of that, you know." },
+      { say: "barnaby", text: "Doesn\u2019t matter. She can\u2019t help herself." }
+    ], else: [{ say: "barnaby", text: "She\u2019ll go easy. Don\u2019t try to out-spin her, mind. She spins better than anything you\u2019ve got. Just wear her down." }] }, { set: "c3.bracken.heard" }],
+    "c3.barnaby": [{ say: "barnaby", text: "Don\u2019t race me up the hill. I mean it this time." }, { if: ["c3.bracken.heard"], then: [{ say: "barnaby", text: "And you heard me about Bracken. Slow and steady." }], else: [
+      { if: ["c3.barnaby.advised"], then: [{ say: "barnaby", text: "And remember what I said about Bracken. Slow and steady." }], else: [
+        { say: "barnaby", text: "Bracken goes easy. Don\u2019t try to out-spin her. Just wear her down." }
+      ] }
+    ] }, { set: "c3.b.1" }, { set: "c3.barnaby.advised" }],
+    "c3.barnaby2": [{ say: "barnaby", text: "Ebb\u2019s got the bell. Go and ask him." }, { unset: "c3.b.1" }],
+    "c3.hester.supper.twice": [{ say: "hester", text: "Go away. I\u2019m being banned.", mood: 1 }],
+    "c3.hester.supper": [{ say: "hester", text: "Ebb says I\u2019m banned from the big race till I\u2019m twelve. That\u2019s a compliment.", mood: 1 }],
+    "c3.hester.scared.twice": [{ say: "hester", text: "Go away. I\u2019m being banned.", mood: 1 }],
+    "c3.hester.scared": [{ say: "hester", text: "Scared. SCARED. Somebody write it down.", mood: 1 }, { say: "hester", text: "Ebb says I\u2019m banned from the big race till I\u2019m twelve. That\u2019s a compliment.", mood: 1 }],
+    "c3.bracken.supper.twice": [{ narrate: "Bracken thumps her tail once and doesn\u2019t move her paw." }],
+    "c3.bracken.supper.lost.twice": [{ narrate: "Bracken thumps her tail once. Your pets stay where they are." }],
+    "c3.bracken.supper.lost": [{ narrate: "Bracken is lying by Barnaby with one paw on his boot, very pleased with herself. Your pets are keeping to the far side of the green." }],
+    "c3.bracken.supper": [{ narrate: "Bracken is lying by Barnaby with one paw on his boot. She\u2019s forgiven him for the trial. He hasn\u2019t forgiven her." }],
+    "c3.barnaby.supper.twice": [{ narrate: "Barnaby is still looking at the grass. Bracken\u2019s paw is still on his boot." }],
+    "c3.barnaby.supper": [{ say: "barnaby", text: "Halden\u2019s in the spring." }, { narrate: "He says it to the grass, as if it might change its mind." }],
+    "c3.tusker.supper.twice": [{ say: "tusker", text: "Twenty, son. Sit down. Have some cheese before Mags counts it.", mood: 1 }],
+    "c3.tusker.supper": [{ say: "tusker", text: "Twenty. TWENTY. Bess, a round for the whole green. On my tab.", mood: 1 }, { say: "bess", text: "On your wife\u2019s." }],
+    "c3.gate.packet": [{ narrate: "Marjoram\u2019s waiting for you in the barn. She wants a word first." }, { back: true }],
+    "c3.marjoram.supper.twice": [{ say: "marjoram", text: "Eat. I\u2019m watching.", mood: 1 }],
+    "c3.marjoram.supper": [{ set: "c3.supper" }, { say: "marjoram", text: "Eat something. Then home, and bed.", mood: 1 }, { narrate: "She doesn\u2019t look up the lane toward the farm, where the bike is. She doesn\u2019t look very carefully." }],
+    "c3.marjoram.bike": [{ say: "marjoram", text: "Go on. The supper\u2019s on the green. I\u2019ll be down.", mood: 1 }],
+    "c3.nettle.fair": [{ narrate: "Nettle has started on the bunting, one flag at a time, in order." }],
+    "c3.nettle.fair.twice": [{ narrate: "Nettle has got to the yellow ones. She prefers the yellow ones." }],
+    "c3.nettle.supper": [{ narrate: "Nettle has the cheese rind. Nobody is going to take it off her, and nobody has tried." }],
+    "c3.nettle.supper.twice": [{ narrate: "Nettle is looking at the rest of the cheese." }],
+    "c4.wall": [{ narrate: "Hob\u2019s wall. Nobody\u2019s leaning on it." }],
+    "c3.dot.fair": [{ say: "dot", text: "Fair bread. I said not before six, and Hob was on the step at five." }],
+    "c3.dot.fair.twice": [{ say: "dot", text: "After the race. If your brother wins it. He always wins it." }],
+    "c3.bess.fair": [{ say: "bess", text: "Tab opens at noon. Your father\u2019s been stood by the door since eleven.", mood: 0 }],
+    "c3.bess.fair.twice": [{ say: "bess", text: "Not yet. Not for him either." }],
+    "c3.ottery.fair": [{ say: "ottery", text: "Loin. My hedge is still standing. Past the school and round, and keep it that way." }],
+    "c3.ottery.fair.twice": [{ say: "ottery", text: "The other way. Your other way." }],
+    "c3.tam.fair": [{ say: "tam", text: "We\u2019re racing! In the big one! Tibb\u2019s minding me!" }, { narrate: "Tam is not entered." }],
+    "c3.tam.fair.twice": [{ say: "tam", text: "Don\u2019t tell Ebb!" }],
+    "c3.nettle.twice": [{ narrate: "Nettle has finished the hat. She is looking at your ears." }],
+    "c3.nettle": [{ narrate: "Nettle, Ottery\u2019s goat, is eating a hat. It isn\u2019t her hat." }],
+    "c3.cheese.won": [{ narrate: "The cheese, on the family\u2019s stall for the supper. Tusker has cut it already. Mags hasn\u2019t forgiven him." }],
+    "c3.window": [{ narrate: "A window. Somebody\u2019s cat watches you through it, and doesn\u2019t blink first." }],
+    "c3.window.evening": [{ narrate: "A window with a candle in it. Somebody\u2019s cat watches you through it." }],
+    "c3.stove.evening": [{ narrate: "Cold. Nobody cooked tonight. The whole village is eating off Mags\u2019s trestles." }],
+    "c3.boots.evening": [{ narrate: "Three pairs of race shoes, kicked off in a hurry: Barnaby\u2019s, Hester\u2019s, and Tusker\u2019s, who only rode as far as the hill. They all went down to the supper in their boots." }],
+    "c3.boots.morning": [{ narrate: "Five pairs of boots, laced and lined up. Nobody\u2019s going anywhere until Barnaby\u2019s said it." }],
+    "c3.boots.out": [{ narrate: "Your boots, on their own by the door. Everyone else\u2019s went out of it shouting." }],
+    "c3.stove.left": [{ narrate: "Porridge, left to go cold. Marjoram went to the Fair without guarding it. That has never happened." }],
+    "c3.lantern": [{ narrate: "Mags\u2019s lanterns. One of them has a moth in it that has been there since the last Fair." }],
+    "c3.window.house": [{ narrate: "Out of the window: the yard going gold, and lanterns down on the green." }],
+    "c3.door.notyet": [{ say: "marjoram", text: "Sit down. Your brother\u2019s got something to say. Let him say it.", mood: 0 }, { back: true }],
+    "c3.bike.packet": [{ narrate: "The crate. The mouse is asleep on something flat and tied with string. Don\u2019t open it." }],
+    "c3.door.5": [{ narrate: "The bakery. Shut. It smells of tomorrow." }],
+    "c3.door.5.fair": [{ narrate: "The bakery. Shut: Dot\u2019s out on the green selling the Fair bread, and the oven\u2019s still warm." }],
+    "c3.door.5.supper": [{ narrate: "The bakery. Shut, and the oven\u2019s gone cold. Dot sold the last of the Fair bread hours ago." }],
+    "c3.door.12": [{ narrate: "The Wheel and Plough. Shut, which means Bess is out here somewhere taking money." }],
+    "c3.door.20": [{ narrate: "The school. Shut for the summer, and Miss Ottery\u2019s not sorry." }],
+    "c3.wall": [{ narrate: "Hob\u2019s wall. It\u2019s worn to his shape." }],
+    "c3.startline": [{ narrate: "The start line, chalked across the road. Gaffer Pell has rubbed it out twice to move it nearer the finish." }],
+    "c2.stall": [{ narrate: "Stalls going up for the Fair, the day after tomorrow. Somebody has hung one flag and gone home." }],
+    "c2.stall.eve": [{ narrate: "Stalls for the Fair, tomorrow. Still the one flag. The bunting goes up at dawn, Mags says, or heads roll." }],
+    "c2.mags.twice": [{ say: "mags", text: "Don\u2019t look at me like that. It\u2019s a cheese, not a secret." }],
+    "c2.mags": [{ say: "mags", text: "The cheese is in the cellar. Turning. Nobody goes in the cellar." }],
+    "c2.hob.twice": [{ narrate: "Hob is still leaning on the wall. Still practising." }],
+    "c2.hob": [{ say: "hob", text: "Practising." }, { narrate: "Practising what, he doesn\u2019t say. He\u2019s leaning on the wall." }],
+    "c2.hob.eve.twice": [{ say: "hob", text: "Shh. Resting it." }],
+    "c2.hob.eve": [{ say: "hob", text: "Tomorrow. Big day. I\u2019ve been resting my voice.", mood: 0 }],
+    "c2.dot.eve.twice": [{ say: "dot", text: "Six. Not before. I mean it." }],
+    "c2.dot.eve": [{ say: "dot", text: "Fair bread tomorrow. Don\u2019t come before six. Don\u2019t come at six either." }],
+    "c2.bess.eve.twice": [{ say: "bess", text: "Opens at noon. Shut by one, I\u2019d say." }],
+    "c2.bess.eve": [{ say: "bess", text: "Fair\u2019s tomorrow. Your father\u2019s tab opens at noon and shuts when your mother finds out." }],
+    "c2.ottery.eve.twice": [{ say: "ottery", text: "That hedge. You know the one. It knows you." }],
+    "c2.ottery.eve": [{ say: "ottery", text: "Loin. Mind my hedge tomorrow. You know the one." }],
+    "c2.tam.eve.twice": [{ say: "tam", text: "Don\u2019t tell Mum!" }],
+    "c2.tam.eve": [{ say: "tam", text: "We\u2019re racing tomorrow! We\u2019re not allowed! We\u2019re racing anyway!" }],
+    "c3.dot.supper.twice": [{ say: "dot", text: "Six. He had six. I counted." }],
+    "c3.dot.supper": [{ say: "dot", text: "Fair bread\u2019s all gone. Hob had six. He says he didn\u2019t." }],
+    "c3.bess.supper.twice": [{ say: "bess", text: "Twenty-one rounds now, if you count the one he\u2019s buying.", mood: 0 }],
+    "c3.bess.supper": [{ say: "bess", text: "Twenty years. Your father\u2019s drinking to every one of them.", mood: 0 }],
+    "c3.ottery.supper.twice": [{ say: "ottery", text: "Straight back. Like on the hill. Good." }],
+    "c3.ottery.supper": [{ say: "ottery", text: "Loin. You sat up straight on that hill. I saw." }],
+    "c3.tam.supper.twice": [{ narrate: "Tam is picking cheese out of Tibb\u2019s ear. Tibb is allowing it." }],
+    "c3.tam.supper": [{ say: "tam", text: "We didn\u2019t touch the cheese!" }, { narrate: "There\u2019s cheese on both of them, and in their ears." }],
+    "c4.stall": [{ narrate: "The stalls from the Fair. Nobody got round to taking them down, and since midsummer nobody has had the heart to." }],
+    "c4.cheese.stall": [{ narrate: "Mags\u2019s stall, shut since the Fair. The cloth\u2019s still on it, and the round mark where the cheese was. Nobody has taken it in." }],
+    "c3.hob.after.twice": [{ say: "hob", text: "I\u2019ll be hoarse till Tuesday. Worth it." }],
+    "c3.hob.after": [{ say: "hob", text: "Told you. Told you to pedal. You pedalled." }],
+    "c4.mags": [{ say: "mags", text: "..." }, { narrate: "Mags Tolley has shut her stall and doesn\u2019t say anything else. There won\u2019t be a cheese next year. Nobody needs telling." }],
+    "c4.dot": [{ narrate: "Dot Ferris puts a loaf in your hands and doesn\u2019t say anything, and goes back in." }, { walk: "dot", to: [[5, 4]], path: ["up"], off: true }, { set: "c4.dot.loaf" }],
+    "c4.mags.twice": [{ narrate: "Mags doesn\u2019t look up." }],
+    "c4.bess.twice": [{ narrate: "Bess still has one hand on her apron pocket, over the tab." }],
+    "c4.ottery.twice": [{ narrate: "Miss Ottery is still looking at you. She nods, once." }],
+    "c4.tam.twice": [{ narrate: "Tam and Tibb are still holding hands." }],
+    "c4.tibb.twice": [{ narrate: "Tibb hasn\u2019t let go of Tam\u2019s sleeve." }],
+    "c4.bess": [{ narrate: "Bess has taken Tusker\u2019s tab off the wall. She folds it up and puts it in her apron." }],
+    "c4.ottery": [{ say: "ottery", text: "Loin." }, { narrate: "She doesn\u2019t tell you to sit down. She doesn\u2019t say anything else at all." }],
+    "c4.tam": [{ narrate: "Tam and Tibb are standing together on the grass, not chasing anything. When you pass, one of them holds the other\u2019s hand." }],
+    "c4.green.window": [{ narrate: "The curtain twitches, and falls back." }],
+    "c4.green.door": [{ narrate: "Shut. Everything in Lowfield is shut this week." }],
+    "c3.pell.twice": [{ say: "pell", text: "I know I said it last year. This year I\u2019ve moved the line." }],
+    "c3.pell": [{ say: "pell", text: "This is my year." }],
+    "c3.hob.twice": [{ say: "hob", text: "PEDAL!" }, { narrate: "You aren\u2019t on a bike. He\u2019s warming up." }],
+    "c3.hob": [{ say: "hob", text: "Pedal, you pudding!" }, { narrate: "Hob Danter has never once been on a bike." }],
+    "c3.lark.twice": [{ say: "lark", text: "She does. Watch her at the start. She goes on the B of the bell." }],
+    "c3.lark": [{ say: "lark", text: "Hester cheats. Everyone knows." }],
+    "c3.dot.twice": [{ say: "dot", text: "Still warm. Still not for you." }],
+    "c3.dot": [{ say: "dot", text: "If it\u2019s warm, it\u2019s not for you." }],
+    "c3.bess.twice": [{ say: "bess", text: "Still no." }],
+    "c3.bess": [{ say: "bess", text: "Tusker\u2019s tab? Ask his wife." }],
+    "c3.ottery.twice": [{ say: "ottery", text: "The other way. Your other way." }],
+    "c3.ottery": [{ say: "ottery", text: "Loin. Sit down. No, the other way." }],
+    "c3.tam.twice": [{ say: "tam", text: "We STILL didn\u2019t!" }],
+    "c3.tam": [{ say: "tam", text: "We didn\u2019t!" }, { narrate: "Somewhere behind them, a hen screams." }],
+    "c3.tibb.twice": [{ say: "tibb", text: "I\u2019m still watching." }],
+    "c3.tibb": [{ say: "tibb", text: "Tam did. I watched." }, { narrate: "Tam, from behind a stall: \u201CTIBB.\u201D" }],
+    "c3.tibb.fair.twice": [{ say: "tibb", text: "Somebody has to mind Tam. It\u2019s always me." }],
+    "c3.tibb.fair": [{ say: "tibb", text: "I\u2019m not racing. I\u2019m minding Tam. Tam\u2019s racing.", mood: 1 }, { narrate: "Tam is not entered either." }],
+    "c2.tibb.eve.twice": [{ say: "tibb", text: "...and also anyway." }],
+    "c2.tibb.eve": [{ say: "tibb", text: "...anyway. That\u2019s what Tam means." }],
+    "c3.tibb.supper.twice": [{ say: "tibb", text: "Don\u2019t tell Mags." }],
+    "c3.tibb.supper": [{ say: "tibb", text: "It was Tam\u2019s idea. The cheese. And the ears." }],
+    "c4.tibb": [{ narrate: "Tibb doesn\u2019t finish anyone\u2019s sentences today. She holds on to Tam\u2019s sleeve and watches you go by." }],
+    "c3.mags.twice": [{ say: "mags", text: "Off you go. Nobody minds a cheese like I mind a cheese." }],
+    "c3.mags": [{ say: "mags", text: "Nineteen years. It\u2019s a good cheese." }],
+    "c3.mags.after.twice": [{ say: "mags", text: "Go and eat something. Not the cheese." }],
+    "c3.mags.after": [{ say: "mags", text: "Twenty years. It\u2019ll be a better cheese next year. You\u2019ll see." }],
+    "c3.cheese": [{ narrate: "The cheese. The size of a cartwheel. Nobody is allowed to touch it. Tam and Tibb have touched it." }],
+    "c3.cheese.after": [{ narrate: "Where the cheese was there\u2019s a round mark on the cloth, and some crumbs, and Tam and Tibb." }],
+    "c3.stall": [{ narrate: "Honey from Nan Briar\u2019s bees, flour from the mill, and a raffle nobody has ever seen drawn." }],
+    "c3.hester.twice": [{ say: "hester", text: "Stop talking to me. I\u2019m saving my legs.", mood: 2 }],
+    "c3.hester": [{ say: "hester", text: "The CHILDREN\u2019S start. I\u2019m going to win it by so much they have to change the rules.", mood: 2 }],
+    "c3.tusker.twice": [{ say: "tusker", text: "Go on, get to the line. Ebb won\u2019t ring it for me.", mood: 1 }],
+    "c3.tusker": [{ say: "tusker", text: "Nineteen years, son. First me, then your brother. Don\u2019t you dare be the one who loses it.", mood: 1 }, { say: "tusker", text: "Unless it\u2019s to Barnaby. That\u2019s allowed." }]
+  };
+
+  // ../CrankHog/src/core/campaign/world/chapter4.ts
+  var T5 = (art, walk) => ({ art, walk });
+  var ALIVE = ["c4", "!c4.dawn"];
+  var NIGHT_RIDERS = ["c4.lights", "!c4.dawn"];
+  var AFTER = ["c4.dawn", "!c4.road"];
+  var RIDERS = [
+    [3, 11, "right"],
+    [5, 11, "right"],
+    [7, 11, "right"],
+    [15, 11, "left"],
+    [17, 11, "left"],
+    [19, 11, "left"],
+    [8, 13, "right"],
+    [10, 13, "up"],
+    [12, 13, "up"],
+    [14, 13, "up"],
+    [16, 13, "left"]
+  ];
+  var LEADER_BIKE = [12, 11];
+  var barnNight = new Painter(24, 23, "g").rect(0, 0, 24, 12, ":").rect(0, 0, 24, 2, "P").rect(0, 0, 1, 12, "P").rect(23, 0, 1, 12, "P").rect(0, 11, 24, 1, "P").rect(11, 11, 2, 1, "O").rect(1, 2, 3, 2, "Y").set(5, 1, "l").rect(2, 1, 2, 1, "N").rect(17, 2, 3, 1, "E").rect(1, 9, 2, 1, "Z").rect(8, 12, 9, 4, "p").rect(2, 13, 7, 2, "p").rect(2, 15, 2, 8, "p").rect(5, 17, 19, 1, "h").rect(12, 17, 2, 1, "p").rect(17, 19, 7, 2, "~").rect(13, 20, 6, 2, "~").rect(10, 21, 5, 2, "~").rect(14, 22, 10, 1, "~");
+  var BARN_NIGHT = {
+    id: "lowfield.barn.night",
+    name: "The barn",
+    indoors: true,
+    rows: barnNight.rows(),
+    legend: {
+      P: T5("plank", false),
+      ":": T5("straw", true),
+      Y: T5("hay", false),
+      l: T5("ladder", false),
+      N: T5("rack", false),
+      E: T5("bench", false),
+      Z: T5("sacks", false),
+      O: T5("barndoorin", true),
+      g: T5("grass", true),
+      p: T5("path", true),
+      h: T5("hedge", false),
+      "~": T5("water", false)
+    },
+    // out of the door into the yard, should anyone ever stand here outside the night
+    warps: [
+      { x: 11, y: 11, to: { map: "lowfield.yard", x: 5, y: 6, dir: "down" } },
+      { x: 12, y: 11, to: { map: "lowfield.yard", x: 6, y: 6, dir: "down" } }
+    ],
+    npcs: []
+  };
+  var AT_POST = { map: BARN_NIGHT.id, x: 12, y: 6, dir: "down" };
+  var SHORT_NIGHT = [
+    { closeup: "loin", mood: 2 },
+    { narrate: "Everyone in Lowfield knows what the tub is for. And the hooks in the barn roof, and the block, and the long knives on the rack by the door that come down once a year in autumn." },
+    { closeup: "loin", mood: 2 },
+    { narrate: "He starts screaming before anyone has touched him. A rider hits him in the mouth with a glove full of something hard, and he stops." },
+    { closeup: "loin.hurt", mood: 2 },
+    { narrate: "They tie him to the post in the middle of the barn, under the hooks, facing the door. They break two of his ribs so he won\u2019t pull at the rope." },
+    { narrate: "A rider stands behind him with a fist in the bristles at the back of his neck, holding his head up. They tell him he\u2019s going to watch." },
+    { narrate: "The leader pulls up a stool, sits down in front of him, and asks him where his mother keeps her papers." },
+    { closeup: "loin.hurt", mood: 2 },
+    { say: "loin", text: "I don\u2019t know. I don\u2019t know. I don\u2019t know what you mean.", mood: 2 },
+    { say: "leader", text: "That\u2019s a shame.", mood: 2 },
+    { narrate: "He nods to someone behind him." },
+    { narrate: "Tusker. They take him first because he fights. Four of them drag him in, and he breaks one rider\u2019s arm on the way to the block, and laughs about it, bleeding." },
+    { say: "tusker", text: "Look at me, son. Not at them. Look at me.", mood: 2 },
+    { closeup: "loin.hurt", mood: 2 },
+    { narrate: "Loin does." },
+    { say: "tusker", text: "That bend at the bottom of the lane. You\u2019re the best of the three of them down it, did you know that? I never said. You\u2019re the best\u2026", mood: 0 },
+    { narrate: "He means to finish the sentence. He doesn\u2019t." },
+    { narrate: "They hang him from the first hook." },
+    { narrate: "The sound the knife makes is a sound Loin has heard every autumn of his life, from the other side of the barn wall. He will never stop hearing it." },
+    // the hours after are a scene of their own, and so is Barnaby at the end: a reload late in the night comes back to
+    // the nearest, not to the riders' arrival
+    { run: "c4.night.hours" }
+  ];
+  var FULL_NIGHT = [
+    { checkpoint: true },
+    { fade: "out" },
+    { warp: AT_POST },
+    { stage: "c4.barn" },
+    { fade: "in" },
+    { act: "barn.in" },
+    { narrate: "Everyone in Lowfield knows what the tub is for. And the hooks in the barn roof, and the block, and the long knives on the rack by the door that come down once a year in autumn." },
+    { act: "loin.punched" },
+    { narrate: "He starts screaming before anyone has touched him. A rider hits him in the mouth with a glove full of something hard, and he stops." },
+    { act: "loin.tied" },
+    { narrate: "They tie him to the post in the middle of the barn, under the hooks, facing the door. They break two of his ribs so he won\u2019t pull at the rope." },
+    { act: "loin.held" },
+    { narrate: "A rider stands behind him with a fist in the bristles at the back of his neck, holding his head up. They tell him he\u2019s going to watch." },
+    { act: "stool" },
+    { narrate: "The leader pulls up a stool, sits down in front of him, and asks him where his mother keeps her papers." },
+    { say: "loin", text: "I don\u2019t know. I don\u2019t know. I don\u2019t know what you mean.", mood: 2 },
+    { say: "leader", text: "That\u2019s a shame.", mood: 2 },
+    { act: "nod" },
+    { narrate: "He nods to someone behind him." },
+    { run: "c4.night.tusker" }
+  ];
+  var FULL_TUSKER = [
+    { checkpoint: true },
+    { warp: AT_POST },
+    { stage: "c4.barn", at: "nod" },
+    { act: "tusker.in" },
+    { narrate: "Tusker. They take him first because he fights. Four of them drag him in, and he breaks one rider\u2019s arm on the way to the block, and laughs about it, bleeding." },
+    { act: "tusker.block" },
+    { say: "tusker", text: "Look at me, son. Not at them. Look at me.", mood: 2 },
+    { act: "loin.looks" },
+    { narrate: "Loin does." },
+    { say: "tusker", text: "That bend at the bottom of the lane. You\u2019re the best of the three of them down it, did you know that? I never said. You\u2019re the best\u2026", mood: 0 },
+    { act: "tusker.cut" },
+    { narrate: "He means to finish the sentence. He doesn\u2019t." },
+    { act: "tusker.hook" },
+    { narrate: "They hang him from the first hook." },
+    { act: "tusker.open" },
+    { narrate: "The sound the knife makes is a sound Loin has heard every autumn of his life, from the other side of the barn wall. He will never stop hearing it." },
+    { run: "c4.night.hours" }
+  ];
+  var NIGHT2 = [{ if: ["c4.full"], then: [{ run: "c4.night.barn" }], else: SHORT_NIGHT }];
+  var SHORT_HOURS = [
+    { closeup: "loin.hurt", mood: 2 },
+    { narrate: "Every hour after that the leader comes back to the stool and takes his gloves off, one finger at a time." },
+    { say: "leader", text: "Where is the receipt?", mood: 0 },
+    { closeup: "loin.hurt", mood: 2 },
+    { say: "loin", text: "I\u2019ll find it. I\u2019ll get it. Please. Fucking please. I don\u2019t know what it is. I swear on my dad. I swear on him.", mood: 2 },
+    { narrate: "His father is hanging behind the leader\u2019s head. The leader listens to all of it, as if it\u2019s interesting, and nods. They bring someone else in." },
+    { narrate: "Marjoram. She walks in. She won\u2019t be dragged. She doesn\u2019t beg and she doesn\u2019t cry and she doesn\u2019t say a word to them." },
+    { narrate: "She looks at Loin the whole time, steady, the way she looked at him when he was small and had fallen off the bike and was deciding whether to cry." },
+    { narrate: "She never once looks at the crate on the back of the bike against the barn." },
+    { say: "leader", text: "Where is the receipt, Mrs Lowfield?", mood: 0 },
+    { narrate: "She spits in the eye-slit of his mask." },
+    { narrate: "They put her in the tub." },
+    { narrate: "Hester gets out of the house through the scullery window and runs for the bridge, for Old Coyle, in her nightdress, barefoot, the way she ran in every race she ever lost." },
+    { closeup: "loin.hurt", mood: 2 },
+    { narrate: "A rider goes out of the yard after her on his bike. Loin hears it go down the lane, and the bend at the bottom, and a short sound he will spend the rest of his life telling himself was the bike going into the hedge." },
+    { narrate: "Later he hears it come back up the lane, slowly, alone." },
+    { narrate: "The rider hangs something small on the last hook without a word." },
+    { closeup: "loin.hurt", mood: 2 },
+    { say: "leader", text: "That was untidy.", mood: 0 }
+  ];
+  var FULL_HOURS = [
+    { warp: AT_POST },
+    { stage: "c4.barn", at: "tusker.open" },
+    { act: "hours" },
+    { narrate: "Every hour after that the leader comes back to the stool and takes his gloves off, one finger at a time." },
+    { say: "leader", text: "Where is the receipt?", mood: 0 },
+    { act: "loin.begs" },
+    { say: "loin", text: "I\u2019ll find it. I\u2019ll get it. Please. Fucking please. I don\u2019t know what it is. I swear on my dad. I swear on him.", mood: 2 },
+    { act: "leader.listens" },
+    { narrate: "His father is hanging behind the leader\u2019s head. The leader listens to all of it, as if it\u2019s interesting, and nods. They bring someone else in." },
+    { act: "marjoram.in" },
+    { narrate: "Marjoram. She walks in. She won\u2019t be dragged. She doesn\u2019t beg and she doesn\u2019t cry and she doesn\u2019t say a word to them." },
+    { act: "marjoram.looks" },
+    { narrate: "She looks at Loin the whole time, steady, the way she looked at him when he was small and had fallen off the bike and was deciding whether to cry." },
+    { act: "crate.door" },
+    { narrate: "She never once looks at the crate on the back of the bike against the barn." },
+    { act: "leader.asks" },
+    { say: "leader", text: "Where is the receipt, Mrs Lowfield?", mood: 0 },
+    { act: "marjoram.spits" },
+    { narrate: "She spits in the eye-slit of his mask." },
+    // her held under in the tub, the steam off it, then what's left of her lifted out and hung
+    { act: "marjoram.tub" },
+    { narrate: "They put her in the tub." },
+    { act: "marjoram.hook" },
+    { narrate: "They lift her out of the tub and hang her on the next hook, beside him." },
+    { run: "c4.night.hester" }
+  ];
+  var FULL_HESTER = [
+    { warp: AT_POST },
+    { stage: "c4.barn", at: "marjoram.hook" },
+    { still: "c4.hester" },
+    { wait: 1.2 },
+    { narrate: "Hester gets out of the house through the scullery window and runs for the bridge, for Old Coyle, in her nightdress, barefoot, the way she ran in every race she ever lost." },
+    { still: null },
+    { act: "rider.after" },
+    { narrate: "A rider goes out of the yard after her on his bike. Loin hears it go down the lane, and the bend at the bottom, and a short sound he will spend the rest of his life telling himself was the bike going into the hedge." },
+    { act: "lamp.back" },
+    { narrate: "Later he hears it come back up the lane, slowly, alone." },
+    { act: "lamp.hook" },
+    { narrate: "The rider hangs something small on the last hook without a word." },
+    { act: "untidy" },
+    { say: "leader", text: "That was untidy.", mood: 0 }
+  ];
+  var NIGHT_HOURS = [
+    { checkpoint: true },
+    // the full version goes on through Hester's checkpoint, which goes on to Barnaby's; the shorter straight to Barnaby
+    { if: ["c4.full"], then: FULL_HOURS, else: [...SHORT_HOURS, { run: "c4.night.barnaby" }] }
+  ];
+  var NIGHT_HESTER = [
+    { checkpoint: true },
+    { if: ["c4.full"], then: FULL_HESTER },
+    { run: "c4.night.barnaby" }
+  ];
+  var SHORT_BARNABY = [
+    { closeup: "loin.hurt", mood: 2 },
+    { narrate: "Barnaby. They save him for the end because he\u2019s the strongest. They\u2019ve had him tied in the yard all night, listening." },
+    { narrate: "Near dawn he gets his hands free on the edge of the plough, and kills one of them with it, a rider who never gets up again." },
+    { narrate: "Then he fights the rest of them all the way down the yard and across the field to the river, roaring Loin\u2019s name." },
+    { narrate: "Four of them hold him under at the bend. It takes a long time. Loin can see it through the barn door, past his father, and the rider holding his head makes sure he does." },
+    { narrate: "The current takes Barnaby round the bend." },
+    { say: "leader", text: "The river can have what\u2019s left.", mood: 0 },
+    { narrate: "In the grey light the leader comes back into the barn one last time. He takes an iron from the forge, white at the tip, and presses it into Loin\u2019s shoulder, and holds it there while Loin screams himself hoarse." },
+    { closeup: "loin.branded", mood: 2 },
+    { narrate: "The Hogfather\u2019s mark. So that everyone who ever sees it will know who did this." },
+    { narrate: "Then he crouches in front of the post, and wipes Loin\u2019s face with his own handkerchief, and tells him he\u2019s going to live, because someone has to tell the valley what the Family does." },
+    { say: "leader", text: "Tell them everything. Leave nothing out.", mood: 1 },
+    { say: "leader", text: "I\u2019ll know if you do.", mood: 1 }
+  ];
+  var FULL_BARNABY = [
+    { warp: AT_POST },
+    { stage: "c4.barn", at: "untidy" },
+    { act: "barnaby.yard" },
+    { narrate: "Barnaby. They save him for the end because he\u2019s the strongest. They\u2019ve had him tied in the yard all night, listening." },
+    { act: "barnaby.free" },
+    { narrate: "Near dawn he gets his hands free on the edge of the plough, and kills one of them with it, a rider who never gets up again." },
+    // round 23: the run to the river is an act of its own, under its own line
+    { act: "barnaby.fights" },
+    { narrate: "Then he fights the rest of them all the way down the yard and across the field to the river, roaring Loin\u2019s name." },
+    { act: "barnaby.river" },
+    { narrate: "Four of them hold him under at the bend. It takes a long time. Loin can see it through the barn door, past his father, and the rider holding his head makes sure he does." },
+    { act: "river.after" },
+    { narrate: "The current takes Barnaby round the bend." },
+    { say: "leader", text: "The river can have what\u2019s left.", mood: 0 },
+    { run: "c4.night.iron" }
+  ];
+  var NIGHT_IRON = [
+    { checkpoint: true },
+    { warp: AT_POST },
+    { stage: "c4.barn", at: "river.after" },
+    { act: "iron" },
+    { narrate: "In the grey light the leader comes back into the barn one last time. He takes an iron from the forge, white at the tip, and presses it into Loin\u2019s shoulder, and holds it there while Loin screams himself hoarse." },
+    { act: "branded" },
+    { narrate: "The Hogfather\u2019s mark. So that everyone who ever sees it will know who did this." },
+    { act: "handkerchief" },
+    { narrate: "Then he crouches in front of the post, and wipes Loin\u2019s face with his own handkerchief, and tells him he\u2019s going to live, because someone has to tell the valley what the Family does." },
+    { say: "leader", text: "Tell them everything. Leave nothing out.", mood: 1 },
+    { say: "leader", text: "I\u2019ll know if you do.", mood: 1 },
+    { run: "c4.night.end" }
+  ];
+  var NIGHT_BARNABY = [
+    { checkpoint: true },
+    // the night's last lines and the morning are scenes of their own: a reload late in the night comes back here, not
+    // to the riders' arrival (the full version through the iron's checkpoint, which goes on to the end)
+    { if: ["c4.full"], then: FULL_BARNABY, else: [...SHORT_BARNABY, { run: "c4.night.end" }] }
+  ];
+  var NIGHT_END = [
+    { checkpoint: true },
+    { if: ["c4.full"], then: [
+      { warp: AT_POST },
+      { stage: "c4.barn", at: "handkerchief" },
+      { act: "riders.go" },
+      { narrate: "He puts his gloves back on, one finger at a time, and they ride away down the lane in no hurry at all, and the sun comes up on the farm." },
+      { act: "crate" },
+      { narrate: "They never looked in the crate." }
+    ], else: [
+      { closeup: "loin.branded", mood: 2 },
+      { narrate: "He puts his gloves back on, one finger at a time, and they ride away down the lane in no hurry at all, and the sun comes up on the farm." },
+      { narrate: "They never looked in the crate." }
+    ] },
+    { run: "c4.dawn" }
+  ];
+  var DAWN = [
+    { checkpoint: true },
+    // his face fades with the night, and the yard never shows in between
+    { fade: "out" },
+    { closeup: null },
+    { stage: null },
+    { still: null },
+    { unset: "night" },
+    { set: "c4.dawn" },
+    // (round 23) them under the sheet from the line, and Loin sat beside them, till Coyle's cart takes them
+    { set: "c4.dawn.sheet" },
+    // told over the dark, before the farm comes back
+    { narrate: "Old Coyle finds Loin in the morning." },
+    { narrate: "Loin\u2019s got himself off the post somehow, ribs and all, and he\u2019s taken them down off the hooks, one at a time, all of them, which takes him most of the morning. He\u2019s sitting in the yard with them under a sheet from the line." },
+    { narrate: "Coyle is sick in the hedge. Then he goes and gets a cart." },
+    { warp: { map: "lowfield.yard", x: 12, y: 9, dir: "right" } },
+    { fade: "in" },
+    // (round 24) the yard comes up on Loin and the sheet, framed clear of the box, before the camera goes to Bracken
+    { narrate: "He sits beside them in the grass with one hand on the sheet, and doesn\u2019t move." },
+    { camera: "bracken.after" },
+    { narrate: "Bracken lay across the barn door all night. They stepped over her. She hasn\u2019t let anyone near Barnaby\u2019s bench since." },
+    { camera: null },
+    { narrate: "Pip came back from the loft at first light and sat on the last hook in the barn, where Hester had been, and wouldn\u2019t come down. Then, when Loin went out to the yard, she wouldn\u2019t leave him." },
+    // the cart's been: the sheet goes back on the line over the dark
+    { fade: "out" },
+    { unset: "c4.dawn.sheet" },
+    { narrate: "The village buries them in the top field. Four graves, one with nobody in it. Loin doesn\u2019t speak at the funeral. He doesn\u2019t speak to anyone for a week." },
+    { fade: "in" }
+  ];
+  var CHAPTER4_ADDS = {
+    "lowfield.house": {
+      things: [
+        ...[1, 2].map((y) => ({ x: 1, y, talk: [
+          { when: ["c3.packet", "!c4"], script: "c4.warn" },
+          { when: ["c4.jumper.told", "!c4.jumper", ...ALIVE], script: "c4.jumper" },
+          { when: ALIVE, script: "c4.bed" },
+          { when: ["c4.dawn"], script: "c4.bed.after" }
+        ] })),
+        // the shortest night: everyone out in the yard
+        ...[10, 11].map((x) => ({ x, y: 1, talk: [{ when: ALIVE, script: "c4.stove.night" }] })),
+        ...[8, 9].map((x) => ({ x, y: 9, talk: [{ when: ALIVE, script: "c4.boots.night" }] })),
+        ...[1, 2].map((y) => ({ x: 17, y, talk: [{ when: ALIVE, script: "c4.barnabybed.night" }] })),
+        ...[8, 9].map((y) => ({ x: 1, y, talk: [{ when: ALIVE, script: "c4.hesterbed.night" }] })),
+        ...[4, 10, 15].map((x) => ({ x, y: 0, talk: [{ when: ALIVE, script: "c4.window.night" }] })),
+        // the morning after: the house as it was left
+        ...[[10, 1], [11, 1]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c4.dawn"], script: "c4.stove" }] })),
+        ...[[7, 1], [8, 1]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c4.dawn"], script: "c4.dresser" }] })),
+        ...[8, 9].map((y) => ({ x: 1, y, talk: [{ when: ["c4.dawn"], script: "c4.hesterbed" }] })),
+        ...[1, 2].map((y) => ({ x: 17, y, talk: [{ when: ["c4.dawn"], script: "c4.barnabybed" }] })),
+        { x: 15, y: 4, talk: [{ when: ["c4.dawn"], script: "c4.chair" }] },
+        ...[[6, 4], [7, 4], [8, 4], [6, 5], [7, 5], [8, 5]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c4.dawn"], script: "c4.table" }] })),
+        ...[8, 9].map((x) => ({ x, y: 9, talk: [{ when: ["c4.dawn"], script: "c4.boots" }] })),
+        ...[4, 10, 15].map((x) => ({ x, y: 0, talk: [{ when: ["c4.dawn"], script: "c4.window" }] }))
+      ],
+      hide: { tusker: ["!c4"], marjoram: ["!c4"] }
+    },
+    "lowfield.yard": {
+      hide: { bracken: ["!c4"] },
+      npcs: [
+        { id: "tusker.mid", who: "tusker", x: 11, y: 8, dir: "right", when: ALIVE, talk: [{ when: ["c4.tusker.asked"], script: "c4.tusker.again" }, { script: "c4.tusker" }] },
+        { id: "marjoram.mid", who: "marjoram", x: 13, y: 7, dir: "down", when: [...ALIVE, "!c4.hester.in"], talk: [{ when: ["c4.jumper", "!c4.m.jumper"], script: "c4.marjoram.jumper" }, { when: ["c4.m.1"], script: "c4.marjoram.2" }, { script: "c4.marjoram" }] },
+        // back from carrying Hester in, beside Tusker's chair, for the night
+        { id: "marjoram.night", who: "marjoram", x: 10, y: 8, dir: "right", when: ["c4.hester.in", "!c4.dawn"], talk: [{ script: "c4.nothing" }] },
+        { id: "barnaby.mid", who: "barnaby", x: 14, y: 9, dir: "left", when: ALIVE, talk: [{ when: ["c4.b.1"], script: "c4.barnaby.2" }, { script: "c4.barnaby" }] },
+        // asleep against Barnaby, lying on her own tile with her head on his arm, until Marjoram carries her in
+        { id: "hester.mid", who: "hester", x: 15, y: 9, dir: "left", when: ["c4", "!c4"], talk: [{ script: "c4.hester" }] },
+        { id: "hester.asleep", who: "hester.asleep", x: 15, y: 9, dir: "left", when: ["c4", "!c4.lights", "!c4.hester.in"], talk: [{ when: ["c4.h.1"], script: "c4.hester.2" }, { script: "c4.hester" }] },
+        // twelve riders: the leader, who comes in astride his bike and gets off it to its left, and eleven more on
+        // theirs (RIDERS), staggered so nobody stands in the tile under another (the sprites are taller than a tile)
+        { id: "leader", who: "leader", x: LEADER_BIKE[0], y: LEADER_BIKE[1], dir: "up", when: NIGHT_RIDERS, talk: [{ script: "c4.nothing" }] },
+        ...RIDERS.map(([x, y, dir], i) => ({ id: `rider.${i}`, who: "rider", x, y, dir, when: NIGHT_RIDERS, talk: [{ script: "c4.nothing" }] })),
+        { id: "coyle.after", who: "coyle", x: 17, y: 11, dir: "left", when: AFTER, talk: [{ script: "c4.coyle" }] },
+        // kept for old saves' sake but never shown: Pip follows Loin in the morning (guide.ts)
+        { id: "pip.after", who: "pip", x: 10, y: 7, dir: "down", when: ["c4.dawn", "!c4.dawn"], talk: [{ script: "c4.pip" }] },
+        // lying across the barn door, as she lay all night: the barn's other door tile still lets Loin by
+        { id: "bracken.after", who: "bracken.lying", x: 6, y: 5, dir: "right", when: AFTER, talk: [{ script: "c4.bracken" }] }
+      ],
+      decor: [
+        { who: "chair", x: 11, y: 8, dir: "right", when: ALIVE, dy: -3 },
+        // on its post a row up, clear of whoever stands under it
+        { who: "lantern", x: 12, y: 7, when: ALIVE, block: true },
+        // the washing line stands in the way like the bikes do
+        { who: "sheet", x: 18, y: 7, when: ["c4.dawn", "!c4.dawn.sheet"], block: true },
+        // round 23: as the yard comes up in the morning, them under that sheet in the grass, Loin sat beside them
+        { who: "sheet.over", x: 13, y: 9, when: ["c4.dawn.sheet"], block: true },
+        { who: "sheet.over.end", x: 14, y: 9, when: ["c4.dawn.sheet"], block: true },
+        // one of their bikes, left lying in the grass by the fence: its rider never got up again (Barnaby and the plough)
+        { who: "bike.rider.down", x: 21, y: 13, dir: "left", when: ["c4.dawn"], block: true, dy: 4 },
+        { who: "tubtipped", x: 3, y: 7, when: ["c4.dawn"] },
+        // Pip on the handlebars of the bike against the barn, from the tenth day: she won't get off
+        { who: "pip", x: 10, y: 6, dir: "right", when: ["c4.ny.3", "!c4.road"], dx: 3, dy: -14 },
+        // the riders' black bikes, each under its rider: side on, over him (held), so he sits astride it; end on, only the
+        // near wheel over him, between his legs. The leader's stands end on where he got off it: the whole bike under
+        // him, its near wheel over him, so it's the same bike once he's off it
+        { who: "bike.rider", x: LEADER_BIKE[0], y: LEADER_BIKE[1], dir: "up", when: NIGHT_RIDERS },
+        ...[LEADER_BIKE, ...RIDERS.filter(([, , d]) => d === "up")].map(([x, y]) => ({ who: "bike.rider.near", x, y, dir: "up", when: NIGHT_RIDERS, held: true, dy: 1 })),
+        ...RIDERS.filter(([, , d]) => d !== "up").map(([x, y, dir]) => ({ who: "bike.rider", x, y, dir, when: NIGHT_RIDERS, held: true }))
+      ],
+      things: [
+        ...[9, 10].map((x) => ({ x, y: 6, talk: [{ when: AFTER, script: "c4.bike" }, { when: ALIVE, script: "c4.bike.night" }] })),
+        { x: 15, y: 9, talk: [{ when: ["c4.h.1", "!c4.lights"], script: "c4.hester.2" }, { when: ["c4", "!c4.lights"], script: "c4.hester" }] },
+        { x: 3, y: 7, talk: [{ when: ["c4.dawn"], script: "c4.tub" }] },
+        { x: 18, y: 7, talk: [{ when: ["c4.dawn"], script: "c4.sheet" }] },
+        { x: 21, y: 13, talk: [{ when: ["c4.dawn"], script: "c4.riderbike" }] },
+        // the lantern everyone sits under on the shortest night
+        { x: 12, y: 7, talk: [{ when: ["c4.lights", "!c4.dawn"], script: "c4.lantern.lights" }, { when: ALIVE, script: "c4.lantern" }] }
+      ],
+      // nobody leaves the yard on the shortest night
+      triggers: [{ x: 15, y: 14, script: "c4.gate", when: ALIVE }]
+    },
+    "lowfield.barn": {
+      things: [
+        ...[7, 8, 9, 10].map((x) => ({ x, y: 0, talk: [{ when: ["c4.lights"], script: "c4.hooks" }] })),
+        { x: 8, y: 3, talk: [{ when: ["c4.lights"], script: "c4.block" }] },
+        { x: 9, y: 3, talk: [{ when: ["c4.lights"], script: "c4.block" }] },
+        ...[14, 15, 16].map((x) => ({ x, y: 1, talk: [{ when: ["c4.dawn"], script: "c4.barn.bench" }] })),
+        ...[2, 3].map((x) => ({ x, y: 8, talk: [{ when: ["c4.dawn"], script: "c4.barn.sacks" }] })),
+        ...[10, 11].map((x) => ({ x, y: 10, talk: [{ when: ["c4.lights"], script: "c4.barn.rack" }] })),
+        { x: 4, y: 1, talk: [{ when: ["c4.dawn"], script: "c4.barn.ladder" }] },
+        { x: 9, y: 5, talk: [{ when: ["c4.dawn"], script: "c4.barn.post" }] }
+      ]
+    },
+    "lowfield.lane": {
+      npcs: [
+        ...[11, 13, 15, 17].map((x, i) => ({ id: `grave.${i}`, who: i === 3 ? "grave.empty" : "grave", x, y: 3, dir: "down", when: ["c4.dawn"], talk: [{ script: i === 3 ? "c4.grave.empty" : `c4.grave.${i}` }] }))
+      ]
+    }
+  };
+  var CHAPTER4_SCRIPTS = {
+    "c4.beans": [{ narrate: "Unpicked. They\u2019ll go over." }],
+    "c4.woodpile": [{ narrate: "Tusker\u2019s crooked top row. You leave it." }],
+    "c4.flowers": [{ narrate: "The marigolds. She was wrong about the flies." }],
+    "c4.barn.hay": [{ narrate: "Barnaby\u2019s bales. Nobody else stacks them now." }],
+    "c4.chalk": [{ narrate: "The heights, the scores, FAIR. BARNABY. TWENTY. The rain hasn\u2019t got to it yet. You don\u2019t want it to, and you do." }],
+    "c4.jumper": [
+      { narrate: "Your jumper, the proper one, on the end of the bed. Marjoram knitted it two winters ago, too big, so you\u2019d grow into it." },
+      { choice: ["Put it on", "Leave it"], then: [
+        [{ set: "c4.jumper" }, { narrate: "You put it on. It still smells of the cupboard. It\u2019s still too big." }],
+        [{ narrate: "It\u2019s Midsummer. You\u2019re not cold." }]
+      ] }
+    ],
+    "c4.marjoram.jumper": [{ say: "marjoram", text: "That\u2019s the one. Look at you. You\u2019ll grow into it.", mood: 1 }, { set: "c4.m.jumper" }],
+    "c4.warn": [
+      // the bed first, like every other night's, and what's left of the evening
+      { narrate: "Your bed. Fair night, and the house is quiet with everyone down on the green." },
+      { if: ["!c3.supper"], then: [{ narrate: "The supper\u2019s still going. Marjoram said she\u2019d see you there." }] },
+      { narrate: "Before Chapter 4. This chapter shows the killing of Loin\u2019s family: torture, and butchery the way a farm would see it. It is the longest scene in the game, and it is not playable." },
+      { narrate: "It is acted out in the barn as it happens, with Loin tied to the post, and all of it is shown in full: the blood, the wounds and what is done to the bodies. Every death is in it. There\u2019s no skip." },
+      // the cursor starts on Not yet, so a key held from the line before never walks into the night
+      { choice: ["Go on", "Not yet"], start: 1, cancel: 1, then: [
+        [{ run: "c4.open" }],
+        [{ narrate: "Whenever you\u2019re ready." }]
+      ] }
+    ],
+    // a scene of its own, so it's saved as it starts (game.ts): closing the page brings it back from its first line
+    // (`c4.full`: the night acted out in the barn; a game from before set `c4.short` here, and keeps its night as it began)
+    "c4.open": [
+      { set: "c4.full" },
+      { fade: "out" },
+      { chapter: 4, title: "Midsummer" },
+      { set: "c4" },
+      { unset: "dusk" },
+      { set: "night" },
+      { warp: { map: "lowfield.yard", x: 12, y: 9, dir: "up" } },
+      { fade: "in" },
+      { narrate: "Midsummer night, a few weeks after the Fair. The family sits up late in the yard, because it\u2019s the shortest night of the year and Tusker says it\u2019s bad luck to sleep through it." },
+      { narrate: "Hester has fallen asleep anyway, on Barnaby. Pip is at the bridge loft. Loin is happy." },
+      { narrate: "Stay out here with them as long as you want. When you\u2019re ready, sit down by Tusker." }
+    ],
+    // the night, from sitting down by Tusker: its own scene, saved as it starts
+    "c4.night": [
+      { set: "c4.sat" },
+      { warp: { map: "lowfield.yard", x: 12, y: 8, dir: "down" } },
+      { narrate: "You sit down in the grass with your back against his chair. He puts his hand on your head and leaves it there." },
+      { narrate: "Then the lights come up the lane." },
+      { say: "tusker", text: "Marjoram. Take Hester in.", mood: 0 },
+      // she goes round to Hester, picks her up, and carries her across the yard and in at the door
+      { camera: "marjoram.mid" },
+      { walk: "marjoram.mid", path: ["right", "right", "down"], toward: "hester.asleep" },
+      { leave: "hester.asleep" },
+      { look: "marjoram.mid", as: "marjoram.carry" },
+      { walk: "marjoram.mid", to: [[22, 5]], off: true },
+      // a moment inside, then back out of the same door and across to Tusker while the line's up
+      { wait: 0.8 },
+      { come: "marjoram.night", at: [22, 5], dir: "down" },
+      { camera: "marjoram.night" },
+      { walk: "marjoram.night", to: [[10, 8]], together: true, toward: "tusker.mid" },
+      { narrate: "Marjoram carries Hester into the house, still asleep, and puts her to bed, and bolts the door behind her as she comes back out to stand by Tusker." },
+      { wait: 0, walks: true },
+      { camera: null },
+      // the riders come up the lane and into the yard under a short fade, never by a cut
+      { set: "c4.hester.in" },
+      { fade: "out" },
+      { set: "c4.lights" },
+      { warp: { map: "lowfield.yard", x: 12, y: 8, dir: "down" } },
+      { camera: "tusker.mid+leader+marjoram.night" },
+      { fade: "in" },
+      { wait: 2.5 },
+      { narrate: "Twelve riders, in black, in the Hogfather\u2019s iron masks. No colours, no banners, no hurry." },
+      // he steps off his bike, to the side of it, as the line comes up, and turns back to the family
+      { walk: "leader", path: ["left"], together: true },
+      { narrate: "Their leader gets off his bike in the yard and takes his gloves off one finger at a time." },
+      { wait: 0, walks: true },
+      { face: "leader", dir: "up" },
+      { say: "leader", text: "The Family has come to collect.", mood: 0 },
+      { say: "tusker", text: "The fuck you have. That debt\u2019s paid. Get off my yard.", mood: 2 },
+      { say: "leader", text: "It is. Paid in full. I\u2019m not here for the debt.", mood: 0 },
+      { say: "leader", text: "I\u2019m here for the receipt.", mood: 2 },
+      { narrate: "Nobody in the family says anything. Marjoram doesn\u2019t look at the bike leaning against the barn." },
+      { narrate: "They put the fire under the scalding tub first." },
+      { narrate: "That\u2019s how Loin knows." },
+      { camera: null },
+      ...NIGHT2
+    ],
+    "c4.night.barn": FULL_NIGHT,
+    // round 22: two more checkpoints in the full version, Tusker from the door and Hester (add only: save keys)
+    "c4.night.tusker": FULL_TUSKER,
+    "c4.night.hester": NIGHT_HESTER,
+    "c4.night.hours": NIGHT_HOURS,
+    "c4.night.barnaby": NIGHT_BARNABY,
+    // round 23: one more, at the iron (add only: save keys)
+    "c4.night.iron": NIGHT_IRON,
+    // the morning after the night: a checkpoint of its own
+    "c4.dawn": DAWN,
+    "c4.night.end": NIGHT_END,
+    "c4.stove.night": [{ narrate: "Supper\u2019s pot, scraped clean. Hester scraped it, and then fell asleep." }],
+    "c4.boots.night": [{ narrate: "Nobody\u2019s boots. Everyone\u2019s out in the yard in theirs." }],
+    "c4.barnabybed.night": [{ narrate: "Nobody\u2019s in bed tonight. Barnaby\u2019s is made anyway." }],
+    "c4.hesterbed.night": [{ narrate: "Hester\u2019s bed, turned down for her. She\u2019ll be carried to it." }],
+    "c4.window.night": [{ narrate: "Out of the window: the lantern in the yard, and the four of them round it. The lane beyond, dark." }],
+    "c4.bed": [{ narrate: "Not tonight. Nobody sleeps tonight." }],
+    "c4.bed.after": [{ narrate: "You haven\u2019t slept in it. You sleep in the yard, where Coyle can find you." }],
+    "c4.stove": [{ narrate: "Cold. Nobody has lit it since. Supper\u2019s pot is still on it, scraped clean. Hester scraped it." }],
+    "c4.dresser": [{ narrate: "Twenty years of Tusker\u2019s race numbers on the back of the cupboard door. You leave them." }],
+    "c4.hesterbed": [{ narrate: "Hospital corners. The pigeon feather is still on the pillow." }],
+    "c4.barnabybed": [{ narrate: "Barnaby\u2019s bed, made. The training diary is under the pillow. You don\u2019t read it. You will, one day." }],
+    "c4.chair": [{ narrate: "His book, face down, keeping the page. Nobody will turn it now." }],
+    "c4.table": [{ narrate: "The table, scrubbed white. The end Tusker sat at." }],
+    "c4.boots": [{ narrate: "Your boots by the door, and the space beside them where the others stood." }],
+    "c4.window": [{ narrate: "Out of the window: the yard, and the barn, and the beans going uphill in rows, unpicked." }],
+    "c4.tub": [{ narrate: "The tub is on its side where somebody kicked it over. Coyle, probably. Nobody has righted it." }],
+    "c4.lantern": [{ narrate: "Mags lent it for the night. Moths have found it already." }],
+    "c4.lantern.lights": [{ narrate: "The lantern is still burning. The moths haven\u2019t noticed anything." }],
+    "c4.sheet": [{ narrate: "The sheet from the line, washed, and hung back on the line. Coyle did that too." }],
+    "c4.bracken.twice": [{ narrate: "Bracken\u2019s ears go up at something down the yard, and then down again. She doesn\u2019t look round." }],
+    "c4.bracken": [{ narrate: "Bracken lies across the barn door with her chin on her paws, looking down the yard toward the river. She lets you sit with her. She doesn\u2019t look at you, and she doesn\u2019t get off the door." }],
+    "c4.barn.bench": [{ narrate: "Barnaby\u2019s bench. THINGS LOIN HAS BROKEN. Two pages. Bracken growls if you touch it, so you don\u2019t." }],
+    "c4.barn.sacks": [{ narrate: "Bracken\u2019s bed. She hasn\u2019t slept in it. She sleeps at the door." }],
+    "c4.barn.rack": [{ narrate: "The rack by the door. Two of the long knives aren\u2019t on it." }],
+    "c4.barn.post": [{ narrate: "The post in the middle of the barn. The rope\u2019s gone. Somebody has cut it away and scrubbed the floor round the post, and you know who." }],
+    "c4.barn.ladder": [{ narrate: "The loft ladder. Hester\u2019s pigeons are quiet up there. Pip won\u2019t go up." }],
+    "c4.gate": [{ say: "tusker", text: "Where are you off to? Shortest night of the year. Nobody leaves the yard.", mood: 1 }, { warp: { map: "lowfield.yard", x: 15, y: 13, dir: "up" } }],
+    "c4.marjoram.2": [{ say: "marjoram", text: "You were a terrible baby. Loud. Loudest in the house, and that\u2019s saying something in this house.", mood: 1 }, { say: "marjoram", text: "Still are.", mood: 1 }],
+    "c4.marjoram.2.twice": [{ narrate: "Marjoram pulls her shawl round her and watches the lane. You stay where she can see you." }],
+    "c4.barnaby.2": [
+      { if: ["c1.pear.shared"], then: [{ say: "barnaby", text: "You gave me the big half of Ned\u2019s pear. I know you didn\u2019t mean to.", mood: 1 }, { say: "barnaby", text: "I\u2019m keeping it anyway." }], else: [{ say: "barnaby", text: "You ate Ned\u2019s pear. Behind the cart. I could see your ears.", mood: 1 }] }
+    ],
+    "c4.barnaby.2.twice": [{ narrate: "Barnaby\u2019s looking at the sky, getting light already at the edges. Hester snores on his arm." }],
+    "c4.hester.2": [{ narrate: "Hester turns over on Barnaby\u2019s arm and says, clearly, \u201CSLOW ONE\u201D, and goes on sleeping." }, { unset: "c4.h.1" }],
+    "c4.bike.ny.1": [{ narrate: "The ninth day. Coyle\u2019s bread is on the step. You eat some of it, which is new." }, { set: "c4.ny.2" }],
+    "c4.bike.ny.2": [{ narrate: "The tenth day. Pip sits on the handlebars and won\u2019t get off. She\u2019s ready. You\u2019re not. You\u2019re not going to be." }],
+    "c4.bike.ny.3": [{ narrate: "Not yet. Another day. Nobody counts them now. Pip has stopped getting off the handlebars; she sleeps there." }],
+    "c4.bike.night": [{ narrate: "Your bike, leaning against the barn. The crate\u2019s on the back, strapped down, with the mouse asleep in it on top of something flat." }],
+    "c4.tusker": [
+      { say: "tusker", text: "Shortest night of the year. Bad luck to sleep through it. Ask anyone.", mood: 1 },
+      { say: "tusker", text: "Your mother slept through one in \u201909 and that was the year of the flood. I\u2019m not saying. I\u2019m just saying.", mood: 0 },
+      { say: "marjoram", text: "Tusker." },
+      { set: "c4.tusker.asked" },
+      { run: "c4.tusker.choice" }
+    ],
+    "c4.tusker.again": [
+      { if: ["c4.t.1"], then: [{ say: "tusker", text: "Back again. Sit down, you\u2019re making the place look untidy.", mood: 1 }, { unset: "c4.t.1" }], else: [{ say: "tusker", text: "Still up? Good lad. Pull up some grass.", mood: 1 }, { set: "c4.t.1" }] },
+      { run: "c4.tusker.choice" }
+    ],
+    "c4.tusker.choice": [
+      { choice: ["Stay up a bit longer", "Sit down with them"], cancel: 0, then: [
+        [{ say: "tusker", text: "That\u2019s my boy.", mood: 1 }],
+        [{ run: "c4.night" }]
+      ] }
+    ],
+    "c4.marjoram": [{ say: "marjoram", text: "Go and put a jumper on. No, a proper one. It\u2019s on your bed. Midsummer\u2019s still a night.", mood: 1 }, { set: "c4.m.1" }, { set: "c4.jumper.told" }],
+    "c4.barnaby": [{ narrate: "Barnaby doesn\u2019t move. Hester is asleep on his arm and he\u2019d rather lose it." }, { say: "barnaby", text: "Halden\u2019s in the spring.", mood: 1 }, { say: "barnaby", text: "You\u2019ll come and watch." }, { say: "barnaby", text: "Bracken\u2019s off after something in the top field. She\u2019ll be back when she\u2019s caught it, or it\u2019s caught her." }, { set: "c4.b.1" }],
+    "c4.hester": [
+      { if: ["c2.hester.beaten"], then: [{ narrate: "Hester is asleep, with her mouth open, on Barnaby. She\u2019s muttering. It sounds like \u201Cmy chain slipped\u201D." }], else: [{ narrate: "Hester is asleep, with her mouth open, on Barnaby. She\u2019s muttering. It sounds like \u201Csix out of six\u201D." }] },
+      { set: "c4.h.1" }
+    ],
+    "c4.nothing": [{ narrate: "Iron. No eyes behind it you can see." }],
+    "c4.riderbike": [{ narrate: "One of their black bikes, lying in the grass by the fence where it went down. Its rider didn\u2019t ride away with the others. Nobody in Lowfield will touch it." }],
+    "c4.hooks": [{ narrate: "The hooks." }],
+    "c4.block": [{ narrate: "The block." }],
+    "c4.coyle.twice": [{ narrate: "Coyle sits with you a while. Neither of you says anything." }],
+    "c4.coyle": [{ say: "coyle", text: "...", mood: 2 }, { narrate: "Coyle comes every day. He doesn\u2019t say anything either. He brings bread, and leaves it, and takes yesterday\u2019s away untouched." }],
+    "c4.pip": [{ say: "pip", text: "...", mood: 0 }, { narrate: "Pip won\u2019t leave you. She sits where she can see you, and when you move, she moves." }],
+    "c4.grave.0": [{ narrate: "TUSKER. Somebody has scratched HALDEN CLASSIC under it, and then, under that, ROBBED." }],
+    "c4.grave.1": [{ narrate: "MARJORAM." }, { narrate: "Nothing else would be right. She\u2019d have said so." }],
+    "c4.grave.2": [{ narrate: "HESTER. There\u2019s a pigeon feather on it. There\u2019s a pigeon feather on it every morning." }],
+    "c4.grave.empty": [{ narrate: "BARNABY. There\u2019s nobody in this one. The river kept him." }],
+    "c4.bike": [
+      { if: ["c4.ny.1"], then: [{ narrate: "You wheel the bike away from the barn wall again. Crate and all." }], else: [{ narrate: "On the eighth day you wheel the bike away from the barn wall. Crate and all." }] },
+      { choice: ["Ride the road out (as long as you want)", "Not yet"], then: [
+        [{ narrate: "Down the lane, past the bend. Over the bridge, past the waystone, and up the valley road toward the Family. Pip rides on the handlebars as far as the bridge, and then flies on ahead." }, { ride: "c4.road" }],
+        // the week said once, then a day at a time to the tenth, then days that stop being counted
+        [{ if: ["c4.ny.3"], then: [{ run: "c4.bike.ny.3" }], else: [{ if: ["c4.ny.2"], then: [{ narrate: "Not yet." }, { set: "c4.ny.3" }, { run: "c4.bike.ny.2" }], else: [{ if: ["c4.ny.1"], then: [{ narrate: "Not yet." }, { run: "c4.bike.ny.1" }], else: [{ narrate: "Not yet. Tomorrow. It\u2019s been tomorrow for a week." }, { set: "c4.ny.1" }] }] }] }]
+      ] }
+    ],
+    "c4.road.done": [
+      { fade: "out" },
+      { narrate: "Old Coyle stands at the bridge and watches him go. He is the last person in Lowfield to see him for two years." },
+      { narrate: "Loin learns Barn Door." },
+      { set: "act1.done" },
+      { end: 1 }
+    ]
+  };
+
+  // ../CrankHog/src/core/campaign/world/chapter5.ts
+  var T6 = (art, walk) => ({ art, walk });
+  var SHELVES = [
+    { flag: "c5.shelf.halden", xs: [2, 3, 4], script: "c5.shelf.halden" },
+    { flag: "c5.shelf.pan", xs: [5, 6, 7], script: "c5.shelf.pan" },
+    { flag: "c5.shelf.sawtooth", xs: [8, 9, 10], script: "c5.shelf.sawtooth" },
+    { flag: "c5.shelf.valley", xs: [11, 12, 13], script: "c5.shelf.valley" }
+  ];
+  var LEDGER_HEAPS = [3, 7, 9, 11];
+  var NIGHT_IN_TOWN = ["c5.stew", "!c5.done"];
+  var DOORGUARD_SEATS = [11, 14, 16, 10, 17, 12];
+  var HAT_SPOTS = [
+    ...DOORGUARD_SEATS.map((x) => [x, ["c5.doorguard.left", `c5.doorguard.seat.${x}`, "!c5.done"]]),
+    [11, ["c5.doorguard.left", ...DOORGUARD_SEATS.map((x) => `!c5.doorguard.seat.${x}`), "!c5.done"]]
+  ];
+  var town2 = new Painter(34, 22, "g").rect(0, 0, 34, 1, "t").rect(0, 21, 34, 1, "t").rect(0, 0, 1, 22, "t").rect(33, 0, 1, 22, "t").rect(2, 2, 6, 2, "R").rect(2, 4, 6, 2, "H").set(3, 5, "W").set(6, 5, "d").rect(10, 2, 8, 2, "R").rect(10, 4, 8, 2, "H").set(11, 5, "W").set(14, 5, "W").set(16, 5, "W").set(13, 5, "D").rect(20, 2, 5, 2, "R").rect(20, 4, 5, 2, "H").set(21, 5, "W").set(23, 5, "d").rect(26, 2, 6, 2, "R").rect(26, 4, 6, 2, "H").set(27, 5, "W").set(31, 5, "W").set(29, 5, "D").set(8, 6, "s").set(32, 6, "s").set(15, 6, "s").rect(0, 9, 34, 2, "p").rect(2, 11, 15, 8, "c").set(4, 13, "M").set(5, 13, "M").set(8, 13, "M").set(9, 13, "M").set(12, 13, "M").set(13, 13, "M").set(9, 17, "o").rect(20, 11, 1, 11, "p").set(24, 14, "t").set(28, 16, "t").set(30, 12, "t").set(23, 18, "t").set(26, 19, "t").set(31, 18, "t").set(1, 7, "F").set(18, 7, "F").set(19, 8, "F").set(25, 7, "F");
+  var TOWN2 = {
+    id: "bramblecross.town",
+    name: "Bramblecross",
+    rows: town2.rows(),
+    legend: {
+      g: T6("grass", true),
+      t: T6("tree", false),
+      p: T6("path", true),
+      c: T6("cobble", true),
+      F: T6("flowers", true),
+      R: T6("roof", false),
+      H: T6("housewall", false),
+      W: T6("housewindow", false),
+      d: T6("shutdoor", false),
+      D: T6("housedoor", true),
+      M: T6("stall", false),
+      s: T6("sign", false),
+      o: T6("trough", false)
+    },
+    warps: [
+      // (three steps in off the bridge's east edge, so Gristle comes in straight behind him a length off, clear of the
+      // edge and of the way back over, as he does at every other exit)
+      { x: 0, y: 9, to: { map: "bramblecross.bridge", x: 20, y: 5, dir: "left" } },
+      { x: 0, y: 10, to: { map: "bramblecross.bridge", x: 20, y: 6, dir: "left" } },
+      // (two steps in, so Gristle comes in straight behind him a length off, clear of the door; the inn's table leaves
+      // room for only one, so there he stands just inside the door, straight behind Loin, until Loin moves off)
+      { x: 13, y: 5, to: { map: "bramblecross.counting", x: 7, y: 6, dir: "up" } },
+      { x: 29, y: 5, to: { map: "bramblecross.inn", x: 6, y: 6, dir: "up" } },
+      // three steps down the lane, so Gristle comes in behind him on the road, a length off and fully in sight, never in
+      // the gap in the tree line at the top of the screen
+      { x: 20, y: 21, to: { map: "bramblecross.ditch", x: 11, y: 3, dir: "down" } }
+    ],
+    npcs: [
+      // the Wardens' post: the sergeant on the step, Corin with his satchel
+      { id: "hollis", when: ["c5"], who: "warden", x: 4, y: 6, dir: "down", talk: [{ when: ["c5.done", "c5.hollis.morning.1"], script: "c5.hollis.again" }, { when: ["c5.done"], script: "c5.hollis" }, { when: ["c5.stew", "c5.hollis.1"], script: "c5.hollis.night" }, { when: ["c5.hollis.1"], script: "c5.hollis.again" }, { script: "c5.hollis" }] },
+      { id: "corin.town", when: ["c5"], who: "corin", x: 7, y: 7, dir: "left", talk: [{ when: ["c5.done"], script: "c5.corin.morning" }, { when: ["c5.stew", "c5.corin.1"], script: "c5.corin.night" }, { when: ["c5.corin.1"], script: "c5.corin.again" }, { script: "c5.corin" }] },
+      // in front of the counting house door, until he's moved
+      // (walked off down the street and back is a new visit: his first line for it again, not "Still here?")
+      { id: "doorguard", who: "doorguard", x: 13, y: 6, dir: "down", newVisitAfter: 3, when: ["!c5-counting-house.won"], talk: [{ when: ["c5-counting-house.lost"], script: "c5.doorguard.again" }, { script: "c5.doorguard" }] },
+      { id: "bryn", when: ["c5"], who: "bryn", x: 22, y: 6, dir: "down", talk: [{ when: ["c5.done", "c5.bread.morning"], script: "c5.bryn.morning.after" }, { when: ["c5.done"], script: "c5.bryn" }, { when: ["c5.stew", "c5.bread"], script: "c5.bryn.night" }, { when: ["c5.bread"], script: "c5.bryn.after" }, { script: "c5.bryn" }] },
+      { id: "pim", when: ["c5"], who: "pim", x: 18, y: 8, dir: "left", wander: 2, keepOff: [[13, 6], [20, 11]], talk: [{ when: ["c5.done"], script: "c5.pim.morning" }, { when: ["c5.stew", "c5.pim.1"], script: "c5.pim.night" }, { when: ["c5.pim.1"], script: "c5.pim.again" }, { script: "c5.pim" }] },
+      // the market, through which Brannock went first and Loin after him
+      { id: "ned.town", when: ["c5"], who: "ned", x: 6, y: 15, dir: "up", talk: [{ when: ["c5.done", "c5.pear"], script: "c5.ned.morning" }, { when: ["c5.stew", "c5.pear"], script: "c5.ned.night" }, { when: ["c5.pear"], script: "c5.ned.after" }, { script: "c5.ned" }] },
+      { id: "ama.town", when: ["c5"], who: "ama", x: 11, y: 15, dir: "up", talk: [{ when: ["c5.done", "c5.ama.1"], script: "c5.ama.morning" }, { when: ["c5.stew", "c5.ama.1"], script: "c5.ama.night" }, { when: ["c5.ama.1"], script: "c5.ama.again" }, { script: "c5.ama" }] }
+    ],
+    // what the chase left on the square, until the morning
+    decor: [
+      // (the middle one in the gutter over a stall, not over the gap between two, where Gristle waits with it
+      // behind his head)
+      ...[[5, 14], [8, 12], [14, 16]].map(([x, y]) => ({ who: "pears.gutter", x: x ?? 0, y: y ?? 0, when: ["c5", "!c5.done"] })),
+      // (the bolt by Ama's stall she folds up by nightfall: on the board under her shutters, as her night line says)
+      { who: "cloth.trodden", x: 12, y: 14, when: ["c5", "!c5.stew"] },
+      { who: "cloth.trodden", x: 7, y: 17, when: ["c5", "!c5.done"] },
+      // after the stew, the town shut up for the night as everyone's lines say: Ned's cart (the stall west of him) under
+      // its sheet, the other stalls shuttered, the bakery's window dark (never lit with the rest: DARK_WINDOWS)
+      ...[4, 5].map((x) => ({ who: "stall.sheeted", x, y: 13, when: NIGHT_IN_TOWN })),
+      ...[8, 9, 12, 13].map((x) => ({ who: "stall.shut", x, y: 13, when: NIGHT_IN_TOWN })),
+      { who: "window.dark", x: 21, y: 5, when: NIGHT_IN_TOWN },
+      // the door guard's hat, left on the bit of wall where he sat once he's gone (c5.doorguard.left), until the morning:
+      // on the seat he took (c5.doorguard.seat.<x>), or by the door on a save from before the seats were kept
+      // (in the way, as the ledger heaps are: lying at the wall's foot on its tile, and nobody stands on it,
+      // so nobody is ever seen wearing it; it lies flat, so nobody steps aside for it either: LOW_DECOR)
+      ...HAT_SPOTS.map(([x, when]) => ({ who: "hat.dropped", x, y: 6, block: true, when }))
+    ],
+    triggers: [
+      // the road on east goes up the Sawtooth: Chapter 6
+      ...[9, 10].flatMap((y) => [
+        { x: 33, y, script: "c5.east.later", when: ["c5.done"] },
+        { x: 33, y, script: "c5.east.dusk", when: ["c5.ledgers", "!c5.done"] },
+        { x: 33, y, script: "c5.east", when: ["!c5.ledgers"] }
+      ])
+    ],
+    things: [
+      { x: 8, y: 6, talk: [{ when: ["c5.done"], script: "c5.post.sign.morning" }, { script: "c5.post.sign" }] },
+      { x: 32, y: 6, talk: [{ script: "c5.inn.sign" }] },
+      { x: 15, y: 6, talk: [{ script: "c5.counting.sign" }] },
+      { x: 6, y: 5, talk: [{ when: ["c5.done"], script: "c5.post.door.morning" }, { script: "c5.post.door" }] },
+      { x: 23, y: 5, talk: [{ when: ["c5.done"], script: "c5.bakery.door.morning" }, { when: ["c5.stew"], script: "c5.bakery.door.stew" }, { when: ["c5.bread"], script: "c5.bakery.door.bread" }, { script: "c5.bakery.door" }] },
+      { x: 9, y: 17, talk: [{ script: "c5.trough" }] },
+      // each house's windows their own line (the Wardens' post, the counting house, the bakery, the Toll Gate)
+      ...[[3, "c5.window"], [11, "c5.window.counting"], [14, "c5.window.counting"], [16, "c5.window.counting"], [21, "c5.window.bakery"], [27, "c5.window.inn"], [31, "c5.window.inn"]].map(([x, script]) => ({ x, y: 5, talk: [
+        { when: ["c5.done"], script: "c5.window.morning" },
+        ...script === "c5.window.counting" ? [{ when: ["c5.ledgers"], script: "c5.window.counting.dusk" }] : [],
+        ...script === "c5.window.bakery" ? [{ when: ["c5.stew"], script: "c5.window.bakery.night" }] : [],
+        { script }
+      ] })),
+      ...[[4, 13], [5, 13], [8, 13], [9, 13], [12, 13], [13, 13]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c5.done"], script: "c5.stall.morning" }, { when: ["c5.stew"], script: "c5.stall.night" }, { script: "c5.stall" }] })),
+      // his hat, where it lies (over the window behind it, as the pears are over their stall)
+      // (one thing a tile: looked at from below or along the wall)
+      ...DOORGUARD_SEATS.map((x) => ({ x, y: 6, talk: HAT_SPOTS.filter(([at2]) => at2 === x).map(([, when]) => ({ when, script: "c5.hat" })) }))
+    ]
+  };
+  var counting = new Painter(16, 10, ".").rect(0, 0, 16, 1, "#").rect(0, 0, 1, 10, "#").rect(15, 0, 1, 10, "#").rect(0, 9, 16, 1, "#").set(4, 0, "w").set(11, 0, "w").rect(2, 1, 12, 1, "L").set(2, 1, "K").set(5, 1, "K").set(8, 1, "K").set(11, 1, "K").set(3, 1, "P").set(6, 1, "P").set(9, 1, "P").set(12, 1, "P").rect(5, 4, 3, 1, "T").set(14, 3, "S").set(14, 4, "S").rect(6, 6, 4, 2, "r").set(1, 6, "x").set(7, 9, "D").set(8, 9, "D");
+  var COUNTING = {
+    id: "bramblecross.counting",
+    name: "The counting house",
+    indoors: true,
+    rows: counting.rows(),
+    legend: {
+      "#": T6("wall", false),
+      w: T6("window", false),
+      ".": T6("floor", true),
+      r: T6("rug", true),
+      L: T6("shelf", false),
+      T: T6("table", false),
+      K: T6("shelf.bay", false),
+      P: T6("shelf.plaque", false),
+      c: T6("chair", false),
+      S: T6("pigeonholes", false),
+      x: T6("strongbox", false),
+      D: T6("door", true)
+    },
+    warps: [
+      // two steps out from the door, so Gristle comes out behind him and stands on the step, a length off, clear of the door
+      // (the first time out after the door guard's beaten, a line closing his thread: he's gone from the step; never
+      // the morning after, which a save from before the line came in could otherwise reach first)
+      ...[7, 8].map((x) => ({ x, y: 9, to: { map: "bramblecross.town", x: 13, y: 8, dir: "down" }, arrive: { script: "c5.doorguard.gone", when: ["c5-counting-house.won", "!c5.doorguard.gone", "!c5.done"] } }))
+    ],
+    npcs: [
+      // sat at his desk on his stool, the pen still in his hand, finishing his line: talked to across the desk
+      { id: "fell", who: "fell", x: 6, y: 3, dir: "down", keepsFacing: true, across: true, talk: [{ when: ["c5.done"], script: "c5.fell.morning" }, { when: ["c5.stew"], script: "c5.fell.bed" }, { when: ["c5.ledgers", "c5.fell.after.1"], script: "c5.fell.after.again" }, { when: ["c5.ledgers"], script: "c5.fell.after" }, { when: ["c5.shelf.any"], script: "c5.fell.again" }, { when: ["c5.fell.told"], script: "c5.fell.shelves.again" }, { when: ["c5.fell"], script: "c5.fell.shelves" }, { script: "c5.fell" }] }
+    ],
+    things: [
+      ...SHELVES.flatMap((s) => s.xs.map((x) => ({ x, y: 1, talk: [{ when: ["!c5.fell"], script: "c5.fell" }, { when: ["c5.done"], script: "c5.shelf.morning" }, { when: [s.flag], script: "c5.shelf.done" }, { script: s.script }] }))),
+      ...[5, 6, 7].map((x) => ({ x, y: 4, talk: [{ when: ["c5.done"], script: "c5.desk.morning" }, { when: ["c5.ledgers"], script: "c5.desk.after" }, { script: "c5.desk" }] })),
+      { x: 1, y: 6, talk: [{ when: ["c5.done"], script: "c5.strongbox.morning" }, { when: ["c5.ledgers"], script: "c5.strongbox.after" }, { script: "c5.strongbox" }] },
+      ...[3, 4].map((y) => ({ x: 14, y, talk: [{ when: ["c5.done"], script: "c5.cabinet.morning" }, { when: ["c5.ledgers"], script: "c5.cabinet.after" }, { script: "c5.cabinet" }] }))
+    ],
+    decor: [
+      // the desk Loin split; each shelf's ledgers on the floor in front of it once searched; the hour he tore the room
+      // apart (the strongbox forced, ledgers everywhere); all put back by the morning
+      // (a stool, no back: nothing over his head)
+      { who: "stool", x: 6, y: 3, dir: "down", block: true },
+      // (split at the blow; a save from before the blow's flag has it from the end of the scene)
+      { who: "desk.split", x: 6, y: 4, when: ["c5.desk.split"] },
+      { who: "desk.split", x: 6, y: 4, when: ["c5.fell", "!c5.desk.split"] },
+      // (at the foot of the shelves, up against them, so Loin searching stands in front of the heap, never in it; and
+      // gaps in the bay itself where its ledgers came out)
+      // (the Pan's off its middle, which is over Fell's head at the desk)
+      // (a row out from the shelves, never on the tiles in front of them where Loin reads and Gristle stands, and in the
+      // way: nobody stands on a heap of ledgers)
+      ...SHELVES.map((sh, i) => ({ who: ["ledgers.floor", "ledgers.floor.2", "ledgers.floor.3"][i % 3] ?? "ledgers.floor", x: LEDGER_HEAPS[i] ?? sh.xs[1], y: 3, block: true, when: [sh.flag, "!c5.done"] })),
+      ...SHELVES.flatMap((sh, i) => sh.xs.map((x, k) => ({ who: `shelf.gaps.${(i + k) % 3 + 1}`, x, y: 1, when: [sh.flag, "!c5.done"] }))),
+      { who: "strongbox.open", x: 1, y: 6, when: ["c5.ledgers", "!c5.done"] },
+      ...[[3, 5, "ledgers.floor.3"], [11, 6, "ledgers.floor"], [12, 3, "ledgers.floor.pile"], [4, 8, "ledgers.floor.3"], [9, 7, "ledgers.floor.pile"]].map(([x, y, who]) => ({ who, x, y, dir: x % 2 ? "right" : "down", block: true, when: ["c5.ledgers", "!c5.done"] }))
+    ]
+  };
+  var inn = new Painter(14, 9, ".").rect(0, 0, 14, 1, "#").rect(0, 0, 1, 9, "#").rect(13, 0, 1, 9, "#").rect(0, 8, 14, 1, "#").set(3, 0, "w").set(10, 0, "w").set(6, 1, "s").set(7, 1, "s").rect(1, 3, 4, 1, "T").set(4, 2, "T").set(4, 1, "T").rect(6, 5, 2, 1, "T").set(5, 5, "c").set(8, 5, "c").set(12, 1, "b").set(12, 2, "b").rect(9, 2, 2, 1, "r").set(6, 8, "D").set(7, 8, "D");
+  var INN = {
+    id: "bramblecross.inn",
+    name: "The Toll Gate",
+    indoors: true,
+    rows: inn.rows(),
+    legend: {
+      "#": T6("wall", false),
+      w: T6("window", false),
+      ".": T6("floor", true),
+      r: T6("rug", true),
+      s: T6("stove", false),
+      T: T6("table", false),
+      c: T6("chair", false),
+      b: T6("bed", false),
+      D: T6("door", true)
+    },
+    warps: [
+      // (two steps out, as from the counting house: Gristle stands in front of the door, never in it)
+      { x: 6, y: 8, to: { map: "bramblecross.town", x: 29, y: 8, dir: "down" } },
+      { x: 7, y: 8, to: { map: "bramblecross.town", x: 29, y: 8, dir: "down" } }
+    ],
+    npcs: [
+      { id: "wenna", who: "wenna", x: 2, y: 2, dir: "down", across: true, talk: [{ when: ["c5.done"], script: "c5.wenna.morning" }, { when: ["c5.stew"], script: "c5.wenna.after" }, { when: ["c5.ledgers"], script: "c5.wenna.stew" }, { when: ["c5.wenna.1"], script: "c5.wenna.again" }, { script: "c5.wenna" }] },
+      { id: "jem", who: "jem", x: 9, y: 4, dir: "left", when: ["!c5.done"], talk: [{ when: ["c5.jem.1"], script: "c5.jem.again" }, { script: "c5.jem" }] }
+    ],
+    things: [
+      ...[1, 2].map((y) => ({ x: 12, y, talk: [{ when: ["c5.done"], script: "c5.bed.morning" }, { when: ["c5.stew"], script: "c5.sleep" }, { when: ["c5.ledgers"], script: "c5.bed.wenna" }, { script: "c5.bed.notyet" }] })),
+      ...[6, 7].map((x) => ({ x, y: 1, talk: [{ script: "c5.hearth" }] })),
+      ...[6, 7].map((x) => ({ x, y: 5, talk: [{ script: "c5.inn.table" }] })),
+      // the bar's end, up to the back wall (its front is Wenna's: she answers across it)
+      ...[1, 2, 3].map((y) => ({ x: 4, y, talk: [{ script: "c5.inn.bar" }] })),
+      ...[3, 10].map((x) => ({ x, y: 0, talk: [{ when: ["c5.done"], script: "c5.inn.window.morning" }, { when: ["c5.ledgers"], script: "c5.inn.window" }, { script: "c5.inn.window.day" }] }))
+    ]
+  };
+  var ditch = new Painter(24, 16, "g").rect(0, 0, 24, 1, "t").rect(0, 15, 24, 1, "t").rect(0, 0, 1, 16, "t").rect(23, 0, 1, 16, "t").rect(19, 0, 4, 15, "~").rect(10, 1, 1, 8, "h").rect(13, 1, 1, 8, "h").rect(11, 0, 2, 12, "p").rect(8, 12, 8, 2, "x").set(3, 3, "t").set(6, 6, "t").set(2, 10, "t").set(16, 4, "t").set(17, 9, "t").set(4, 13, "t").set(5, 2, "F").set(15, 7, "F").set(7, 11, "F").set(17, 13, "F");
+  var DITCH = {
+    id: "bramblecross.ditch",
+    name: "The river road",
+    rows: ditch.rows(),
+    legend: {
+      g: T6("grass", true),
+      t: T6("tree", false),
+      p: T6("path", true),
+      h: T6("hedge", false),
+      "~": T6("water", false),
+      x: T6("ditch", true),
+      F: T6("flowers", true)
+    },
+    warps: [
+      // (three steps up the river road, so Gristle comes in behind him on it, clear of the screen's bottom edge)
+      { x: 11, y: 0, to: { map: "bramblecross.town", x: 20, y: 18, dir: "up" } },
+      { x: 12, y: 0, to: { map: "bramblecross.town", x: 20, y: 18, dir: "up" } }
+    ],
+    npcs: [
+      { id: "brannock.ditch", who: "brannock.down.asleep", x: 12, y: 12, dir: "down", keepsFacing: true, when: ["c5-brannock.won", "!c5.choice"], talk: [{ script: "c5.ditch.brannock" }] },
+      { id: "gristle.ditch", who: "gristle", x: 13, y: 12, dir: "left", keepsFacing: true, when: ["c5-brannock.won", "!gristle"], talk: [{ when: ["c5.unclipped"], script: "c5.gristle.stays" }, { script: "c5.ditch.gristle" }] }
+    ],
+    decor: [{ who: "bike.rider.down", x: 9, y: 12, dir: "left", when: ["c5-brannock.won"], block: true, dy: 4 }],
+    triggers: [
+      // a mile up the road
+      { x: 11, y: 3, script: "c5.gristle.follows", when: ["c5.unclipped", "!gristle"] },
+      { x: 12, y: 3, script: "c5.gristle.follows", when: ["c5.unclipped", "!gristle"] }
+    ],
+    things: [
+      { x: 9, y: 12, talk: [{ script: "c5.ditch.bike" }] },
+      ...[8, 10, 11, 12, 13, 14, 15].map((x) => ({ x, y: 13, talk: [{ script: "c5.ditch.stones" }] }))
+    ]
+  };
+  var BEFORE_DOGS = ["c5", "!c5-toll-dogs.won"];
+  var CHAPTER5_ADDS = {
+    "bramblecross.bridge": {
+      npcs: [
+        // Brannock's yard dogs, loose on the road where it comes down to the bridge
+        { id: "yarddog.1", who: "yarddog", x: 6, y: 5, dir: "left", when: BEFORE_DOGS, talk: [{ script: "c5.dogs.look" }] },
+        { id: "yarddog.2", who: "yarddog", x: 6, y: 6, dir: "left", when: BEFORE_DOGS, talk: [{ script: "c5.dogs.look" }] },
+        // his two toll-riders, across the far end of the bridge, so nobody gets by without paying
+        // one at the end of the bridge, one a length behind him on the road: never stacked into one two-headed rider
+        { id: "tollrider.1", who: "tollrider", x: 13, y: 6, dir: "left", when: ["c5", "!c5-toll-riders.won"], talk: [{ script: "c5.tollrider" }] },
+        { id: "tollrider.2", who: "tollrider", x: 14, y: 5, dir: "left", when: ["c5", "!c5-toll-riders.won"], talk: [{ script: "c5.tollrider" }] },
+        // Quill, by the sign, writing it down
+        { id: "quill.c5", who: "quill", x: 8, y: 4, dir: "down", when: ["c5"], talk: [{ when: ["c5.done"], script: "c5.quill.morning" }, { when: ["c5.quill.after.1"], script: "c5.quill.after.again" }, { when: ["c5-brannock.won"], script: "c5.quill.after" }, { when: ["c5.quill.1"], script: "c5.quill.again" }, { script: "c5.quill" }] }
+      ],
+      talk: {
+        brannock: [{ when: ["c5", "c5-toll-riders.won"], script: "c5.brannock.again" }, { when: ["c5", "c5.brannock.asked"], script: "c5.brannock.asked" }, { when: ["c5"], script: "c5.brannock" }],
+        gristle: [{ when: ["c5"], script: "c5.gristle.bridge" }]
+      },
+      hide: { brannock: ["!c5-brannock.won"], gristle: ["!c5-brannock.won"] },
+      triggers: [
+        // the dogs meet him wherever he comes down to the river
+        ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((y) => ({ x: 4, y, script: "c5.dogs", when: BEFORE_DOGS })),
+        // not home: there's nothing there
+        ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((y) => ({ x: 0, y, script: "c5.west", when: ["c5"] })),
+        // over the bridge, once it's his to cross; until then, not round Brannock (and never Act I's road on to Halden)
+        { x: 23, y: 5, script: "c5.to.town", when: ["c5-brannock.won"] },
+        { x: 23, y: 6, script: "c5.to.town", when: ["c5-brannock.won"] },
+        ...[5, 6].flatMap((y) => [{ x: 13, y, script: "c5.not.round", when: ["c5", "!c5-brannock.won"] }, { x: 23, y, script: "c5.not.round", when: ["c5", "!c5-brannock.won"] }]),
+        ...[4, 7, 9, 10].map((y) => ({ x: 23, y, script: "c5.east.edge", when: ["c5"] })),
+        { x: 17, y: 10, script: "c5.south", when: ["c5"] }
+      ],
+      things: [
+        { x: 7, y: 3, talk: [{ when: ["c5-brannock.won"], script: "c5.sign.after" }, { when: ["c5"], script: "c5.sign" }] },
+        ...[16, 22].map((x) => ({ x, y: 3, talk: [{ when: ["c5", "c5-brannock.won"], script: "c5.market.window.after" }, { when: ["c5"], script: "c5.market.window" }] })),
+        ...[[19, 8], [20, 8], [22, 8], [23, 8], [19, 10], [20, 10]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, talk: [{ when: ["c5", "c5.done"], script: "c5.stall.bridge.morning" }, { when: ["c5", "c5-brannock.won"], script: "c5.stall.bridge.after" }, { when: ["c5"], script: "c5.stall.bridge" }] }))
+      ]
+    }
+  };
+  var ALL_SHELVES = SHELVES.map((s) => s.flag);
+  var CHAPTER5_SCRIPTS = {
+    // from the end of Act I's card
+    "c5.open": [
+      { chapter: 5, title: "The bridge" },
+      { set: "c5" },
+      { warp: { map: "bramblecross.bridge", x: 1, y: 5, dir: "right" } },
+      { checkpoint: true },
+      { fade: "in" },
+      { narrate: "Eight days up the valley road and back down it, the long way round, sleeping in hedges. He hasn\u2019t eaten properly since the barn, and he doesn\u2019t notice." },
+      { narrate: "Pip flew on ahead from the bridge the day he left, and was waiting for him at the top of the valley. She walks at his heel now, and won\u2019t look at him. The field mouse hasn\u2019t come out of the crate since Lowfield." },
+      { narrate: "Bramblecross, on market day. The toll is still on the bridge. So is Brannock." }
+    ],
+    "c5.west": [{ narrate: "Back down the valley is Lowfield. There\u2019s nothing there now but what he left in the top field." }, { back: true }],
+    "c5.east.edge": [{ narrate: "Houses, and the backs of the market. The way into town is the road, over the bridge." }, { back: true }],
+    "c5.south": [{ narrate: "The path down to the water. Loin isn\u2019t here for the river." }, { back: true }],
+    "c5.not.round": [
+      { narrate: "Brannock lets the chain swing out across the planks in front of the wheel, and Gristle\u2019s head comes up. Nobody crosses this bridge round Brannock. Through him, or not at all." },
+      { back: true }
+    ],
+    // (two steps in off the edge, so Gristle comes in behind him a length off, not at the screen's edge)
+    "c5.to.town": [{ warp: { map: "bramblecross.town", x: 3, y: 9, dir: "right" } }],
+    "c5.sign": [{ narrate: "BRAMBLECROSS. BRIDGE TOLL BY ORDER OF THE FAMILY. Somebody\u2019s word under it, the one Marjoram would clip you for, has been painted over. Someone\u2019s painted it back." }],
+    "c5.sign.after": [{ narrate: "BRIDGE TOLL BY ORDER OF THE FAMILY. Quill has drawn a line through TOLL in ink, very neatly, with a ruler." }],
+    "c5.market.window": [{ narrate: "Shutters, Family gold. Everybody behind them is watching the bridge." }],
+    "c5.stall.bridge": [{ narrate: "Nobody\u2019s selling. Everybody on the market side has found a reason to stand still and look at the bridge." }],
+    "c5.stall.bridge.after": [{ narrate: "Somebody\u2019s selling again. Nobody\u2019s charging a toll to get to them. People keep stopping on the planks, just to stand there." }],
+    "c5.stall.bridge.morning": [{ narrate: "Market\u2019s up early. Half of it is talking about the bridge, and stops when it sees who\u2019s come back over it." }],
+    "c5.market.window.after": [{ narrate: "The shutters are open again. The faces behind them are watching Loin now, not the bridge." }],
+    /* the dogs */
+    "c5.dogs": [
+      { if: ["c5-toll-dogs.lost"], then: [
+        { narrate: "The dogs are back across the road, sitting, as if nothing happened." }
+      ], else: [{ if: ["c5.dogs.met"], then: [
+        { narrate: "The dogs are still across the road, shoulder to shoulder, where they were. They haven\u2019t moved an inch." }
+      ], else: [
+        { narrate: "Two of Brannock\u2019s yard dogs come off the river bank and plant themselves across the road, shoulder to shoulder, hackles up. They don\u2019t bark. They\u2019ve been taught not to." },
+        { narrate: "Brindle, heavy in the jaw, a ring of brass on each collar. Family dogs." },
+        { say: "pip", text: "...", mood: 0 },
+        { set: "c5.dogs.met" }
+      ] }] },
+      { narrate: "Yard dogs are sprinters: all teeth, then nothing left. Pip and the mouse spin, and a spinner goes round a sprinter. Let them blow up, then hit." },
+      { choice: ["Send your pets in", "Back off"], then: [
+        [{ run: "c5.dogs.go" }],
+        [{ narrate: "The dogs watch him go back up the road. They don\u2019t follow. They don\u2019t need to." }, { back: true }]
+      ] }
+    ],
+    "c5.dogs.go": [{ checkpoint: true }, { fight: "c5-toll-dogs", phase: 1 }],
+    "c5.dogs.look": [{ narrate: "Brindle, heavy in the jaw, a ring of brass on each collar. Family dogs." }],
+    "c5-toll-dogs.after": [
+      { if: ["c5-toll-dogs.won"], then: [
+        { narrate: "The first dog goes off up the bank with its tail between its legs. The second thinks better of it, and goes the other way." },
+        { walk: "yarddog.1", path: ["up", "up", "up", "up"], together: true, off: true },
+        { walk: "yarddog.2", path: ["down", "down", "down", "down", "down"], off: true },
+        { narrate: "Pip and the field mouse go up a level each." },
+        { say: "brannock", text: "Oi. OI. Those are my dogs.", mood: 1 }
+      ], else: [
+        { narrate: "The dogs run Pip into the hedge and the mouse back into the crate, and trot back to their places in the road." },
+        { narrate: "Up on the bridge Brannock is laughing. You can try again." },
+        { back: true }
+      ] }
+    ],
+    /* Quill */
+    "c5.quill": [
+      { say: "quill", text: "Loin? From Lowfield? We heard. I\u2019m so... we all heard.", mood: 0 },
+      { if: ["c5-brannock.p1.won"], then: [
+        { say: "quill", text: "Don\u2019t. I saw Gristle go down, and it doesn\u2019t matter. He\u2019s still got the Family behind him.", mood: 0 }
+      ], else: [{ if: ["c5-toll-riders.won"], then: [
+        { say: "quill", text: "Don\u2019t. I saw the riders go in the river, and it doesn\u2019t matter. He\u2019s still got Gristle, and he\u2019s got the Family behind him.", mood: 0 }
+      ], else: [{ if: ["c5-toll-dogs.won"], then: [
+        { say: "quill", text: "Don\u2019t. Whatever you\u2019re going to do. The dogs were the easy part. He\u2019s got the riders, and he\u2019s got the Family behind him.", mood: 0 }
+      ], else: [
+        { say: "quill", text: "Don\u2019t. Whatever you\u2019re going to do. He\u2019s got the riders and the dogs and he\u2019s got the Family behind him.", mood: 0 }
+      ] }] }] },
+      { say: "loin", text: "Write it down." },
+      { set: "c5.quill.1" }
+    ],
+    "c5.quill.again": [{ narrate: "Quill opens his book, and looks at the page, and doesn\u2019t write anything. His hand\u2019s shaking." }],
+    "c5.quill.after": [
+      { say: "quill", text: "I wrote it all down. The bridge, the market, the road. Every word.", mood: 0 },
+      { say: "quill", text: "I\u2019m not going to send it anywhere.", mood: 0 },
+      { set: "c5.quill.after.1" }
+    ],
+    "c5.quill.morning": [{ narrate: "Quill\u2019s book is shut, and tied with string. He nods at the bridge, at the people crossing it and nobody taking their pennies." }],
+    "c5.quill.morning.twice": [{ narrate: "Quill has put his pencil behind his ear, and leaves it there." }],
+    "c5.quill.after.again": [{ narrate: "Quill has torn the pages out of his book and is folding them very small, as if small enough would make them go away." }],
+    /* the bridge */
+    "c5.tollrider": [
+      { if: ["c5.tollrider.1"], then: [
+        { narrate: "The toll-rider taps the chain wrapped round his bars, and nods at Brannock. He\u2019s said it once." }
+      ], else: [{ say: "tollrider", text: "Penny a wheel. Pay the man, or turn round.", mood: 0 }, { set: "c5.tollrider.1" }] }
+    ],
+    "c5.gristle.bridge": [
+      { if: ["c5-brannock.p1.won"], then: [
+        { narrate: "Gristle is back up on the end of his chain, slower about it than he was. He isn\u2019t looking at Loin\u2019s face. He\u2019s looking at the mark on his shoulder." }
+      ], else: [
+        { narrate: "Gristle is standing up on the end of his chain. He isn\u2019t looking at Loin\u2019s face. He\u2019s looking at the mark on his shoulder." }
+      ] },
+      { say: "gristle", text: "...", mood: 2 }
+    ],
+    // talked to again on the same visit
+    "c5.gristle.bridge.twice": [
+      { if: ["c5-brannock.p1.won"], then: [
+        { narrate: "Gristle hasn\u2019t moved, except to breathe, and that\u2019s slower than it was. His eyes haven\u2019t moved either." }
+      ], else: [
+        { narrate: "Gristle hasn\u2019t moved. His eyes haven\u2019t moved either. The chain hasn\u2019t gone slack once." }
+      ] }
+    ],
+    "c5.brannock": [
+      { say: "brannock", text: "Toll. Penny a wheel, and you\u2019ve got two.", mood: 0 },
+      { say: "brannock", text: "Christ, look at the state of you. Where\u2019d you sleep, a ditch?", mood: 2 },
+      { narrate: "Loin doesn\u2019t answer. He doesn\u2019t get off the bike. He\u2019s looking at the chain in Brannock\u2019s fist." },
+      { set: "c5.brannock.asked" },
+      { run: "c5.brannock.choice" }
+    ],
+    "c5.brannock.asked": [{ say: "brannock", text: "You again. It\u2019s two pennies now, like I said. Two, or piss off back where you came from.", mood: 0 }, { set: "c5.brannock.two" }, { run: "c5.brannock.choice" }],
+    "c5.brannock.choice": [
+      { choice: ["Go through him (his toll-riders, then Gristle, then Brannock himself, live on the bike)", "Not yet"], then: [
+        [
+          { say: "brannock", text: "Lads.", mood: 1 },
+          // he comes at Loin wherever Loin stands: up the planks to his face from below, or beside him on the lower lane
+          // (beside him on the lower lane, a length to his left, never in front of him or under Brannock)
+          { walk: "tollrider.1", to: [[9, 6], [10, 6], [11, 6], [12, 6]], together: true, toward: "loin" },
+          { wait: 0.4, walks: true },
+          { run: "c5.riders.go" }
+        ],
+        [{ if: ["c5.brannock.two"], then: [
+          { say: "brannock", text: "Thought not. Two pennies. It won\u2019t be cheaper tomorrow.", mood: 2 }
+        ], else: [
+          { say: "brannock", text: "Thought not. Next time it\u2019s two.", mood: 2 },
+          { set: "c5.brannock.two" }
+        ] }]
+      ] }
+    ],
+    "c5.riders.go": [
+      { checkpoint: true },
+      { narrate: "The first toll-rider comes at him off the bridge, standing on the pedals, laughing." },
+      { fight: "c5-toll-riders", phase: 2 }
+    ],
+    "c5-toll-riders.after": [
+      { if: ["c5-toll-riders.won"], then: [
+        { narrate: "The first one goes off the end of the bridge and down the bank into the river, bike and all. The second remembers he\u2019s needed at home." },
+        { walk: "tollrider.2", path: ["right", "right", "right", "right", "right"], together: true, off: true },
+        { walk: "tollrider.1", to: [[13, 7]], path: ["down", "down"], off: true },
+        { say: "brannock", text: "...Right.", mood: 1 },
+        { narrate: "Brannock lets the chain out to its full length." },
+        { run: "c5.gristle.in" }
+      ], else: [
+        { narrate: "They put him on the planks of the bridge and stand on his hands for a bit. Brannock doesn\u2019t even get up." },
+        { say: "brannock", text: "Two pennies, next time.", mood: 2 },
+        { set: "c5.brannock.two" },
+        // and the rider goes back to his place at the end of the bridge
+        { walk: "tollrider.1", to: [[13, 6]] },
+        { face: "tollrider.1", dir: "left" },
+        { narrate: "You can go again. They aren\u2019t going anywhere. Neither is he." }
+      ] }
+    ],
+    "c5.gristle.in": [
+      { checkpoint: true },
+      { narrate: "Gristle comes off the bridge at your pets with his head down. He doesn\u2019t make a sound." },
+      { narrate: "A razorback climbs: he digs in and grinds, and a spinner just glances off him. Push on is Diesel, and Diesel wears a climber down." },
+      { fight: "c5-brannock", phase: 1 }
+    ],
+    "c5-brannock.p1": [
+      { if: ["c5-brannock.p1.won"], then: [
+        { narrate: "Gristle goes down on the planks and stays down, breathing hard. He looks up at Brannock as if he\u2019s waiting to be told what for." }
+      ], else: [
+        { narrate: "Gristle stands over your pets until they stop moving, then goes back to Brannock\u2019s boot. He\u2019ll be at his wheel." }
+      ] },
+      { say: "brannock", text: "Go on, then, bean boy. Catch me.", mood: 2 },
+      { narrate: "Brannock gets on his bike. He goes hard at once, three times, trying to break you early. Then he sits on your wheel and talks." },
+      { fight: "c5-brannock", phase: 2 }
+    ],
+    "c5.brannock.again": [
+      { say: "brannock", text: "Back for more? It\u2019s two pennies now. Three for the pigeon.", mood: 2 },
+      { choice: ["Go again (Brannock, live on the bike)", "Not yet"], then: [
+        [{ narrate: "Brannock gets on his bike, grinning." }, { fight: "c5-brannock", phase: 2 }],
+        [{ say: "brannock", text: "Take your time. I\u2019m not going anywhere.", mood: 0 }]
+      ] }
+    ],
+    "c5-brannock.after": [
+      { if: ["c5-brannock.won"], then: [
+        { narrate: "He can\u2019t hold it. Loin chases him off the bridge and through the market, through Ned\u2019s pears and Ama\u2019s bolts of cloth, up the river road past the last houses, and down the other side." },
+        { narrate: "At the bottom of the hill Brannock looks back once, and Loin\u2019s there, on his wheel, where he\u2019s been the whole way." },
+        { narrate: "Brannock goes into the ditch with his bike on top of him." },
+        { fade: "out" },
+        { warp: { map: "bramblecross.ditch", x: 12, y: 11, dir: "down" } },
+        { run: "c5.ditch" }
+      ], else: [
+        // (out of the fight to black, and in on the road where he lands, so the line is said over what it says)
+        { fade: "out" },
+        { warp: { map: "bramblecross.bridge", x: 7, y: 6, dir: "right" } },
+        { fade: "in" },
+        { narrate: "He drops Loin in the road at the foot of the bridge and freewheels back up onto the planks, laughing, and takes a penny off a woman with a goose while Loin\u2019s still getting his breath." },
+        { say: "brannock", text: "Toll\u2019s gone up.", mood: 2 },
+        { if: ["c5-brannock.p1.won"], then: [
+          { narrate: "He\u2019s back on the bridge. So is Gristle, up on his feet again. You can go again." }
+        ], else: [
+          { narrate: "He\u2019s back on the bridge, with Gristle at his boot. You can go again." }
+        ] }
+      ] }
+    ],
+    /* the ditch */
+    "c5.ditch": [
+      { checkpoint: true },
+      { fade: "in" },
+      { narrate: "Loin gets off his bike." },
+      { narrate: "He doesn\u2019t remember deciding to. He remembers the stones, and the noise, and that he doesn\u2019t stop when Brannock starts screaming." },
+      { narrate: "He breaks Brannock\u2019s hands on the stones, the right and then the left, so he\u2019ll never hold a toll chain again." },
+      { say: "brannock.down", text: "You mad little bastard. You mad little fucking...", mood: 1 },
+      { say: "brannock.down", text: "What did I do? What the fuck did I DO?", mood: 1 },
+      { say: "loin", text: "Lowfield.", mood: 2 },
+      { say: "brannock.down", text: "What? The beans? The bean farm? I took a penny off you! I took a fucking PENNY off you!", mood: 2 },
+      { narrate: "He\u2019s crying. He\u2019s never heard of it. He says so, over and over, and Loin watches him cry and doesn\u2019t believe a word of it." },
+      { run: "c5.ditch.gristle" }
+    ],
+    "c5.ditch.gristle": [
+      { narrate: "Gristle has come down into the ditch. He stands over his master for a long moment." },
+      { narrate: "Then he looks at Loin." },
+      { say: "gristle", text: "...", mood: 1 },
+      { narrate: "The chain runs from his collar to Brannock\u2019s belt. Four years of it. Loin unclips it, and lets it drop in the water." },
+      { set: "c5.unclipped" },
+      { narrate: "Gristle doesn\u2019t move." },
+      { run: "c5.ditch.choice" }
+    ],
+    "c5.ditch.brannock": [{ run: "c5.ditch.choice" }],
+    "c5.ditch.choice": [
+      // the three of them framed to the left of the answers' box, above the question's
+      { camera: "brannock.ditch+gristle.ditch" },
+      { narrate: "Nobody on this road is going to stop him. Up the hill to the Wardens, or let him go, or finish it here." },
+      { choice: [
+        "The Wardens. He lives.",
+        "Let him go. He lives.",
+        "Finish him. He dies."
+      ], cancel: null, then: [
+        [
+          { set: "c5.choice" },
+          { set: "c5.brannock.wardens" },
+          { narrate: "Corin Vale, the Wardens\u2019 post rider, comes down the river road on his round twenty minutes later and finds the two of them." },
+          { narrate: "He looks at Brannock\u2019s hands for a long time. Then he puts him across his saddle and walks him up the hill to the post, and doesn\u2019t ask Loin a single question." },
+          { fade: "out" },
+          { leave: "brannock.ditch" },
+          { fade: "in" }
+        ],
+        [
+          { set: "c5.choice" },
+          { set: "c5.brannock.free" },
+          { narrate: "Loin lets him go. Brannock gets up onto his knees, his hands held to his chest like two dead birds, and goes off along the river on foot, the long way, away from Bramblecross." },
+          { narrate: "He doesn\u2019t look back. Nobody in the valley will ever pay him a toll again." },
+          { fade: "out" },
+          { leave: "brannock.ditch" },
+          { fade: "in" }
+        ],
+        [
+          { set: "c5.choice" },
+          { set: "c5.brannock.dead" },
+          { narrate: "Loin finishes it. It doesn\u2019t take long, and it isn\u2019t clean, and Gristle watches all of it." },
+          { narrate: "He rolls the body into the river, and the current takes it round the bend." },
+          { narrate: "The river can have what\u2019s left. He hears himself think it before he knows he\u2019s going to. He\u2019s heard someone say it before." },
+          { fade: "out" },
+          { leave: "brannock.ditch" },
+          { fade: "in" }
+        ]
+      ] },
+      { camera: null },
+      { narrate: "Loin learns The Ditch and Toll Chain." },
+      { narrate: "Gristle is still standing in the ditch when Loin turns for the road. He doesn\u2019t follow." }
+    ],
+    "c5.gristle.stays": [{ narrate: "Gristle looks at the water where the chain went in. He doesn\u2019t look up." }, { say: "gristle", text: "...", mood: 1 }],
+    "c5.gristle.stays.twice": [{ narrate: "Gristle is still watching the water. The water isn\u2019t doing anything." }],
+    "c5.ditch.bike": [{ narrate: "Brannock\u2019s bike, in the ditch, its front wheel folded in half. Family black. Gold on the head tube, where the paint isn\u2019t scraped off." }],
+    "c5.ditch.stones": [{ narrate: "Stones. Some of them are darker than the others." }],
+    "c5.gristle.follows": [
+      { narrate: "A mile up the road, there\u2019s a sound behind him. Hooves on the stones, not hurrying." },
+      // up the road from the ditch into sight, to a couple of lengths back, and Loin turns round to him
+      { walk: "gristle.ditch", to: [[11, 5], [12, 5]], toward: "loin" },
+      { narrate: "Gristle. He stops when Loin stops, a few lengths back, and looks at him as if Loin\u2019s the one who\u2019s late." },
+      { say: "gristle", text: "...", mood: 1 },
+      { set: "gristle" },
+      { narrate: "Gristle walks with you now. Nobody told him to. Pip gets up on Loin\u2019s shoulder, as far from him as she can get, and stays there." }
+    ],
+    // (talked to close, he takes a length back as the line ends; at his length, he stays where he is)
+    "c5.gristle.with": [{ say: "gristle", text: "...", mood: 1 }, { narrate: "Gristle keeps a length back from Loin wherever there\u2019s room for one, and takes it back whenever Loin closes it. When Loin stops, he stops. He hasn\u2019t taken his eyes off the brand." }, { set: "c5.gristle.with.1" }],
+    "c5.gristle.with.again": [{ narrate: "Gristle looks at the brand. Then at Loin. Then at the brand." }],
+    "c5.gristle.with.again.twice": [{ narrate: "Gristle glances back the way they came, the way he used to watch the bridge for Brannock. Nobody back there is Brannock." }],
+    // (he followed Loin in and stood through the search: nothing about being away, nor a door he isn't at)
+    "c5.gristle.with.after": [{ say: "gristle", text: "...", mood: 0 }, { narrate: "Gristle stood through the whole hour and never once looked at a ledger. He\u2019s looking at the brand again, and keeping his length back where he can." }],
+    "c5.gristle.with.after.twice": [{ narrate: "Gristle sniffs at the ink on Loin\u2019s hands, and sneezes, and goes back to watching the brand." }],
+    // (wherever Loin talks to him, the Toll Gate's taproom or the street in the dark: he keeps Loin and whatever's coming
+    // both in sight)
+    "c5.gristle.with.stew": [{ say: "gristle", text: "...", mood: 0 }, { narrate: "Gristle hasn\u2019t touched the turnips. Wherever Loin stops, Gristle stops where he can see Loin and whatever might be coming at once, and keeps a length back where there\u2019s room, to keep it so." }],
+    "c5.gristle.with.stew.twice": [{ narrate: "Gristle\u2019s eyes go to the nearest shadow, then the brand, then the shadow again." }],
+    "c5.gristle.with.morning": [{ say: "gristle", text: "...", mood: 0 }, { narrate: "Gristle was awake before Loin, and if he slept at all he did it on his feet, facing the door. He keeps his length back, where there\u2019s room, and waits to see which way Loin goes." }],
+    "c5.gristle.with.morning.twice": [{ narrate: "Gristle yawns, all tusks, and pretends he didn\u2019t." }],
+    "c5.pip.after": [{ say: "pip", text: "...", mood: 0 }, { narrate: "Pip won\u2019t look at the ditch. She looks at you instead, the way she looks at a cat." }],
+    "c5.pip": [{ say: "pip", text: "...", mood: 0 }, { narrate: "Pip looks at you, then at the bridge, then at you. She\u2019s not going to tell you not to." }],
+    /* the town */
+    "c5.east": [{ narrate: "The road out east, up toward the Sawtooth. Not yet. Whatever\u2019s in the counting house first." }, { back: true }],
+    "c5.east.dusk": [{ narrate: "The Sawtooth road, going up into the dark. Not tonight. Fell said bed, and for once Loin\u2019s legs agree with somebody." }, { back: true }],
+    "c5.east.later": [{ narrate: "The Sawtooth road. Chapter 6 isn\u2019t built yet; this is as far as the story goes for now." }, { back: true }],
+    "c5.post.sign": [{ narrate: "THE WARDENS\u2019 POST, BRAMBLECROSS. Under it, in chalk: CLOSED FOR DINNER. Under that, older chalk: CLOSED." }],
+    "c5.counting.sign": [{ narrate: "THE FAMILY. COUNTING HOUSE. Under it their seal, in gold leaf: a hog in a ring, his tail curled round inside it. Somebody has spat on it, and somebody has wiped it off." }],
+    "c5.inn.sign": [{ narrate: "THE TOLL GATE. ROOMS. STEW. A painted bridge, a painted gate across it, and a painted hog in Family gold with his hand out." }],
+    "c5.post.door": [{ narrate: "Locked. There\u2019s a bell. There\u2019s a note on the bell: DO NOT RING." }],
+    "c5.post.sign.morning": [{ narrate: "THE WARDENS\u2019 POST, BRAMBLECROSS. FOR DINNER has been rubbed out since last night. The older chalk is still there: CLOSED." }],
+    "c5.post.door.morning": [{ narrate: "Still locked. The note\u2019s gone off the bell, and somebody has tied the clapper up with string instead." }],
+    "c5.bakery.door": [{ narrate: "Warm through the wood. Loin\u2019s stomach turns over at the smell, hard enough to hurt." }],
+    "c5.bakery.door.bread": [{ narrate: "Warm through the wood. Loin\u2019s stomach still turns over at the smell. Half a loaf hasn\u2019t touched eight days." }],
+    "c5.bakery.door.stew": [{ narrate: "Shut for the night, the ovens banked, still warm through the wood. Three bowls of turnip in him, and Loin\u2019s stomach still sits up at the smell." }],
+    "c5.bakery.door.morning": [{ narrate: "Warm through the wood, and the smell of the next batch. For the first time in nine days, Loin\u2019s stomach doesn\u2019t say anything about it." }],
+    "c5.trough": [{ narrate: "A horse trough. Loin puts his whole head in it, and keeps it there until he has to come up." }],
+    "c5.window": [{ narrate: "Faces, and then no faces, as the shutters go to. Bramblecross has seen what came over the bridge." }],
+    "c5.window.counting.dusk": [{ narrate: "One lamp lit. Ledgers all over the floor, and in the middle of them a small man at his desk, writing, as if they were on the shelves." }],
+    "c5.window.counting": [{ narrate: "Ledgers floor to ceiling, and a small man at a desk with his head down, writing. He doesn\u2019t look up at the window." }],
+    "c5.window.bakery": [{ narrate: "Racks of loaves, and a floury handprint on the glass where somebody leaned to watch the bridge." }],
+    "c5.window.bakery.night": [{ narrate: "Dark. The racks are empty. The handprint\u2019s still on the glass." }],
+    "c5.window.inn": [{ narrate: "The Toll Gate\u2019s taproom. A fire, a few backs, and every one of them was turned to the window a moment ago." }],
+    "c5.window.morning": [{ narrate: "Morning. People going about their business, and all of them doing it a long way from Loin." }],
+    "c5.stall.morning": [{ narrate: "Swept, and set out again. Fresh pears, and a new bolt of blue cloth, folded. Nobody says a word about yesterday." }],
+    "c5.stall.night": [{ narrate: "Shuttered for the night, and a sheet roped over Ned\u2019s cart. The pears in the gutter are still in the gutter." }],
+    "c5.stall": [{ narrate: "Pears in the gutter, a bolt of blue cloth trodden flat. The stalls Brannock went through, and then Loin." }],
+    "c5.hollis": [
+      // (the morning's news, whether or not Loin asked him the day before)
+      { if: ["c5.brannock.wardens", "c5.done"], then: [
+        { say: "warden", text: "Brannock\u2019s still in the back. The doctor\u2019s been. He\u2019ll not hold a cup again, never mind a chain.", mood: 0 },
+        { say: "warden", text: "He fell off his bike. It\u2019s in the book now, so that\u2019s what happened.", mood: 0 }
+      ], else: [{ if: ["c5.brannock.wardens"], then: [
+        { say: "warden", text: "Corin brought Brannock up across his saddle. He\u2019s in the back, and he\u2019s not holding anything with those hands again.", mood: 0 },
+        { say: "warden", text: "I\u2019ve written down that he fell off his bike. I\u2019ve not written down where you were.", mood: 0 }
+      ], else: [{ if: ["c5.brannock.dead"], then: [
+        { if: ["c5.done"], then: [
+          { say: "warden", text: "Post\u2019s shut. A lad from the bend says the river had something in it yesterday afternoon. There\u2019s men out in a boat now. I\u2019ve not been down to look.", mood: 0 }
+        ], else: [
+          { say: "warden", text: "Post\u2019s shut. A lad from the bend says the river had something in it this afternoon. I\u2019ve not been down to look.", mood: 0 }
+        ] }
+      ], else: [{ if: ["c5.brannock.free"], then: [
+        { if: ["c5.done"], then: [
+          { say: "warden", text: "Post\u2019s shut. Brannock was seen on the river path at first light, on foot, a long way off and going further, holding his hands like that. Nobody stopped him.", mood: 0 }
+        ], else: [
+          { say: "warden", text: "Post\u2019s shut. A lad saw Brannock on the river path an hour since, on foot, going away from town, holding his hands like that. Nobody stopped him.", mood: 0 }
+        ] }
+      ], else: [
+        { say: "warden", text: "Post\u2019s shut to callers. Unless you\u2019ve something to report.", mood: 0 }
+      ] }] }] }] },
+      // (asked once: met again in the morning, the news is all he has)
+      { if: ["c5.hollis.1"], then: [], else: [
+        { say: "loin", text: "Where were you? Midsummer. Where were the Wardens?" },
+        { say: "warden", text: "Where we always are, son. Halden, mostly.", mood: 0 }
+      ] },
+      { set: "c5.hollis.1" },
+      { if: ["c5.done"], then: [{ set: "c5.hollis.morning.1" }] }
+    ],
+    "c5.hollis.night": [{ narrate: "Sergeant Hollis is locking up the post for the night. He tries the lock twice, and doesn\u2019t look round." }],
+    "c5.hollis.night.twice": [{ narrate: "Hollis puts the key in his pocket, takes it out to look at it, and puts it back." }],
+    "c5.hollis.again": [{ narrate: "Sergeant Hollis looks at the brand on Loin\u2019s shoulder, then at the counting house, and then at nothing at all." }],
+    "c5.corin": [
+      { if: ["c5.brannock.wardens"], then: [
+        { say: "corin", text: "He cried all the way up the hill. I didn\u2019t ask you anything down there, and I\u2019m not going to now.", mood: 0 }
+      ] },
+      { say: "corin", text: "Loin. I took a letter up to your farm, once. A big one, for Barnaby.", mood: 0 },
+      { say: "corin", text: "I go past it twice a week. I don\u2019t look any more.", mood: 0 },
+      { set: "c5.corin.1" }
+    ],
+    "c5.corin.night": [{ narrate: "Corin has nowhere left to take his satchel tonight. He nods at Loin, once, and looks at the inn." }],
+    "c5.corin.night.twice": [{ narrate: "Corin has started on the straps of his satchel again. It\u2019s that or go home." }],
+    "c5.corin.again": [{ narrate: "Corin is doing up the straps on his satchel, and undoing them, and doing them up again." }],
+    "c5.corin.morning": [
+      { if: ["c5.corin.morning.1"], then: [
+        { narrate: "Corin is reading the address on a letter for the third time, so he doesn\u2019t have to watch which way Loin goes." }
+      ], else: [
+        { say: "corin", text: "Sawtooth road\u2019s east. Steepest road in the valley. Go steady on the first mile. Everybody goes too hard on the first mile.", mood: 0 },
+        { set: "c5.corin.morning.1" }
+      ] }
+    ],
+    "c5.doorguard": [
+      { say: "doorguard", text: "Counting house. Family business. Hop it.", mood: 0 },
+      { say: "loin", text: "It\u2019s my business." },
+      { choice: ["Move him (the door guard, live on the bike)", "Not yet"], then: [
+        [{ run: "c5.doorguard.go" }],
+        [{ narrate: "The door guard folds his arms. He has very large arms." }]
+      ] }
+    ],
+    // (after a loss: they've met, so no opener; going again, straight to it. Thrown into the street, Loin coming back up
+    // is "Back already?", once a loss; walked off and back again later, a shorter line; asked again where he stands,
+    // without going anywhere, "Still here?" (`.twice`))
+    "c5.doorguard.again": [
+      { if: ["c5.doorguard.back"], then: [
+        { say: "doorguard", text: "You again.", mood: 0 },
+        { choice: ["Move him (the door guard, live on the bike)", "Not yet"], then: [
+          [{ run: "c5.doorguard.go.again" }],
+          [{ narrate: "The door guard settles his weight back against the door, and waits." }]
+        ] }
+      ], else: [
+        { say: "doorguard", text: "Back already? The street not to your liking?", mood: 0 },
+        { set: "c5.doorguard.back" },
+        { choice: ["Move him (the door guard, live on the bike)", "Not yet"], then: [
+          [{ run: "c5.doorguard.go.again" }],
+          [{ narrate: "The door guard folds his arms again. They haven\u2019t got any smaller." }]
+        ] }
+      ] }
+    ],
+    "c5.doorguard.again.twice": [
+      { say: "doorguard", text: "Still here?", mood: 0 },
+      { choice: ["Move him (the door guard, live on the bike)", "Not yet"], then: [
+        [{ run: "c5.doorguard.go.again" }],
+        [{ narrate: "The door guard doesn\u2019t bother unfolding his arms this time." }]
+      ] }
+    ],
+    "c5.hat": [{ narrate: "His hat. He didn\u2019t come back for it." }],
+    // the first time Loin comes back out after the hour: the step's empty
+    "c5.doorguard.gone": [
+      { set: "c5.doorguard.gone" },
+      // (a save from before the hat was left: it's there by the time the line points at the wall)
+      { set: "c5.doorguard.left" },
+      { narrate: "The bit of wall where the door guard sat is empty but for his hat. Wherever he went, he went slowly, one hand on the wall." }
+    ],
+    "c5.doorguard.go.again": [
+      { checkpoint: true },
+      { narrate: "The door guard rolls his shoulders, one and then the other, and comes down off the step." },
+      { fight: "c5-counting-house", phase: 2 }
+    ],
+    // a reload mid-fight comes back to the door, not to the last map change
+    "c5.doorguard.go": [
+      { checkpoint: true },
+      { say: "doorguard", text: "I saw what you did to Brannock\u2019s lads. I\u2019m not Brannock\u2019s lads.", mood: 0 },
+      { fight: "c5-counting-house", phase: 2 }
+    ],
+    "c5-counting-house.after": [
+      { if: ["c5-counting-house.won"], then: [
+        // (off the step to a bit of wall with nobody a tile off it, sat, before the line says so: two along to the left
+        // when that's clear, else along the wall the other way; round Loin and Gristle, never through them)
+        { walk: "doorguard", to: DOORGUARD_SEATS.map((x) => [x, 6]), apart: true, marks: "c5.doorguard.seat" },
+        { face: "doorguard", dir: "down" },
+        { look: "doorguard", as: "doorguard.sat" },
+        { narrate: "The door guard sits down against the wall, holding his ribs, and decides the books can look after themselves." },
+        { fade: "out" },
+        { leave: "doorguard" },
+        { set: "c5.doorguard.left" },
+        { warp: { map: "bramblecross.counting", x: 7, y: 6, dir: "up" } },
+        { fade: "in" },
+        { run: "c5.fell" }
+      ], else: [
+        // (out on the road below the step, looking back up at the door, Gristle coming after him; the line over it)
+        { fade: "out" },
+        { warp: { map: "bramblecross.town", x: 13, y: 9, dir: "up" } },
+        { fade: "in" },
+        { unset: "c5.doorguard.back" },
+        { narrate: "He takes Loin by the back of the neck and the seat of his shorts and throws him into the street." },
+        { say: "doorguard", text: "Hop. It.", mood: 0 },
+        { narrate: "You can go again. He isn\u2019t going anywhere." }
+      ] }
+    ],
+    "c5.bryn": [
+      { if: ["c5.done"], then: [
+        { if: ["c5.bread.night"], then: [
+          { say: "bryn", text: "Ate the cold one already, I\u2019ll bet. Here, this one\u2019s still hot.", mood: 0 }
+        ], else: [
+          { say: "bryn", text: "Heard you ate Wenna out of turnips last night. Take this for the road anyway.", mood: 0 }
+        ] },
+        { say: "loin", text: "The Sawtooth." },
+        { say: "bryn", text: "Then you\u2019ll want two. Pay me when you\u2019re... when you\u2019re back.", mood: 0 },
+        { narrate: "Two loaves, still hot. Loin puts them in the crate. The field mouse is into the first one before the lid\u2019s shut." },
+        { set: "c5.bread.morning" }
+      ], else: [{ if: ["c5.stew"], then: [
+        // (first met after the stew, out on her step while the ovens cool)
+        { say: "bryn", text: "Wenna\u2019s turnips, was it? Here. Something for the morning.", mood: 0 },
+        { say: "loin", text: "I\u2019ve eaten." },
+        { say: "bryn", text: "No, take it. Pay me when you\u2019re... when you\u2019re better.", mood: 0 },
+        { narrate: "The last loaf of the day, gone cold. Loin puts it in the crate. The field mouse is into it before the lid\u2019s shut." },
+        { set: "c5.bread.night" }
+      ], else: [
+        { say: "bryn", text: "You look like you\u2019ve not eaten in a week.", mood: 0 },
+        { say: "loin", text: "Eight days." },
+        { say: "bryn", text: "Then that\u2019s yours. No, take it. Pay me when you\u2019re... when you\u2019re better.", mood: 0 },
+        { narrate: "A loaf, still hot. Loin eats half of it standing in the street and puts the other half in the crate. The field mouse comes out for it. It\u2019s the first time in eight days." }
+      ] }] },
+      { set: "c5.bread" }
+    ],
+    "c5.bryn.night": [{ narrate: "Bryn is out on her step while the ovens cool, a shawl round her, and pretends not to see Loin\u2019s still up." }],
+    "c5.bryn.night.twice": [{ narrate: "Bryn tucks the shawl tighter and says, to the street, that some people need their sleep." }],
+    "c5.bryn.after": [{ say: "bryn", text: "Don\u2019t thank me. Just don\u2019t make a mess of my shop.", mood: 0 }],
+    "c5.bryn.morning.after": [{ say: "bryn", text: "Go on, while they\u2019re hot. And go steady on that mountain. I want paying.", mood: 0 }],
+    "c5.pim": [
+      { if: ["c5.brannock.dead"], then: [
+        { say: "pim", text: "Is it true about Brannock? Everyone\u2019s saying. Is he really... is he? Can I see your shoulder? Is that the Family\u2019s?", mood: 0 }
+      ], else: [
+        { say: "pim", text: "Did you really do Brannock? Did you? Can I see your shoulder? Is that the Family\u2019s?", mood: 0 }
+      ] },
+      { say: "pim", text: "My mam says if I talk to you she\u2019ll skin me. MAM. I\u2019m not talking to him.", mood: 0 },
+      { set: "c5.pim.1" }
+    ],
+    "c5.pim.morning": [{ narrate: "Pim is on the step with a slice of bread, pretending not to be waiting for Loin to come by." }],
+    "c5.pim.morning.twice": [{ narrate: "Pim takes a very big bite of his bread, so that nobody can expect him to say anything." }],
+    "c5.pim.night": [{ narrate: "Pim should be in bed. He\u2019s still out in the street, in case Loin does something else." }],
+    "c5.pim.night.twice": [{ narrate: "From a window up the street, somebody calls Pim\u2019s name in a voice that means it. Pim doesn\u2019t move." }],
+    "c5.pim.again": [{ narrate: "Pim has edged a bit nearer than he was, and is very busy looking at the sky." }],
+    "c5.ned": [
+      { if: ["c5.done"], then: [
+        { say: "ned", text: "You went through my pears yesterday. Through them. Every one.", mood: 0 }
+      ], else: [
+        { say: "ned", text: "You went through my pears. Through them. Every one.", mood: 0 }
+      ] },
+      { narrate: "He looks at Loin properly, then, and stops being angry." },
+      { say: "ned", text: "Here. Go on. Don\u2019t tell...", mood: 0 },
+      { narrate: "He stops. He knows who he was going to say. He gives Loin the pear anyway." },
+      { narrate: "Loin eats it in four bites, standing up, the way Barnaby never let him." },
+      { set: "c5.pear" }
+    ],
+    "c5.ned.morning": [{ narrate: "Ned has a cart of new pears, and puts the best one on the end, where Loin will pass it. He doesn\u2019t look up." }],
+    "c5.ned.morning.twice": [{ narrate: "Ned turns the best pear so its good side faces the road." }],
+    "c5.ned.night": [{ narrate: "Ned has roped a sheet over his cart for the night, and hasn\u2019t gone home. The pears in the gutter are still in the gutter." }],
+    "c5.ned.night.twice": [{ narrate: "Ned looks over at the knots on the sheet, as if the cart might go somewhere in the night." }],
+    "c5.ned.after": [{ narrate: "Ned is picking pears out of the gutter, one at a time, and putting them back on the cart as if he could still sell them." }],
+    "c5.ama": [
+      // (first met after the stew: her stall shut, the tape still round her neck)
+      { if: ["c5.stew", "!c5.done"], then: [{ narrate: "Ama\u2019s stall is shuttered, but the tape is still round her neck. Habit." }] },
+      { say: "ama", text: "Arms out. No...", mood: 0 },
+      { narrate: "She stops with the tape in her hands. She\u2019s looking at his shoulder." },
+      { say: "ama", text: "Who did that to you, love?", mood: 0 },
+      { say: "loin", text: "You know who." },
+      { narrate: "She opens her mouth, and closes it, and puts the tape away." },
+      { set: "c5.ama.1" }
+    ],
+    "c5.ama.morning": [{ narrate: "Ama is setting out new cloth. She holds a length of it up against nothing, the shape of his shoulders, and puts it down again." }],
+    "c5.ama.morning.twice": [{ narrate: "Ama measures the cloth again. It hasn\u2019t got any longer." }],
+    "c5.ama.night": [{ narrate: "Ama\u2019s shutters are up, and she keeps looking back at them as if they might come down again. One bolt of trodden cloth is folded away behind them; the other still lies where it was trodden." }],
+    "c5.ama.night.twice": [{ narrate: "Ama reaches back and tries a shutter. It holds. She looks at the cloth in the road, and leaves it there." }],
+    "c5.ama.again": [{ narrate: "Ama is folding the trodden cloth very carefully, so as not to look at you." }],
+    /* the counting house */
+    "c5.fell": [
+      { checkpoint: true },
+      { narrate: "Tobin Fell doesn\u2019t run. He\u2019s a small exact man with reading glasses on a chain, and he finishes the line he\u2019s writing before he looks up." },
+      { say: "fell", text: "You\u2019ll be from Lowfield.", mood: 0 },
+      { say: "loin", text: "You know what you did.", mood: 2 },
+      { narrate: "Fell looks at the mark on Loin\u2019s shoulder for a long time. He takes his glasses off to do it, and then puts them back on and looks again." },
+      { say: "fell", text: "That\u2019s not ours.", mood: 0 },
+      { say: "loin", text: "Don\u2019t." },
+      { say: "fell", text: "The Family has never marked anyone. Not once, in thirty years of my books. And the iron\u2019s wrong. Look at the tail of it. Whoever made that has heard our seal described, and never seen it.", mood: 0 },
+      // across the room to the desk before the blow, so the fist lands where the split is
+      { walk: "loin", to: [[6, 5], [7, 5], [5, 5]], toward: "fell" },
+      { shake: 0.4 },
+      { set: "c5.desk.split" },
+      { narrate: "Loin hits the desk hard enough to split the top. Fell doesn\u2019t flinch. He waits." },
+      { say: "fell", text: "I\u2019m sorry about Marjoram.", mood: 0 },
+      { say: "fell", text: "She was the most honest rider who ever brought me a haul. To the penny, every time, for twenty years. You don\u2019t know how rare that is.", mood: 0 },
+      { narrate: "Loin doesn\u2019t hear the rest." },
+      // round the desk to the back wall, to the first bay along it (Halden), facing the spines
+      { walk: "loin", to: [[3, 2], [4, 2], [10, 2], [9, 2]], facing: "up" },
+      { narrate: "He\u2019s already at the shelves." },
+      { set: "c5.fell" }
+    ],
+    "c5.fell.again": [
+      { if: ["c5.fell.again.1"], then: [
+        { narrate: "Fell dips his pen. He\u2019s said it once. He doesn\u2019t look like a man who says things twice." }
+      ], else: [
+        { say: "fell", text: "The Lowfield page isn\u2019t on those shelves.", mood: 0 },
+        { narrate: "He says it the way you\u2019d say it looks like rain. He doesn\u2019t say where it is." },
+        { set: "c5.fell.again.1" }
+      ] }
+    ],
+    "c5.fell.shelves": [
+      { say: "fell", text: "By region, the back wall. Halden, the Pan, the Sawtooth, the Valley, left to right. Mind the spines.", mood: 0 },
+      { narrate: "He goes back to his line. He doesn\u2019t seem worried about what Loin will find. That\u2019s the worst part." },
+      { set: "c5.fell.told" }
+    ],
+    // (from behind him, at the back wall: he doesn't turn round, and the shelves are the ones Loin's standing at)
+    "c5.fell.shelves.behind": [
+      { narrate: "Fell doesn\u2019t turn round." },
+      { say: "fell", text: "You\u2019re standing at them. By region: Halden, the Pan, the Sawtooth, the Valley, left to right. Mind the spines.", mood: 0 },
+      { narrate: "He goes back to his line. He doesn\u2019t seem worried about what Loin will find. That\u2019s the worst part." },
+      { set: "c5.fell.told" }
+    ],
+    "c5.fell.shelves.again.behind": [{ narrate: "Fell doesn\u2019t turn round. He says left to right to his ledger, and goes on writing." }],
+    "c5.fell.shelves.again": [{ narrate: "Fell points his pen at the back wall without looking up. Left to right. He goes on writing." }],
+    "c5.fell.bed": [
+      { if: ["c5.fell.bed.1"], then: [
+        { narrate: "Fell blots his line, and doesn\u2019t look up, and points his pen at the door." }
+      ], else: [
+        { narrate: "Fell doesn\u2019t look up from the clean page." },
+        { say: "fell", text: "You\u2019ve eaten. Now bed, Lowfield. I\u2019m paying Wenna for a room, not for you to stand about in my counting house.", mood: 0 },
+        { set: "c5.fell.bed.1" }
+      ] }
+    ],
+    // (talked to from behind, at the shelves over his shoulder)
+    "c5.fell.bed.behind": [
+      { if: ["c5.fell.bed.1"], then: [
+        { narrate: "Fell blots his line, and doesn\u2019t turn round, and points his pen past his own ear at the door." }
+      ], else: [
+        { narrate: "Fell doesn\u2019t turn round from the clean page." },
+        { say: "fell", text: "You\u2019ve eaten. Now bed, Lowfield. I\u2019m paying Wenna for a room, not for you to read over my shoulder.", mood: 0 },
+        { set: "c5.fell.bed.1" }
+      ] }
+    ],
+    "c5.fell.after": [{ narrate: "Fell has turned to a clean page and is writing on it, as if the room weren\u2019t on the floor around him." }, { say: "fell", text: "Wenna will have the stew on. Go on.", mood: 0 }, { set: "c5.fell.after.1" }],
+    "c5.fell.after.again": [{ narrate: "Fell taps his pen toward the street without looking up. The Toll Gate. The stew." }],
+    "c5.fell.morning": [
+      { if: ["c5.fell.morning.1"], then: [
+        { narrate: "Fell turns a page." },
+        { say: "fell", text: "The Sawtooth\u2019s east, Lowfield. You\u2019ve read the ledger. You don\u2019t need me to tell you.", mood: 0 }
+      ], else: [
+        { say: "fell", text: "Morning, Lowfield. Wenna says you shouted the Toll Gate down in your sleep. I didn\u2019t sleep at all.", mood: 0 },
+        { narrate: "Every ledger is back on its shelf, in order. He\u2019s written down that he put them there." },
+        { set: "c5.fell.morning.1" }
+      ] }
+    ],
+    "c5.shelf.halden": [
+      { narrate: "HALDEN. Rents, and toll receipts, and a long list of Warden officers with a sum beside every name. On the floor." },
+      { set: "c5.shelf.halden" },
+      { run: "c5.shelves" }
+    ],
+    "c5.shelf.pan": [
+      { narrate: "THE PAN. Salt, horses, fines paid at the start line, and a race that was fixed four years running. On the floor." },
+      { set: "c5.shelf.pan" },
+      { run: "c5.shelves" }
+    ],
+    "c5.shelf.sawtooth": [
+      { narrate: "THE SAWTOOTH. One farm at the top, MOTHER AGATHE in a big round hand, and more money going up that mountain than all the rest of the valley put together." },
+      { narrate: "Loin reads the name twice. Then the ledger goes on the floor." },
+      { set: "c5.shelf.sawtooth" },
+      { run: "c5.shelves" }
+    ],
+    "c5.shelf.valley": [
+      { narrate: "THE VALLEY. Bramblecross, Ferrow, Coldharbour... Lowfield should be next. There\u2019s a stub where the page was, cut close to the spine with a very sharp knife." },
+      { set: "c5.shelf.valley" },
+      { run: "c5.shelves" }
+    ],
+    "c5.shelf.done": [{ narrate: "On the floor now, with the rest." }],
+    "c5.shelf.morning": [{ narrate: "Back on the shelf, spine by spine, in Fell\u2019s order. You\u2019d never know. That\u2019s the point." }],
+    // after each shelf but the last, how many are left (the shelves can be searched in any order)
+    "c5.shelves": [
+      { set: "c5.shelf.any" },
+      { if: ALL_SHELVES, then: [{ run: "c5.ledgers" }], else: [
+        { if: ["c5.shelf.n2"], then: [{ set: "c5.shelf.n3" }, { narrate: "One shelf left." }], else: [
+          { if: ["c5.shelf.n1"], then: [{ set: "c5.shelf.n2" }, { narrate: "Two shelves left." }], else: [
+            { set: "c5.shelf.n1" },
+            { narrate: "Three shelves left." }
+          ] }
+        ] }
+      ] }
+    ],
+    "c5.ledgers": [
+      { narrate: "Then he tears the counting house apart. Every drawer, the cabinet, the strongbox, the boards under the desk. It takes an hour." },
+      { narrate: "Fell sits on his stool through all of it, with his hands folded, and lifts his feet when Loin needs the floor." },
+      { say: "loin", text: "Where is it?", mood: 2 },
+      { say: "fell", text: "Not here.", mood: 0 },
+      { narrate: "It\u2019s the truth. It isn\u2019t the answer. Loin knows the difference, and can\u2019t make him give the other one." },
+      { say: "fell", text: "Go to bed, Lowfield. The Toll Gate has rooms. Tell Wenna I\u2019m paying.", mood: 0 },
+      { set: "c5.ledgers" },
+      { set: "dusk" }
+    ],
+    "c5.desk": [{ narrate: "Fell\u2019s desk. A ledger open at today, a pen, a blotter, and the split where Loin\u2019s fist went." }],
+    "c5.desk.after": [{ narrate: "The split runs right across the desk top. Fell has put his blotter over the worst of it, and his elbow on the blotter." }],
+    "c5.strongbox": [{ narrate: "An iron strongbox. Locked. Loin will come back to it." }],
+    "c5.desk.morning": [{ narrate: "Fell\u2019s desk, the split in its top still there. He\u2019s laid a ruler along it and goes on writing over it." }],
+    "c5.strongbox.morning": [{ narrate: "The strongbox, shut again, the lid hammered back down near enough flat. Coins, seals, receipts. Still no page." }],
+    "c5.strongbox.after": [{ narrate: "The strongbox, open, the lid bent back. Coins, and seals, and receipts. No page." }],
+    "c5.cabinet": [{ narrate: "Pigeonholes, every one with a name in Fell\u2019s small square hand. None of them says Lowfield." }],
+    "c5.cabinet.after": [{ narrate: "Pigeonholes, every one pulled out and emptied on the floor. Fell\u2019s small square hand on every slip, and none of them says Lowfield." }],
+    "c5.cabinet.morning": [{ narrate: "Every slip back in its hole, every hole back in order. Fell must have been up all night. None of them says Lowfield. None of them ever did." }],
+    /* the Toll Gate */
+    "c5.wenna": [
+      { say: "wenna", text: "Rooms are a shilling. Stew\u2019s a penny. You look like you can\u2019t afford either.", mood: 0 },
+      { narrate: "She\u2019s right." },
+      { set: "c5.wenna.1" }
+    ],
+    "c5.wenna.again": [{ say: "wenna", text: "Still a shilling. I don\u2019t do it cheaper for staring.", mood: 0 }],
+    "c5.wenna.stew": [
+      { say: "wenna", text: "Fell sent his boy round. You\u2019re paid for. Sit down.", mood: 0 },
+      { narrate: "The stew is mostly turnip. Loin eats three bowls of it, and Pip eats the bread, and Gristle stands between him and the door, and nobody comes in." },
+      { say: "wenna", text: "The bed in the back corner\u2019s yours. It\u2019s the only one I\u2019ve got that isn\u2019t let.", mood: 0 },
+      { set: "c5.stew" }
+    ],
+    "c5.wenna.after": [{ say: "wenna", text: "Bed. You\u2019re asleep on your feet.", mood: 0 }],
+    "c5.wenna.morning": [
+      { if: ["c5.wenna.morning.1"], then: [
+        { say: "wenna", text: "Room\u2019s paid till tonight. After that you\u2019re Fell\u2019s problem, not mine.", mood: 0 }
+      ], else: [{ if: ["c5.brannock.dead"], then: [
+        { say: "wenna", text: "You talked in your sleep. All night. About the river, mostly. I won\u2019t say what else.", mood: 0 }
+      ], else: [
+        { say: "wenna", text: "You talked in your sleep. All night. I won\u2019t say what.", mood: 0 }
+      ] }, { set: "c5.wenna.morning.1" }] }
+    ],
+    "c5.jem": [
+      { say: "jem", text: "Saw you come through the market like the devil was behind you. Then I saw what was in front of you.", mood: 0 },
+      { say: "jem", text: "I drove cattle past Lowfield twenty years. Best beans in the valley. I\u2019m sorry, son.", mood: 0 },
+      { set: "c5.jem.1" }
+    ],
+    "c5.jem.again": [{ narrate: "Jem raises his mug an inch toward you, and drinks, and doesn\u2019t say anything else." }],
+    "c5.hearth": [{ narrate: "The fire. Loin stands too close to it, until his shins burn, and doesn\u2019t move." }],
+    "c5.inn.bar": [{ narrate: "The end of Wenna\u2019s bar, worn pale where forty years of elbows have leaned on it. Her side of it is hers. She\u2019s watching your hands." }],
+    "c5.inn.table": [{ narrate: "Rings from a hundred mugs, and a hog\u2019s name carved in the wood. Someone\u2019s carved a line through it." }],
+    // the windows are in the back wall: the yard, and the backs of the houses along the same side of the street
+    "c5.inn.window": [{ narrate: "Out of the back, the yard going dark. Along the backs of the houses, two doors down, past the bakery, one window still lit: the counting house." }],
+    "c5.inn.window.day": [{ narrate: "Out of the back: a yard, a woodpile, and a goat on the woodpile looking in. The street\u2019s on the other side of the house." }],
+    "c5.inn.window.morning": [{ narrate: "Out of the back, the yard in the morning sun, the goat still on the woodpile, and over the roofs to the east, the Sawtooth." }],
+    "c5.bed.wenna": [{ narrate: "A bed, made up. Not his. Wenna is watching him from behind the counter, and she hasn\u2019t said yet whose it is." }],
+    "c5.bed.notyet": [{ narrate: "A bed. Loin can\u2019t remember the last one. Not yet: there\u2019s the counting house first." }],
+    "c5.bed.morning": [{ narrate: "Wenna has made the bed again already, tight as a drum, as if she knows what he did to the last lot of sheets." }],
+    "c5.sleep": [
+      { fade: "out" },
+      { narrate: "He sleeps for fourteen hours, and dreams of the barn, and wakes up with his fists shut so tight his hands won\u2019t open." },
+      { narrate: "Fell\u2019s people are frightened, and frightened people talk. By morning the whole inn has it: the big money goes up the Sawtooth, to the farm at the top, to Mother Agathe." },
+      { narrate: "Jem says she feeds every rider who makes it up her mountain, and feeds them well. Wenna says she rides them into the ground on the way back down, and nobody has ever passed her." },
+      { if: ["c5.brannock.wardens"], then: [{ narrate: "And the Wardens have a man in the back of the post with no use in his hands, and nobody will say his name." }] },
+      { if: ["c5.brannock.free"], then: [{ narrate: "And somebody saw Brannock on the river path at first light, walking, a long way from Bramblecross and not looking back." }] },
+      { if: ["c5.brannock.dead"], then: [{ narrate: "And there are men out in a boat at the bend, dragging the river, and they aren\u2019t finding anything." }] },
+      { unset: "dusk" },
+      { set: "c5.done" },
+      { warp: { map: "bramblecross.inn", x: 11, y: 1, dir: "down" } },
+      { fade: "in" },
+      { narrate: "The Sawtooth, then. A woman at the top of a mountain, and all the Family\u2019s money going up to her." }
+    ]
+  };
+
+  // ../CrankHog/src/core/campaign/world/extend.ts
+  function extendMap(map, adds) {
+    const npcs = map.npcs.map((n) => {
+      const more = adds.talk?.[n.id];
+      const when = adds.hide?.[n.id];
+      if (!more && !when) return n;
+      return { ...n, talk: [...more ?? [], ...n.talk], when: when ? [...n.when ?? [], ...when] : n.when };
+    });
+    const things = [...map.things ?? []];
+    for (const t of adds.things ?? []) {
+      const i = things.findIndex((o) => o.x === t.x && o.y === t.y);
+      const old = things[i];
+      if (old) things[i] = { ...old, talk: [...t.talk, ...old.talk] };
+      else things.push(t);
+    }
+    return {
+      ...map,
+      npcs: [...npcs, ...adds.npcs ?? []],
+      things,
+      triggers: [...adds.triggers ?? [], ...map.triggers ?? []],
+      warps: [...adds.warps ?? [], ...map.warps],
+      decor: [...map.decor ?? [], ...adds.decor ?? []]
+    };
+  }
+  function extendAll(maps, adds) {
+    const out = { ...maps };
+    for (const set of adds) for (const [id, a] of Object.entries(set)) {
+      const m2 = out[id];
+      if (m2) out[id] = extendMap(m2, a);
+    }
+    return out;
+  }
+
+  // ../CrankHog/src/core/campaign/world/index.ts
+  var MAPS = extendAll(
+    {
+      [FARMHOUSE.id]: FARMHOUSE,
+      [FARMYARD.id]: FARMYARD,
+      [BARN.id]: BARN,
+      [BRIDGE.id]: BRIDGE,
+      [LANE.id]: LANE,
+      [GREEN.id]: GREEN,
+      [TOWN2.id]: TOWN2,
+      [COUNTING.id]: COUNTING,
+      [INN.id]: INN,
+      [DITCH.id]: DITCH,
+      [BARN_NIGHT.id]: BARN_NIGHT
+    },
+    [CHAPTER2_ADDS, CHAPTER3_ADDS, CHAPTER4_ADDS, CHAPTER5_ADDS]
+  );
+  var SCRIPTS = { ...CHAPTER1_SCRIPTS, ...CHAPTER2_SCRIPTS, ...CHAPTER3_SCRIPTS, ...CHAPTER4_SCRIPTS, ...CHAPTER5_SCRIPTS };
+  var NEW_GAME = { chapter: 1, map: FARMHOUSE.id, x: 3, y: 2, dir: "left" };
+
+  // ../CrankHog/src/core/campaign/story.ts
+  var STORY_PETS = {
+    pip: { id: "pip", name: "Pip", type: "spin", base: petKind("pet.pigeon")?.base ?? { legs: 85, punch: 85, guard: 80, snap: 110 }, unlockMin: 500, level: 7, moves: ["whirl", "cyclone", "spin-up", "smooth-operator"] },
+    mouse: { id: "mouse", name: "The field mouse", type: "spin", base: { legs: 75, punch: 80, guard: 75, snap: 120 }, unlockMin: 500, level: 6, moves: ["whirl", "spin-up", "smooth-operator"] },
+    // Brannock's razorback, who chose to come (Chapter 5)
+    gristle: { id: "gristle", name: "Gristle", type: "climb", base: { legs: 110, punch: 105, guard: 115, snap: 70 }, unlockMin: 2e3, level: 13, moves: ["root", "grind-down", "dig-in", "switchback"] }
+  };
+
+  // ../CrankHog/src/renderer/src/features/pokehog/art/grid.ts
+  var S = 1.5;
+  var W2 = 480;
+  var H2 = 270;
+
+  // ../CrankHog/src/renderer/src/features/pokehog/art/cast.js
+  var NIGHT3 = "#111d36";
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var BAYER2 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+  var rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  var R = (v) => {
+    const f = Math.floor(v), d = v - f;
+    return d > 0.5 + 1e-9 ? f + 1 : d < 0.5 - 1e-9 ? f : f % 2 === 0 ? f : f + 1;
+  };
+  var SC = S;
+  function withGrid(s, f) {
+    const was = SC;
+    SC = s;
+    try {
+      return f();
+    } finally {
+      SC = was;
+    }
+  }
+  function cv(w, h) {
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * SC);
+    c.height = Math.round(h * SC);
+    const g = c.getContext("2d");
+    g.imageSmoothingEnabled = false;
+    return [c, g];
+  }
+  function outline(c, col = NIGHT3) {
+    const g = c.getContext("2d"), w = c.width, h = c.height, d = g.getImageData(0, 0, w, h), a = d.data, [r, gg, b2] = rgb(col);
+    for (let i = 3; i < a.length; i += 4) a[i] = a[i] > 110 ? 255 : 0;
+    const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && a[(y * w + x) * 4 + 3] === 255, mark = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!solid(x, y) && (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) mark.push((y * w + x) * 4);
+    for (const i of mark) {
+      a[i] = r;
+      a[i + 1] = gg;
+      a[i + 2] = b2;
+      a[i + 3] = 255;
+    }
+    g.putImageData(d, 0, 0);
+    return c;
+  }
+  function kit(g, u = 1, ox = 0, oy = 0) {
+    u = u * SC;
+    const X0 = ox * u, Y0 = oy * u;
+    g = shifted(g, X0, Y0);
+    const K3 = {
+      r(x, y, w, h, c) {
+        g.fillStyle = c;
+        const X = R(x * u), Y = R(y * u);
+        g.fillRect(X, Y, Math.max(1, R((x + w) * u) - X), Math.max(1, R((y + h) * u) - Y));
+      },
+      /* a point: one pixel on the game's grid, more on a finer one (two thirds of a unit, never under a pixel) */
+      p(x, y, c) {
+        g.fillStyle = c;
+        const n = Math.max(1, R(u * 2 / 3));
+        g.fillRect(R(x * u), R(y * u), n, n);
+      },
+      e(cx, cy, rx, ry, c) {
+        g.fillStyle = c;
+        const RY = Math.round(ry * u);
+        for (let y = -RY; y <= RY; y++) {
+          const w = Math.round(rx * u * Math.sqrt(Math.max(0, 1 - y * y / (RY * RY || 1))));
+          g.fillRect(Math.round(cx * u - w), Math.round(cy * u + y), w * 2 + (u > 1 ? 0 : 1), 1);
+        }
+      },
+      d(cx, cy, rx, ry, c, l = 0.5) {
+        g.fillStyle = c;
+        const RY = Math.round(ry * u);
+        for (let y = -RY; y <= RY; y++) {
+          const w = Math.round(rx * u * Math.sqrt(Math.max(0, 1 - y * y / (RY * RY || 1))));
+          for (let x = -w; x <= w; x++) {
+            const X = Math.round(cx * u + x), Y = Math.round(cy * u + y);
+            if (BAYER2[(Y & 3) * 4 + (X & 3)] < l) g.fillRect(X, Y, 1, 1);
+          }
+        }
+      },
+      dr(x, y, w, h, c, l = 0.5) {
+        g.fillStyle = c;
+        for (let Y = Math.round(y * u); Y < Math.round((y + h) * u); Y++) for (let X = Math.round(x * u); X < Math.round((x + w) * u); X++) if (BAYER2[(Y & 3) * 4 + (X & 3)] < l) g.fillRect(X, Y, 1, 1);
+      },
+      s(cx, cy, rx, ry, base, sh, dk, th = 0.35) {
+        const RY = Math.round(ry * u);
+        for (let y = -RY; y <= RY; y++) {
+          const w = Math.round(rx * u * Math.sqrt(Math.max(0, 1 - y * y / (RY * RY || 1))));
+          for (let x = -w; x <= w + (u > 1 ? -1 : 0); x++) {
+            const X = Math.round(cx * u + x), Y = Math.round(cy * u + y);
+            const v = (x / (rx * u) + y / (ry * u)) * 0.72;
+            let c = base;
+            if (v > th + 0.42 && dk) c = dk;
+            else if (v > th + 0.36 && dk && BAYER2[(Y & 3) * 4 + (X & 3)] < 0.5) c = dk;
+            else if (v > th) c = sh;
+            else if (v > th - 0.07 && BAYER2[(Y & 3) * 4 + (X & 3)] < 0.5) c = sh;
+            g.fillStyle = c;
+            g.fillRect(X, Y, 1, 1);
+          }
+        }
+      },
+      /* a filled polygon, pixel by pixel: a pixel is in when its middle is, so edges stay hard */
+      t(pts, c) {
+        g.fillStyle = c;
+        const P = pts.map((q) => [q[0] * u, q[1] * u]);
+        let y0 = Infinity, y1 = -Infinity;
+        for (const q of P) {
+          y0 = Math.min(y0, q[1]);
+          y1 = Math.max(y1, q[1]);
+        }
+        for (let Y = Math.floor(y0); Y < Math.ceil(y1); Y++) {
+          const yc = Y + 0.5, xs = [];
+          for (let i = 0; i < P.length; i++) {
+            const a = P[i], b2 = P[(i + 1) % P.length];
+            if (a[1] <= yc !== b2[1] <= yc) xs.push(a[0] + (yc - a[1]) / (b2[1] - a[1]) * (b2[0] - a[0]));
+          }
+          xs.sort((a, b2) => a - b2);
+          for (let k = 0; k + 1 < xs.length; k += 2) {
+            const X02 = Math.ceil(xs[k] - 0.5), X1 = Math.floor(xs[k + 1] - 0.5);
+            if (X1 >= X02) g.fillRect(X02, Y, X1 - X02 + 1, 1);
+          }
+        }
+      },
+      /* a one-pixel frame round a box, and a one-pixel ring, at the grid's own pixel */
+      o(x, y, w, h, c) {
+        g.fillStyle = c;
+        const X = Math.round(x * u), Y = Math.round(y * u), W22 = Math.round((x + w) * u) - X, H22 = Math.round((y + h) * u) - Y;
+        g.fillRect(X, Y, W22, 1);
+        g.fillRect(X, Y + H22 - 1, W22, 1);
+        g.fillRect(X, Y, 1, H22);
+        g.fillRect(X + W22 - 1, Y, 1, H22);
+      },
+      ring(cx, cy, rad2, c) {
+        g.fillStyle = c;
+        const R2 = rad2 * u, n = Math.ceil(R2 * 8);
+        const seen = /* @__PURE__ */ new Set();
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2, X = Math.round(cx * u + Math.cos(a) * R2), Y = Math.round(cy * u + Math.sin(a) * R2), k = X + "," + Y;
+          if (!seen.has(k)) {
+            seen.add(k);
+            g.fillRect(X, Y, 1, 1);
+          }
+        }
+      },
+      /* a size in units, in pixels */
+      px(v) {
+        return Math.round(v * u);
+      }
+    };
+    return K3;
+  }
+  function shifted(g, X, Y) {
+    if (!X && !Y) return g;
+    X = Math.round(X);
+    Y = Math.round(Y);
+    return { set fillStyle(v) {
+      g.fillStyle = v;
+    }, get fillStyle() {
+      return g.fillStyle;
+    }, fillRect(x, y, w, h) {
+      g.fillRect(x + X, y + Y, w, h);
+    }, beginPath() {
+      g.beginPath();
+    }, moveTo(x, y) {
+      g.moveTo(x + X, y + Y);
+    }, lineTo(x, y) {
+      g.lineTo(x + X, y + Y);
+    }, closePath() {
+      g.closePath();
+    }, fill() {
+      g.fill();
+    } };
+  }
+  var C2 = {
+    loin: {
+      name: "Loin",
+      role: "The middle child. Fifteen, loud, last in for supper. Tusks not in yet, his brother's old jersey, a crate on his bike.",
+      hide: "#e9a2ab",
+      sh: "#c8818d",
+      dk: "#a86470",
+      snout: "#f2b8bf",
+      shirt: "#d7b24a",
+      shirt2: "#b08f30",
+      pants: "#3b4a6b",
+      tusk: 1,
+      hair: "tuft",
+      hairC: "#c8818d",
+      scarf: "#be222a",
+      size: 1
+    },
+    tusker: {
+      name: "Tusker",
+      role: "The father. Best racer in the valley twenty years ago, and says so. Bad hip, a cane, an old racing cap, a great deal of swearing.",
+      hide: "#a88a76",
+      sh: "#7f6656",
+      dk: "#5e4a3e",
+      snout: "#b89a86",
+      shirt: "#5d7044",
+      shirt2: "#3e4b2e",
+      pants: "#3a3a44",
+      tusk: 4,
+      whisk: true,
+      hat: "cap",
+      hatC: "#be222a",
+      braces: "#3a2a22",
+      cane: true,
+      size: 1.1,
+      heavy: true
+    },
+    marjoram: {
+      name: "Marjoram",
+      role: "The mother. Runs the farm, the house, the council and Tusker. Sharp, funny, tired. Never looks at the crate.",
+      hide: "#d9a06a",
+      sh: "#b07a40",
+      dk: "#8a5a2c",
+      snout: "#e6b484",
+      shirt: "#7a5aa8",
+      shirt2: "#5a3f80",
+      pants: "#4a3a5a",
+      tusk: 0,
+      hair: "bun",
+      hairC: "#8a4a2a",
+      apron: true,
+      kerchief: "#e8c95a",
+      size: 1.02
+    },
+    barnaby: {
+      name: "Barnaby",
+      role: 'The eldest. Quiet, serious, ferociously fast. Lowfield blue kit, a letter from Halden in his pocket. "Breathe out on climbs."',
+      hide: "#b98f6c",
+      sh: "#8f6a4c",
+      dk: "#6a4c34",
+      snout: "#c8a080",
+      shirt: "#3b6ea8",
+      shirt2: "#2a5080",
+      pants: "#2e3448",
+      tusk: 2,
+      hair: "short",
+      hairC: "#5a3e2a",
+      stripe: "#efe9dc",
+      size: 1.12,
+      tall: true
+    },
+    hester: {
+      name: "Hester",
+      role: "The youngest. Nine, fierce, small, outrageously competitive. Pigtails, dungarees, freckles, and a pigeon she trained herself.",
+      hide: "#e3c09a",
+      sh: "#bf9a74",
+      dk: "#9a7650",
+      snout: "#eccaa8",
+      shirt: "#efe9dc",
+      shirt2: "#cfc6b2",
+      pants: "#5a7ab0",
+      tusk: 0,
+      hair: "tails",
+      hairC: "#a0603a",
+      ribbon: "#be222a",
+      freckles: true,
+      dungarees: "#5a7ab0",
+      size: 0.82
+    },
+    coyle: {
+      name: "Old Coyle",
+      role: "The Lowfield bridge keeper. Has never once collected a toll. Keeps Hester's pigeon loft and a tricycle he built in his twenties.",
+      hide: "#cdb8a6",
+      sh: "#a8927e",
+      dk: "#7e6a58",
+      snout: "#dac6b4",
+      shirt: "#8a6a4a",
+      shirt2: "#6a4e34",
+      pants: "#4a4a3a",
+      tusk: 3,
+      whisk: true,
+      brows: "#f4efe4",
+      hat: "flat",
+      hatC: "#5a5a4a",
+      glasses: true,
+      hunch: true,
+      size: 0.95
+    },
+    brannock: {
+      name: "Brannock",
+      role: "Toll-rider at the Bramblecross bridge. A bully in Family black and gold, with a razorback on a chain he doesn't deserve.",
+      hide: "#8a7464",
+      sh: "#66544a",
+      dk: "#4a3c34",
+      snout: "#9a8474",
+      shirt: "#24242c",
+      shirt2: "#14141a",
+      pants: "#2a2a30",
+      tusk: 5,
+      scar: true,
+      studs: "#d8b84a",
+      band: "#d8b84a",
+      size: 1.22,
+      heavy: true
+    },
+    collector: {
+      name: "The collector",
+      role: "A Family rider with a ledger. Crosses a line out of his book at the Lowfield gate and leaves with his hat in his hand.",
+      hide: "#b8a8a0",
+      sh: "#948078",
+      dk: "#6e5c56",
+      snout: "#c8b8b0",
+      shirt: "#24242c",
+      shirt2: "#14141a",
+      pants: "#2a2a30",
+      tusk: 1,
+      hat: "brim",
+      hatC: "#1a1a20",
+      band: "#d8b84a",
+      ledger: true,
+      thin: true,
+      size: 1.02
+    },
+    leader: { name: "The masked leader", size: 1.3, role: "The main villain, a head taller than anyone. Comes up the lane on midsummer night. Speaks very softly. Takes his gloves off one finger at a time. Perfectly turned out under the mask: a long coat with a crimson lining, a polished steel mask etched in gold with the Hogfather's mark, and pale gloves he never seems to wear.", mask: true, lead: true, size: 1.08, pants: "#0c0f18" },
+    rider: { name: "A masked rider", role: "Twelve of them, in black, in the Hogfather's iron masks. No colours, no banners, no hurry.", mask: true, size: 1.04, pants: "#0c0f18" }
+  };
+  var MOODS = { loin: ["Happy", "Cheeky", "Scared"], tusker: ["Telling a story", "Laughing", "Furious"], marjoram: ["Unimpressed", "Fond", "Steady"], barnaby: ["Serious", "Almost a smile", "Cold"], hester: ["Fierce", "Triumphant", "Sulking"], coyle: ["Kind", "Amused", "Grieving"], brannock: ["Sneer", "Threat", "Grin"], collector: ["Polite", "Reading", "Ashamed"], leader: ["Soft", "Gloves off", "Listening"], rider: ["Still", "Turned", "Close"] };
+  var NPCS = [
+    ["wynn", "Wynn Thatcher", "Lowfield", "Thatches every roof in the valley and swears the rain follows him from house to house.", '"Mind the ladder. Mind it."', { hide: "#d8b08a", sh: "#b08a64", dk: "#8a6a48", snout: "#e4c0a0", shirt: "#8a6a3a", shirt2: "#6a5028", pants: "#4a4030", tusk: 1, hat: "brim", hatC: "#e8c95a", band: "#8a6a3a", item: "sack" }],
+    ["dot", "Dot Ferris", "Lowfield", "Runs the bakery. Up before Marjoram, which nobody else manages.", `"If it's warm, it's not for you."`, { hide: "#e8b4a8", sh: "#c8908a", dk: "#a06c68", snout: "#f2c6bc", shirt: "#e8e2d2", shirt2: "#c8bfa8", pants: "#6a5a4a", tusk: 0, hair: "bun", hairC: "#6a4a3a", kerchief: "#5a8ac8", apron: true, item: "bread", size: 1.04, heavy: true }],
+    ["sorrel", "Sorrel", "Lowfield", "The farrier's apprentice. Soot to the elbows, a hammer always in hand.", '"Shoes, wheels, gates. Not swords."', { hide: "#9a7a68", sh: "#7a5e4e", dk: "#5a443a", snout: "#ac8c7a", shirt: "#5a4a3a", shirt2: "#3a2e24", pants: "#3a3a44", tusk: 2, hair: "short", hairC: "#2a2220", apron: true, apronC: "#6a4a2a", item: "hammer" }],
+    ["pell", "Gaffer Pell", "Lowfield", "Has ridden every Lowfield Fair for sixty years on the same hay bike. Never finished one.", '"This is my year."', { hide: "#c8b4a4", sh: "#a8927e", dk: "#7e6a58", snout: "#d8c4b4", shirt: "#6a7a4a", shirt2: "#4a5a34", pants: "#5a4a3a", tusk: 3, whisk: true, brows: "#f4efe4", hat: "brim", hatC: "#e8c95a", band: "#be222a", hunch: true, size: 0.95 }],
+    ["briar", "Nan Briar", "Lowfield", "Keeps bees on the hill above the bridge and talks to them more than to people.", `"They know when you're lying."`, { hide: "#e0b898", sh: "#bc9470", dk: "#94704c", snout: "#ecc8a8", shirt: "#e8e2d2", shirt2: "#c8bfa8", pants: "#8a7a5a", tusk: 0, hat: "veil", hatC: "#e8e2d2", band: "#8a7a5a", item: "jar", hunch: true }],
+    ["ottery", "Miss Ottery", "Lowfield", "The schoolteacher. Taught all three Lowfield children, and has opinions about each.", '"Loin. Sit down. No, the other way."', { hide: "#eac0c4", sh: "#c89aa0", dk: "#a0747c", snout: "#f4ccd0", shirt: "#5a6a8a", shirt2: "#3e4a66", pants: "#3e4a66", tusk: 0, hair: "bun", hairC: "#d8d0c8", glasses: true, scarf: "#8a4a6a", item: "book", tall: true, thin: true }],
+    ["rufus", "Rufus Crane", "Lowfield", "The miller. Flour in his whiskers, in his ears, in his tea.", `"Grind's Thursday. Always was."`, { hide: "#e0c8b8", sh: "#bca490", dk: "#948070", snout: "#ecd8c8", shirt: "#c8c0b0", shirt2: "#a8a090", pants: "#7a7266", tusk: 2, whisk: true, hat: "cap", hatC: "#e8e2d2", item: "sack", size: 1.1, heavy: true, dust: true }],
+    ["bess", "Bess Hollin", "Lowfield", "Keeps the Wheel and Plough. Knows every rider's drink and every rider's debts.", `"Tusker's tab? Ask his wife."`, { hide: "#d8988a", sh: "#b4746a", dk: "#8a544c", snout: "#e4aca0", shirt: "#8a2a3a", shirt2: "#641e2a", pants: "#3a2a32", tusk: 0, hair: "tails", hairC: "#e8c95a", ribbon: "#8a2a3a", apron: true, item: "mug", heavy: true }],
+    ["hob", "Hob Danter", "Lowfield", "Heckles every race in the valley from the same wall. Has never once been on a bike.", '"Pedal, you pudding!"', { hide: "#e8a0a0", sh: "#c47c7c", dk: "#9c5a5a", snout: "#d86a6a", shirt: "#6a5a7a", shirt2: "#4a3e58", pants: "#4a4a3a", tusk: 1, hat: "flat", hatC: "#4a4a3a", item: "bottle", heavy: true }],
+    ["mags", "Mags Tolley", "Lowfield", "Makes the cheese the Fair is raced for. Takes it very seriously.", `"Nineteen years. It's a good cheese."`, { hide: "#d6b28c", sh: "#b28e68", dk: "#8a6a48", snout: "#e2c0a0", shirt: "#e8e2d2", shirt2: "#c8bfa8", pants: "#5a6a4a", tusk: 0, hair: "short", hairC: "#8a6a4a", apron: true, apronC: "#5a8ac8", stripes: true, item: "cheese", size: 1.04 }],
+    ["lark", "Lark Ferris", "Lowfield", "Dot's girl, Hester's age, and her sworn enemy in the children's race.", '"Hester cheats. Everyone knows."', { hide: "#f0c0b8", sh: "#cc9a92", dk: "#a4766e", snout: "#f6d0c8", shirt: "#e8c95a", shirt2: "#c8a83a", pants: "#8a5a9a", tusk: 0, hair: "tails", hairC: "#3a2a22", ribbon: "#5a8ac8", size: 0.82 }],
+    ["tam", "Tam and Tibb", "Lowfield", "Twin piglets who chase the hens, the goat and, given the chance, the post rider.", `"We didn't!"`, { hide: "#f2b0b8", sh: "#d08c96", dk: "#a86a74", snout: "#f8c4ca", shirt: "#5aa88a", shirt2: "#3e8a6e", pants: "#3b4a6b", tusk: 0, hair: "tuft", hairC: "#d08c96", size: 0.8 }],
+    ["jory", "Old Jory", "Lowfield", "Fishes off the bridge every morning. Has caught nothing since the spring of the flood.", `"They're down there. I hear them."`, { hide: "#b8a898", sh: "#98887a", dk: "#726458", snout: "#c8b8a8", shirt: "#4a6a7a", shirt2: "#34505e", pants: "#4a4a3a", tusk: 3, whisk: true, hat: "flat", hatC: "#2e4a6a", item: "rod", hunch: true }],
+    ["ebb", "Brother Ebb", "Lowfield", "Keeps the little chapel by the waystone. Rings the bell for weddings, funerals and the Fair.", '"Bless the road, and all who ride it."', { hide: "#c8b0a8", sh: "#a88e86", dk: "#806a64", snout: "#d6c0b8", shirt: "#3a3a44", shirt2: "#26262e", pants: "#3a3a44", tusk: 1, robe: true, item: "bell", tall: true }],
+    ["corin", "Corin Vale", "On the road", "The Wardens' post rider. Comes through Lowfield twice a week; he brought Barnaby's letter from Halden.", '"Letter for Lowfield farm. Big one."', { hide: "#d8b0a0", sh: "#b48c7c", dk: "#8a6a5c", snout: "#e4c0b0", shirt: "#2a5080", shirt2: "#1e3a60", pants: "#2e3448", tusk: 2, hat: "cap", hatC: "#2a5080", stripe: "#d8b84a", item: "satchel" }],
+    ["ama", "Ama Penn", "Bramblecross", "Sells cloth at the Bramblecross market. Has measured every rider in the valley for kit at least once.", '"Arms out. No, out."', { hide: "#b88a6a", sh: "#94684c", dk: "#6e4c34", snout: "#c89c7c", shirt: "#c8582a", shirt2: "#a03e1a", pants: "#5a3a6a", tusk: 0, hair: "bun", hairC: "#2a1a14", kerchief: "#e8c95a", item: "cloth" }],
+    ["quill", "Tobias Quill", "Bramblecross", "The toll clerk at the Bramblecross bridge. Writes down what Brannock takes. Hates it.", '"I only write it down."', { hide: "#c0b0b8", sh: "#9c8c94", dk: "#766870", snout: "#d0c0c8", shirt: "#3a3a4a", shirt2: "#26262e", pants: "#2a2a30", tusk: 0, glasses: true, hair: "short", hairC: "#5a5a5a", band: "#d8b84a", item: "book", thin: true }],
+    ["ned", "Ned Barrow", "Bramblecross", "Sells apples and pears from a cart. Gives Loin one every market day and tells him not to tell Barnaby.", '"Go on. Quick, before he looks."', { hide: "#e0a890", sh: "#bc846e", dk: "#94644e", snout: "#ecbca6", shirt: "#5a7a3a", shirt2: "#3e5a26", pants: "#5a4a3a", tusk: 2, hat: "cap", hatC: "#5a7a3a", apron: true, item: "apple", heavy: true }],
+    ["warden", "Sergeant Hollis", "Bramblecross", "Runs the Wardens' post at Bramblecross, which is mostly shut. Has been told where the Family drinks, and has never once gone in.", `"Post's shut to callers."`, { hide: "#c4a890", sh: "#a08670", dk: "#7a6450", snout: "#d4b8a0", shirt: "#2a5080", shirt2: "#1e3a60", pants: "#2e3448", tusk: 3, whisk: true, hat: "cap", hatC: "#2a5080", stripe: "#d8b84a", heavy: true }],
+    ["tollrider", "Family toll-rider", "Bramblecross", "One of Brannock's riders on the bridge. Black and gold, young, laughs too much.", '"Penny a wheel."', { hide: "#a8907e", sh: "#86705e", dk: "#644e40", snout: "#b8a08e", shirt: "#24242c", shirt2: "#14141a", pants: "#2a2a30", tusk: 2, band: "#d8b84a", hat: "cap", hatC: "#1a1a20", hair: "tuft", hairC: "#2a2220" }],
+    ["doorguard", "The door guard", "Bramblecross", "Stands in front of the Family's counting house and is wider than the door.", '"Hop it."', { hide: "#94806e", sh: "#74604e", dk: "#544438", snout: "#a4907e", shirt: "#24242c", shirt2: "#14141a", pants: "#2a2a30", tusk: 4, scar: true, band: "#d8b84a", hat: "brim", hatC: "#1a1a20", heavy: true, tall: true, size: 1.12 }],
+    ["fell", "Tobin Fell", "Bramblecross", "The Family's bookkeeper. A small exact man with reading glasses on a chain. Knows where every penny in the valley went.", '"To the penny."', { hide: "#d4c4b8", sh: "#b0a094", dk: "#887a70", snout: "#e0d2c6", shirt: "#4a4a52", shirt2: "#34343a", pants: "#2a2a30", tusk: 0, glasses: true, hair: "short", hairC: "#8a8a8a", band: "#d8b84a", item: "book", thin: true, size: 0.92 }],
+    ["bryn", "Bryn Ashby", "Bramblecross", "Bakes for the market. Floury to the elbow, and gives away more than she sells.", `"If it's warm, eat it."`, { hide: "#e4b0a0", sh: "#c08c7c", dk: "#9a6a5c", snout: "#f0c2b2", shirt: "#c8a06a", shirt2: "#a07e4a", pants: "#5a4a3a", tusk: 0, hair: "bun", hairC: "#8a5a2a", kerchief: "#be222a", apron: true, item: "bread", heavy: true }],
+    ["pim", "Pim", "Bramblecross", "A market kid who follows the toll-riders round and wants to be one. Not for much longer.", `"Is that the Family's?"`, { hide: "#e8b49a", sh: "#c69078", dk: "#a06e58", snout: "#f4c6ae", shirt: "#5a8ac8", shirt2: "#3e6aa0", pants: "#6a5a3a", tusk: 0, hair: "tuft", hairC: "#6a3a1a", freckles: true, size: 0.8, legs: true }],
+    ["wenna", "Wenna Hale", "Bramblecross", "Keeps the Toll Gate inn. Has heard every story in the valley twice and believes about half.", `"Stew's a penny."`, { hide: "#d0a090", sh: "#ac7c6c", dk: "#865c4e", snout: "#dcb2a2", shirt: "#6a3a5a", shirt2: "#4a2840", pants: "#3a3040", tusk: 1, hair: "bun", hairC: "#3a2a2a", kerchief: "#e8c95a", apron: true, apronC: "#e8e2d2" }],
+    ["jem", "Jem Coker", "On the road", "A drover. Has walked cattle past every farm in the valley for twenty years, and drinks at the Toll Gate in between.", '"Best beans in the valley."', { hide: "#b8907a", sh: "#946e5a", dk: "#6e5040", snout: "#c8a08a", shirt: "#6a5a3a", shirt2: "#4a3e26", pants: "#4a4030", tusk: 3, whisk: true, hat: "brim", hatC: "#5a4a30", band: "#3a2a1a", heavy: true }]
+  ];
+  C2["brannock.down"] = Object.assign({}, C2.brannock, { hurt: true, after: true });
+  MOODS["brannock.down"] = ["Beaten", "Crying", "Begging"];
+  for (const [id, name, place, role, line2, o] of NPCS) {
+    C2[id] = Object.assign({ name, role: `${place}. ${role}` }, o);
+    MOODS[id] = [line2];
+  }
+  C2.tibb = Object.assign({}, C2.tam, { name: "Tibb", shirt: "#d8a04a", shirt2: "#b07e30" });
+  MOODS.tibb = MOODS.tam;
+  C2["collector.bare"] = Object.assign({}, C2.collector, { hat: null, ledger: false, item: "hat", itemLeft: true, itemBack: true });
+  MOODS["collector.bare"] = MOODS.collector;
+  C2["marjoram.carry"] = Object.assign({}, C2.marjoram, { carry: true });
+  MOODS["marjoram.carry"] = MOODS.marjoram;
+  C2["loin.jumper"] = Object.assign({}, C2.loin, { shirt: "#c8b896", shirt2: "#a08e6c", shirtL: "#ddd0b0", jumper: true, scarf: null });
+  MOODS["loin.jumper"] = MOODS.loin;
+  C2["loin.hurt"] = Object.assign({}, C2.loin, { hurt: true });
+  MOODS["loin.hurt"] = MOODS.loin;
+  C2["loin.jumper.hurt"] = Object.assign({}, C2["loin.jumper"], { hurt: true });
+  MOODS["loin.jumper.hurt"] = MOODS.loin;
+  C2["loin.after"] = Object.assign({}, C2.loin, { hurt: true, after: true, hair: "flop" });
+  MOODS["loin.after"] = MOODS.loin;
+  C2["loin.jumper.after"] = Object.assign({}, C2["loin.jumper"], { hurt: true, after: true, hair: "flop" });
+  MOODS["loin.jumper.after"] = MOODS.loin;
+  C2["loin.branded"] = Object.assign({}, C2["loin.after"], { branded: true });
+  MOODS["loin.branded"] = MOODS.loin;
+  C2["loin.jumper.branded"] = Object.assign({}, C2["loin.jumper.after"], { branded: true });
+  MOODS["loin.jumper.branded"] = MOODS.loin;
+  var L0 = C2.loin;
+  var STAGES = [
+    ["loin", "Act I", "Loin", "Fifteen, soft round the middle, tusks not in."],
+    ["loin2", "Act II", "The hunter", "Lean and hard from riding angry up the valley. The brand on his shoulder, tusks coming in.", { bulk: 1, tusk: 2, shirt: "#6a4a32", shirt2: "#4a3220", scarf: "#8a1a22", brand: true, browA: 1.2, hairC: "#a86470" }],
+    ["loin3", "Act III", "Sir Loin", "Knighted. Broad in the Wardens' blue and gold, cleaner than he's ever been.", { bulk: 2, tusk: 3, shirt: "#2a5080", shirt2: "#1e3a60", tabard: "#d8b84a", scarf: null, browA: 0.6, hair: "short", hairC: "#a86470" }],
+    ["loin4", "Act IV", "No one", "Stripped and left in the Reach. Nothing on but scars and rope burns, and still growing.", { bulk: 3, tusk: 4, bare: true, pants: "#4a4038", scarf: null, brand: true, scars: true, browA: 1.6, hair: "shag", hairC: "#a86470" }],
+    ["loin5", "Act V", "The one who came back", "Huge now. Mended leather, and Hester's red ribbon tied round his arm.", { bulk: 4, tusk: 5, shirt: "#3a2a22", shirt2: "#24180f", ribbonArm: true, brand: true, scars: true, browA: 1, hair: "short", hairC: "#a86470", scarf: null }],
+    ["loin6", "Act VI", "What it costs", "The title screen's Sir Loin: massive, bloodied, black and red, with the Legendary blade.", { bulk: 5, tusk: 6, shirt: "#1a1a22", shirt2: "#0e0e14", trim: "#be222a", brand: true, scars: true, blood: true, blade: true, browA: 2, hair: "shag", hairC: "#a86470", scarf: null, pants: "#1a1a22" }]
+  ];
+  for (const [id, , , , ov] of STAGES) if (ov) C2[id] = Object.assign({}, L0, { name: "Loin" }, ov);
+  function sprite(o, dir, fr) {
+    if (o.lead) {
+      const [c2, g2] = cv(32, 40);
+      const K4 = kit(g2, 1.3);
+      const step2 = [0, 1, 0, -1][fr % 4], bob2 = fr % 2 ? 1 : 0;
+      K4.r(8, 25, 3, 4, "#0c0f18");
+      K4.r(13, 25, 3, 4, "#0c0f18");
+      K4.r(8 + (step2 > 0 ? 0 : 0), 28, 3, 1.6, "#1a1a22");
+      K4.r(13, 28, 3, 1.6, "#1a1a22");
+      leaderBody(K4, dir, step2, bob2);
+      outline(c2, "#05070c");
+      return c2;
+    }
+    const [c, g] = cv(24, 30);
+    const K3 = kit(g);
+    const { r, e, d, t, p } = K3;
+    const step = [0, 1, 0, -1][fr % 4], bob = fr % 2 ? 1 : 0, breathe = 0;
+    const B = o.bulk || 0;
+    const by = (o.tall ? -1 : 0) + (o.hunch ? 1 : 0) + (o.size < 0.9 ? o.legs ? 1 : 3 : 0) - Math.round(B * 0.4);
+    const W3 = o.heavy ? 1 : 0, TH = o.thin ? -1 : 0;
+    if (dir === 1) {
+      r(10 + step, 24, 3, 4, o.pants);
+      r(12 - step, 24, 3, 4, shade(o.pants));
+      r(9 + step, 27, 4, 2, "#2a2a3a");
+      r(11 - step, 27, 4, 2, "#2a2a3a");
+    } else {
+      const lw = 3 + (B > 2 ? 1 : 0), lx = B > 2 ? -1 : 0;
+      r(8 + lx, 24 - (step > 0 ? 1 : 0), lw, 4, o.pants);
+      r(13, 24 - (step < 0 ? 1 : 0), lw, 4, o.pants);
+      r(8, 27 - (step > 0 ? 1 : 0), 3, 2, "#2a2a3a");
+      r(13, 27 - (step < 0 ? 1 : 0), 3, 2, "#2a2a3a");
+    }
+    if (o.mask) {
+      maskBody(K3, o, dir, step, bob);
+      outline(c, "#05070c");
+      return c;
+    }
+    const bw = 6 + W3 + TH + B * 0.7, ty = 16 + by + bob;
+    if (o.bare) {
+      K3.s(12, ty + 4, bw, 5 + B * 0.2, o.hide, o.sh, o.dk, 0.3);
+      if (dir !== 2) {
+        r(9, ty + 2, 6, 1, o.sh);
+        r(11.5, ty + 3, 1, 5, o.sh);
+        r(10, ty + 5, 5, 0.8, o.sh);
+        r(10, ty + 7, 5, 0.8, o.sh);
+      }
+      r(12 - bw + 2, ty + 8, bw * 2 - 3, 2, o.pants);
+    } else if (o.jumper) {
+      K3.s(12, ty + 4.4, bw + 1, 5.6, o.shirt, o.shirt2, null, 0.3);
+      r(12 - bw + 0.5, ty + 8.6, bw * 2 - 1, 1.2, o.shirt2);
+      for (let x = 12 - bw + 1; x < 12 + bw - 0.5; x += 1.4) p(x, ty + 8.8, o.shirtL);
+      r(8.5, ty - 1.2, 7, 1.8, o.shirtL);
+      r(8.5, ty + 0.2, 7, 0.6, o.shirt2);
+      if (dir === 0) for (const cx of [10, 14]) for (let y = ty + 1.6; y < ty + 8; y += 1.6) {
+        p(cx + ((y - ty) % 3.2 < 1.6 ? 0 : 0.7), y, o.shirt2);
+      }
+      if (dir === 2) for (let x = 8.6; x < 16; x += 1.6) r(x, ty + 1, 0.6, 7, o.shirt2);
+      if (o.after && dir !== 2) {
+        const sx = dir === 1 ? 11 : 15.4;
+        p(sx, ty + 1.2, "#8a4a3a");
+        p(sx + 0.7, ty + 1.6, "#9a5a44");
+      }
+    } else K3.s(12, ty + 4, bw, 5 + B * 0.2, o.shirt, o.shirt2, null, 0.3);
+    if (o.after && !o.jumper && dir !== 2) {
+      p(10, ty + 5, o.shirt2);
+      p(14.6, ty + 3.4, o.shirt2);
+      p(12.4, ty + 7, o.shirt2);
+    }
+    if (o.legs) {
+      if (dir === 1) {
+        r(10 + step, 25.6, 2.4, 3, o.pants);
+        r(12 - step, 25.6, 2.4, 3, shade(o.pants));
+        r(9.4 + step, 28.4, 3.2, 1.4, "#2a2a3a");
+        r(11.4 - step, 28.4, 3.2, 1.4, "#2a2a3a");
+      } else {
+        r(9.2, 25.6 - (step > 0 ? 0.6 : 0), 2.4, 3, o.pants);
+        r(12.4, 25.6 - (step < 0 ? 0.6 : 0), 2.4, 3, o.pants);
+        r(8.8, 28.4 - (step > 0 ? 0.6 : 0), 3, 1.4, "#2a2a3a");
+        r(12.2, 28.4 - (step < 0 ? 0.6 : 0), 3, 1.4, "#2a2a3a");
+      }
+    }
+    if (o.tabard && dir !== 2) {
+      r(9, ty, 6, 9, o.tabard);
+      r(10, ty + 1, 4, 7, o.shirt);
+      p(12, ty + 3, o.tabard);
+    }
+    if (o.trim) {
+      r(12 - bw + 1, ty + 1, bw * 2 - 1, 1, o.trim);
+      if (dir !== 2) r(11.5, ty + 1, 1, 8, o.trim);
+    }
+    if (o.scars && dir !== 2) {
+      p(9, ty + 3, "#d88a90");
+      p(10, ty + 4, "#d88a90");
+      p(15, ty + 5, "#d88a90");
+      p(14, ty + 6, "#d88a90");
+    }
+    if (o.blood && dir !== 2) {
+      r(13, ty + 2, 2, 2, "#b5161f");
+      p(10, ty + 6, "#8a0f16");
+    }
+    if (o.robe) {
+      r(12 - bw, ty + 4, bw * 2, 6, o.shirt);
+      r(12 - bw, ty + 9, bw * 2, 1, o.shirt2);
+      r(11.5, ty, 1, 9, "#d8b84a");
+    }
+    if (o.apron && dir !== 2) {
+      const ac = o.apronC || "#e8e2d2";
+      r(9, ty + 1, 6, 8, ac);
+      r(9, ty + 1, 6, 1, shade(ac.length === 7 ? ac : "#e8e2d2"));
+      if (o.stripes) for (let x = 9.5; x < 15; x += 2) r(x, ty + 2, 0.6, 7, "#e8e2d2");
+    }
+    if (o.dust && dir !== 2) {
+      p(9, ty + 2, "#f4efe4");
+      p(14, ty + 4, "#f4efe4");
+      p(11, ty + 6, "#f4efe4");
+    }
+    if (o.dungarees && dir !== 2) {
+      r(9, ty + 2, 6, 7, o.dungarees);
+      r(9, ty, 1, 3, o.dungarees);
+      r(14, ty, 1, 3, o.dungarees);
+    }
+    if (o.braces && dir !== 2) {
+      r(9, ty, 1, 8, o.braces);
+      r(14, ty, 1, 8, o.braces);
+    }
+    if (o.stripe) {
+      r(12 - bw + 1, ty + 3, bw * 2 - 1, 1, o.stripe);
+    }
+    if (o.studs) {
+      for (const x of [8, 11, 14]) p(x, ty + 2, o.studs);
+    }
+    if (o.band && !o.studs) {
+      r(12 - bw + 1, ty + 6, bw * 2 - 1, 1, o.band);
+    }
+    if (o.scarf) {
+      r(9, ty - 1, 6, 2, o.scarf);
+      if (dir === 2) r(13, ty + 1, 2, 3, o.scarf);
+    }
+    if (o.kerchief) {
+      r(9, ty - 1, 6, 1, o.kerchief);
+    }
+    const ay = ty + 3, ar = 2 + B * 0.35, ary = 2.5 + B * 0.35, arm = o.jumper ? o.shirt : o.hide;
+    if (dir === 1) {
+      e(12 - step, ay + 1, ar, ary, arm);
+      if (o.jumper) {
+        r(10.6 - step, ay + 2.6, 2.8, 0.8, o.shirt2);
+        p(11.4 - step, ay + 3.4, o.hide);
+      } else if (o.after) {
+        r(10.4 - step, ay - 0.6, 3.2, 1.2, "#e8e2d2");
+        p(11.6 - step, ay - 0.4, "#9a4a3a");
+      }
+    } else {
+      e(12 - bw - 0.5 + B * 0.2, ay + step * 0.5, ar, ary, arm);
+      e(12 + bw + 0.5 - B * 0.2, ay - step * 0.5, ar, ary, arm);
+      if (o.jumper) for (const [x, sg] of [[12 - bw - 0.5, 1], [12 + bw + 0.5, -1]]) {
+        r(x - 1.6, ay + sg * step * 0.5 + 1.6, 3.2, 0.8, o.shirt2);
+        p(x - 0.3, ay + sg * step * 0.5 + 2.4, o.hide);
+      }
+      else if (o.after) {
+        const x = dir === 2 ? 12 - bw - 0.5 : 12 + bw + 0.5, sg = dir === 2 ? 1 : -1;
+        r(x - 1.8, ay + sg * step * 0.5 - 1.6, 3.6, 1.2, "#e8e2d2");
+        p(x - 0.2, ay + sg * step * 0.5 - 1.4, "#9a4a3a");
+      }
+      if (o.brand && !o.tabard) {
+        const bx = dir === 2 ? 12 - bw + B * 0.2 : 12 + bw - B * 0.2;
+        p(bx, ay - 1, "#7a2a30");
+        p(bx + 1, ay - 1, "#7a2a30");
+        p(bx, ay, "#7a2a30");
+      }
+      if (o.ribbonArm) r(12 - bw - 0.5 + B * 0.2 - ar, ay, ar * 2, 1, "#be222a");
+    }
+    if (o.carry) carried(K3, dir, ay);
+    if (o.blade && dir !== 2) {
+      const bx = dir === 1 ? 3 : 21;
+      r(bx, ay - 12, 1.5, 15, "#d8dee8");
+      r(bx + 1, ay - 12, 0.6, 15, "#ffffff");
+      r(bx - 1.5, ay + 2, 4.5, 1, "#d8b84a");
+      r(bx, ay + 3, 1.5, 3, "#3a2a22");
+      p(bx, ay - 6, "#b5161f");
+    }
+    if (o.cane) {
+      const cx = dir === 1 ? 7 : 19;
+      r(cx, ay, 1, 10 - by, "#6a4a2a");
+      r(cx - 1, ay, 3, 1, "#6a4a2a");
+    }
+    if (o.item && (dir !== 2 || o.itemBack)) item2(K3, o.item, dir === 1 ? 5 : o.itemLeft ? 3 : 17, ay);
+    if (o.ledger && dir !== 2) {
+      r(dir === 1 ? 6 : 16, ay, 5, 4, "#7a2a20");
+      r(dir === 1 ? 6 : 16, ay, 5, 1, "#efe9dc");
+    }
+    if (dir === 2) {
+      p(11, ty + 7, o.sh);
+      p(12, ty + 6, o.sh);
+      p(13, ty + 7, o.sh);
+    }
+    const hy = 8 + by + bob * 0.5;
+    head(K3, o, dir, hy, fr);
+    outline(c);
+    return c;
+  }
+  function carried(K3, dir, ay) {
+    const { r, e, p } = K3;
+    const H3 = C2.hester, gown = H3.dungarees, gownD = shade(H3.dungarees);
+    if (dir === 2) {
+      e(6.6, ay - 2.4, 3.4, 3, H3.hairC);
+      e(6.2, ay - 1.2, 2.6, 1.8, H3.hide);
+      r(4.4, ay - 0.4, 4.6, 2.6, H3.shirt);
+      r(15.6, ay + 1.2, 7.4, 2.8, gown);
+      r(15.6, ay + 3.4, 7.4, 0.6, gownD);
+      r(22.4, ay + 0.8, 2, 3.6, H3.hide);
+      r(22.4, ay + 3.8, 2, 0.6, H3.dk);
+      return;
+    }
+    if (dir === 1) {
+      e(8, ay + 2.6, 5.6, 2.2, gown);
+      r(4, ay + 3.6, 8, 1, gownD);
+      e(11.4, ay + 2, 2, 1.8, H3.shirt);
+      e(13.6, ay + 1.4, 2.6, 2.3, H3.hide);
+      e(13.8, ay - 0.4, 1.8, 1.1, H3.hairC);
+      r(2.2, ay + 2.6, 1.6, 1.4, H3.hide);
+      return;
+    }
+    e(12.6, ay + 2.6, 6.6, 2.2, gown);
+    r(7, ay + 3.8, 11, 1, gownD);
+    e(8.8, ay + 2, 2.2, 1.8, H3.shirt);
+    e(6, ay + 1.2, 2.8, 2.4, H3.hide);
+    e(5.4, ay - 0.6, 2, 1.2, H3.hairC);
+    r(4.6, ay + 0.6, 1, 0.8, H3.sh);
+    r(7.4, ay + 0.6, 1, 0.8, H3.sh);
+    r(18.6, ay + 2.6, 2.2, 1.4, H3.hide);
+    p(8, ay + 3.4, H3.dk);
+  }
+  function item2(K3, it, x, y) {
+    const { r, p, e } = K3;
+    const I = {
+      sack: () => {
+        e(x + 2, y + 2, 2.6, 3, "#c8a86a");
+        r(x + 1, y - 1, 2, 1, "#8a6a3a");
+      },
+      bread: () => {
+        e(x + 2, y + 1, 3, 1.6, "#c8843a");
+        p(x + 1, y, "#e8a85a");
+        p(x + 3, y, "#e8a85a");
+      },
+      hammer: () => {
+        r(x + 1, y - 2, 1, 6, "#6a4a2a");
+        r(x, y - 3, 3, 2, "#6a6e78");
+      },
+      jar: () => {
+        r(x, y, 3, 4, "#e8a82a");
+        r(x, y - 1, 3, 1, "#e8e2d2");
+      },
+      book: () => {
+        r(x, y, 4, 3, "#5a2a6a");
+        r(x, y, 4, 0.8, "#e8e2d2");
+      },
+      mug: () => {
+        r(x, y, 3, 3, "#c8a86a");
+        r(x, y - 1, 3, 1, "#f4efe4");
+        p(x + 3, y + 1, "#c8a86a");
+      },
+      bottle: () => {
+        r(x + 1, y - 1, 1, 2, "#3a6a3a");
+        r(x, y + 1, 3, 3, "#3a6a3a");
+      },
+      cheese: () => {
+        e(x + 2, y + 1, 3, 2, "#e8c95a");
+        p(x + 1, y, "#c8a83a");
+      },
+      rod: () => {
+        for (let i = 0; i < 10; i++) p(x + 1 + i * 0.3, y + 2 - i, "#8a6a4a");
+        p(x + 4, y - 8, "#d8dee8");
+      },
+      bell: () => {
+        e(x + 1.5, y + 1.5, 1.8, 2, "#d8b84a");
+        p(x + 1, y - 1, "#6a4a2a");
+      },
+      satchel: () => {
+        r(x, y, 4, 3, "#6a4a2a");
+        r(x, y, 4, 1, "#8a6a3a");
+      },
+      cloth: () => {
+        r(x - 1, y, 5, 2, "#5a8ac8");
+        r(x - 1, y + 2, 5, 2, "#e86a7a");
+      },
+      hat: () => {
+        e(x + 2, y + 3, 3.4, 1.1, "#1a1a20");
+        r(x + 0.5, y, 3, 3, "#1a1a20");
+        r(x + 0.5, y + 1.8, 3, 0.7, "#d8b84a");
+      },
+      apple: () => {
+        e(x + 1.5, y + 1.5, 1.6, 1.6, "#c8302a");
+        p(x + 1, y, "#5a8a3a");
+      }
+    };
+    (I[it] || (() => {
+    }))();
+  }
+  function shade(h) {
+    const [a, b2, c] = rgb(h);
+    return `rgb(${a * 0.75 | 0},${b2 * 0.75 | 0},${c * 0.75 | 0})`;
+  }
+  function head(K3, o, dir, hy, fr) {
+    const { r, e, d, t, p } = K3;
+    const blink = fr === 5;
+    const sE = K3.s;
+    const B = o.bulk || 0;
+    if (o.after) {
+      if (dir === 1) {
+      } else {
+        t([[9.5, hy - 6.4], [4.4, hy - 3.4], [0.6, hy + 2.6], [3.4, hy + 3.4]], o.hide);
+        t([[14.5, hy - 6.4], [19.6, hy - 3.4], [23.4, hy + 2.6], [20.6, hy + 3.4]], o.hide);
+        if (dir === 0) {
+          t([[7.6, hy - 4.6], [4.6, hy - 2.6], [2.2, hy + 2], [3.8, hy + 2.2]], o.dk);
+          t([[16.4, hy - 4.6], [19.4, hy - 2.6], [21.8, hy + 2], [20.2, hy + 2.2]], o.dk);
+        }
+      }
+    } else if (dir === 1) {
+      t([[13, hy - 4], [17, hy - 9], [17, hy - 2]], o.hide);
+      t([[14, hy - 4], [16.5, hy - 7.5], [16.5, hy - 3]], o.dk);
+    } else {
+      t([[5, hy - 2], [6, hy - 9], [10, hy - 5]], o.hide);
+      t([[14, hy - 5], [18, hy - 9], [19, hy - 2]], o.hide);
+      if (dir === 0) {
+        t([[6.5, hy - 3], [7, hy - 7], [9, hy - 5]], o.dk);
+        t([[15, hy - 5], [17.3, hy - 7], [17.6, hy - 3]], o.dk);
+      }
+    }
+    sE(12, hy, 8 + B * 0.2, 6.5 + B * 0.1, o.hide, o.sh, o.dk, 0.3);
+    if (B && dir !== 2) r(12 - 3 - B * 0.3, hy + 4, 6 + B * 0.6, 1, o.sh);
+    e(9, hy - 3, 2.5, 1.2, "rgba(255,255,255,.3)");
+    if (o.after && dir === 1) {
+      t([[13.6, hy - 6.6], [17.6, hy - 5.8], [21.2, hy + 2.6], [18.8, hy + 3.2]], o.hide);
+      t([[14.6, hy - 5.6], [17.2, hy - 5], [20, hy + 1.8], [18.6, hy + 2.2]], o.dk);
+    }
+    hairHat(K3, o, dir, hy);
+    if (dir === 2) return;
+    if (dir === 1) {
+      sE(5, hy + 2, 3, 2.4, o.snout, o.sh, null, 0.45);
+      r(2.7, hy + 1, 0.67, 1.6, shade(o.dk));
+      if (blink) r(8, hy - 1, 2, 1, NIGHT3);
+      else if (o.after) {
+        r(8, hy - 1.4, 2, 1.4, NIGHT3);
+        r(7.6, hy - 2, 2.8, 0.7, o.dk);
+      } else {
+        r(8, hy - 2, 2, 2, NIGHT3);
+        p(8, hy - 2, "#fff");
+      }
+      if (o.hurt) {
+        p(7, hy + 4.4, "#b5161f");
+        p(9.4, hy - 0.2, "#7a5a8a");
+      }
+      if (o.brows) r(7, hy - 4, 3, 1, o.brows);
+      if (o.glasses) {
+        r(7, hy - 3, 4, 3, "rgba(200,230,255,.35)");
+        r(7, hy - 3, 4, 1, "#c9a86a");
+      }
+      if (o.tusk) r(5, hy + 4, 1, Math.min(3, o.tusk), "#f4efe4");
+      if (o.whisk) r(6, hy + 4, 3, 1, "#e8e0d0");
+      if (o.scar) r(9, hy + 1, 1, 3, "#d8a0a0");
+      if (o.freckles) for (const [x, y] of [[8.7, 2], [10, 2.7], [11.3, 2], [10.6, 3.6]]) r(x, hy + y, 0.67, 0.67, o.dk);
+      return;
+    }
+    sE(12, hy + 2.5, 3.6, 2.3, o.snout, o.sh, null, 0.45);
+    r(10.4, hy + 2, 0.67, 1.34, shade(o.dk));
+    r(13.4, hy + 2, 0.67, 1.34, shade(o.dk));
+    if (blink) {
+      r(7, hy - 1, 3, 1, NIGHT3);
+      r(14, hy - 1, 3, 1, NIGHT3);
+    } else if (o.after) {
+      r(8, hy - 1.4, 2, 1.6, NIGHT3);
+      r(14, hy - 1.4, 2, 1.6, NIGHT3);
+      r(7.4, hy - 2, 3.2, 0.7, o.dk);
+      r(13.4, hy - 2, 3.2, 0.7, o.dk);
+    } else {
+      r(8, hy - 2, 2, 2.5, NIGHT3);
+      r(14, hy - 2, 2, 2.5, NIGHT3);
+      p(8, hy - 2, "#fff");
+      p(14, hy - 2, "#fff");
+    }
+    if (o.hurt) {
+      p(15.4, hy + 0.8, "#7a5a8a");
+      p(16.2, hy + 0.8, "#8a6a9a");
+      p(12.6, hy + 4.6, "#b5161f");
+    }
+    if (o.brows) {
+      r(7, hy - 4, 3, 1, o.brows);
+      r(14, hy - 4, 3, 1, o.brows);
+    }
+    if (o.browA) {
+      r(7, hy - 4, 1, 1, NIGHT3);
+      r(8, hy - 3.4, 2, 1, NIGHT3);
+      r(16, hy - 4, 1, 1, NIGHT3);
+      r(14, hy - 3.4, 2, 1, NIGHT3);
+    }
+    if (o.blood) {
+      r(15, hy - 4, 2, 1, "#b5161f");
+      p(16, hy - 3, "#8a0f16");
+    }
+    if (o.glasses) {
+      r(7, hy - 3, 4, 3, "rgba(200,230,255,.35)");
+      r(13, hy - 3, 4, 3, "rgba(200,230,255,.35)");
+      r(7, hy - 3, 10, 1, "#c9a86a");
+    }
+    if (o.tusk) {
+      const L = Math.min(3, Math.ceil(o.tusk / 1.6));
+      r(9, hy + 4, 1, L, "#f4efe4");
+      r(14, hy + 4, 1, L, "#f4efe4");
+    }
+    if (o.whisk) {
+      r(4, hy + 3, 3, 1, "#e8e0d0");
+      r(17, hy + 3, 3, 1, "#e8e0d0");
+      r(10, hy + 5, 4, 1, "#e8e0d0");
+    }
+    if (o.scar) {
+      r(15, hy - 4, 1, 5, "#d8a0a0");
+    }
+    if (o.freckles) for (const [x, y] of [[6.7, 1], [8, 1.7], [7.4, 2.6], [16.7, 1], [15.4, 1.7], [16, 2.6]]) r(x, hy + y, 0.67, 0.67, o.dk);
+  }
+  function hairHat(K3, o, dir, hy) {
+    const { r, e, d, t, p } = K3;
+    if (o.hair === "tuft") {
+      t([[10, hy - 6], [12, hy - 10], [13, hy - 6]], o.hairC);
+      t([[12, hy - 6], [15, hy - 9], [14.5, hy - 5]], o.hairC);
+    }
+    if (o.hair === "flop") {
+      t([[9, hy - 6], [15.5, hy - 7.6], [16, hy - 5.4]], o.hairC);
+      t([[10, hy - 6.4], [13, hy - 8.2], [14, hy - 6.6]], o.hairC);
+    }
+    if (o.hair === "short") {
+      e(12, hy - 5, 6, 2, o.hairC);
+    }
+    if (o.hair === "shag") {
+      e(12, hy - 5, 7, 2.4, o.hairC);
+      t([[6, hy - 4], [8, hy - 8], [11, hy - 5]], o.hairC);
+      t([[13, hy - 5], [16, hy - 8], [18, hy - 4]], o.hairC);
+    }
+    if (o.hair === "bun") {
+      e(12, hy - 5, 6.5, 2.2, o.hairC);
+      e(12, hy - 8, 3, 2.5, o.hairC);
+      if (o.kerchief) r(9, hy - 6, 7, 1, o.kerchief);
+    }
+    if (o.hair === "tails") {
+      e(12, hy - 5, 6, 2, o.hairC);
+      if (dir !== 1) {
+        e(4, hy + 2, 1.3, 2.6, o.hairC);
+        e(20, hy + 2, 1.3, 2.6, o.hairC);
+        r(3, hy - 1, 2, 1, o.ribbon);
+        r(19, hy - 1, 2, 1, o.ribbon);
+      } else {
+        e(18, hy + 2, 1.3, 2.6, o.hairC);
+        r(17, hy - 1, 2, 1, o.ribbon);
+      }
+    }
+    if (o.hat === "cap") {
+      e(12, hy - 5, 7, 2.6, o.hatC);
+      r(6, hy - 5, 12, 1, "#f4efe4");
+      if (dir === 0) r(7, hy - 3, 10, 1.5, shade(o.hatC));
+      if (dir === 1) r(3, hy - 4, 5, 1.5, shade(o.hatC));
+    }
+    if (o.hat === "flat") {
+      e(12, hy - 5, 7.5, 2.4, o.hatC);
+      d(12, hy - 6, 6, 1.5, shade(o.hatC), 0.5);
+      if (dir === 0) r(6, hy - 4, 12, 1.2, shade(o.hatC));
+      if (dir === 1) r(4, hy - 4, 5, 1.2, shade(o.hatC));
+    }
+    if (o.hat === "brim" || o.hat === "veil") {
+      e(12, hy - 5, 9, 2, o.hatC);
+      e(12, hy - 7, 5, 2.6, o.hatC);
+      r(7, hy - 6, 10, 1, o.band);
+    }
+    if (o.hat === "veil" && dir !== 2) {
+      K3.dr(4, hy - 4, 16, 9, "#e8e2d2", 0.3);
+    }
+  }
+  var LS = { coat: "#2c3040", coatD: "#1e2130", coatL: "#464c60", red: "#9a1a24", redD: "#6a0f16", steel: "#cdd3dd", steelD: "#9aa2b0", steelL: "#f4f8ff", gold: "#d8b84a", glove: "#d8d0c0", hair: "#14141c" };
+  function leaderBody(K3, dir, step, bob) {
+    const { r, e, t, p } = K3;
+    const y = bob * 0.5;
+    if (dir === 1) {
+      t([[8, 15 + y], [15, 15 + y], [18, 29], [5, 29]], LS.coat);
+      t([[13, 15 + y], [15, 15 + y], [18, 29], [14, 29]], LS.coatD);
+      t([[6, 26], [9, 26], [9, 29], [5, 29]], LS.red);
+      r(8, 13 + y, 7, 3, LS.coat);
+      r(8, 13 + y, 7, 1, LS.coatL);
+      r(9 + step * 0.4, 20 + y, 2, 5, LS.coatD);
+      r(9 + step * 0.4, 24 + y, 2, 2, LS.glove);
+      r(8 + step * 0.4, 26 + y, 1, 3, LS.glove);
+      r(10 + step * 0.4, 26 + y, 1, 3, LS.glove);
+      e(12, 9 + y, 6, 6, LS.hair);
+      r(5, 5 + y, 8, 10, LS.steel);
+      r(5, 5 + y, 8, 1, LS.steelL);
+      r(10, 6 + y, 3, 9, LS.steelD);
+      r(5, 8 + y, 4, 1, "#000");
+      r(5, 7 + y, 7, 1, LS.gold);
+      r(3, 10 + y, 3, 3, LS.steel);
+      r(3, 12 + y, 3, 1, LS.steelD);
+      p(6, 5 + y, LS.gold);
+      return;
+    }
+    t([[6, 15 + y], [18, 15 + y], [21, 29], [3, 29]], LS.coat);
+    t([[14, 15 + y], [18, 15 + y], [21, 29], [14, 29]], LS.coatD);
+    t([[6, 15 + y], [7, 15 + y], [5, 29], [3, 29]], LS.coatL);
+    if (dir === 2) {
+      r(11.5, 16 + y, 1, 9, LS.coatD);
+      t([[11.3, 24], [12.7, 24], [14.6, 29], [9.4, 29]], LS.red);
+      t([[12, 24], [12.7, 24], [14.6, 29], [12, 29]], LS.redD);
+      r(6, 12 + y, 12, 4, LS.coat);
+      r(6, 12 + y, 12, 1, LS.coatL);
+      r(7, 15 + y, 10, 1, LS.coatD);
+      e(12, 9 + y, 7, 6.5, LS.hair);
+      r(4.4, 4 + y, 1.8, 10, LS.steel);
+      r(17.8, 4 + y, 1.8, 10, LS.steelD);
+      r(4.4, 4 + y, 1.8, 1, LS.steelL);
+      r(5, 8 + y, 14, 1.6, LS.steelD);
+      r(5, 8.6 + y, 14, 0.5, LS.gold);
+      r(10.8, 7.4 + y, 2.4, 2.8, LS.gold);
+      r(11.4, 8 + y, 1.2, 1.4, "#8a6a2a");
+      p(7, 5 + y, "#3a3a48");
+      p(15, 6 + y, "#3a3a48");
+      return;
+    }
+    t([[11, 17 + y], [13, 17 + y], [15, 29], [9, 29]], LS.red);
+    t([[12, 17 + y], [13, 17 + y], [15, 29], [12, 29]], LS.redD);
+    r(6, 12 + y, 12, 4, LS.coat);
+    r(6, 12 + y, 12, 1, LS.coatL);
+    r(10, 14 + y, 4, 3, "#e8e2d2");
+    for (const yy of [18, 21, 24]) p(10, yy + y, "#d8dee8");
+    r(17, 19 + y - step * 0.5, 2, 3, LS.coatD);
+    r(17, 22 + y - step * 0.5, 2, 2, LS.glove);
+    r(16, 24 + y - step * 0.5, 1, 3, LS.glove);
+    r(18, 24 + y - step * 0.5, 1, 4, LS.glove);
+    r(5, 19 + y + step * 0.5, 2, 4, LS.coatD);
+    e(12, 9 + y, 7, 6.5, LS.hair);
+    r(7, 3 + y, 10, 11, LS.steel);
+    r(13, 3 + y, 4, 11, LS.steelD);
+    r(7, 3 + y, 10, 1, LS.steelL);
+    r(7, 3 + y, 1, 11, LS.steelL);
+    r(7, 6 + y, 10, 1, LS.gold);
+    p(12, 4 + y, LS.gold);
+    p(11, 5 + y, LS.gold);
+    p(13, 5 + y, LS.gold);
+    r(8, 8 + y, 3, 1, "#000");
+    r(13, 8 + y, 3, 1, "#000");
+    r(11.5, 9 + y, 1, 4, LS.steelD);
+    r(8, 12 + y, 8, 1, LS.steelD);
+    p(8, 3 + y, "#fff");
+  }
+  var IR = { iron: "#5e6470", ironD: "#40454f", ironL: "#9aa2ae", rivet: "#c8ced8", rust: "#7a4a38", tusk: "#b8bcc4", hood: "#1a1f2c", hoodD: "#10131c", jer: "#161b26", jerD: "#0c0f18", jerL: "#2a3242", glove: "#0a0c12" };
+  function maskBody(K3, o, dir, step, bob) {
+    const { r, e, t, p } = K3;
+    if (o.lead) {
+      leaderBody(K3, dir, step, bob);
+      return;
+    }
+    const b2 = bob * 0.5, ty = 16 + bob;
+    K3.s(12, ty + 4.4, 6.6, 5.4, IR.jer, IR.jerD, null, 0.3);
+    r(6.5, ty + 0.4, 11, 1, IR.jerL);
+    r(6.6, ty + 8.4, 10.8, 1, "#2a2216");
+    if (dir === 2) r(11.5, ty + 1, 1, 7, IR.jerD);
+    else if (dir === 0) {
+      p(12, ty + 8.4, "#6a6250");
+      r(11.5, ty + 1, 1, 2, IR.jerL);
+    }
+    if (dir === 1) {
+      e(12 - step, ty + 3.6, 2, 3, IR.jerL);
+      e(12 - step, ty + 6, 1.8, 1.6, IR.glove);
+    } else {
+      e(5.4, ty + 3.4 + step * 0.5, 2, 3, IR.jerL);
+      e(18.6, ty + 3.4 - step * 0.5, 2, 3, IR.jerL);
+      e(5.4, ty + 6 + step * 0.5, 1.7, 1.5, IR.glove);
+      e(18.6, ty + 6 - step * 0.5, 1.7, 1.5, IR.glove);
+    }
+    if (dir === 1) t([[12, 6 + b2], [16, 1 + b2], [17, 7 + b2]], IR.hood);
+    else {
+      t([[5, 7 + b2], [6, 1 + b2], [10, 4.5 + b2]], IR.hood);
+      t([[14, 4.5 + b2], [18, 1 + b2], [19, 7 + b2]], IR.hood);
+    }
+    e(12, 10.5 + b2, 7.6, 7, IR.hood);
+    e(12, 15 + b2, 6, 2, IR.hoodD);
+    e(9.4, 6.4 + b2, 2.4, 1.2, "#2a3142");
+    if (dir === 2) {
+      r(4.4, 9 + b2, 15.2, 1.4, IR.ironD);
+      r(4.4, 9 + b2, 15.2, 0.5, IR.iron);
+      r(10.6, 8.2 + b2, 2.8, 3, IR.iron);
+      r(11.2, 8.8 + b2, 1.6, 1.8, IR.ironD);
+      p(11.6, 9.2 + b2, IR.rivet);
+      r(3.8, 7.6 + b2, 1.2, 7, IR.iron);
+      r(19, 7.6 + b2, 1.2, 7, IR.iron);
+      r(3.8, 7.6 + b2, 1.2, 1, IR.ironL);
+      r(19, 7.6 + b2, 1.2, 1, IR.ironL);
+      p(4, 14 + b2, IR.rust);
+      return;
+    }
+    if (dir === 1) {
+      t([[4.5, 5.5 + b2], [12, 5.5 + b2], [12.5, 16 + b2], [6, 16 + b2], [4, 12 + b2], [3.6, 8 + b2]], IR.iron);
+      r(4.5, 5.5 + b2, 7.5, 0.8, IR.ironL);
+      r(4, 7.6 + b2, 8, 1, IR.ironD);
+      r(5, 9.4 + b2, 3.2, 1, "#000");
+      r(0.8, 11 + b2, 4, 3, IR.iron);
+      r(0.6, 11 + b2, 1, 3, IR.ironL);
+      p(0.8, 12.2 + b2, "#000");
+      t([[5.6, 15 + b2], [7, 15 + b2], [6, 18 + b2]], IR.tusk);
+      r(12, 9 + b2, 7, 1.3, IR.ironD);
+      p(18, 9.2 + b2, IR.rivet);
+      p(5, 6.6 + b2, IR.rivet);
+      p(11, 6.6 + b2, IR.rivet);
+      p(11, 14.6 + b2, IR.rivet);
+      p(9, 13 + b2, IR.rust);
+      return;
+    }
+    t([[5.8, 5.6 + b2], [18.2, 5.6 + b2], [19.2, 11 + b2], [17.4, 16.2 + b2], [6.6, 16.2 + b2], [4.8, 11 + b2]], IR.iron);
+    t([[13, 5.6 + b2], [18.2, 5.6 + b2], [19.2, 11 + b2], [17.4, 16.2 + b2], [13, 16.2 + b2]], IR.ironD);
+    r(6.2, 5.6 + b2, 11.6, 0.8, IR.ironL);
+    r(5.6, 7.8 + b2, 12.8, 1, IR.ironD);
+    for (const [x, y] of [[6.6, 6.6], [17, 6.6], [5.4, 11.6], [18.2, 11.6], [7.2, 15], [16.4, 15]]) p(x, y + b2, IR.rivet);
+    r(7.2, 9.4 + b2, 3.6, 1.1, "#000");
+    r(13.2, 9.4 + b2, 3.6, 1.1, "#000");
+    e(12, 13 + b2, 3.2, 2, IR.ironL);
+    e(12, 13 + b2, 2.6, 1.5, IR.iron);
+    p(10.8, 12.8 + b2, "#000");
+    p(12.6, 12.8 + b2, "#000");
+    t([[8.4, 15.6 + b2], [9.8, 15.6 + b2], [8.8, 18.4 + b2]], IR.tusk);
+    t([[14.2, 15.6 + b2], [15.6, 15.6 + b2], [15.2, 18.4 + b2]], IR.tusk);
+    p(16.6, 13.4 + b2, IR.rust);
+    p(7, 12.6 + b2, IR.rust);
+  }
+  function bike(o = {}) {
+    const [c, g] = cv(36, 24);
+    const K3 = kit(g);
+    const { r, e, p } = K3;
+    const q = SC, line2 = (x0, y0, x1, y1, col, w = 1) => {
+      const P = w > 1 ? Math.max(1, Math.round(w * q * 0.7)) : 1, n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2 * q);
+      const seen = /* @__PURE__ */ new Set();
+      g.fillStyle = col;
+      for (let i = 0; i <= n; i++) {
+        const X = Math.round((x0 + (x1 - x0) * i / n) * q), Y = Math.round((y0 + (y1 - y0) * i / n) * q), k = X + "," + Y;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        g.fillRect(X, Y, P, P);
+      }
+    };
+    const wheel = (cx, cy) => {
+      const ringAt = (rad2, col) => {
+        for (let a = 0; a < 96 * q; a++) {
+          const t = a / (96 * q) * Math.PI * 2;
+          g.fillStyle = typeof col === "function" ? col(t) : col;
+          g.fillRect(Math.round((cx + Math.cos(t) * rad2) * q - 0.5), Math.round((cy + Math.sin(t) * rad2) * q - 0.5), 1, 1);
+        }
+      };
+      ringAt(6.5, "#24242e");
+      ringAt(6.5 - 0.7 / q, "#24242e");
+      ringAt(5.8, "#3a3a46");
+      ringAt(5, (t) => t > 3.6 && t < 5.4 ? "#e0e4ec" : "#9aa0ac");
+      for (let k = 0; k < 6; k++) {
+        const t = k / 6 * Math.PI + 0.3;
+        line2(cx - Math.cos(t) * 4.4, cy - Math.sin(t) * 4.4, cx + Math.cos(t) * 4.4, cy + Math.sin(t) * 4.4, "rgba(150,156,168,.55)");
+      }
+      r(cx - 1, cy - 1, 2, 2, "#d8dee8");
+      p(cx - 1, cy - 1, "#ffffff");
+    };
+    wheel(7.5, 16.5);
+    wheel(28.5, 16.5);
+    const RED = o.frame || "#9a4a2e", RD = o.dark || "#5e2a1a", RL = o.light || "#c27a58";
+    line2(17, 17.5, 7.5, 16.5, RD);
+    line2(13, 8, 7.5, 16.5, RD);
+    line2(17, 17.5, 26, 9.5, RED, 2);
+    line2(17, 17.5, 13.5, 8, RED);
+    line2(13, 7.5, 25.5, 6.5, RED);
+    line2(13.5, 7, 25, 6, RL);
+    r(25, 5, 2, 5, RED);
+    p(25, 5, RL);
+    line2(26, 10, 28.5, 16.5, "#5a5e68");
+    line2(27, 10, 29, 16, "#8a909c");
+    line2(25.5, 5, 25.5, 3, "#9aa0ac");
+    r(25, 3, 4, 1, "#c0c6d0");
+    line2(29, 3, 30, 5, "#c0c6d0");
+    line2(30, 5, 29, 7, "#c0c6d0");
+    r(27, 7, 2, 1, "#c0c6d0");
+    r(28, 3, 2, 1, "#3a2a22");
+    line2(13, 7.5, 12, 5, "#b8bcc8");
+    r(9, 4, 6, 1.6, "#6a4024");
+    r(9, 4, 6, 0.6, "#9a6a40");
+    r(14, 5, 1, 1, "#4a2a18");
+    for (let a = 0; a < 30 * q; a++) {
+      const t = a / (30 * q) * Math.PI * 2;
+      g.fillStyle = "#8a909c";
+      g.fillRect(Math.round((17 + Math.cos(t) * 2.3) * q - 0.5), Math.round((17.5 + Math.sin(t) * 2.3) * q - 0.5), 1, 1);
+    }
+    r(16, 16.5, 2, 2, "#d8dee8");
+    line2(17, 15.2, 7.5, 15, "#3a3a46");
+    line2(17, 19.8, 7.5, 18, "#3a3a46");
+    line2(17, 17.5, 19, 21, "#c0c6d0");
+    r(18, 21, 3, 1, "#2a2a34");
+    line2(4, 9, 13, 8.5, "#6a6e78");
+    line2(5, 9, 7, 15.5, "#6a6e78");
+    if (o.crate !== false) {
+      r(1, 2, 12, 7, "#a87a4a");
+      r(1, 2, 12, 1, "#d0a26a");
+      r(1, 5, 12, 0.8, "#7a5430");
+      r(1, 8, 12, 1, "#7a5430");
+      r(1, 2, 1, 7, "#c89a6a");
+      r(12, 2, 1, 7, "#6a4628");
+      r(6.5, 2, 1, 7, "#8a6038");
+      line2(1, 3, 12, 8, "rgba(232,210,160,.9)");
+      if (o.packet) {
+        r(1.2, 3.4, 6.2, 1.8, "#3e5a48");
+        r(1.2, 3.4, 6.2, 0.5, "#6a8a6e");
+        r(5, 3.4, 0.6, 1.8, "#d8c8a0");
+      }
+      r(1, 1.6, 4.6, 1.6, "#4a3020");
+      r(0.8, 0, 2, 2, "#b08a6a");
+      r(1.3, 0.5, 1, 1.1, "#e8b0a8");
+      r(3.4, 0, 2, 2, "#b08a6a");
+      r(3.9, 0.5, 1, 1.1, "#e8b0a8");
+      e(3, 2.6, 2.6, 1.6, "#b08a6a");
+      r(1.4, 3.6, 3.4, 0.5, "#8a6a4a");
+      p(1.8, 2.1, NIGHT3);
+      p(0.4, 2.7, "#e8b0a8");
+    }
+    outline(c);
+    return c;
+  }
+
+  // ../CrankHog/src/renderer/src/features/pokehog/art/tiles.ts
+  var TP = TILE * S;
+  var at = (v) => Math.round(v * S);
+  var BAYER3 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+  var hash3 = (x, y, s = 0) => {
+    const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
+  function rect(g, x, y, w, h, c) {
+    g.fillStyle = c;
+    const X = at(x), Y = at(y);
+    g.fillRect(X, Y, Math.max(1, at(x + w) - X), Math.max(1, at(y + h) - Y));
+  }
+  function px(g, x, y, c) {
+    rect(g, x, y, 1, 1, c);
+  }
+  function dot(g, X, Y, c) {
+    g.fillStyle = c;
+    g.fillRect(X, Y, 1, 1);
+  }
+  function dith(g, x, y, w, h, c, lvl) {
+    g.fillStyle = c;
+    for (let j = at(y); j < at(y + h); j++) for (let i = at(x); i < at(x + w); i++) if ((BAYER3[(j & 3) * 4 + (i & 3)] ?? 1) < lvl) g.fillRect(i, j, 1, 1);
+  }
+  function oval(g, cx, cy, rx, ry, c) {
+    g.fillStyle = c;
+    const X0 = cx * S, Y0 = cy * S, RX = rx * S, RY = ry * S;
+    for (let Y = Math.floor(Y0 - RY); Y <= Math.ceil(Y0 + RY); Y++) {
+      const dy = (Y + 0.5 - Y0) / RY;
+      if (dy * dy > 1) continue;
+      const half = RX * Math.sqrt(1 - dy * dy);
+      const a = Math.ceil(X0 - half - 0.5), b2 = Math.floor(X0 + half - 0.5);
+      if (b2 >= a) g.fillRect(a, Y, b2 - a + 1, 1);
+    }
+  }
+  function line(g, x0, y0, x1, y1, c) {
+    g.fillStyle = c;
+    const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * S);
+    for (let i = 0; i <= n; i++) g.fillRect(Math.round((x0 + (x1 - x0) * i / n) * S - 0.5), Math.round((y0 + (y1 - y0) * i / n) * S - 0.5), 1, 1);
+  }
+  function ring(g, cx, cy, r, c) {
+    g.fillStyle = c;
+    const n = Math.ceil(r * S * 8);
+    for (let i = 0; i < n; i++) g.fillRect(Math.round((cx + Math.cos(i / n * Math.PI * 2) * r) * S - 0.5), Math.round((cy + Math.sin(i / n * Math.PI * 2) * r) * S - 0.5), 1, 1);
+  }
+  function cobble(g, x, y, tx, ty) {
+    rect(g, x, y, TILE, TILE, "#4e4a48");
+    g.save();
+    g.beginPath();
+    g.rect(at(x), at(y), at(x + TILE) - at(x), at(y + TILE) - at(y));
+    g.clip();
+    for (let j = -1; j < 5; j++) for (let i = -1; i < 4; i++) {
+      const gx = tx * 3 + i, gy = ty * 4 + j;
+      const cx = x + i * 5.4 + (gy % 2 ? 2.7 : 0) + (hash3(gx, gy, 7) - 0.5) * 0.8 + 2.6, cy = y + j * 4 + 2 + (hash3(gx, gy, 8) - 0.5) * 0.5;
+      const c = ["#8e8884", "#9a948e", "#85807c", "#7c7874"][Math.floor(hash3(gx, gy) * 4)] ?? "#8e8884";
+      oval(g, cx, cy + 0.4, 2.3, 1.55, "#3e3a38");
+      oval(g, cx, cy, 2.2, 1.45, c);
+      oval(g, cx - 0.5, cy - 0.5, 1.1, 0.6, "#aaa49c");
+    }
+    g.restore();
+  }
+  function ground(g, x, y, tx, ty, map) {
+    const on = [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => tileAt(map, tx + (dx ?? 0), ty + (dy ?? 0))?.art === "cobble");
+    if (on) cobble(g, x, y, tx, ty);
+    else grass(g, x, y, tx, ty);
+    return on;
+  }
+  function grass(g, x, y, tx, ty) {
+    rect(g, x, y, TILE, TILE, "#5b8a3c");
+    const X = at(x), Y = at(y);
+    for (let j = 0; j < TP; j++)
+      for (let i = 0; i < TP; i++) {
+        const v = hash3(tx * TP + i, ty * TP + j, 1);
+        if (v < 0.07) dot(g, X + i, Y + j, "#4a7530");
+        else if (v > 0.95) dot(g, X + i, Y + j, "#78a854");
+      }
+    for (let k = 0; k < 5; k++) {
+      const i = Math.floor(hash3(tx, ty, k + 4) * (TP - 3)), j = Math.floor(hash3(tx, ty, k + 9) * (TP - 4));
+      g.fillStyle = "#3e6a28";
+      g.fillRect(X + i, Y + j, 1, 3);
+      dot(g, X + i + 1, Y + j, "#86b860");
+    }
+  }
+  function path(g, x, y, tx, ty, map) {
+    rect(g, x, y, TILE, TILE, "#b89a6a");
+    dith(g, x, y, TILE, TILE, "#a4865a", 0.3);
+    for (let k = 0; k < 3; k++) {
+      const X = at(x) + Math.floor(hash3(tx, ty, k) * (TP - 2)), Y = at(y) + Math.floor(hash3(tx, ty, k + 7) * (TP - 2));
+      g.fillStyle = "#8a6e48";
+      g.fillRect(X, Y, 2, 1);
+      dot(g, X, Y - 1, "#d8c094");
+    }
+    for (let k = 0; k < 5; k++) dot(g, at(x) + Math.floor(hash3(tx, ty, k + 20) * TP), at(y) + Math.floor(hash3(tx, ty, k + 27) * TP), k % 2 ? "#d8c094" : "#8a6e48");
+    const isPath = (dx, dy) => ["path", "gate", "housedoor", "bridge", "startline", "cobble"].includes(tileAt(map, tx + dx, ty + dy)?.art ?? "path");
+    if (!isPath(-1, 0)) dith(g, x, y, 2, TILE, "#5b8a3c", 0.6);
+    if (!isPath(1, 0)) dith(g, x + TILE - 2, y, 2, TILE, "#5b8a3c", 0.6);
+    if (!isPath(0, -1)) dith(g, x, y, TILE, 2, "#5b8a3c", 0.6);
+    if (!isPath(0, 1)) dith(g, x, y + TILE - 2, TILE, 2, "#5b8a3c", 0.6);
+  }
+  function floor(g, x, y, tx, ty) {
+    rect(g, x, y, TILE, TILE, "#8a6040");
+    for (let j = 0; j < TILE; j += 4) {
+      rect(g, x, y + j, TILE, 1, "#6e4a30");
+      const seam = Math.floor(hash3(tx, ty + j, 3) * 16);
+      rect(g, x + seam, y + j, 1, 4, "#6e4a30");
+      rect(g, x, y + j + 1, TILE, 1, "#9a7050");
+    }
+    if (hash3(tx, ty, 5) > 0.7) px(g, x + 5, y + 10, "#5a3a24");
+  }
+  function rug(g, x, y, tx, ty, map) {
+    floor(g, x, y, tx, ty);
+    const is = (dx, dy) => tileAt(map, tx + dx, ty + dy)?.art === "rug" || tileAt(map, tx + dx, ty + dy)?.art === "table";
+    const l = is(-1, 0) ? 0 : 2, r = is(1, 0) ? 0 : 2, t = is(0, -1) ? 0 : 2, b2 = is(0, 1) ? 0 : 2;
+    rect(g, x + l, y + t, TILE - l - r, TILE - t - b2, "#8a2a32");
+    dith(g, x + l, y + t, TILE - l - r, TILE - t - b2, "#a03a40", 0.25);
+    if (!t) return;
+    rect(g, x + l, y + t, TILE - l - r, 1, "#d8b84a");
+  }
+  function wall(g, x, y, tx, _ty, window2) {
+    rect(g, x, y, TILE, TILE, "#d8c8a8");
+    dith(g, x, y, TILE, TILE, "#c4b494", 0.3);
+    rect(g, x, y + 12, TILE, 4, "#6a4a2a");
+    rect(g, x, y + 12, TILE, 1, "#8a6a4a");
+    if (tx % 3 === 0) rect(g, x + 7, y, 2, 12, "#7a5a3a");
+    if (window2) {
+      rect(g, x + 3, y + 2, 10, 8, "#7a5a3a");
+      rect(g, x + 4, y + 3, 8, 6, "#9ad0ff");
+      rect(g, x + 4, y + 3, 8, 2, "#c8e8ff");
+      rect(g, x + 7, y + 3, 1, 6, "#7a5a3a");
+      dith(g, x + 2, y + 10, 12, 2, "#fff2c0", 0.3);
+    }
+  }
+  function straw(g, x, y, tx, ty) {
+    rect(g, x, y, TILE, TILE, "#a88a52");
+    dith(g, x, y, TILE, TILE, "#967846", 0.28);
+    for (let k = 0; k < 7; k++) {
+      const i = Math.floor(hash3(tx, ty, k) * 14), j = Math.floor(hash3(tx, ty, k + 11) * 15);
+      rect(g, x + i, y + j, 3, 1, hash3(tx, ty, k + 30) > 0.5 ? "#d8bc78" : "#7a5e34");
+    }
+  }
+  function plank(g, x, y, map, tx, ty) {
+    rect(g, x, y, TILE, TILE, "#6a4024");
+    for (let i = 0; i < TILE; i += 4) {
+      rect(g, x + i, y, 1, TILE, "#4a2a16");
+      dith(g, x + i + 1, y, 3, TILE, "#7a4c2c", 0.2);
+    }
+    if (tileAt(map, tx, ty + 1)?.walk) {
+      rect(g, x, y + 13, TILE, 3, "#3a2010");
+      rect(g, x, y + 13, TILE, 1, "#8a5a34");
+    }
+  }
+  function wood(g, x, y, w, h, base, dark, light) {
+    rect(g, x, y, w, h, base);
+    rect(g, x, y, w, 1, light);
+    rect(g, x, y + h - 1, w, 1, dark);
+    rect(g, x + w - 1, y, 1, h, dark);
+  }
+  function water(g, x, y, tx, ty, map) {
+    rect(g, x, y, TILE, TILE, "#3a6a9a");
+    dith(g, x, y, TILE, TILE, "#2e5a88", 0.35);
+    for (let k = 0; k < 3; k++) {
+      const i = Math.floor(hash3(tx, ty, k + 90) * 12), j = Math.floor(hash3(tx, ty, k + 95) * 15);
+      rect(g, x + i, y + j, 4, 1, "#8ac0e8");
+    }
+    const wet = (dx) => ["water", "bridge", "bridgerail"].includes(tileAt(map, tx + dx, ty)?.art ?? "water");
+    if (!wet(-1)) {
+      rect(g, x, y, 2, TILE, "#6a5034");
+      dith(g, x + 2, y, 1, TILE, "#6a5034", 0.5);
+    }
+    if (!wet(1)) {
+      rect(g, x + 14, y, 2, TILE, "#6a5034");
+      dith(g, x + 13, y, 1, TILE, "#6a5034", 0.5);
+    }
+  }
+  function paintTile(g, art, x, y, tx, ty, map) {
+    const at2 = (dx, dy) => tileAt(map, tx + dx, ty + dy)?.art;
+    switch (art) {
+      case "grass":
+        return grass(g, x, y, tx, ty);
+      case "flowers": {
+        grass(g, x, y, tx, ty);
+        for (let k = 0; k < 5; k++) {
+          const i = 2 + Math.floor(hash3(tx, ty, k) * 12), j = 2 + Math.floor(hash3(tx, ty, k + 3) * 12);
+          px(g, x + i, y + j, ["#f4efe4", "#e8c95a", "#e86a7a", "#c88ae8"][k % 4] ?? "#f4efe4");
+          px(g, x + i, y + j + 1, "#3e6a28");
+        }
+        return;
+      }
+      case "path":
+      case "gate": {
+        path(g, x, y, tx, ty, map);
+        if (art === "gate") {
+          rect(g, x, y + 4, 2, 10, "#8a6a4a");
+          rect(g, x + 14, y + 4, 2, 10, "#8a6a4a");
+        }
+        return;
+      }
+      case "floor":
+        return floor(g, x, y, tx, ty);
+      case "straw":
+        return straw(g, x, y, tx, ty);
+      case "plank":
+        return plank(g, x, y, map, tx, ty);
+      case "hooks": {
+        plank(g, x, y, map, tx, ty);
+        rect(g, x, y + 1, TILE, 2, "#3a2010");
+        for (const i of [4, 11]) {
+          rect(g, x + i, y + 3, 1, 5, "#8a8a92");
+          rect(g, x + i - 1, y + 8, 1, 2, "#b8bcc8");
+          rect(g, x + i - 1, y + 10, 3, 1, "#b8bcc8");
+          px(g, x + i + 1, y + 9, "#b8bcc8");
+        }
+        return;
+      }
+      case "hay": {
+        straw(g, x, y, tx, ty);
+        rect(g, x, y + 1, TILE, 15, "#c8a24a");
+        dith(g, x, y + 1, TILE, 15, "#a8842e", 0.35);
+        for (let k = 0; k < 6; k++) rect(g, x + Math.floor(hash3(tx, ty, k) * 14), y + 2 + Math.floor(hash3(tx, ty, k + 5) * 12), 2, 1, "#ecd27a");
+        rect(g, x, y + 8, TILE, 1, "#7a5a24");
+        if (at2(0, 1) !== "hay") {
+          rect(g, x, y + 14, TILE, 2, "#7a5a24");
+          dith(g, x, y + 15, TILE, 1, "#000000", 0.4);
+        }
+        if (at2(0, -1) !== "hay") rect(g, x, y + 1, TILE, 1, "#ecd27a");
+        return;
+      }
+      case "ladder": {
+        straw(g, x, y, tx, ty);
+        rect(g, x + 3, y, 2, TILE, "#8a5a30");
+        rect(g, x + 11, y, 2, TILE, "#8a5a30");
+        for (let j = 2; j < TILE; j += 4) rect(g, x + 3, y + j, 10, 1, "#a8743e");
+        dith(g, x + 3, y, 10, 3, "#000000", 0.5);
+        return;
+      }
+      case "block": {
+        straw(g, x, y, tx, ty);
+        const l = at2(-1, 0) !== "block", r = at2(1, 0) !== "block";
+        rect(g, x + (l ? 2 : 0), y + 4, TILE - (l ? 2 : 0) - (r ? 2 : 0), 9, "#c8b48e");
+        rect(g, x + (l ? 2 : 0), y + 4, TILE - (l ? 2 : 0) - (r ? 2 : 0), 1, "#e8dcbe");
+        dith(g, x + (l ? 2 : 0), y + 5, TILE - (l ? 2 : 0) - (r ? 2 : 0), 3, "#b09c76", 0.25);
+        rect(g, x + (l ? 2 : 0), y + 13, TILE - (l ? 2 : 0) - (r ? 2 : 0), 2, "#6a5034");
+        if (l) rect(g, x + 3, y + 13, 2, 3, "#4a3420");
+        if (r) rect(g, x + 11, y + 13, 2, 3, "#4a3420");
+        return;
+      }
+      case "bench": {
+        straw(g, x, y, tx, ty);
+        wood(g, x, y + 3, TILE, 9, "#7a5030", "#4a2e1a", "#9a6a40");
+        rect(g, x + 1, y + 12, 2, 4, "#4a2e1a");
+        rect(g, x + 13, y + 12, 2, 4, "#4a2e1a");
+        if (at2(-1, 0) !== "bench") {
+          rect(g, x + 4, y, 4, 5, "#9ad0ff");
+          rect(g, x + 4, y + 2, 4, 3, "#5a5a66");
+        } else if (at2(1, 0) !== "bench") ring(g, x + 8, y + 5, 4, "#8a8a92");
+        else {
+          rect(g, x + 3, y + 4, 9, 3, "#efe9dc");
+          rect(g, x + 4, y + 5, 6, 1, "#5a5a66");
+        }
+        return;
+      }
+      case "crates": {
+        straw(g, x, y, tx, ty);
+        wood(g, x + 1, y + 2, 14, 13, "#9a7042", "#5a3a1e", "#c09a62");
+        rect(g, x + 1, y + 8, 14, 1, "#5a3a1e");
+        if (at2(0, -1) !== "crates") for (let i = 0; i < 5; i++) px(g, x + 3 + i * 2, y + 3, "#6a9a3c");
+        return;
+      }
+      case "sacks": {
+        straw(g, x, y, tx, ty);
+        oval(g, x + 8, y + 10, 7, 4, "#b8a27a");
+        dith(g, x + 2, y + 7, 12, 6, "#9a8460", 0.3);
+        if (at2(-1, 0) === "sacks") {
+          rect(g, x, y + 8, 6, 3, "#4a6a9a");
+          rect(g, x, y + 8, 6, 1, "#6a8aba");
+        }
+        return;
+      }
+      case "rack": {
+        plank(g, x, y, map, tx, ty);
+        rect(g, x, y + 2, TILE, 2, "#3a2010");
+        for (let i = 2; i < TILE; i += 4) {
+          rect(g, x + i, y + 4, 1, 7, "#c8ccd6");
+          px(g, x + i, y + 4, "#ffffff");
+          rect(g, x + i - 1, y + 2, 3, 2, "#5a3a20");
+          rect(g, x + i - 1, y + 8, 3, 3, "#d8d0b0");
+        }
+        return;
+      }
+      case "barndoorin": {
+        straw(g, x, y, tx, ty);
+        rect(g, x, y + 10, TILE, 6, "#3a2416");
+        dith(g, x, y, TILE, 10, "#fff2c0", 0.22);
+        return;
+      }
+      case "rug":
+        return rug(g, x, y, tx, ty, map);
+      case "wall":
+        return wall(g, x, y, tx, ty, false);
+      case "window":
+        return wall(g, x, y, tx, ty, true);
+      case "door": {
+        floor(g, x, y, tx, ty);
+        rect(g, x, y + 10, TILE, 6, "#4a3020");
+        dith(g, x, y, TILE, 10, "#fff2c0", 0.18);
+        return;
+      }
+      case "bed": {
+        floor(g, x, y, tx, ty);
+        const top = at2(0, -1) !== "bed";
+        wood(g, x + 1, y + (top ? 1 : 0), 14, top ? 15 : 14, "#7a4a2a", "#4a2a18", "#9a6a3a");
+        if (top) {
+          rect(g, x + 3, y + 3, 10, 5, "#efe9dc");
+          rect(g, x + 3, y + 7, 10, 1, "#cfc6b2");
+        } else {
+          rect(g, x + 2, y, 12, 12, "#4a6a9a");
+          dith(g, x + 2, y, 12, 12, "#3a5a8a", 0.4);
+          rect(g, x + 2, y, 12, 1, "#6a8aba");
+        }
+        return;
+      }
+      case "dresser": {
+        floor(g, x, y, tx, ty);
+        wood(g, x + 1, y, 14, 15, "#7a5030", "#4a2e1a", "#9a6a40");
+        rect(g, x + 2, y + 6, 12, 1, "#4a2e1a");
+        px(g, x + 7, y + 3, "#d8b84a");
+        px(g, x + 7, y + 10, "#d8b84a");
+        if (at2(-1, 0) !== "dresser") {
+          rect(g, x + 3, y - 1, 3, 3, "#e8e2d2");
+          rect(g, x + 9, y - 2, 2, 4, "#5a8ac8");
+        }
+        return;
+      }
+      case "stove": {
+        floor(g, x, y, tx, ty);
+        const sl = at2(-1, 0) !== "stove", sr = at2(1, 0) !== "stove";
+        rect(g, x + (sl ? 1 : 0), y + 1, TILE - (sl ? 1 : 0) - (sr ? 1 : 0), 14, "#2a2a32");
+        rect(g, x + (sl ? 1 : 0), y + 1, TILE - (sl ? 1 : 0) - (sr ? 1 : 0), 1, "#5a5a66");
+        if (sl && !sr) {
+          rect(g, x + 9, y + 8, 7, 5, "#1a1a20");
+          dith(g, x + 10, y + 9, 6, 3, "#ff9a2e", 0.5);
+        } else if (sr && !sl) {
+          rect(g, x, y + 8, 7, 5, "#1a1a20");
+          dith(g, x, y + 9, 6, 3, "#ff9a2e", 0.5);
+        } else {
+          rect(g, x + 3, y + 8, 10, 5, "#1a1a20");
+          dith(g, x + 4, y + 9, 8, 3, "#ff9a2e", 0.5);
+        }
+        if (at2(-1, 0) !== "stove") {
+          rect(g, x + 5, y - 1, 7, 4, "#6a6e78");
+          rect(g, x + 5, y - 1, 7, 1, "#9aa0ac");
+        }
+        return;
+      }
+      case "table": {
+        rug(g, x, y, tx, ty, map);
+        const l = at2(-1, 0) !== "table", r = at2(1, 0) !== "table", t = at2(0, -1) !== "table", b2 = at2(0, 1) !== "table";
+        rect(g, x + (l ? 1 : 0), y + (t ? 2 : 0), TILE - (l ? 1 : 0) - (r ? 1 : 0), TILE - (t ? 2 : 0) - (b2 ? 3 : 0), "#9a6a40");
+        dith(g, x, y + 2, TILE, TILE - 5, "#8a5a34", 0.25);
+        if (t) rect(g, x + (l ? 1 : 0), y + 2, TILE - (l ? 1 : 0) - (r ? 1 : 0), 1, "#b88a5a");
+        if (b2) rect(g, x + (l ? 1 : 0), y + 13, TILE - (l ? 1 : 0) - (r ? 1 : 0), 2, "#5a3a20");
+        if ((tx + ty) % 2 === 0) {
+          rect(g, x + 5, y + 6, 6, 4, "#e8e2d2");
+          rect(g, x + 6, y + 7, 4, 2, "#c8a86a");
+        }
+        return;
+      }
+      case "chair": {
+        floor(g, x, y, tx, ty);
+        wood(g, x + 3, y + 1, 10, 6, "#7a4a2a", "#4a2a18", "#9a6a3a");
+        wood(g, x + 3, y + 7, 10, 6, "#8a5a34", "#4a2a18", "#aa7a4a");
+        rect(g, x + 4, y + 13, 1, 3, "#4a2a18");
+        rect(g, x + 11, y + 13, 1, 3, "#4a2a18");
+        return;
+      }
+      case "boots": {
+        floor(g, x, y, tx, ty);
+        rect(g, x + 1, y + 10, 14, 2, "#5a3a24");
+        rect(g, x + 3, y + 5, 3, 5, "#3a2a22");
+        rect(g, x + 3, y + 9, 5, 2, "#3a2a22");
+        rect(g, x + 9, y + 4, 3, 6, "#5a4a3a");
+        rect(g, x + 9, y + 9, 5, 2, "#5a4a3a");
+        return;
+      }
+      case "tree": {
+        grass(g, x, y, tx, ty);
+        dith(g, x + 1, y + 10, 14, 6, "#1e3a1a", 0.55);
+        oval(g, x + 8, y + 7, 8, 8, "#2e5a24");
+        oval(g, x + 6, y + 5, 5, 5, "#3e7a30");
+        dith(g, x + 2, y + 1, 7, 5, "#5a9a44", 0.4);
+        rect(g, x + 7, y + 13, 2, 3, "#5a3a24");
+        return;
+      }
+      case "barnroof":
+      case "roof": {
+        const base = art === "roof" ? "#8a3a2a" : "#5a2a1a", dark = art === "roof" ? "#6a2a1e" : "#3e1c12", lite = art === "roof" ? "#a84a36" : "#74382a";
+        rect(g, x, y, TILE, TILE, base);
+        for (let j = 0; j < TILE; j += 4) {
+          rect(g, x, y + j + 3, TILE, 1, dark);
+          for (let i = j / 4 % 2 ? 0 : 4; i < TILE; i += 8) rect(g, x + i, y + j, 1, 3, dark);
+        }
+        if (at2(0, -1) !== art) rect(g, x, y, TILE, 2, lite);
+        if (at2(0, 1) !== art) {
+          rect(g, x, y + 13, TILE, 3, dark);
+          dith(g, x, y + 15, TILE, 1, "#000000", 0.5);
+        }
+        return;
+      }
+      case "barnwall":
+      case "housewall":
+      case "housewindow": {
+        const barn2 = art === "barnwall";
+        rect(g, x, y, TILE, TILE, barn2 ? "#7a4a2a" : "#d8c8a8");
+        if (barn2) for (let i = 0; i < TILE; i += 4) {
+          rect(g, x + i, y, 1, TILE, "#5a3420");
+          dith(g, x + i + 1, y, 3, TILE, "#6a4024", 0.2);
+        }
+        else {
+          dith(g, x, y, TILE, TILE, "#c4b494", 0.3);
+          if (tx % 4 === 0) rect(g, x, y, 2, TILE, "#7a5a3a");
+        }
+        if (at2(0, -1) !== art && at2(0, -1) !== "housewindow" && at2(0, -1) !== "housewall") dith(g, x, y, TILE, 3, "#000000", 0.45);
+        if (art === "housewindow") {
+          rect(g, x + 3, y + 3, 10, 9, "#6a4a2a");
+          rect(g, x + 4, y + 4, 8, 7, "#9ad0ff");
+          rect(g, x + 4, y + 4, 8, 2, "#c8e8ff");
+          rect(g, x + 7, y + 4, 1, 7, "#6a4a2a");
+          rect(g, x + 2, y + 12, 12, 2, "#5a8a3c");
+        }
+        if (at2(0, 1) === "grass" || at2(0, 1) === "path" || at2(0, 1) === "flowers") rect(g, x, y + 15, TILE, 1, "#3a2a1a");
+        return;
+      }
+      case "barndoor": {
+        rect(g, x, y, TILE, TILE, "#3a2416");
+        wood(g, x + 1, y + 1, 14, 15, "#5a3420", "#2a160c", "#7a4a2a");
+        line(g, x + 2, y + 2, x + 14, y + 14, "#2a160c");
+        if (at2(-1, 0) === "barndoor") rect(g, x, y + 7, 2, 2, "#8a8a92");
+        return;
+      }
+      case "housedoor": {
+        rect(g, x, y, TILE, TILE, "#d8c8a8");
+        wood(g, x + 3, y + 2, 10, 14, "#5a3a24", "#3a2416", "#7a5a3a");
+        px(g, x + 10, y + 9, "#d8b84a");
+        rect(g, x + 2, y + 15, 12, 1, "#8a8a92");
+        return;
+      }
+      case "fence": {
+        grass(g, x, y, tx, ty);
+        rect(g, x, y + 5, TILE, 2, "#a88a6a");
+        rect(g, x, y + 10, TILE, 2, "#a88a6a");
+        rect(g, x + 2, y + 3, 2, 11, "#8a6a4a");
+        rect(g, x + 2, y + 3, 2, 1, "#c8aa8a");
+        rect(g, x, y + 7, TILE, 1, "#6a4a2a");
+        return;
+      }
+      case "beans": {
+        grass(g, x, y, tx, ty);
+        rect(g, x, y + 8, TILE, 7, "#6a4a2a");
+        for (let i = 1; i < TILE; i += 5) {
+          rect(g, x + i + 1, y, 1, 13, "#8a6a4a");
+          rect(g, x + i, y + 2, 3, 3, "#4a8a3a");
+          rect(g, x + i - 1, y + 5, 4, 3, "#3e7a30");
+          px(g, x + i + 2, y + 6, "#9ad070");
+        }
+        return;
+      }
+      case "tub": {
+        grass(g, x, y, tx, ty);
+        oval(g, x + 8, y + 10, 8, 5, "#3a3d44");
+        oval(g, x + 8, y + 8, 8, 5, "#5a5e68");
+        rect(g, x + 1, y + 6, 14, 3, "#7a5434");
+        rect(g, x + 1, y + 6, 14, 1, "#9a7450");
+        return;
+      }
+      case "woodpile": {
+        grass(g, x, y, tx, ty);
+        for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
+          const cx = x + 3 + i * 5 + j % 2 * 2, cy = y + 12 - j * 4;
+          oval(g, cx, cy, 2.4, 2.4, "#7a5434");
+          oval(g, cx, cy, 1, 1, "#c89a6a");
+        }
+        return;
+      }
+      case "bike": {
+        grass(g, x, y, tx, ty);
+        return;
+      }
+      case "hedge": {
+        grass(g, x, y, tx, ty);
+        rect(g, x, y + 2, TILE, 13, "#2e5a24");
+        for (let k = 0; k < 9; k++) {
+          const i = Math.floor(hash3(tx, ty, k + 30) * 14), j = 2 + Math.floor(hash3(tx, ty, k + 40) * 11);
+          rect(g, x + i, y + j, 2, 2, k % 3 ? "#3e7a30" : "#1e3a1a");
+        }
+        dith(g, x, y + 2, TILE, 3, "#5a9a44", 0.35);
+        if (at2(0, 1) !== "hedge") dith(g, x, y + 14, TILE, 2, "#0a140a", 0.5);
+        if (tx === 9 && ty === 20) {
+          rect(g, x + 5, y + 6, 6, 6, "#14260f");
+          px(g, x + 7, y + 8, "#5a3a24");
+        }
+        return;
+      }
+      case "waystone": {
+        grass(g, x, y, tx, ty);
+        dith(g, x + 2, y + 13, 12, 3, "#0a140a", 0.5);
+        rect(g, x + 4, y + 1, 8, 14, "#8a8a92");
+        rect(g, x + 5, y, 6, 1, "#8a8a92");
+        rect(g, x + 4, y + 1, 2, 14, "#a4a4ac");
+        rect(g, x + 10, y + 1, 2, 14, "#6a6a72");
+        for (let j = 3; j < 12; j += 3) rect(g, x + 6, y + j, 4, 1, "#5a5a62");
+        dith(g, x + 4, y + 1, 3, 6, "#5a8a3c", 0.4);
+        return;
+      }
+      case "shutdoor": {
+        rect(g, x, y, TILE, TILE, "#d8c8a8");
+        wood(g, x + 3, y + 2, 10, 14, "#4a7a8a", "#2e5060", "#6a9aaa");
+        px(g, x + 10, y + 9, "#d8b84a");
+        return;
+      }
+      case "startline": {
+        path(g, x, y, tx, ty, map);
+        for (let j = 0; j < TILE; j += 2) rect(g, x + 6 + j / 2 % 2 * 2, y + j, 2, 2, "#f4efe4");
+        return;
+      }
+      /* the bridge at Bramblecross */
+      case "water":
+        return water(g, x, y, tx, ty, map);
+      case "bridge":
+      case "bridgerail": {
+        water(g, x, y, tx, ty, map);
+        if (art === "bridgerail") {
+          const below = at2(0, 1) === "bridge";
+          dith(g, x, y + (below ? 12 : 0), TILE, 4, "#0a1a2a", 0.4);
+          rect(g, x, y + (below ? 9 : 2), TILE, 3, "#7a5434");
+          rect(g, x, y + (below ? 9 : 2), TILE, 1, "#a47a50");
+          if (tx % 2 === 0) rect(g, x + 2, y + (below ? 9 : 2), 2, below ? 7 : 6, "#5a3a20");
+          return;
+        }
+        for (let j = 0; j < TILE; j += 4) {
+          rect(g, x, y + j, TILE, 3, "#9a7048");
+          rect(g, x, y + j, TILE, 1, "#b88a5a");
+          rect(g, x, y + j + 3, TILE, 1, "#5a3a20");
+        }
+        px(g, x + 3, y + 1, "#3a2416");
+        px(g, x + 12, y + 9, "#3a2416");
+        return;
+      }
+      case "stall": {
+        const setts = ground(g, x, y, tx, ty, map);
+        const l = at2(-1, 0) !== "stall";
+        dith(g, x, y + 13, TILE, 3, setts ? "#2a241e" : "#1a2a10", 0.5);
+        wood(g, x, y + 7, TILE, 7, "#9a6a40", "#5a3a20", "#b88a5a");
+        for (let i = 0; i < TILE; i += 4) rect(g, x + i, y + 1, 4, 5, (i / 4 + (l ? 0 : 1)) % 2 ? "#f4efe4" : "#be222a");
+        rect(g, x, y + 5, TILE, 1, "#7e141a");
+        for (let k = 0; k < 4; k++) {
+          const i = 2 + Math.floor(hash3(tx, ty, k + 80) * 11);
+          rect(g, x + i, y + 8, 3, 2, ["#e8c95a", "#c88ae8", "#9ad070", "#e86a7a"][k] ?? "#e8c95a");
+        }
+        if (l) rect(g, x + 1, y + 1, 1, 13, "#5a3a20");
+        else rect(g, x + 14, y + 1, 1, 13, "#5a3a20");
+        return;
+      }
+      case "cheese": {
+        grass(g, x, y, tx, ty);
+        rect(g, x, y + 8, TILE, 7, "#8a6a4a");
+        rect(g, x, y + 8, TILE, 1, "#a88a6a");
+        if (at2(-1, 0) === "cheese") {
+          oval(g, x, y + 7, 9, 5, "#e8c95a");
+          oval(g, x, y + 5, 9, 4, "#f2dc80");
+        }
+        return;
+      }
+      case "stonewall": {
+        grass(g, x, y, tx, ty);
+        rect(g, x, y + 4, TILE, 10, "#8a8a92");
+        for (let j = 0; j < 2; j++) for (let i = j ? 4 : 0; i < TILE; i += 8) {
+          rect(g, x + i, y + 4 + j * 5, 7, 4, "#a4a4ac");
+          rect(g, x + i, y + 8 + j * 5, 7, 1, "#6a6a72");
+        }
+        dith(g, x, y + 13, TILE, 2, "#0a140a", 0.5);
+        return;
+      }
+      case "sign": {
+        grass(g, x, y, tx, ty);
+        rect(g, x + 7, y + 8, 2, 8, "#5a3a20");
+        wood(g, x + 1, y + 2, 14, 7, "#b88a5a", "#5a3a20", "#d8b07a");
+        rect(g, x + 3, y + 4, 10, 1, "#3a2416");
+        rect(g, x + 3, y + 6, 6, 1, "#3a2416");
+        return;
+      }
+      case "cobble":
+        return cobble(g, x, y, tx, ty);
+      case "trough": {
+        ground(g, x, y, tx, ty, map);
+        dith(g, x + 1, y + 13, 14, 2, "#0a140a", 0.5);
+        wood(g, x + 1, y + 5, 14, 9, "#7a7a82", "#4a4a52", "#a4a4ac");
+        rect(g, x + 3, y + 7, 10, 4, "#3a6a9a");
+        rect(g, x + 3, y + 7, 10, 1, "#8ab8d8");
+        return;
+      }
+      case "shelf":
+      case "shelf.bay":
+      case "shelf.plaque": {
+        rect(g, x, y, TILE, TILE, "#3a2416");
+        const shelfy = (a) => !!a && a.startsWith("shelf");
+        for (let j = 0; j < 3; j++) {
+          const sy = y + 1 + j * 5;
+          let bx = x + 1;
+          for (let k = 0; bx < x + TILE - 1; k++) {
+            const w = 2 + Math.floor(hash3(tx, ty + j, k) * 2);
+            const c = ["#6a2a22", "#2a3e5a", "#4a5a2a", "#6a4a22", "#3a2a3a"][Math.floor(hash3(tx + k, j, 3) * 5)] ?? "#6a2a22";
+            rect(g, bx, sy, Math.min(w, x + TILE - 1 - bx), 4, c);
+            px(g, bx, sy + 1, "#c9a86a");
+            bx += w;
+          }
+          rect(g, x, sy + 4, TILE, 1, "#5a3a20");
+        }
+        if (art === "shelf.bay" || !shelfy(at2(-1, 0))) {
+          rect(g, x, y, 2, TILE, "#2a180c");
+          rect(g, x + 1, y, 1, TILE, "#6a4628");
+        }
+        if (!shelfy(at2(1, 0))) {
+          rect(g, x + TILE - 2, y, 2, TILE, "#2a180c");
+          rect(g, x + TILE - 2, y, 1, TILE, "#6a4628");
+        }
+        if (art === "shelf.plaque") {
+          rect(g, x + 3, y + 5, 10, 4, "#6a4a1a");
+          rect(g, x + 4, y + 6, 8, 2, "#d8b84a");
+          rect(g, x + 5, y + 7, 6, 0.6, "#6a4a1a");
+        }
+        return;
+      }
+      case "pigeonholes": {
+        floor(g, x, y, tx, ty);
+        const top = at2(0, -1) !== "pigeonholes", foot = at2(0, 1) !== "pigeonholes";
+        rect(g, x + 3, y + (top ? 1 : 0), 12, TILE - (top ? 1 : 0) - (foot ? 1 : 0), "#4a2e1a");
+        if (top) rect(g, x + 3, y + 1, 12, 1, "#7a5030");
+        for (let j = top ? 3 : 1; j < TILE - (foot ? 3 : 1); j += 4) for (let i = 0; i < 3; i++) {
+          rect(g, x + 3.8 + i * 3.7, y + j, 3.2, 3, "#22140a");
+          if (hash3(tx * 3 + i, ty * 4 + j, 2) > 0.3) rect(g, x + 4.1 + i * 3.7, y + j + 1, 2.6, 2, hash3(tx + i, j, 4) > 0.5 ? "#e8e2d2" : "#d0c4a6");
+        }
+        if (foot) {
+          rect(g, x + 3, y + 13, 12, 2, "#3a2416");
+          dith(g, x + 3, y + 15, 12, 1, "#0a0604", 0.5);
+        }
+        return;
+      }
+      case "strongbox": {
+        floor(g, x, y, tx, ty);
+        dith(g, x + 2, y + 13, 13, 2, "#0a0604", 0.5);
+        rect(g, x + 2, y + 4, 12, 10, "#3a3a42");
+        rect(g, x + 2, y + 4, 12, 1, "#6a6a72");
+        rect(g, x + 2, y + 7, 12, 1, "#1e1e24");
+        rect(g, x + 7, y + 8, 2, 3, "#c9a86a");
+        return;
+      }
+      case "ditch": {
+        const top = tileAt(map, tx, ty - 1)?.art !== "ditch", foot = tileAt(map, tx, ty + 1)?.art !== "ditch";
+        rect(g, x, y, TILE, TILE, "#4e3e2c");
+        dith(g, x, y, TILE, TILE, "#3a2c1e", 0.4);
+        dith(g, x, y, TILE, TILE, "#6a5840", 0.12);
+        if (foot) for (let i = 0; i < TILE; i++) {
+          const wy = y + 8 + Math.round(Math.sin((tx * TILE + i) / 5) * 1.5);
+          rect(g, x + i, wy, 1, 3, "#2e4a66");
+          if ((tx * TILE + i) % 5 < 2) rect(g, x + i, wy, 1, 1, "#8ab8d8");
+        }
+        for (let k = 0; k < 3; k++) {
+          const sx = x + 2 + Math.floor(hash3(tx, ty, k) * 11), sy = y + (foot ? 2 : 3) + Math.floor(hash3(tx, ty, k + 4) * (foot ? 5 : 10));
+          const r2 = 1.4 + hash3(tx, ty, k + 9) * 1.2;
+          oval(g, sx, sy + 0.8, r2 + 0.3, r2 * 0.7, "#2a2016");
+          oval(g, sx, sy, r2, r2 * 0.7, ["#7a7a76", "#8a8682", "#6a6864"][k] ?? "#7a7a76");
+          oval(g, sx - 0.5, sy - 0.4, r2 * 0.45, r2 * 0.3, "#b4b4ae");
+        }
+        if (top) {
+          dith(g, x, y, TILE, 4, "#5b8a3c", 0.6);
+          rect(g, x, y + 3, TILE, 1, "#2e2216");
+        }
+        if (foot) {
+          rect(g, x, y + 13, TILE, 1, "#2e2216");
+          dith(g, x, y + 13, TILE, 3, "#5b8a3c", 0.6);
+        }
+        return;
+      }
+      default:
+        rect(g, x, y, TILE, TILE, "#ff00ff");
+    }
+  }
+  function drawMap(map) {
+    const { w, h } = mapSize(map);
+    const c = document.createElement("canvas");
+    c.width = w * TP;
+    c.height = h * TP;
+    const g = c.getContext("2d");
+    g.imageSmoothingEnabled = false;
+    for (let ty = 0; ty < h; ty++) for (let tx = 0; tx < w; tx++) {
+      const t = tileAt(map, tx, ty);
+      paintTile(g, t?.art ?? "grass", tx * TILE, ty * TILE, tx, ty, map);
+    }
+    for (let ty = 0; ty < h; ty++) for (let tx = 0; tx < w; tx++)
+      if (tileAt(map, tx, ty)?.art === "bike" && tileAt(map, tx - 1, ty)?.art !== "bike") {
+        const wide = tileAt(map, tx + 1, ty)?.art === "bike";
+        const x0 = wide ? tx * TILE - 2 : tx * TILE - 10;
+        dith(g, x0 + 4, ty * TILE + 13, 28, 3, "#0a140a", 0.5);
+        g.drawImage(bike(), at(x0), at(ty * TILE - 8));
+      }
+    return c;
+  }
+
+  // ../CrankHog/src/renderer/src/features/battles/town/looks.ts
+  var pig = (name, look) => ({
+    name,
+    role: "",
+    hide: "#e9b0a8",
+    sh: "#c88c86",
+    dk: "#a06a66",
+    snout: "#f2c0b8",
+    shirt: "#3b6ea8",
+    shirt2: "#2a5080",
+    pants: "#2e3448",
+    tusk: 1,
+    size: 1,
+    ...look
+  });
+  var LOOKS2 = {
+    // the rider: CrankHog blue
+    you: pig("You", {
+      shirt: "#1e59cd",
+      shirt2: "#163f94",
+      pants: "#1a2236",
+      hair: "short",
+      hairC: "#5a3e2a",
+      stripe: "#eff4fa",
+      size: 1.02
+    }),
+    "tr.kit": pig("Kit", {
+      hide: "#e8c0a0",
+      sh: "#c49c7c",
+      dk: "#9c7656",
+      snout: "#f2d0b4",
+      shirt: "#e88826",
+      shirt2: "#b0661a",
+      pants: "#3a3a44",
+      hair: "tuft",
+      hairC: "#7a4a2a",
+      size: 0.9
+    }),
+    "tr.moss": pig("Moss", {
+      hide: "#b89a86",
+      sh: "#947662",
+      dk: "#6e5444",
+      snout: "#c8aa96",
+      shirt: "#37b858",
+      shirt2: "#26863e",
+      pants: "#2e3a2e",
+      tusk: 2,
+      hat: "cap",
+      hatC: "#26863e"
+    }),
+    "tr.vee": pig("Vee", {
+      hide: "#eac0c4",
+      sh: "#c89aa0",
+      dk: "#a0747c",
+      snout: "#f4ccd0",
+      shirt: "#a26ad5",
+      shirt2: "#7a4aa8",
+      pants: "#2a2236",
+      tusk: 0,
+      hair: "bun",
+      hairC: "#2a2236",
+      glasses: true
+    }),
+    "tr.gus": pig("Gus", {
+      hide: "#c8b4a4",
+      sh: "#a8927e",
+      dk: "#7e6a58",
+      snout: "#d8c4b4",
+      shirt: "#2997fe",
+      shirt2: "#1e6ec0",
+      pants: "#4a4a3a",
+      tusk: 3,
+      whisk: true,
+      hat: "flat",
+      hatC: "#4a4a3a",
+      size: 1.08,
+      heavy: true
+    }),
+    "tr.ash": pig("Ash", {
+      hide: "#d8988a",
+      sh: "#b4746a",
+      dk: "#8a544c",
+      snout: "#e4aca0",
+      shirt: "#eff4fa",
+      shirt2: "#c8d0dc",
+      pants: "#3a3a44",
+      tusk: 1,
+      hair: "tails",
+      hairC: "#3a2a22",
+      ribbon: "#e0383b"
+    }),
+    "leader.yard": pig("Nell", {
+      hide: "#e3c09a",
+      sh: "#bf9a74",
+      dk: "#9a7650",
+      snout: "#eccaa8",
+      shirt: "#a26ad5",
+      shirt2: "#7a4aa8",
+      pants: "#5a7ab0",
+      tusk: 0,
+      hair: "tails",
+      hairC: "#a0603a",
+      dungarees: "#5a7ab0",
+      freckles: true,
+      size: 0.92
+    }),
+    "leader.quay": pig("Rook", {
+      hide: "#9a8a7e",
+      sh: "#7a6a5e",
+      dk: "#5a4c42",
+      snout: "#aa9a8e",
+      shirt: "#24486a",
+      shirt2: "#18324a",
+      pants: "#2a2a30",
+      tusk: 3,
+      hat: "flat",
+      hatC: "#24486a",
+      size: 1.1,
+      heavy: true
+    }),
+    "leader.green": pig("Mags", {
+      hide: "#e8b4a8",
+      sh: "#c8908a",
+      dk: "#a06c68",
+      snout: "#f2c6bc",
+      shirt: "#e88826",
+      shirt2: "#b0661a",
+      pants: "#3a2a32",
+      tusk: 0,
+      hair: "bun",
+      hairC: "#8a4a2a",
+      apron: true
+    }),
+    "leader.mill": pig("Otto", {
+      hide: "#e0c8b8",
+      sh: "#bca490",
+      dk: "#948070",
+      snout: "#ecd8c8",
+      shirt: "#2997fe",
+      shirt2: "#1e6ec0",
+      pants: "#7a7266",
+      tusk: 2,
+      whisk: true,
+      hat: "flat",
+      hatC: "#c8c0b0",
+      size: 1.05
+    }),
+    "leader.mast": pig("Iris", {
+      hide: "#eac0c4",
+      sh: "#c89aa0",
+      dk: "#a0747c",
+      snout: "#f4ccd0",
+      shirt: "#a26ad5",
+      shirt2: "#5a3f80",
+      pants: "#1a1a26",
+      tusk: 0,
+      hair: "short",
+      hairC: "#1a1a26",
+      glasses: true,
+      thin: true
+    }),
+    "leader.quarry": pig("Brannock", {
+      hide: "#8a7464",
+      sh: "#66544a",
+      dk: "#4a3c34",
+      snout: "#9a8474",
+      shirt: "#37b858",
+      shirt2: "#26863e",
+      pants: "#2a2a30",
+      tusk: 5,
+      size: 1.2,
+      heavy: true
+    }),
+    "leader.flats": pig("Wren", {
+      hide: "#f0d8c8",
+      sh: "#ccb4a4",
+      dk: "#a48c7c",
+      snout: "#f8e4d4",
+      shirt: "#eff4fa",
+      shirt2: "#c8d0dc",
+      pants: "#e88826",
+      tusk: 0,
+      hair: "tails",
+      hairC: "#e8d8a8",
+      ribbon: "#e88826",
+      tall: true,
+      size: 1.05
+    }),
+    "leader.peak": pig("The Warden", {
+      hide: "#a88a76",
+      sh: "#7f6656",
+      dk: "#5e4a3e",
+      snout: "#b89a86",
+      shirt: "#5d7044",
+      shirt2: "#3e4b2e",
+      pants: "#3a3a44",
+      tusk: 4,
+      whisk: true,
+      brows: "#f4efe4",
+      hat: "brim",
+      hatC: "#3e4b2e",
+      band: "#37b858",
+      scarf: "#37b858",
+      size: 1.15,
+      tall: true
+    }),
+    keeper: pig("Fen", {
+      hide: "#d9a06a",
+      sh: "#b07a40",
+      dk: "#8a5a2c",
+      snout: "#e6b484",
+      shirt: "#8a6a4a",
+      shirt2: "#6a4e34",
+      pants: "#4a4a3a",
+      tusk: 1,
+      apron: true,
+      kerchief: "#e8c95a"
+    }),
+    clerk: pig("Ivy", {
+      hide: "#e8b4a8",
+      sh: "#c8908a",
+      dk: "#a06c68",
+      snout: "#f2c6bc",
+      shirt: "#1e59cd",
+      shirt2: "#163f94",
+      pants: "#1a2236",
+      tusk: 0,
+      hair: "bun",
+      hairC: "#5a3e2a",
+      glasses: true
+    })
+  };
+
+  // ../CrankHog/src/renderer/src/features/battles/town/hub-game.ts
+  var TP2 = TILE * S;
+  var DIR_INDEX = { down: 0, left: 1, up: 2, right: 1 };
+  var KEYS = {
+    ArrowUp: "up",
+    ArrowDown: "down",
+    ArrowLeft: "left",
+    ArrowRight: "right",
+    w: "up",
+    s: "down",
+    a: "left",
+    d: "right",
+    W: "up",
+    S: "down",
+    A: "left",
+    D: "right",
+    Enter: "act",
+    " ": "act",
+    z: "act",
+    Z: "act"
+  };
+  var HubGame = class {
+    constructor(canvas, onTalk, onPlace) {
+      this.canvas = canvas;
+      this.onTalk = onTalk;
+      this.onPlace = onPlace;
+      __publicField(this, "ctx");
+      __publicField(this, "place");
+      __publicField(this, "me");
+      __publicField(this, "actors", []);
+      __publicField(this, "held", /* @__PURE__ */ new Set());
+      __publicField(this, "order", []);
+      __publicField(this, "maps", /* @__PURE__ */ new Map());
+      __publicField(this, "sprites", /* @__PURE__ */ new Map());
+      __publicField(this, "paused", false);
+      __publicField(this, "stopped", false);
+      __publicField(this, "last", 0);
+      __publicField(this, "time", 0);
+      __publicField(this, "fade", 0);
+      __publicField(this, "raf", 0);
+      __publicField(this, "down", (e) => {
+        const k = KEYS[e.key];
+        if (!k || this.paused || isTyping(e)) return;
+        e.preventDefault();
+        if (e.repeat && k === "act") return;
+        this.press(k, true);
+      });
+      __publicField(this, "up", (e) => {
+        const k = KEYS[e.key];
+        if (!k || k === "act") return;
+        this.held.delete(k);
+        this.order = this.order.filter((d) => d !== k);
+      });
+      __publicField(this, "taken", (x, y) => this.actors.some((a) => a.w.x === x && a.w.y === y || isWalking(a.w) && a.w.fromX === x && a.w.fromY === y));
+      __publicField(this, "frame", (now) => {
+        if (this.stopped) return;
+        const dt = this.last ? Math.min(0.05, (now - this.last) / 1e3) : 0;
+        this.last = now;
+        this.time += dt;
+        if (!this.paused) this.step(dt);
+        this.draw();
+        this.raf = requestAnimationFrame(this.frame);
+      });
+      canvas.width = W2;
+      canvas.height = H2;
+      this.ctx = canvas.getContext("2d");
+      this.ctx.imageSmoothingEnabled = false;
+      this.place = HUB[HUB_START.map];
+      this.me = standing(HUB_START.x, HUB_START.y, HUB_START.dir);
+      this.enter(HUB_START.map, HUB_START.x, HUB_START.y, HUB_START.dir);
+      window.addEventListener("keydown", this.down);
+      window.addEventListener("keyup", this.up);
+      this.raf = requestAnimationFrame(this.frame);
+    }
+    destroy() {
+      this.stopped = true;
+      cancelAnimationFrame(this.raf);
+      window.removeEventListener("keydown", this.down);
+      window.removeEventListener("keyup", this.up);
+    }
+    /** Holds the town still (a bout or a panel up), or lets it go. */
+    pause(on) {
+      this.paused = on;
+      this.held.clear();
+      this.order = [];
+    }
+    /** The on-screen pad: a direction held or let go, or the action button. */
+    press(k, down) {
+      if (this.paused) return;
+      if (k === "act") {
+        if (down) this.act();
+        return;
+      }
+      if (down) {
+        this.held.add(k);
+        this.order = [k, ...this.order.filter((d) => d !== k)];
+      } else {
+        this.held.delete(k);
+        this.order = this.order.filter((d) => d !== k);
+      }
+    }
+    enter(mapId, x, y, dir) {
+      const place = HUB[mapId];
+      if (!place) return;
+      this.place = place;
+      this.me = standing(x, y, dir);
+      this.actors = place.people.map((p, i) => ({
+        p,
+        w: standing(p.x, p.y, p.dir),
+        next: 2 + i * 0.7
+      }));
+      this.fade = 1;
+      this.onPlace?.(place.map.name);
+    }
+    act() {
+      if (isWalking(this.me)) return;
+      const got = facing(
+        this.place,
+        this.me.x,
+        this.me.y,
+        this.me.dir,
+        this.actors.map((a) => ({ id: a.p.id, x: a.w.x, y: a.w.y }))
+      );
+      if (got.person) {
+        const a = this.actors.find((q) => q.p.id === got.person.id);
+        if (a) a.w = { ...a.w, dir: opposite(this.me.dir) };
+        this.onTalk({
+          name: got.person.name,
+          says: got.person.says,
+          action: got.person.action
+        });
+      } else if (got.thing) this.onTalk({ name: "", says: got.thing.says, action: got.thing.action });
+    }
+    step(dt) {
+      this.fade = Math.max(0, this.fade - dt * 3);
+      const wasWalking = isWalking(this.me);
+      this.me = advance(this.me, dt);
+      if (wasWalking && !isWalking(this.me)) {
+        const door = doorAt(this.place, this.me.x, this.me.y);
+        if (door) {
+          this.enter(door.to.map, door.to.x, door.to.y, door.to.dir);
+          return;
+        }
+      }
+      const dir = this.order[0];
+      if (dir && !isWalking(this.me)) this.me = tryStep(this.me, dir, this.place.map, this.taken, !wasWalking);
+      for (const a of this.actors) {
+        a.w = advance(a.w, dt, 2);
+        a.next -= dt;
+        if (a.next > 0 || isWalking(a.w) || !a.p.wander) continue;
+        if (Math.abs(a.w.x - this.me.x) + Math.abs(a.w.y - this.me.y) <= 3) continue;
+        a.next = 1.5 + Math.random() * 3;
+        const d = DIRS[Math.floor(Math.random() * 4)];
+        const [nx, ny] = [a.w.x + (d === "right" ? 1 : d === "left" ? -1 : 0), a.w.y + (d === "down" ? 1 : d === "up" ? -1 : 0)];
+        const home = Math.abs(nx - a.p.x) <= a.p.wander && Math.abs(ny - a.p.y) <= a.p.wander;
+        const meThere = (x, y) => this.me.x === x && this.me.y === y || isWalking(this.me) && this.me.fromX === x && this.me.fromY === y;
+        const others = (x, y) => meThere(x, y) || this.actors.some((o) => o !== a && o.w.x === x && o.w.y === y);
+        if (home && free(this.place.map, nx, ny, others) && !doorAt(this.place, nx, ny)) a.w = tryStep(a.w, d, this.place.map, others, false);
+        else a.w = { ...a.w, dir: d };
+      }
+    }
+    spriteFor(who, dir, frame) {
+      const key = `${who}.${dir}.${frame}`;
+      let s = this.sprites.get(key);
+      if (!s) {
+        const base = withGrid(S, () => sprite(LOOKS2[who] ?? LOOKS2.you, DIR_INDEX[dir], frame));
+        if (dir === "right") {
+          s = document.createElement("canvas");
+          s.width = base.width;
+          s.height = base.height;
+          const g = s.getContext("2d");
+          g.translate(base.width, 0);
+          g.scale(-1, 1);
+          g.drawImage(base, 0, 0);
+        } else s = base;
+        this.sprites.set(key, s);
+      }
+      return s;
+    }
+    frameOf(w, seed2) {
+      if (isWalking(w)) return w.t < 0.5 ? w.steps % 2 ? 1 : 3 : 0;
+      return Math.floor(this.time * 2 + seed2) % 11 === 0 ? 5 : 0;
+    }
+    draw() {
+      const g = this.ctx;
+      let art = this.maps.get(this.place.map.id);
+      if (!art) {
+        art = drawMap(this.place.map);
+        this.maps.set(this.place.map.id, art);
+      }
+      const { w, h } = mapSize(this.place.map);
+      const p = position(this.me);
+      const camX = w * TP2 <= W2 ? (w * TP2 - W2) / 2 : Math.max(0, Math.min(w * TP2 - W2, p.x * TP2 + TP2 / 2 - W2 / 2));
+      const camY = h * TP2 <= H2 ? (h * TP2 - H2) / 2 : Math.max(0, Math.min(h * TP2 - H2, p.y * TP2 + TP2 / 2 - H2 / 2));
+      const ox = Math.round(-camX);
+      const oy = Math.round(-camY);
+      g.fillStyle = this.place.map.indoors ? "#0b0d14" : "#1e3a1e";
+      g.fillRect(0, 0, W2, H2);
+      g.drawImage(art, ox, oy);
+      const who = [];
+      const put = (look, wk, seed2, name) => {
+        const pos = position(wk);
+        const s = this.spriteFor(look, wk.dir, this.frameOf(wk, seed2));
+        const x = Math.round(ox + pos.x * TP2 + TP2 / 2 - s.width / 2);
+        const y = Math.round(oy + pos.y * TP2 + TP2 - s.height + 1);
+        who.push({
+          y: pos.y,
+          draw: () => {
+            g.fillStyle = "rgba(10,20,10,.3)";
+            g.beginPath();
+            g.ellipse(x + s.width / 2, y + s.height - 2, 9, 2.7, 0, 0, 7);
+            g.fill();
+            g.drawImage(s, x, y);
+            if (name) label(g, name, x + s.width / 2, y - 3);
+          }
+        });
+      };
+      this.actors.forEach((a, i) => put(a.p.who, a.w, i * 3.1, a.p.name));
+      put("you", this.me, 0);
+      who.sort((a, b2) => a.y - b2.y).forEach((q) => q.draw());
+      if (this.fade > 0) {
+        g.fillStyle = `rgba(0,0,0,${this.fade})`;
+        g.fillRect(0, 0, W2, H2);
+      }
+    }
+  };
+  function label(g, text, cx, y) {
+    g.font = "700 9px Saira, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "bottom";
+    const w = g.measureText(text).width + 6;
+    g.fillStyle = "rgba(5,7,15,.6)";
+    g.fillRect(Math.round(cx - w / 2), y - 11, Math.round(w), 11);
+    g.fillStyle = "#eff4fa";
+    g.fillText(text, cx, y - 1);
+    g.textAlign = "left";
+  }
+  var opposite = (d) => d === "up" ? "down" : d === "down" ? "up" : d === "left" ? "right" : "left";
+  var isTyping = (e) => {
+    const t = e.target;
+    return !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+  };
+  return __toCommonJS(town_entry_exports);
+})();
