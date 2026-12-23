@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>intervals.icu · CrankHog</title>
+  <meta name="description" content="Connecting intervals.icu to CrankHog: what happened, and what to do next.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111d36" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebf1f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icon.png">
+
+
+  <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../assets/brand/crankhog-wordmark.svg">
+          <img src="../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="https://github.com/raytfitzgerald/CrankHog">GitHub</a></li>
+          <li><a class="btn btn-small" href="../#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Where intervals.icu's sign-in ends, for the web and iPhone apps: CrankHog's
+       server (supabase/functions/intervals-oauth in the app's repo) sends the
+       browser here with ?finish=1#claim=…, or ?error=…. The claim, in the
+       fragment so it reaches no server, finishes the sign-in in the CrankHog
+       account that started it, and only there: this page links the web app with
+       it, or shows it to type in the iPhone app. (The Mac app uses the rider's own
+       API key and never comes here.) The page keeps nothing, sends nothing
+       anywhere else, and counts nothing. -->
+  <main id="main" class="legal join">
+    <div class="wrap">
+      <p class="eyebrow">intervals.icu</p>
+
+      <section data-state="finish" hidden aria-labelledby="finish-title">
+        <h1 id="finish-title">One step left</h1>
+        <p class="lede">Finish in CrankHog with this code. It works only in the CrankHog account that started connecting, and only for 30 minutes. Never share it or send it to anyone.</p>
+        <p class="claim-code" data-code aria-label="Your code"></p>
+        <p><a class="btn btn-primary" data-web-link href="https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections">Finish in the CrankHog web app</a></p>
+        <p>In the iPhone app, or a CrankHog already open: Settings → Connections → intervals.icu, type the code, and press <strong>Finish with the code</strong>.</p>
+        <p class="fine">Didn't start connecting intervals.icu from your own CrankHog? Close this page: the code is no use to anyone else, and nothing is connected without it.</p>
+      </section>
+
+      <section data-state="declined" hidden aria-labelledby="declined-title">
+        <h1 id="declined-title">intervals.icu isn't connected</h1>
+        <p class="lede">You didn't allow it on intervals.icu's page, so nothing was shared.</p>
+        <p>To try again, press <strong>Connect intervals.icu</strong> in CrankHog's Settings → Connections.</p>
+      </section>
+      <section data-state="expired" hidden aria-labelledby="expired-title">
+        <h1 id="expired-title">That sign-in ran out</h1>
+        <p class="lede">It was used already, or it's more than 30 minutes old.</p>
+        <p>Press <strong>Connect intervals.icu</strong> in CrankHog's Settings → Connections again, and finish on intervals.icu's page then.</p>
+      </section>
+      <section data-state="trouble" hidden aria-labelledby="trouble-title">
+        <h1 id="trouble-title">intervals.icu didn't connect</h1>
+        <p class="lede">intervals.icu or CrankHog's server didn't answer as it should.</p>
+        <p>Wait a minute, then press <strong>Connect intervals.icu</strong> in CrankHog's Settings → Connections again. If it keeps happening, email <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a>.</p>
+      </section>
+      <section data-state="none" hidden aria-labelledby="none-title">
+        <h1 id="none-title">intervals.icu and CrankHog</h1>
+        <p class="lede">In the web and iPhone apps, CrankHog connects to intervals.icu from Settings → Connections, with a CrankHog account. The Mac app uses your own intervals.icu API key instead.</p>
+        <p>The <a href="../privacy/#intervals">privacy policy</a> says what CrankHog gets from intervals.icu and what it does with it.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap footer-row">
+      <img src="../assets/brand/crankhog-icon.svg" alt="" width="40" height="40">
+      <div>
+        <p>CrankHog is free and open source under the <a href="https://github.com/raytfitzgerald/CrankHog/blob/main/LICENSE">MIT license</a>. Made by <a href="https://github.com/raytfitzgerald">Ray Fitzgerald</a>.</p>
+        <p class="fine">CrankHog is not affiliated with or endorsed by FulGaz, Zwift, TrainerRoad or Wahoo. Product names are trademarks of their owners.</p>
+        <p class="fine">Contact: <a href="mailto:crankhogapp@gmail.com">crankhogapp@gmail.com</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../terms/#refunds">Refunds</a> · <a href="../ai/">AI set up for you</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ?finish=1#claim=…, or ?error= one of the server's words; anything else shows the plain page
+    (function () {
+      "use strict";
+      var q, h;
+      try {
+        q = new URLSearchParams(window.location.search);
+        h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      } catch (_) {
+        q = null;
+        h = null;
+      }
+      var errors = { declined: "declined", expired: "expired", intervals: "trouble", server: "trouble" };
+      var state = "none";
+      var claim = h && h.get("claim");
+      if (q && q.get("finish") === "1" && claim && /^[A-HJKMNP-Z2-9]{10}$/.test(claim)) {
+        state = "finish";
+        // the claim leaves the address bar (and the history) at once
+        try {
+          history.replaceState(null, "", window.location.pathname + "?finish=1");
+        } catch (_) {}
+        var section = document.querySelector('[data-state="finish"]');
+        section.querySelector("[data-code]").textContent = claim.slice(0, 5) + "-" + claim.slice(5);
+        section.querySelector("[data-web-link]").href = "https://raytfitzgerald.github.io/CrankHog/#/settings?tab=connections&intervals=" + claim;
+      } else if (q && Object.prototype.hasOwnProperty.call(errors, q.get("error") || "")) state = errors[q.get("error")];
+      document.querySelector('[data-state="' + state + '"]').hidden = false;
+    })();
+  </script>
+</body>
+</html>
