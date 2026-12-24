@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Friends on the home track: markers · mockup</title>
+<style>
+@font-face { font-family: Saira; src: url("../../assets/fonts/saira.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; }
+@font-face { font-family: Atkinson; src: url("../../assets/fonts/atkinson.woff2") format("woff2"); font-weight: 200 800; }
+:root {
+  --bg:#111d36; --panel:#182740; --panel-2:#1f2f49; --panel-3:#293a54; --line:#32425a; --line-strong:#4c5d75;
+  --ink:#eff4fa; --ink-dim:#bdccde; --ink-faint:#9aadc4; --accent:#77c3ff; --on-accent:#111d36; --good:#6add88;
+  --stayer:#1e59cd; --sprinter:#e0383b; --azure:#77c3ff; --night:#111d36; --board:#ebf1f7;
+  --hog:#e9a2ab; --hog-shade:#c8818d; --tusk:#f4f1e6; --gold:#f2c23a; --gold-edge:#b8861b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Atkinson, system-ui, sans-serif; padding: 20px; }
+.wrap { max-width: 620px; margin: 0 auto; border: 1px solid var(--line); background: var(--panel); border-radius: 24px; padding: 20px 24px 24px; }
+.bubble { margin: 0 24px 6px; border: 1px solid var(--line-strong); background: var(--panel-2); border-radius: 10px; padding: 10px 14px; position: relative; }
+.bubble b { font-size: 15px; } .bubble div { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
+.bubble:after { content: ""; position: absolute; bottom: -7px; left: 40%; width: 12px; height: 12px; background: var(--panel-2); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); transform: rotate(45deg); }
+svg.track { width: 100%; height: auto; display: block; overflow: visible; }
+svg text { font-family: Atkinson, sans-serif; }
+svg .num { font-family: Saira, sans-serif; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.rider { cursor: pointer; }
+/* B: the board under the track */
+.board { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 20px; font-size: 14px; }
+.board .r { display: grid; grid-template-columns: 22px 28px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 8px; }
+.board .r.hi, .board .r:hover { background: var(--panel-2); }
+.board .r.me b { color: var(--accent); }
+.board .rank { font-family: Saira, sans-serif; font-stretch: 80%; font-weight: 700; color: var(--ink-faint); text-align: right; }
+.board .mi { font-family: Saira, sans-serif; font-stretch: 80%; font-weight: 700; font-variant-numeric: tabular-nums; }
+.board svg { width: 28px; height: 28px; display: block; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink-faint); margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bubble"><b>Four friends out-earned you this week. Bold strategy.</b><div>Coach Gruff</div></div>
+  <svg class="track" id="track" viewBox="154 282 716 460" role="img" aria-label="The velodrome"></svg>
+  <div id="below"></div>
+</div>
+
+<script>
+const q = new URLSearchParams(location.search)
+const STYLE = q.get('style') || 'a'   // a: pixel heads, tags that dodge | b: numbered, the board below | c: Hogbucks on the badge | d: flags
+const STILL = q.has('still')
+
+const CX1 = 384, CX2 = 640, CY = 512, STRAIGHT = CX2 - CX1
+const VIEW = { x: 154, y: 282, w: 716, h: 460 }
+const oval = r => `M${CX1} ${CY - r} L${CX2} ${CY - r} A${r} ${r} 0 0 1 ${CX2} ${CY + r} L${CX1} ${CY + r} A${r} ${r} 0 0 1 ${CX1} ${CY - r} Z`
+function lanePoint(t, r) {
+  const arc = Math.PI * r, total = 2 * STRAIGHT + 2 * arc
+  let s = (((1 - t) % 1) + 1) % 1 * total
+  if (s < STRAIGHT) return { x: CX1 + s, y: CY - r }
+  s -= STRAIGHT
+  if (s < arc) { const a = -Math.PI / 2 + s / r; return { x: CX2 + r * Math.cos(a), y: CY + r * Math.sin(a) } }
+  s -= arc
+  if (s < STRAIGHT) return { x: CX2 - s, y: CY + r }
+  s -= STRAIGHT
+  const a = Math.PI / 2 + s / r; return { x: CX1 + r * Math.cos(a), y: CY + r * Math.sin(a) }
+}
+
+// Made-up riders. Their pixel look comes from their avatar card, which every rider has, so nobody is just an initial.
+// kit = jersey colour (the ring), helmet, skin, hair; photo = a stand-in for a profile photo.
+const RIDERS = [
+  { id: 'jo',  name: 'Jo',  hb: 412, kit: '#6add88', helmet: '#ebf1f7', skin: '#f1c7a1', hair: '#2b1d14', t: 0.80, lane: 150 },
+  { id: 'sam', name: 'Sam', hb: 318, kit: '#fdc357', helmet: '#e0383b', skin: '#c98e62', hair: '#121212', t: 0.74, lane: 128 },
+  { id: 'ana', name: 'Ana', hb: 264, kit: '#c79bff', helmet: '#111d36', skin: '#8d5a3b', hair: '#1c120c', t: 0.64, lane: 150 },
+  { id: 'dev', name: 'Dev', hb: 191, kit: '#ff8a88', helmet: '#77c3ff', skin: '#b57d55', hair: '#0e0e0e', t: 0.40, lane: 128 },
+  { id: 'me',  name: 'You', hb: 87,  kit: '#77c3ff', helmet: '#1e59cd', skin: '#f4d3b8', hair: '#c98a3a', t: 0.12, lane: 150, me: true, photo: true },
+]
+const HOG_R = { id: 'hog', name: 'Sir Loin', t: 0.9, lane: 172 }
+const furthest = Math.max(...RIDERS.map(r => r.hb))
+RIDERS.forEach((r, i) => { r.rank = i + 1; r.lapS = 12 - 3 * r.hb / furthest })
+
+const svgNS = 'http://www.w3.org/2000/svg'
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e }
+
+// A pixel head and shoulders in a 16 x 16 grid, like the avatar's crop: helmet, face, jersey.
+function pixelHead(r) {
+  const P = []
+  const px = (x, y, w, h, c) => P.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`)
+  px(0, 0, 16, 16, '#9fd2f7')                 // sky behind them
+  px(2, 12, 12, 4, r.kit); px(6, 12, 4, 2, '#ebf1f7')   // shoulders, a stripe of the kit
+  px(5, 10, 6, 2, r.skin)                     // neck
+  px(4, 4, 8, 7, r.skin)                      // face
+  px(3, 2, 10, 3, r.helmet); px(4, 1, 8, 1, r.helmet); px(3, 5, 1, 2, r.hair); px(12, 5, 1, 2, r.hair)
+  px(6, 2, 1, 2, 'rgba(0,0,0,.25)'); px(9, 2, 1, 2, 'rgba(0,0,0,.25)')
+  px(5, 6, 2, 1, '#111d36'); px(9, 6, 2, 1, '#111d36')   // shades
+  px(6, 7, 1, 1, '#111d36'); px(9, 7, 1, 1, '#111d36')
+  px(7, 9, 2, 1, '#8a3d32')                   // mouth
+  return `<g transform="translate(-8 -7)" shape-rendering="crispEdges">${P.join('')}</g>`
+}
+// "You" with a photo: a stand-in portrait (the app uses the real photo)
+function photoHead(r) {
+  return `<rect x="-8" y="-8" width="16" height="16" fill="#3a6aa8"/><circle cx="0" cy="-1.5" r="4" fill="${r.skin}"/>
+    <path d="M-4.4 -3 Q-4 -7 0 -7 Q4 -7 4.4 -3 Q2 -5 0 -5 Q-2 -5 -4.4 -3Z" fill="${r.hair}"/>
+    <path d="M-8 8 Q-7 3 0 3 Q7 3 8 8Z" fill="#1d2b4a"/><path d="M-1 3 L0 6 L1 3Z" fill="#ebf1f7"/>`
+}
+const HOG = `<path d="M-11 -2 C-11 -8 -7.2 -11.2 -2.4 -11.2 C1.4 -11.2 3.8 -9 4.6 -6 C5.2 -3.6 6.2 -1.8 8 -1.1 L9.6 -0.3 A3.6 3.6 0 0 1 9.6 6.3 L7.6 6.7 C6.6 8.5 4.2 9.9 -0.4 10 C-6.6 10.1 -11 6.2 -11 -2 Z" fill="var(--hog)" stroke="var(--night)" stroke-width="1.3" stroke-linejoin="round"/>
+  <ellipse cx="10.2" cy="3" rx="1.5" ry="2.5" fill="var(--hog-shade)" stroke="var(--night)" stroke-width="1"/>
+  <path d="M5.6 6.8 L8 5.4 Q9.4 2 9.1 -3.4 L7.9 -1.7 L8.3 -0.3 Q6.8 1.4 5.6 6.8 Z" fill="var(--tusk)" stroke="var(--night)" stroke-width="1"/>
+  <path d="M-11.2 -2.2 C-11.2 -9.2 -7.4 -12.4 -2.4 -12.4 C1.8 -12.4 4.8 -10 5.6 -6.4 L7.4 -6.9 L7 -4.6 L5.2 -5 L-11 -0.6 Z" fill="var(--accent)" stroke="var(--night)" stroke-width="1.2"/>
+  <path d="M-11.4 -1 L5.6 -5.6 L5.6 -7.1 L-11.4 -2.5 Z" fill="var(--sprinter)"/>
+  <path d="M-2 -1.5 A1.55 1.55 0 0 0 1.1 -1.5 Z" fill="var(--night)"/>
+  <circle cx="-0.45" cy="-1.1" r="3.05" stroke="var(--night)" stroke-width=".85" fill="none"/>
+  <path d="M-5.4 -9.6 L-12.8 -11.4 Q-12.8 -4.8 -7.4 -3.6 Q-4.8 -5.2 -5.4 -9.6 Z" fill="var(--hog-shade)" stroke="var(--night)" stroke-width="1.2"/>`
+// the Hogbucks coin (--color-gold with its edge), drawn as an SVG fragment at the given spot
+const coin = (x, y, r = 6) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="var(--gold)" stroke="var(--gold-edge)" stroke-width="1.5"/><text y="${r * 0.55}" text-anchor="middle" font-size="${r * 1.45}" font-weight="800" fill="var(--gold-edge)" class="num">H</text></g>`
+const CROWN = `<path d="M-7 3 L-8 -4 L-3.5 -0.5 L0 -6 L3.5 -0.5 L8 -4 L7 3 Z" fill="var(--gold)" stroke="var(--night)" stroke-width="1.3" stroke-linejoin="round"/>`
+
+// ---- the track
+const svg = document.getElementById('track')
+const defs = el('defs', {}, svg)
+el('path', { d: `M${CX1} 413 L${CX2} 413 A99 99 0 0 1 ${CX2} 611 L${CX1} 611 A99 99 0 0 1 ${CX1} 413 Z`, fill: 'var(--stayer)' }, svg)
+el('path', { d: oval(203), fill: 'none', stroke: 'var(--line-strong)', 'stroke-width': 3 }, svg)
+el('path', { d: oval(150), fill: 'none', stroke: 'var(--board)', 'stroke-width': 104 }, svg)
+el('path', { d: oval(114), fill: 'none', stroke: 'var(--azure)', 'stroke-width': 20 }, svg)
+el('path', { d: oval(136), fill: 'none', stroke: 'var(--night)', 'stroke-width': 6 }, svg)
+el('path', { d: oval(156), fill: 'none', stroke: 'var(--sprinter)', 'stroke-width': 9 }, svg)
+el('path', { d: oval(182), fill: 'none', stroke: 'var(--stayer)', 'stroke-width': 9 }, svg)
+el('line', { x1: 512, y1: CY - 204, x2: 512, y2: CY - 96, stroke: 'var(--night)', 'stroke-width': 5 }, svg)
+
+// Sir Loin first, so riders always go over him
+const hogLayer = el('g', {}, svg)
+const leaders = el('g', {}, svg)
+const layer = el('g', {}, svg)
+const tagLayer = el('g', {}, svg)
+
+const hogG = el('g', {}, hogLayer)
+el('circle', { r: 30, fill: 'var(--board)', stroke: 'var(--night)', 'stroke-width': 4 }, hogG)
+el('g', { transform: 'scale(2.1)' }, hogG).innerHTML = HOG
+HOG_R.g = hogG; HOG_R.lapS = 8.5
+
+const SIZE = { a: 22, b: 18, c: 21, d: 20 }[STYLE]
+RIDERS.forEach(r => {
+  const g = el('g', { class: 'rider' }, layer)
+  const R = r.me ? SIZE + 3 : SIZE
+  const clip = `c-${r.id}`
+  el('circle', { r: R - 2 }, el('clipPath', { id: clip }, defs))
+  // a ring in their kit colour (yours in the accent, thicker)
+  el('circle', { r: R + 1, fill: 'var(--night)' }, g)
+  el('g', { 'clip-path': `url(#${clip})` }, g).innerHTML = `<g transform="scale(${(R - 2) / 8})">${r.photo ? photoHead(r) : pixelHead(r)}</g>`
+  el('circle', { r: R - 1, fill: 'none', stroke: r.me ? 'var(--accent)' : r.kit, 'stroke-width': r.me ? 4 : 3 }, g)
+  if (STYLE === 'a' && r.rank === 1) el('g', { transform: `translate(0 ${-R - 2})` }, g).innerHTML = CROWN
+
+  if (STYLE === 'b') {
+    // a rank number on the badge; names live on the board below
+    const b = el('g', { transform: `translate(${R * 0.72} ${-R * 0.72})` }, g)
+    el('circle', { r: 9, fill: r.rank === 1 ? 'var(--gold)' : 'var(--panel)', stroke: r.rank === 1 ? 'var(--night)' : 'var(--line-strong)', 'stroke-width': 2 }, b)
+    el('text', { y: 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: r.rank === 1 ? 'var(--night)' : 'var(--ink)', class: 'num' }, b).textContent = r.me ? '' : r.rank
+    if (r.me) el('text', { y: 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)', class: 'num' }, b).textContent = r.rank
+  }
+  if (STYLE === 'c') {
+    // Hogbucks on a tab stuck under the badge, the name over it only when pointed at (and always for you and the leader)
+    const t = el('g', { transform: `translate(0 ${R + 4})` }, g)
+    const s = `${r.hb}`
+    el('rect', { x: -22, y: -9, width: 44, height: 18, rx: 9, fill: r.me ? 'var(--accent)' : 'var(--panel)', stroke: r.me ? 'var(--night)' : r.kit, 'stroke-width': 2 }, t)
+    const tx = el('text', { y: 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: r.me ? 'var(--on-accent)' : 'var(--ink)', class: 'num' }, t)
+    tx.setAttribute('x', 5)
+    tx.textContent = s
+    t.insertAdjacentHTML('beforeend', coin(-13, 0, 5.5))
+    r.hoverName = !(r.me || r.rank === 1)
+  }
+  r.g = g; r.R = R
+
+  // the name tag (A, C and D)
+  if (STYLE === 'a' || STYLE === 'c' || STYLE === 'd') {
+    const tag = el('g', {}, tagLayer)
+    const text = STYLE === 'c' ? r.name : `${r.name}`
+    const rect = el('rect', { y: -13, height: 26, rx: 13, fill: 'var(--panel)', stroke: r.me ? 'var(--accent)' : 'var(--line-strong)', 'stroke-width': 2 }, tag)
+    const tx = el('text', { y: 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: 'var(--ink)' }, tag)
+    if (STYLE === 'c') tx.textContent = text
+    else tx.innerHTML = `${r.name}<tspan class="num" fill="var(--ink-dim)" font-weight="700" dx="20">${r.hb}</tspan>`
+    if (STYLE === 'd') {
+      // a flag on a pole: the pole drops to the badge, the flag in their kit colour
+      rect.setAttribute('rx', 4); rect.setAttribute('fill', r.me ? 'var(--accent)' : r.kit); rect.setAttribute('stroke', 'var(--night)')
+      tx.setAttribute('fill', 'var(--night)')
+      tx.querySelectorAll('tspan').forEach(t => t.setAttribute('fill', 'var(--night)'))
+    }
+    const w = tx.getBBox().width + 20
+    rect.setAttribute('width', w); rect.setAttribute('x', -w / 2)
+    if (STYLE !== 'c') {
+      // the coin sits in the gap between the name and the number
+      const nameW = tx.getSubStringLength(0, r.name.length)
+      tag.insertAdjacentHTML('beforeend', coin(-w / 2 + 10 + nameW + 10, -0.5, 6))
+    }
+    r.tag = tag; r.tagW = w
+    if (r.hoverName) { tag.style.opacity = 0; tag.style.transition = 'opacity .15s' ; g.addEventListener('mouseenter', () => tag.style.opacity = 1); g.addEventListener('mouseleave', () => tag.style.opacity = 0) }
+    r.line = el('line', { stroke: STYLE === 'd' ? 'var(--night)' : 'var(--line-strong)', 'stroke-width': STYLE === 'd' ? 2.5 : 2 }, leaders)
+  }
+})
+
+const TAG_H = 26, GAP = 4
+const fitX = r => Math.min(VIEW.x + VIEW.w - r.tagW / 2 - 2, Math.max(VIEW.x + r.tagW / 2 + 2, r.p.x))
+function place() {
+  const hp = lanePoint(HOG_R.t, HOG_R.lane)
+  HOG_R.g.setAttribute('transform', `translate(${hp.x.toFixed(1)} ${hp.y.toFixed(1)})`)
+  RIDERS.forEach(r => { r.p = lanePoint(r.t, r.lane); r.g.setAttribute('transform', `translate(${r.p.x.toFixed(1)} ${r.p.y.toFixed(1)})`) })
+  // tags sit over their heads; where two would overlap, the lower-ranked one steps up a row, with a thin line back to its head
+  // every head is in the way too, so a tag never sits on someone's face (Sir Loin included)
+  const heads = [...RIDERS.map(r => ({ x: r.p.x, y: r.p.y, w: r.R * 2 + 4, h: r.R * 2 + 4, id: r.id })), { x: hp.x, y: hp.y, w: 64, h: 64, id: 'hog' }]
+  const placed = []
+  const clash = (x, y, w, id) => placed.some(o => Math.abs(o.x - x) < (o.w + w) / 2 + GAP && Math.abs(o.y - y) < (o.h + TAG_H) / 2 + GAP) ||
+    heads.some(o => o.id !== id && Math.abs(o.x - x) < (o.w + w) / 2 && Math.abs(o.y - y) < (o.h + TAG_H) / 2)
+  const withTags = RIDERS.filter(r => r.tag).sort((a, b) => a.rank - b.rank)
+  for (const r of withTags) {
+    const lift = STYLE === 'd' ? r.R + 30 : STYLE === 'c' ? r.R + 22 : r.R + 20 + (STYLE === 'a' && r.rank === 1 ? 9 : 0)
+    const fit = x => Math.min(VIEW.x + VIEW.w - r.tagW / 2 - 2, Math.max(VIEW.x + r.tagW / 2 + 2, x))
+    let x = fit(r.p.x), y = r.p.y - lift
+    if (!r.hoverName || r.tag.style.opacity === '1') {
+      // try straight over the head, then a step to either side, then a row higher, and so on
+      search: for (let row = 0; row < 6; row++) for (const dx of [0, 1, -1, 2, -2]) {
+        const cx = fit(r.p.x + dx * 24), cy = r.p.y - lift - row * (TAG_H + GAP)
+        if (!clash(cx, cy, r.tagW, r.id)) { x = cx; y = cy; break search }
+      }
+      placed.push({ x, y, w: r.tagW, h: TAG_H })
+    }
+    y = Math.max(VIEW.y - 40, y)
+    r.tag.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`)
+    const stepped = (r.p.y - lift) - y > 1 || Math.abs(x - fitX(r)) > 1
+    const showLine = STYLE === 'd' || stepped
+    r.line.setAttribute('x1', r.p.x); r.line.setAttribute('y1', r.p.y - r.R)
+    r.line.setAttribute('x2', x); r.line.setAttribute('y2', y + 13)
+    r.line.style.display = showLine && r.tag.style.opacity !== '0' ? '' : 'none'
+  }
+}
+place()
+if (!STILL) {
+  let last = null
+  const step = now => { const dt = last === null ? 0 : (now - last) / 1000; last = now; [...RIDERS, HOG_R].forEach(r => r.t = (r.t + dt / r.lapS) % 1); place(); requestAnimationFrame(step) }
+  requestAnimationFrame(step)
+}
+
+// ---- B: the week's board under the track
+if (STYLE === 'b') {
+  const face = r => `<svg viewBox="-10 -10 20 20"><clipPath id="bc-${r.id}"><circle r="8"/></clipPath><g clip-path="url(#bc-${r.id})">${r.photo ? photoHead(r) : pixelHead(r)}</g><circle r="9" fill="none" stroke="${r.me ? 'var(--accent)' : r.kit}" stroke-width="2"/></svg>`
+  document.getElementById('below').innerHTML = `<div class="eyebrow">This week</div><div class="board">${RIDERS.map(r => `
+    <div class="r${r.me ? ' me' : ''}" data-id="${r.id}"><span class="rank">${r.rank}</span>${face(r)}<b>${r.name}</b><span class="mi"><svg viewBox="-8 -8 16 16" style="width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-right:4px">${coin(0,0,6.5)}</svg>${r.hb}</span></div>`).join('')}</div>`
+  // pointing at a row lights its rider on the track, and the other way round
+  const rows = [...document.querySelectorAll('.board .r')]
+  RIDERS.forEach(r => {
+    const row = rows.find(x => x.dataset.id === r.id)
+    const on = v => { row.classList.toggle('hi', v); r.g.querySelector('circle:last-of-type').setAttribute('stroke-width', v ? 5 : r.me ? 4 : 3) }
+    row.addEventListener('mouseenter', () => on(true)); row.addEventListener('mouseleave', () => on(false))
+    r.g.addEventListener('mouseenter', () => on(true)); r.g.addEventListener('mouseleave', () => on(false))
+  })
+}
+</script>
+</body>
+</html>
