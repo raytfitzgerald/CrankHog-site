@@ -29,6 +29,8 @@
   <link rel="preload" href="../../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../styles.css">
   <style>
+    /* Draft: moving pictures fill the frame the still did. */
+    video.clip { display: block; width: 100%; height: auto; background: var(--panel); }
     /* Draft: the live Home hero. */
     .live-home iframe { display: none; width: 100%; border: 0; height: 560px; background: var(--panel); }
     .live-home.ready iframe { display: block; }
@@ -172,7 +174,7 @@
             <p>Your coach bikes with you: beside you, at your average power, or at the workout's target. Race them at the target and easing off lets them ride away, and they tell you about it. Push and you drop them, which is the best feeling in indoor cycling.</p>
             <p>Here it's on the Pixel Road: you, your coach and Sir Loin on a 16-bit road, by day or by night where you are, with the coach's lines in a speech bubble. On a route, a journey or a slope, it follows your grade. The big numbers stay big: interval, target and power, with the workout chart filling in as you go.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="../../assets/img/workout.png" width="1600" height="1000" alt="A workout mid-ride: the Drill Sergeant bikes next to you on the Pixel Road through the city on a cloudy day, past a hog rider's billboard, Sir Loin up ahead, the big interval, target and power numbers, and the workout chart filling in as you go"></figure>
+          <figure class="shot"><img loading="lazy" src="../../assets/img/workout.png" data-clip="ride-panel" width="1600" height="1000" alt="A workout mid-ride: the Drill Sergeant bikes next to you on the Pixel Road through the city on a cloudy day, past a hog rider's billboard, Sir Loin up ahead, the big interval, target and power numbers, and the workout chart filling in as you go"></figure>
         </article>
 
         <article class="feature flip">
@@ -247,7 +249,7 @@
             <p>Drag blocks, resize them, type intervals.icu text, or describe it and let the AI write it. Live TSS, IF and zone totals at your FTP.</p>
             <p>Import <code>.zwo</code>, <code>.mrc</code> and <code>.erg</code>, and export straight into Zwift's custom workouts. Runs and swims get a builder of their own: sections and repeats, distance or time, and pace or heart-rate targets. Describe one ("10 x 100 at CSS, drills in the warm-up") and the AI writes that too, in your pool's lengths.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="../../assets/img/builder.png" width="1600" height="1000" alt="The builder: name, author and folder, live TSS, IF and zones, blocks you drag and resize, and export to Zwift"></figure>
+          <figure class="shot"><img loading="lazy" src="../../assets/img/builder.png" data-clip="builder" width="1600" height="1000" alt="The builder: name, author and folder, live TSS, IF and zones, blocks you drag and resize, and export to Zwift"></figure>
         </article>
 
         <article class="feature flip">
@@ -278,7 +280,7 @@
           <div class="shots">
             <figure class="shot"><img loading="lazy" src="../../assets/img/wardrobe.png" width="1600" height="1000" alt="The You page on its Wardrobe tab, at Jersey: the picture closed in on the rider's polka dot jersey, side-panel bibs and blue mirrored shades, the same kit riding the Pixel Road under it, and the jerseys: Plain, Club band, Hoops, Polka dot and more open, Sash at 51 of 100 rides, Track lines at a best month of 17 of 20 hours, and Sunrise fade for a ride before 6 am"></figure>
             <figure class="shot"><img loading="lazy" src="../../assets/img/wardrobe-ladder.png" width="1600" height="1000" alt="The Wardrobe at Pet: the rider in the polka dot kit and a red hero cape beside their bike with the duck family at their feet, the same look riding the Pixel Road with a cat in the basket and the ducks waddling behind, and the pets: Pigeon, Sausage dog, Crab, The goose and Duck family open, with Paparazzi drone at 15,878 of 16,000 minutes and Friendly ghost and Hatchling still to come"></figure>
-            <figure class="shot"><img loading="lazy" src="../../assets/img/pixel-road-full.png" width="1600" height="1000" alt="The Pixel Road filling the window at sunset on the coast: you in the polka dot kit, blue mirrored shades and a red hero cape, a cat in the basket and the duck family waddling behind, the Drill Sergeant calling out a count, Sir Loin alongside, and your numbers and the workout chart in a bar under the picture"></figure>
+            <figure class="shot"><img loading="lazy" src="../../assets/img/pixel-road-full.png" data-clip="pixel-road" width="1600" height="1000" alt="The Pixel Road filling the window at sunset on the coast: you in the polka dot kit, blue mirrored shades and a red hero cape, a cat in the basket and the duck family waddling behind, the Drill Sergeant calling out a count, Sir Loin alongside, and your numbers and the workout chart in a bar under the picture"></figure>
           </div>
         </article>
       </div>
@@ -821,6 +823,30 @@ npm run dev</code></pre>
       }
       load();
       setInterval(() => document.hidden || load(), 60000);
+    })();
+  </script>
+  <script>
+    // Draft: moving pictures. A still with data-clip becomes its clip once it's near the screen, unless Reduce Motion
+    // is on; the clip only starts downloading then, so the page loads as fast as before. A clip that fails stays a still.
+    (function () {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      const BASE = "../moving-pictures/clips/";
+      const swap = (img) => {
+        const v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        v.poster = img.currentSrc || img.src;
+        v.setAttribute("aria-label", img.alt);
+        v.width = img.width; v.height = img.height;
+        v.className = "clip";
+        v.addEventListener("error", () => v.replaceWith(img), { once: true });
+        v.src = BASE + img.dataset.clip + ".mp4";
+        img.replaceWith(v);
+        // play only while on screen
+        new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v);
+      };
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); swap(e.target); } }), { rootMargin: "300px" });
+      document.querySelectorAll("img[data-clip]").forEach((img) => io.observe(img));
     })();
   </script>
   <script src="/draftwork/notes.js"></script>
