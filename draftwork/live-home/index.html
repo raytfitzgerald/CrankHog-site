@@ -32,9 +32,19 @@
     /* Draft: moving pictures fill the frame the still did. */
     video.clip { display: block; width: 100%; height: auto; background: var(--panel); }
     /* Draft: the live Home hero. */
-    .live-home iframe { display: none; width: 100%; border: 0; height: 560px; background: var(--panel); }
-    .live-home.ready iframe { display: block; }
-    .live-home.ready picture { display: none; }
+    .hero-top { padding: 1.75rem 0 3rem; }
+    .hero-head { display: flex; flex-wrap: nowrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+    .hero-top h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; margin: 0; }
+    .hero-top .lede { margin: 0.5rem 0 0; font-size: 1.05rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: flex-end; }
+    .hero-cta .fine { flex-basis: 100%; text-align: right; margin: 0; }
+    .hero-top .hero-shot { margin-top: 1.25rem; }
+    .app-bar { display: flex; gap: 0.45rem; padding: 0.6rem 0.8rem; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+    .app-bar i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--line); }
+    .hero-clip { display: block; width: 100%; height: auto; background: var(--panel); }
+    .sample-note { margin: 0; padding: 0.55rem 1.1rem; font-size: 0.85rem; color: var(--ink-faint); background: var(--panel-2); border-top: 1px solid var(--line); }
+    .hero-cta { flex: none; max-width: 26rem; }
+    @media (max-width: 960px) { .hero-head { flex-wrap: wrap; } .hero-cta { justify-content: flex-start; max-width: none; } .hero-cta .fine { text-align: left; } }
     .pulse-row { display: none; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.9rem 1.1rem; border-top: 1px solid var(--line); background: var(--panel-2); }
     .live-home.has-pulse .pulse-row { display: flex; }
     .pulse-tag { margin: 0; display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
@@ -75,31 +85,32 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top">
+    <!-- Hero: the picture first. Draft: the whole Home screen a regular sees on opening the app, recorded from the app
+         itself with made-up riders (a local test server, never CrankHog's own), looping. Under it, apart from it, the
+         real community counts (site_pulse: counts only). Reduce Motion keeps the still. -->
+    <section class="hero hero-top" id="top">
       <div class="wrap">
-        <p class="eyebrow">Indoor cycling for macOS, your phone and your browser</p>
-        <h1>You already bought the bike. Stop paying rent to ride it.</h1>
-        <p class="lede">CrankHog drives your smart trainer in ERG, level, slope, road or heart-rate mode, runs structured workouts and FTP tests, rides real roads in 3D, and keeps every second on your Mac as a FIT file. It plans your runs and swims next to your rides, counts your training back from race day, and gives you a coach who rearranges your week when life gets in the way. Bring friends, and train with your crew for a race. It costs nothing, now or later.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/raytfitzgerald/CrankHog/releases" data-dmg>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
-            Download for Mac
-          </a>
-          <a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open in your browser</a>
+        <div class="hero-head">
+          <div>
+            <h1>You already bought the bike. Stop paying rent to ride it.</h1>
+            <p class="lede">Indoor cycling for your Mac, phone and browser. Free now, free later.</p>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/raytfitzgerald/CrankHog/releases" data-dmg>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+              Download for Mac
+            </a>
+            <a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open in your browser</a>
+            <p class="fine"><span data-version>v2.15.0</span> · Apple Silicon · Free and open source (MIT)</p>
+          </div>
         </div>
-        <p class="fine"><span data-version>v2.2.25</span> · Apple Silicon · Free and open source (MIT)</p>
-
-        <!-- Draft: the app's own Home hero, alive (draftwork/live-home/home, built from the app repo's
-             scripts/site/home-scene): a sample week with made-up riders lapping the velodrome with their Hogbucks,
-             and the Drill Sergeant in the infield. Under it, and apart from it, the real community counts
-             (site_pulse: counts only). The screenshot shows until the frame is ready, and stays if it never is. -->
         <figure class="hero-shot live-home" data-live>
-          <picture>
-            <source media="(prefers-color-scheme: light)" srcset="../../assets/img/home-light.png">
-            <img src="../../assets/img/home.png" width="1600" height="1000" alt="CrankHog Home: a velodrome seen from above with this week's rides lapping it, and the coach standing in the infield">
-          </picture>
-          <iframe src="home/" title="CrankHog Home, with a sample week of made-up riders" loading="eager" scrolling="no"></iframe>
+          <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <video class="hero-clip" muted loop playsinline preload="auto" width="1600" height="1000"
+                 poster="../moving-pictures/clips/home-friends.jpg" aria-label="CrankHog Home on a Thursday evening: the sidebar, Fresh legs. Spend them. with Start riding and today's suggested workout, the race countdown, the velodrome with five friends lapping it, each with the Hogbucks they earned this week, the Drill Sergeant in the infield, and FTP, form, this week and streak under it">
+            <source src="../moving-pictures/clips/home-friends.mp4" type="video/mp4">
+          </video>
+          <figcaption class="sample-note">A sample week: these riders are made up. Yours fills the track with you and your friends.</figcaption>
           <div class="pulse-row" aria-label="On CrankHog right now">
             <p class="pulse-tag"><i class="dot"></i><span data-riding-words>Nobody out riding right now</span></p>
             <ul class="pulse">
@@ -258,7 +269,7 @@
             <p>Ride somewhere real: every ride you don't pick a road for is dropped on the Golden Gate, at Shibuya Crossing, at the foot of the Stelvio or somewhere else famous. Or take on Land's End to John o' Groats, the Danube, Route 66 or Tokyo to Hiroshima, each ride picking up where the last one stopped. The map shows the real roads, the road coloured by grade and today's trail, and the ride lands on Strava with a map.</p>
             <p>Or import a GPX and the trainer climbs when the road does, and race a ghost of your last attempt if you're feeling brave. A real road gets the 3D view and the map too, and CrankHog reads the map along it once for its bridges, towns and missing heights. Send it to your Garmin as a course while you're at it.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="../../assets/img/ride-map.jpg" width="1600" height="1000" alt="The real map filling the window: the road from the Golden Gate up through Sausalito, coloured by grade over shaded hills, with the interval, the road ahead and the ride's numbers around it"></figure>
+          <figure class="shot"><img loading="lazy" src="../../assets/img/ride-map.jpg" data-clip="ride-map" width="1600" height="1000" alt="The real map filling the window: the road from the Golden Gate up through Sausalito, coloured by grade over shaded hills, with the interval, the road ahead and the ride's numbers around it"></figure>
         </article>
 
         <article class="feature">
@@ -319,7 +330,7 @@
             <p>Around them: their coach, their FTP, their next race counting down for you to cheer, and a trophy case of pixel-art medals for milestones, streaks, bests, journeys and Sir Loin.</p>
             <p>Or send them a workout with a note. Once they take it, it's in their Custom workouts, waiting to hurt them.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="../../assets/img/community-profile.png" width="1600" height="1000" alt="Marta's profile: her rider in a cotton cap, shades and green hoops beside her green steel bike, in pixel art, her coach Angry Goose, FTP and W/kg, her rides, distance, climbing, saddle time, work and form, her newest medals, the Lakes Spring Classic in 101 days with Send a cheer, a duel this week and Send a workout"></figure>
+          <figure class="shot"><img loading="lazy" src="../../assets/img/community-profile.png" data-clip="community-profile" width="1600" height="1000" alt="Marta's profile: her rider in a cotton cap, shades and green hoops beside her green steel bike, in pixel art, her coach Angry Goose, FTP and W/kg, her rides, distance, climbing, saddle time, work and form, her newest medals, the Lakes Spring Classic in 101 days with Send a cheer, a duel this week and Send a workout"></figure>
         </article>
 
         <article class="feature flip">
@@ -337,7 +348,7 @@
             <p>When a friend is out riding, their rider pedals on their profile, and a Wave button sits there and beside them in Friends. They get a note with your rider waving, and a Wave back.</p>
             <p>In the Mac app, a wave also comes as a system notification when CrankHog is behind another window, like the film you're riding to. Settings → Community → Waves turns them off.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="../../assets/img/community-wave.png" width="1600" height="1000" alt="Marta's profile while she's out riding: her rider pedalling in pixel art with a Riding badge, Riding now beside her FTP, and a Wave button; in the corner, her note, Marta Lindqvist waved at you, with her rider waving and Wave back"></figure>
+          <figure class="shot"><img loading="lazy" src="../../assets/img/community-wave.png" data-clip="community-wave" width="1600" height="1000" alt="Marta's profile while she's out riding: her rider pedalling in pixel art with a Riding badge, Riding now beside her FTP, and a Wave button; in the corner, her note, Marta Lindqvist waved at you, with her rider waving and Wave back"></figure>
         </article>
 
         <article class="feature flip">
@@ -346,7 +357,7 @@
             <p>Press Watch and you're in a friend's ride as it happens: their Pixel Road, or the 3D road on one of CrankHog's journeys, with their numbers and their workout. Everyone watching sits on a cloud in their sky. Send a cheer and it pops up over your cloud; send an emote and it falls out of it.</p>
             <p>The rider points at your cloud for a high five, or holds the little boot to send you off. The eye in the corner shows how many are watching and shuts the door to anyone new. Only friends can watch, nothing of the ride is kept, and Settings → Community → Watching you ride decides what they see.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="../../assets/img/watch-along.png" width="1600" height="1000" alt="Watching Marta Lindqvist live: her Pixel Road through snowy mountains, three watchers on clouds in her sky (Kofi Asante with his cheer, Hold it, Marta. Two minutes, you in the middle, and Ines Duarte with fire falling from her cloud), her power, cadence, heart rate, speed, distance and grade, her threshold workout 6 of 7, and the emotes and a box to cheer"></figure>
+          <figure class="shot"><img loading="lazy" src="../../assets/img/watch-along.png" data-clip="watch-along" width="1600" height="1000" alt="Watching Marta Lindqvist live: her Pixel Road through snowy mountains, three watchers on clouds in her sky (Kofi Asante with his cheer, Hold it, Marta. Two minutes, you in the middle, and Ines Duarte with fire falling from her cloud), her power, cadence, heart rate, speed, distance and grade, her threshold workout 6 of 7, and the emotes and a box to cheer"></figure>
         </article>
 
         <article class="feature">
@@ -356,7 +367,7 @@
             <p>The crew page becomes a race poster: the course as a pixel landscape, a clock counting down the seconds, the weather, race-week and packing lists, and everyone who's in going round the course in their own kit. Each rider's bike split is predicted on their own device, from their power, weight and the pace they rode each gradient in past races, and only the prediction goes to the crew.</p>
             <p>Road to race day charts everyone's hours and how their lines moved. After the race comes the podium, and "Called it" for anyone within 1&nbsp;%. Trash talk goes on the smack board. Ride the course at home in Routes, or take it to your watch as GPX.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="../../assets/img/crew-race.png" width="1836" height="736" alt="A crew's race poster: Lakeside 70.3 in Lakeside, Minnesota, Sat, Mar 6, 2027, 7:00 AM CST start, a flip clock counting down the days, hours, minutes and seconds, the swim, bike and run, the weather and the water, four riders in, and the whole course as one pixel landscape, from the lake and its buoys up the beach to the first arch, over the bike hills past the aid stations, through the second arch and along the run to the finish, with the crew out on it as little racers"></figure>
+          <figure class="shot"><img loading="lazy" src="../../assets/img/crew-race.png" data-clip="crew-race" width="1836" height="736" alt="A crew's race poster: Lakeside 70.3 in Lakeside, Minnesota, Sat, Mar 6, 2027, 7:00 AM CST start, a flip clock counting down the days, hours, minutes and seconds, the swim, bike and run, the weather and the water, four riders in, and the whole course as one pixel landscape, from the lake and its buoys up the beach to the first arch, over the bike hills past the aid stations, through the second arch and along the run to the finish, with the crew out on it as little racers"></figure>
         </article>
 
         <article class="feature flip">
@@ -790,15 +801,13 @@ npm run dev</code></pre>
   </script>
   <script defer src="../../download-tracking.js"></script>
   <script>
-    // Draft: the live Home hero. The frame says how tall it is once it's drawn; until then the screenshot stays.
+    // Draft: the Home clip plays unless Reduce Motion is on (then it's the still), and only while it's on screen.
     (function () {
       const fig = document.querySelector("[data-live]");
-      const frame = fig.querySelector("iframe");
-      addEventListener("message", (e) => {
-        if (e.source !== frame.contentWindow || !e.data || typeof e.data.crankhogHome !== "number") return;
-        frame.style.height = Math.ceil(e.data.crankhogHome) + "px";
-        fig.classList.add("ready");
-      });
+      const clip = fig.querySelector("video");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => (e.isIntersecting ? clip.play().catch(() => {}) : clip.pause())).observe(clip);
+      }
       // The real counts: site_pulse() gives counts only, and leaves today's totals out on a quiet day.
       const URL = "https://qdyktdfllnemzkkoxbsd.supabase.co/rest/v1/rpc/site_pulse";
       const KEY = "sb_publishable_jT1-vLUbLgKRb5OzD4DxCQ_hiGafzxQ";
