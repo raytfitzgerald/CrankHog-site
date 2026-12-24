@@ -81,12 +81,12 @@ canvas{image-rendering:pixelated;display:block}
 </svg>
 
 <header class="wrap" style="padding-top:36px;padding-bottom:28px">
-  <div class="eb">CrankHog design exploration · December 2026 · not built</div>
+  <div class="eb">CrankHog design exploration · December 2026 · partly built (see <a href="#status" style="color:inherit">Where the build is</a>)</div>
   <h1 style="margin:10px 0 14px">Pet battles: your pet fights with your legs</h1>
   <p class="lede">Two riders' pets face off in turns. Every move is a short effort on the bike, scored against the rider's own FTP, so a 2.6 W/kg rider and a 4.0 W/kg rider start level. Riding feats unlock power skills, riding minutes level pets up, and pets evolve when their rider does something hard. A bout is a real 25 minute interval session that two people build together, one move at a time.</p>
 </header>
 <nav class="top"><div class="wrap scroll">
-  <a href="story/"><strong>Story mode</strong></a><a href="pokehog/"><strong>pokeHog plan</strong></a><a href="#bout">The bout</a><a href="#fair">Fair fight</a><a href="#arena">The arena</a><a href="#modes">Modes and fairness</a><a href="#types">Types and moves</a><a href="#skills">Power skills</a><a href="#pets">The pets</a><a href="#movedex">Move dex</a><a href="#unlocks">Getting pets</a><a href="#roster">New ladder</a><a href="#feats">Feat pets</a><a href="#catch">Catching</a><a href="#field">Your field</a><a href="#grow">Evolution</a><a href="#levels">Levels 1 to 100</a><a href="#workouts">Pen workouts</a><a href="#ranked">Ranked and tiers</a><a href="#stakes">Rating</a><a href="#recovery">Recovery</a><a href="#screens">Screens</a><a href="#match">Matchmaking</a><a href="#cheat">Anti-cheat</a><a href="#build">Build order</a><a href="#decide">Your calls</a>
+  <a href="story/"><strong>Story mode</strong></a><a href="pokehog/"><strong>pokeHog plan</strong></a><a href="#status"><strong>Where the build is</strong></a><a href="#bout">The bout</a><a href="#fair">Fair fight</a><a href="#arena">The arena</a><a href="#modes">Modes and fairness</a><a href="#types">Types and moves</a><a href="#skills">Power skills</a><a href="#pets">The pets</a><a href="#movedex">Move dex</a><a href="#unlocks">Getting pets</a><a href="#roster">New ladder</a><a href="#feats">Feat pets</a><a href="#catch">Catching</a><a href="#field">Your field</a><a href="#grow">Evolution</a><a href="#levels">Levels 1 to 100</a><a href="#workouts">Pen workouts</a><a href="#ranked">Ranked and tiers</a><a href="#stakes">Rating</a><a href="#recovery">Recovery</a><a href="#screens">Screens</a><a href="#match">Matchmaking</a><a href="#cheat">Anti-cheat</a><a href="#build">Build order</a><a href="#decide">Your calls</a>
 </div></nav>
 
 <div class="wrap" style="padding-bottom:40px">
@@ -95,6 +95,38 @@ canvas{image-rendering:pixelated;display:block}
     <div class="fit" data-mock="pick"></div>
   </div>
 </div>
+
+<section id="status" class="alt"><div class="wrap">
+  <div class="eb">Where the build is · 24 December 2026</div>
+  <h2>What's in the app, what's still to come, and what changed</h2>
+  <p class="lede">The game on the <code>pet-battles</code> branch follows this page: fights scored against your own FTP, four types, Legs and Grit, moves banked by riding them, levels where a pet's level 1 power matches how hard it was to unlock, and minutes making a pet possible before a ride can bring it. It has a small slice of the roster and the move dex so far. Play it at <a href="https://crankhog.app/live-updates/">crankhog.app/live-updates</a>.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><h3>Built</h3><p>
+      <b>The rules</b>: bouts, Clean scoring, the type cycle, Legs, Grit, bonked, levels 1 to 100 and the Level 50 rule for ranked.<br>
+      <b>Banking</b>: riding a move's effort on a real ride banks a charge; off the bike a move spends one.<br>
+      <b>Head to head with friends</b>: turn by turn on a clock you pick (a minute, an hour or a day), or live on the bike with 15 s to pick, the effort, 30 s easy, and the 2 % a second floor drain.<br>
+      <b>Catching</b>: wild pets from rides, 24 hours to fight them, a Hog ball (150) to keep one, looks to tell copies apart, a free starter (Pigeon, Sausage dog or Crab).<br>
+      <b>Gyms and trainers</b>: 8 gym leaders for badges, 17 trainers on the roads to practise on, a pet board for friends.<br>
+      <b>The town</b>: a walkable world of 11 outdoor maps, 6 towns and about 30 rooms, with every menu, talk box and fight inside the one window.
+    </p></div>
+    <div class="card"><h3>Still to come</h3><p>
+      <b>The roster</b>: 14 pets are in (the Locker's own). The 100 new ladder pets and the 108 feat pets aren't yet.<br>
+      <b>The move dex</b>: 22 moves are in (Push on, the 16 core moves and the 5 power skills). The other 2,000 or so aren't yet.<br>
+      <b>Feat pets' rarity</b>: chances by Common to Legendary aren't built; today any possible pet can turn up.<br>
+      <b>Move ranks I to IV</b>, <b>Pen workouts</b>, <b>evolution</b>, <b>ranked tiers (Cat 5 to Cat 1)</b> and <b>Elo rating</b> on ranked bouts.<br>
+      <b>Healing by riding</b> with the pet worn (the simpler "tired until a ride" stands in for now).<br>
+      <b>Crew leagues</b> and fights with strangers.
+    </p></div>
+    <div class="card"><h3>Rules that changed from this page</h3><p>
+      <b>No critical hits</b> (Ray, 18 Dec): ERG riders would hold power perfectly steady.<br>
+      <b>Turn clocks</b> in place of 48-hour mail bouts (Ray, 17 Dec): the asker picks a minute, an hour or a day a turn.<br>
+      <b>Losing costs something</b> (Ray, 19 Dec): a lost wild, gym or friend fight tires your three until a ride of 20 minutes.<br>
+      <b>The encounter chance</b> is 25 % plus 15 % for each possible pet you haven't caught, at most 90 %, rather than one by how many pets are waiting.<br>
+      <b>Off the bike, every effort counts as clean</b> (1.00); Clean above that only comes from riding it live.<br>
+      <b>Names</b>: the creatures will be called Hoggeymon when this ships; the app says pets until then.
+    </p></div>
+  </div>
+</div></section>
 
 <section id="bout"><div class="wrap">
   <div class="eb">The bout</div>
