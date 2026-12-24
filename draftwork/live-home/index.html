@@ -29,35 +29,23 @@
   <link rel="preload" href="../../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../styles.css">
   <style>
-    .live { position: relative; }
-    .live canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-    .live-tag {
-      position: absolute; left: 14px; top: 12px; margin: 0; display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.45rem 0.9rem 0.45rem 0.7rem; border-radius: 999px; background: rgb(17 29 54 / 0.82); border: 1px solid #32425a; color: #eff4fa;
-      font-family: var(--font-display); font-size: clamp(0.95rem, 2.2vw, 1.35rem); font-weight: 700;
-    }
-    .live-tag .dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: #9aadc4; }
-    .live.is-live .live-tag .dot { background: #6add88; animation: beat 1.6s infinite; }
-    .live-tag b { font-size: 1.35em; font-variant-numeric: tabular-nums; }
-    .live-tag span { font-weight: 500; color: #bdccde; }
-    @keyframes beat { 0% { box-shadow: 0 0 0 0 rgb(106 221 136 / 0.7); } 70%, 100% { box-shadow: 0 0 0 0.6em rgb(106 221 136 / 0); } }
-    @media (prefers-reduced-motion: reduce) { .live.is-live .live-tag .dot { animation: none; } }
-    .coach-bubble {
-      position: absolute; margin: 0; max-width: min(380px, 46%); padding: 0.5rem 0.75rem; border-radius: 10px;
-      background: #fcfeff; color: #111d36; border: 3px solid #111d36;
-      font-family: var(--font-display); font-weight: 800; font-size: clamp(0.8rem, 1.9vw, 1.15rem); line-height: 1.15;
-      opacity: 0; transition: opacity 0.18s; pointer-events: none;
-    }
-    .coach-bubble.on { opacity: 1; }
-    .coach-bubble::after { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: #fcfeff; border: 3px solid #111d36; border-top: 0; border-right: 0; transform: translateY(-50%) rotate(45deg); }
-    .coach-bubble.from-right::after { left: auto; right: -9px; border: 3px solid #111d36; border-bottom: 0; border-left: 0; }
-    .pulse { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
-    @media (max-width: 759px) { .pulse li:last-child { grid-column: span 2; } }
-    @media (min-width: 760px) { .pulse { grid-template-columns: repeat(5, 1fr); } }
-    .pulse li { background: var(--panel); padding: 0.9rem 1rem; display: flex; flex-direction: column; }
-    .pulse .num { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
-    .pulse .unit { color: var(--ink-dim); font-size: 0.9rem; margin-top: 0.3rem; }
-    .live.is-offline .pulse { display: none; }
+    /* Draft: the live Home hero. */
+    .live-home iframe { display: none; width: 100%; border: 0; height: 560px; background: var(--panel); }
+    .live-home.ready iframe { display: block; }
+    .live-home.ready picture { display: none; }
+    .pulse-row { display: none; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.9rem 1.1rem; border-top: 1px solid var(--line); background: var(--panel-2); }
+    .live-home.has-pulse .pulse-row { display: flex; }
+    .pulse-tag { margin: 0; display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+    .pulse-tag .dot { width: 0.65em; height: 0.65em; border-radius: 50%; background: var(--ink-faint); flex: none; }
+    .live-home.is-live .pulse-tag .dot { background: #6add88; animation: live-beat 1.6s infinite; }
+    @keyframes live-beat { 0% { box-shadow: 0 0 0 0 rgb(106 221 136 / 0.7); } 70%, 100% { box-shadow: 0 0 0 0.6em rgb(106 221 136 / 0); } }
+    @media (prefers-reduced-motion: reduce) { .live-home.is-live .pulse-tag .dot { animation: none; } }
+    .pulse { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+    .pulse li { display: flex; align-items: baseline; gap: 0.4rem; }
+    .pulse li[hidden] { display: none; }
+    .pulse .num { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pulse .unit { color: var(--ink-dim); font-size: 0.9rem; }
+    @media (max-width: 640px) { .pulse { margin-left: 0; } }
   </style>
 </head>
 <body>
@@ -100,17 +88,25 @@
         </div>
         <p class="fine"><span data-version>v2.2.25</span> · Apple Silicon · Free and open source (MIT)</p>
 
-        <figure class="hero-shot live" data-live aria-label="Live: riders on CrankHog right now">
-          <canvas aria-hidden="true"></canvas>
-          <p class="live-tag"><i class="dot"></i><b data-n="riding">–</b> <span data-riding-word>riders out right now</span></p>
-          <p class="coach-bubble" aria-live="polite"></p>
-          <ul class="pulse">
-            <li><span class="num" data-n="riding">–</span><span class="unit">riding now</span></li>
-            <li><span class="num" data-n="on">–</span><span class="unit">on CrankHog now</span></li>
-            <li><span class="num" data-n="rides">–</span><span class="unit">rides today</span></li>
-            <li><span class="num" data-n="hours">–</span><span class="unit">hours today</span></li>
-            <li><span class="num" data-n="week">–</span><span class="unit">riders this week</span></li>
-          </ul>
+        <!-- Draft: the app's own Home hero, alive (draftwork/live-home/home, built from the app repo's
+             scripts/site/home-scene): a sample week with made-up riders lapping the velodrome with their Hogbucks,
+             and the Drill Sergeant in the infield. Under it, and apart from it, the real community counts
+             (site_pulse: counts only). The screenshot shows until the frame is ready, and stays if it never is. -->
+        <figure class="hero-shot live-home" data-live>
+          <picture>
+            <source media="(prefers-color-scheme: light)" srcset="../../assets/img/home-light.png">
+            <img src="../../assets/img/home.png" width="1600" height="1000" alt="CrankHog Home: a velodrome seen from above with this week's rides lapping it, and the coach standing in the infield">
+          </picture>
+          <iframe src="home/" title="CrankHog Home, with a sample week of made-up riders" loading="eager" scrolling="no"></iframe>
+          <div class="pulse-row" aria-label="On CrankHog right now">
+            <p class="pulse-tag"><i class="dot"></i><span data-riding-words>Nobody out riding right now</span></p>
+            <ul class="pulse">
+              <li><span class="num" data-n="on">–</span><span class="unit">on CrankHog now</span></li>
+              <li data-today hidden><span class="num" data-n="rides">–</span><span class="unit">rides today</span></li>
+              <li data-today hidden><span class="num" data-n="hours">–</span><span class="unit">hours today</span></li>
+              <li><span class="num" data-n="week">–</span><span class="unit">riders this week</span></li>
+            </ul>
+          </div>
         </figure>
       </div>
     </section>
@@ -747,7 +743,7 @@ npm run dev</code></pre>
 
       // Inline the drawing so its parts can move, then start. The <img> keeps
       // making its single pass if any of this doesn't work out.
-      fetch("assets/brand/sir-loin.svg")
+      fetch("../../assets/brand/sir-loin.svg")
         .then((r) => (r.ok ? r.text() : Promise.reject()))
         .then((svg) => {
           const art = rig.querySelector(".hog-art");
@@ -791,7 +787,42 @@ npm run dev</code></pre>
       .catch(() => {});
   </script>
   <script defer src="../../download-tracking.js"></script>
-<script src="live-road.js"></script>
-<script src="/draftwork/notes.js"></script>
+  <script>
+    // Draft: the live Home hero. The frame says how tall it is once it's drawn; until then the screenshot stays.
+    (function () {
+      const fig = document.querySelector("[data-live]");
+      const frame = fig.querySelector("iframe");
+      addEventListener("message", (e) => {
+        if (e.source !== frame.contentWindow || !e.data || typeof e.data.crankhogHome !== "number") return;
+        frame.style.height = Math.ceil(e.data.crankhogHome) + "px";
+        fig.classList.add("ready");
+      });
+      // The real counts: site_pulse() gives counts only, and leaves today's totals out on a quiet day.
+      const URL = "https://qdyktdfllnemzkkoxbsd.supabase.co/rest/v1/rpc/site_pulse";
+      const KEY = "sb_publishable_jT1-vLUbLgKRb5OzD4DxCQ_hiGafzxQ";
+      const fmt = (v, d) => Number(v).toLocaleString(undefined, { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
+      const set = (k, v) => fig.querySelectorAll('[data-n="' + k + '"]').forEach((el) => (el.textContent = v));
+      function show(p) {
+        const n = p.riding_now;
+        fig.querySelector("[data-riding-words]").textContent = n === 0 ? "Nobody out riding right now" : n === 1 ? "1 rider out right now" : fmt(n) + " riders out right now";
+        set("on", fmt(p.on_now));
+        set("week", fmt(p.riders_week));
+        const today = p.rides_today != null;
+        if (today) { set("rides", fmt(p.rides_today)); set("hours", fmt(p.hours_today, 1)); }
+        fig.querySelectorAll("[data-today]").forEach((el) => (el.hidden = !today));
+        fig.classList.toggle("is-live", n > 0);
+        fig.classList.add("has-pulse");
+      }
+      function load() {
+        fetch(URL, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((rows) => rows && rows[0] && show(rows[0]))
+          .catch(() => {}); // no numbers: the row stays hidden, or keeps the last ones
+      }
+      load();
+      setInterval(() => document.hidden || load(), 60000);
+    })();
+  </script>
+  <script src="/draftwork/notes.js"></script>
 </body>
 </html>
