@@ -79,7 +79,7 @@
     const list = [...tops()].sort((a, b) => (a.done - b.done) || (b.updated_at > a.updated_at ? 1 : -1))
     panel.innerHTML = `<h4>Notes on this page (${list.length})</h4>${list.map((n) => `<button class="dn-item" data-id="${n.id}" style="border-color:${COLORS[n.color][1]}"><small>${esc(n.author || 'Someone')} · ${when(n.updated_at)}${n.done ? ' · resolved' : ''}${repliesTo(n.id).length ? ' · replied' : ''}</small>${esc(n.body.slice(0, 120)) || '<i>Empty</i>'}</button>`).join('') || '<p>No notes yet. Press Add a note and click anywhere.</p>'}
       <p style="font-size:12px;color:#6a7488;margin:8px 0 0">Signed in as ${esc(me() || 'no name')}. <a href="#" class="dn-out">Sign out</a></p>`
-    panel.querySelectorAll('.dn-item').forEach((b) => (b.onclick = () => { const n = notes.find((q) => q.id === b.dataset.id); if (!n) return; if (!shown) act('show'); const [, y] = placeOf(n); scrollTo({ top: y - 120, behavior: 'smooth' }); const el = layer.querySelector(`[data-id="${n.id}"]`); if (el) { el.classList.remove('dn-min'); opened.add(n.id); el.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 }) } }))
+    panel.querySelectorAll('.dn-item').forEach((b) => (b.onclick = async () => { const n = notes.find((q) => q.id === b.dataset.id); if (!n) return; if (away(n)) { location.hash = n.anchor.slice(4); await new Promise((r) => setTimeout(r, 150)) } if (!shown) act('show'); const [, y] = placeOf(n); scrollTo({ top: y - 120, behavior: 'smooth' }); const el = layer.querySelector(`[data-id="${n.id}"]`); if (el) { el.classList.remove('dn-min'); opened.add(n.id); el.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 }) } }))
     panel.querySelector('.dn-out').onclick = (e) => { e.preventDefault(); LS('code', null); notes = []; drawNotes(); panel.remove(); panel = null; drawFab() } }
 
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -90,12 +90,14 @@
   const opened = new Set()
   const fit = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.min(320, ta.scrollHeight + 2) + 'px' }
 
+  // a note on one Hoggeymon (its section is only there while it's open) shows on that one, not over the rest
+  const away = (n) => /^hog-/.test(n.anchor || '') && !document.getElementById(n.anchor)
   const editing = new Set(), timers = {}
   function drawNotes() {
-    const keep = new Set(tops().map((n) => n.id))
+    const here = tops().filter((n) => !away(n)), keep = new Set(here.map((n) => n.id))
     layer.querySelectorAll('.dn-note').forEach((el) => { if (!keep.has(el.dataset.id) || !shown) el.remove() })
     if (!shown) return
-    tops().forEach((n) => { let el = layer.querySelector(`[data-id="${n.id}"]`)
+    here.forEach((n) => { let el = layer.querySelector(`[data-id="${n.id}"]`)
       if (!el) { el = document.createElement('div'); el.className = 'dn-note'; el.dataset.id = n.id
         el.innerHTML = `<div class="dn-head"><b class="dn-who"></b><span class="dn-when"></span><span class="dn-peek"></span><span class="sp"></span><button data-a="min" title="Fold or open">–</button><button data-a="done" title="Mark resolved (it saves as you type; no need to press this)">Resolve</button><button data-a="del" title="Delete">✕</button></div><textarea class="dn-body" placeholder="Write a note (it saves as you type)"></textarea><div class="dn-replies"></div><div class="dn-tools">${Object.keys(COLORS).map((c) => `<button class="dn-dot" data-c="${c}" style="background:${COLORS[c][0]}" title="${c}"></button>`).join('')}</div>`
         layer.appendChild(el); wire(el) }
