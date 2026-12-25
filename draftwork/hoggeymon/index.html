@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every Hoggeymon · CrankHog</title>
+  <meta name="description" content="All the Hoggeymon: where each is found, how rare it is, what it evolves into, its stats and every move it learns.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../../assets/brand/crankhog-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    [hidden] { display: none !important; }
+    .dex-wrap { width: min(100% - 2rem, 1320px); margin-inline: auto; padding: 1.5rem 0 6rem; }
+    .dex-wrap h1 { margin: 0 0 0.4rem; }
+    .dim { color: var(--ink-dim); }
+    .pic { --s: 96px; flex: none; width: var(--s); height: var(--s); background: #3a5468 url(sprites.webp) no-repeat; background-size: calc(var(--s) * 20) auto; background-position: calc(var(--s) * var(--c) * -1) calc(var(--s) * var(--r) * -1); image-rendering: pixelated; border-radius: 10px; display: block; }
+    .bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 0.75rem 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; }
+    .bar label { display: grid; gap: 0.2rem; font-size: 0.8125rem; color: var(--ink-dim); }
+    .bar label.wide { flex: 1 1 220px; }
+    .bar input, .bar select { font: inherit; font-size: 1rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.45rem 0.6rem; min-width: 0; max-width: 100%; }
+    button.b { font: inherit; font-weight: 600; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.45rem 0.9rem; cursor: pointer; }
+    button.b[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .count { margin: 0.9rem 0; }
+    .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); list-style: none; margin: 0; padding: 0; }
+    .cards li { content-visibility: auto; contain-intrinsic-size: auto 124px; }
+    .card { display: flex; gap: 0.9rem; height: 100%; padding: 0.75rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); text-decoration: none; }
+    .card:hover { border-color: var(--accent); }
+    .card b { display: block; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.15; }
+    .card small { display: block; color: var(--ink-dim); font-size: 0.875rem; line-height: 1.35; margin-top: 0.25rem; }
+    .type::before { content: ""; display: inline-block; width: 0.65em; height: 0.65em; border-radius: 50%; margin-right: 0.35em; background: var(--t); }
+    .type { white-space: nowrap; }
+    .sprint { --t: #e0383b; } .climb { --t: #35a35a; } .diesel { --t: #dba514; } .spin { --t: #3d86e8; }
+    .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+    th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    th { font-size: 0.8125rem; color: var(--ink-dim); white-space: nowrap; background: var(--panel-2); }
+    th button { all: unset; cursor: pointer; } th button:focus-visible { outline: 2px solid var(--accent); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #sheet td { vertical-align: middle; } #sheet td:nth-child(2) { white-space: nowrap; font-weight: 700; }
+    .hog-top { display: grid; gap: 1.5rem; grid-template-columns: auto 1fr; align-items: start; margin-top: 1rem; }
+    .hog-top .pic { --s: 288px; border-radius: 18px; }
+    .hog-top h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
+    .facts dt { color: var(--ink-dim); } .facts dd { margin: 0; }
+    .hog h2 { font-size: 1.5rem; margin: 2.2rem 0 0.7rem; }
+    .line { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .line a, .line span.me { display: grid; justify-items: center; gap: 0.3rem; color: var(--ink); text-decoration: none; font-weight: 600; text-align: center; max-width: 130px; }
+    .line .me .pic { outline: 3px solid var(--accent); } .line i { font-style: normal; color: var(--ink-dim); font-size: 0.875rem; }
+    .stat { display: grid; grid-template-columns: 4rem 3.2rem 1fr; gap: 0.75rem; align-items: center; margin: 0.35rem 0; max-width: 640px; }
+    .stat span:last-child { height: 12px; border-radius: 6px; background: var(--panel-3); overflow: hidden; } .stat i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+    .lvl { display: flex; gap: 0.8rem; align-items: center; max-width: 640px; margin-bottom: 0.6rem; } .lvl input { flex: 1; accent-color: var(--accent); }
+    .tag { display: inline-block; font-size: 0.8125rem; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 0.5rem; white-space: nowrap; }
+    .warn { border-left: 4px solid #dba514; padding: 0.5rem 0.9rem; background: var(--panel); border-radius: 6px; max-width: 70ch; }
+    .hog-nav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hog-nav a { padding: 0.45rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel-2); color: var(--ink); text-decoration: none; font-weight: 600; }
+    details { margin: 0.75rem 0; max-width: 80ch; } summary { cursor: pointer; font-weight: 600; }
+    @media (max-width: 720px) {
+      .hog-top { grid-template-columns: 1fr; } .hog-top .pic { --s: 240px; }
+      .facts { grid-template-columns: 1fr; gap: 0.1rem; } .facts dd { margin-bottom: 0.6rem; }
+      .bar { position: static; } .bar label { flex: 1 1 40%; } .bar label.wide { flex-basis: 100%; }
+      #moves thead { display: none; } #moves tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--line); } #moves td { display: block; border: 0; padding: 0.1rem 0.8rem; text-align: left; white-space: normal; }
+      #moves td[data-l]::before { content: attr(data-l) " "; color: var(--ink-dim); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../../" class="brand" aria-label="CrankHog home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="../../assets/brand/crankhog-wordmark.svg">
+          <img src="../../assets/brand/crankhog-wordmark-night.svg" alt="CrankHog" width="132" height="53">
+        </picture>
+      </a>
+      <nav aria-label="Main"><ul class="nav"><li><a href="../">All drafts</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main" class="dex-wrap">
+    <section id="all-hoggeymon">
+      <h1>Every Hoggeymon</h1>
+      <p class="dim" id="intro">Loading…</p>
+      <details>
+        <summary>How to read this</summary>
+        <p><b>Types.</b> Sprint beats Diesel, Diesel beats Climb, Climb beats Spin, and Spin beats Sprint. A move lands for 1.5 times against the type it beats, and 0.67 times against the type that beats it.</p>
+        <p><b>Stats.</b> Legs is how much it can take, Punch is how hard it hits, Guard is how much it shrugs off, and Snap decides who goes first. Power is the four added up.</p>
+        <p><b>Catching.</b> You beat it in a fight, then keep it with a Hog ball. One from the map joins at about half the level you found it at, and never above your team's average.</p>
+        <p><b>Levels.</b> They come from riding with it on your team, a point a minute, plus a little for wins. One below your team's average gets double from a ride.</p>
+        <p><b>Moves.</b> It holds five at a time. Each move costs Grit in a fight, and is charged by riding its effort (percentages are of FTP).</p>
+      </details>
+      <div class="bar">
+        <label class="wide">Search names, moves and feats<input id="q" type="search" autocomplete="off"></label>
+        <label>Type<select id="type"><option value="">All</option><option value="sprint">Sprint</option><option value="climb">Climb</option><option value="diesel">Diesel</option><option value="spin">Spin</option></select></label>
+        <label>How you get it<select id="way"><option value="">All</option><option value="map">Found on the map</option><option value="feat">A riding feat</option><option value="hours">Hours ridden</option><option value="grown">Evolving only</option><option value="starter">Starter</option><option value="none">Can't be got yet</option></select></label>
+        <label>Rarity<select id="rar"><option value="">All</option><option value="c">Common</option><option value="u">Uncommon</option><option value="r">Rare</option><option value="e">Epic</option><option value="l">Legendary</option></select></label>
+        <label>Place<select id="place"><option value="">All</option></select></label>
+        <label>Hides in<select id="hab"><option value="">All</option></select></label>
+        <label>Sort by<select id="sort"><option value="fam">Families together</option><option value="name">Name</option><option value="power">Strongest</option><option value="rar">Rarest</option><option value="lv">Lowest level found</option></select></label>
+        <button class="b" id="view" aria-pressed="false">Table</button>
+      </div>
+      <p class="count" aria-live="polite" id="count"></p>
+      <ul class="cards" id="cards"></ul>
+      <div class="scroll" id="sheet" hidden></div>
+    </section>
+    <div id="one"></div>
+  </main>
+  <script>
+  (async () => {
+    const $ = (id) => document.getElementById(id)
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+    let D
+    try { const r = await fetch('data.json'); if (!r.ok) throw 0; D = await r.json() } catch { $('intro').textContent = 'The list didn’t load. Reload the page to try again.'; return }
+    const { kinds, moves, areas } = D, by = new Map(kinds.map((k) => [k.id, k]))
+    const TYPE = { sprint: 'Sprint', climb: 'Climb', diesel: 'Diesel', spin: 'Spin' }, BEATS = { sprint: 'diesel', diesel: 'climb', climb: 'spin', spin: 'sprint' }
+    const LOSES = Object.fromEntries(Object.entries(BEATS).map(([a, b]) => [b, a]))
+    const RAR = { c: 'Common', u: 'Uncommon', r: 'Rare', e: 'Epic', l: 'Legendary' }, KIND = { strike: 'Hit', guard: 'Guard', trick: 'Trick', skill: 'Power skill', mystery: 'Mystery', dud: 'Joke' }
+    const HAB = { grass: 'long grass', water: 'water', mud: 'mud', cave: 'caves', sand: 'sand', rock: 'rocks', snow: 'snow', wood: 'woods', town: 'bins, sheds and gardens' }
+    // the game's own sum (stats.ts): level 100 is twice the base, level 1 a share of that by how hard it is to come by
+    const share = (k) => Math.min(1, 0.07 + 0.6 * Math.sqrt(k.u / 150000))
+    const stats = (k, L) => k.b.map((b) => Math.round(2 * b * (share(k) + ((1 - share(k)) * (L - 1)) / 99)))
+    const sum = (a) => a.reduce((x, y) => x + y, 0)
+    const hoursTo = (L) => { const h = (6.4 * (L - 1) ** 2) / 60; return h < 10 ? Math.round(h * 10) / 10 : Math.round(h).toLocaleString('en-US') }
+    const range = ([a, b]) => (a === b ? `${a}` : `${a} to ${b}`)
+    const every = (m) => (m === 60 ? 'hour' : `${Math.round(m / 60)} hours`)
+    const lineOf = (k) => { const out = [k]; while (out[0].from) out.unshift(by.get(out[0].from)); while (out.at(-1).to) out.push(by.get(out.at(-1).to)); return out }
+    const direct = (k) => k.starter || k.way === 'feat' || k.way === 'hours' || (k.way === 'map' && k.places.length > 0)
+    const can = (k) => direct(k) || (k.from ? can(by.get(k.from)) : false)
+    const low = (k) => (k.places?.length ? Math.min(...k.places.map((p) => p.lv[0])) : 999)
+    const pic = (k, s) => `<span class="pic" role="img" aria-label="${esc(k.n)}" style="--c:${k.img % 20};--r:${Math.floor(k.img / 20)}${s ? `;--s:${s}px` : ''}"></span>`
+    const type = (t) => `<span class="type ${t}">${TYPE[t]}</span>`
+    const rarity = (k) => (k.r ? RAR[k.r] : k.way === 'hours' ? 'One of a kind' : 'Evolving only')
+    const odds = (n) => (n < 1.5 ? 'nearly every find' : `1 in ${n < 10 ? Math.round(n * 10) / 10 : Math.round(n)}`)
+    const how = (k) => {
+      if (k.way === 'feat') return k.unlock
+      if (k.way === 'hours') return `Ride ${k.hours} hours in all`
+      if (k.way === 'grown' || !k.places.length) return k.from ? `Evolves from ${by.get(k.from).n} at level ${k.at}` : `Nowhere yet (${HAB[k.hab]}, level ${range(k.lives)})`
+      const p = k.places.reduce((a, b) => (b.lv[0] < a.lv[0] ? b : a))
+      return `${areas[p.a].n}${k.places.length > 1 ? ` and ${k.places.length - 1} more` : ''}, ${HAB[k.hab]}, level ${range([low(k), Math.max(...k.places.map((q) => q.lv[1]))])}`
+    }
+    const root = new Map(), at = new Map(kinds.map((k, i) => [k.id, i]))
+    kinds.forEach((k) => { const l = lineOf(k); root.set(k.id, at.get(l[0].id) * 10 + l.indexOf(k)) })
+    const hay = new Map(kinds.map((k) => [k.id, [k.n, k.blurb, k.unlock, k.theme, ...k.l.map(([, m]) => moves[m].n)].join('\n').toLowerCase()]))
+
+    areas.forEach((a, i) => $('place').add(new Option(`${a.n} (level ${range(a.lv)})`, i)))
+    D.habitats.forEach((h) => $('hab').add(new Option(HAB[h][0].toUpperCase() + HAB[h].slice(1), h)))
+    const nway = (w) => kinds.filter((k) => k.way === w).length
+    $('intro').textContent = `All ${kinds.length} of them: ${nway('map')} live on the map, ${nway('feat')} come from riding feats, ${nway('hours')} from hours ridden, and ${nway('grown')} only by evolving. Pick one for its stats, where to find it, how it evolves and every move it learns.`
+
+    let table = false, col = null, down = true, shown = []
+    const R = 'curel'
+    const SORT = { fam: (a, b) => root.get(a.id) - root.get(b.id), name: (a, b) => a.n.localeCompare(b.n), power: (a, b) => sum(stats(b, 100)) - sum(stats(a, 100)), rar: (a, b) => R.indexOf(b.r ?? '') - R.indexOf(a.r ?? ''), lv: (a, b) => low(a) - low(b) }
+    const COLS = [['', null], ['Name', (k) => k.n], ['Type', (k) => TYPE[k.t]], ['Rarity', (k) => (k.r ? 'curel'.length - R.indexOf(k.r) : 9)], ['How you get it', (k) => how(k)], ['Evolves into', (k) => (k.to ? by.get(k.to).n : '~')], ['Legs', (k) => stats(k, 50)[0], 1], ['Punch', (k) => stats(k, 50)[1], 1], ['Guard', (k) => stats(k, 50)[2], 1], ['Snap', (k) => stats(k, 50)[3], 1], ['Power', (k) => sum(stats(k, 50)), 1], ['Power at 100', (k) => sum(stats(k, 100)), 1]]
+    function list() {
+      const q = $('q').value.trim().toLowerCase(), [t, w, r, p, h] = ['type', 'way', 'rar', 'place', 'hab'].map((i) => $(i).value)
+      shown = kinds.filter((k) => (!q || hay.get(k.id).includes(q)) && (!t || k.t === t) && (!w || (w === 'starter' ? k.starter : w === 'none' ? !can(k) : k.way === w)) && (!r || k.r === r) && (!p || k.places?.some((x) => x.a === +p)) && (!h || k.hab === h))
+      shown.sort(SORT[$('sort').value])
+      if (table && col !== null) { const f = COLS[col][1]; shown.sort((a, b) => { const x = f(a), y = f(b); return (typeof x === 'number' ? x - y : x.localeCompare(y)) * (down ? 1 : -1) }) }
+      $('count').textContent = `${shown.length} Hoggeymon${table ? '. Stats are at level 50. Press a heading to sort by it.' : ''}`
+      $('cards').hidden = table; $('sheet').hidden = !table
+      if (table) $('sheet').innerHTML = `<table><thead><tr>${COLS.map(([n, f, num], i) => `<th${num ? ' class="num"' : ''}${col === i ? ` aria-sort="${down ? 'ascending' : 'descending'}"` : ''}>${f ? `<button data-c="${i}">${n}${col === i ? (down ? ' ▲' : ' ▼') : ''}</button>` : ''}</th>`).join('')}</tr></thead><tbody>${shown.map((k) => { const s = stats(k, 50); return `<tr><td>${pic(k, 48)}</td><td><a href="#${k.id}">${esc(k.n)}</a></td><td>${type(k.t)}</td><td>${rarity(k)}</td><td>${esc(how(k))}</td><td>${k.to ? `${esc(by.get(k.to).n)} at ${k.toAt}` : ''}</td>${[...s, sum(s), sum(stats(k, 100))].map((v) => `<td class="num">${v}</td>`).join('')}</tr>` }).join('')}</tbody></table>`
+      else $('cards').innerHTML = shown.map((k) => `<li><a class="card" href="#${k.id}">${pic(k)}<span><b>${esc(k.n)}</b><small>${type(k.t)} · ${rarity(k)}</small><small>${esc(how(k))}</small></span></a></li>`).join('')
+    }
+    $('sheet').onclick = (e) => { const c = e.target.closest('[data-c]')?.dataset.c; if (c === undefined) return; if (col === +c) down = !down; else { col = +c; down = !COLS[c][2] } list() }
+    $('view').onclick = () => { table = !table; $('view').setAttribute('aria-pressed', table); list() }
+    ;['type', 'way', 'rar', 'place', 'hab', 'sort'].forEach((i) => ($(i).onchange = () => { if (i === 'sort') col = null; list() }))
+    let wait; $('q').oninput = () => { clearTimeout(wait); wait = setTimeout(list, 120) }
+
+    let level = 50
+    function getting(k) {
+      const f = [], from = k.from && by.get(k.from)
+      if (k.starter) f.push(['Starter', 'One of the three you can pick for free at the start, at level 5.'])
+      if (k.way === 'feat') f.push(['Unlock it', esc(k.unlock)], ['Feat group', esc(k.theme)], ['Then it turns up', `On a real ride of 10 km or more, about once every ${every(k.every)} of riding. You have 24 hours from the ride’s end to beat it.`], ['Joins at', `Level ${k.floor} or higher, matched to how strong your team is.`])
+      if (k.way === 'hours') f.push(['Comes when', `You have ridden ${k.hours} hours in all. Rides from before Hoggeymon count, and there’s no fight.`], ['Joins at', `Level ${k.floor} or higher, matched to your strongest.`])
+      if (from) f.push([direct(k) ? 'Or evolve it' : 'Only by evolving', `<a href="#${from.id}">${esc(from.n)}</a> becomes it at level ${k.at}.`])
+      return f
+    }
+    function one(k) {
+      const l = lineOf(k), i = Math.max(0, shown.indexOf(k)), pool = shown.includes(k) ? shown : kinds, j = pool === shown ? i : at.get(k.id)
+      const prev = pool[(j + pool.length - 1) % pool.length], next = pool[(j + 1) % pool.length], seen = new Set()
+      const nowhere = k.way === 'map' && !k.places.length
+      $('one').innerHTML = `<section class="hog" id="hog-${k.id}">
+        <nav class="hog-nav" aria-label="Hoggeymon"><a href="#" id="back">All Hoggeymon</a><a href="#${prev.id}">Previous: ${esc(prev.n)}</a><a href="#${next.id}">Next: ${esc(next.n)}</a></nav>
+        <div class="hog-top">${pic(k)}<div>
+          <h1 tabindex="-1">${esc(k.n)}</h1>
+          ${k.blurb ? `<p class="lede">${esc(k.blurb)}</p>` : ''}
+          <dl class="facts">
+            <dt>Type</dt><dd>${type(k.t)}. Strong against ${TYPE[BEATS[k.t]]}, weak against ${TYPE[LOSES[k.t]]}.</dd>
+            <dt>Rarity</dt><dd>${rarity(k)}</dd>
+            ${k.hab ? `<dt>Hides in</dt><dd>${HAB[k.hab][0].toUpperCase() + HAB[k.hab].slice(1)}</dd>` : ''}
+            ${getting(k).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}
+            ${k.who.length ? `<dt>Used by</dt><dd>${k.who.map(esc).join('<br>')}</dd>` : ''}
+          </dl></div></div>
+        ${nowhere ? `<p class="warn">It’s set to live in ${HAB[k.hab]} at level ${range(k.lives)}, but no place on the map has both, so it can’t be found in the wild right now.${k.from ? '' : ' There’s no other way to get it either.'}</p>` : ''}
+        ${k.places?.length ? `<h2>Where to find it</h2><div class="scroll"><table><thead><tr><th>Place</th><th>Level found</th><th>Chance per find there</th><th>Road guards to beat first</th></tr></thead><tbody>${k.places.map((p) => `<tr><td>${esc(areas[p.a].n)}</td><td>${range(p.lv)}</td><td>${odds(p.one)}</td><td>${areas[p.a].g.map(esc).join(', ') || 'None, open from the start'}</td></tr>`).join('')}</tbody></table></div><p class="dim">Chance per find is for something found in ${HAB[k.hab]} there, before you own any. Once you have one, it turns up half as often.</p>` : ''}
+        <h2>Evolution</h2>
+        ${l.length > 1 ? `<div class="line">${l.map((x, n) => `${n ? `<i>level ${x.at} →</i>` : ''}${x === k ? `<span class="me">${pic(x)}${esc(x.n)}</span>` : `<a href="#${x.id}">${pic(x)}${esc(x.n)}</a>`}`).join('')}</div>` : '<p>It never changes.</p>'}
+        <h2>Stats</h2>
+        <div class="lvl"><label for="lv">Level <b id="lvn"></b></label><input id="lv" type="range" min="1" max="100" value="${level}"></div>
+        <div id="stats"></div>
+        <h2>Moves it learns</h2>
+        <div class="scroll" id="moves"><table><thead><tr><th>Level</th><th>Move</th><th>Type</th><th>Kind</th><th class="num">Power</th><th class="num">Grit</th><th>What it does</th><th>Ride this to charge it</th></tr></thead><tbody>${k.l.map(([lv, m]) => { const x = moves[m], again = seen.has(m); seen.add(m); return `<tr><td class="num" data-l="Level">${lv}</td><td><b>${esc(x.n)}</b>${k.own.includes(m) ? ' <span class="tag">Only this one</span>' : ''}${again ? ' <span class="tag">Offered again after evolving</span>' : ''}</td><td>${type(x.t)}</td><td>${KIND[x.k]}</td><td class="num" data-l="Power">${x.p ? `${x.p}${x.e.includes('hits twice') ? ' × 2' : ''}` : '–'}</td><td class="num" data-l="Grit">${x.g}</td><td>${esc(x.d)}<br><span class="dim">In a fight: ${esc(x.e)}.</span></td><td>${esc(x.a)}${x.dud ? '<br><span class="tag">A joke, never offered to learn</span>' : x.ride ? '<br><span class="tag">Charged on a real ride</span>' : x.off ? '<br><span class="tag">Too long for a live bout</span>' : ''}</td></tr>` }).join('')}</tbody></table></div>
+      </section>`
+      const draw = () => { level = +$('lv').value; const s = stats(k, level); $('lvn').textContent = level
+        $('stats').innerHTML = ['Legs', 'Punch', 'Guard', 'Snap'].map((n, x) => `<div class="stat"><span>${n}</span><b class="num">${s[x]}</b><span><i style="width:${Math.min(100, s[x] / 3.4)}%"></i></span></div>`).join('') + `<p>Power <b>${sum(s)}</b>. <span class="dim">Level ${level} takes about ${hoursTo(level)} hours of riding with it, from level 1.</span></p>` }
+      $('lv').oninput = draw; draw()
+    }
+
+    let y = 0, first = true
+    function route() {
+      const k = by.get(decodeURIComponent(location.hash.slice(1)))
+      const listUp = !$('all-hoggeymon').hidden
+      if (k) { if (listUp) y = scrollY; $('all-hoggeymon').hidden = true; one(k); document.title = `${k.n} · Every Hoggeymon`; scrollTo(0, 0); if (!first) $('one').querySelector('h1').focus({ preventScroll: true }) }
+      else { $('one').innerHTML = ''; $('all-hoggeymon').hidden = false; document.title = 'Every Hoggeymon · CrankHog'; if (!listUp) scrollTo(0, y) }
+      first = false
+      dispatchEvent(new Event('resize')) // the sticky notes find their places again
+    }
+    // the browser's own scroll restoring would fight the list's
+    history.scrollRestoration = 'manual'
+    list(); addEventListener('hashchange', route); route()
+  })()
+  </script>
+  <script src="/draftwork/notes.js"></script>
+</body>
+</html>
