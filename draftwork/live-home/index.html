@@ -42,22 +42,8 @@
     .app-bar { display: flex; gap: 0.45rem; padding: 0.6rem 0.8rem; background: var(--panel-2); border-bottom: 1px solid var(--line); }
     .app-bar i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--line); }
     .hero-clip { display: block; width: 100%; height: auto; background: var(--panel); }
-    .sample-note { margin: 0; padding: 0.55rem 1.1rem; font-size: 0.85rem; color: var(--ink-faint); background: var(--panel-2); border-top: 1px solid var(--line); }
     .hero-cta { flex: none; max-width: 26rem; }
     @media (max-width: 960px) { .hero-head { flex-wrap: wrap; } .hero-cta { justify-content: flex-start; max-width: none; } .hero-cta .fine { text-align: left; } }
-    .pulse-row { display: none; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.9rem 1.1rem; border-top: 1px solid var(--line); background: var(--panel-2); }
-    .live-home.has-pulse .pulse-row { display: flex; }
-    .pulse-tag { margin: 0; display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
-    .pulse-tag .dot { width: 0.65em; height: 0.65em; border-radius: 50%; background: var(--ink-faint); flex: none; }
-    .live-home.is-live .pulse-tag .dot { background: #6add88; animation: live-beat 1.6s infinite; }
-    @keyframes live-beat { 0% { box-shadow: 0 0 0 0 rgb(106 221 136 / 0.7); } 70%, 100% { box-shadow: 0 0 0 0.6em rgb(106 221 136 / 0); } }
-    @media (prefers-reduced-motion: reduce) { .live-home.is-live .pulse-tag .dot { animation: none; } }
-    .pulse { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
-    .pulse li { display: flex; align-items: baseline; gap: 0.4rem; }
-    .pulse li[hidden] { display: none; }
-    .pulse .num { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pulse .unit { color: var(--ink-dim); font-size: 0.9rem; }
-    @media (max-width: 640px) { .pulse { margin-left: 0; } }
   </style>
 </head>
 <body>
@@ -86,8 +72,7 @@
 
   <main id="main">
     <!-- Hero: the picture first. Draft: the whole Home screen a regular sees on opening the app, recorded from the app
-         itself with made-up riders (a local test server, never CrankHog's own), looping. Under it, apart from it, the
-         real community counts (site_pulse: counts only). Reduce Motion keeps the still. -->
+         itself with made-up riders (a local test server, never CrankHog's own), looping. Reduce Motion keeps the still. -->
     <section class="hero hero-top" id="top">
       <div class="wrap">
         <div class="hero-head">
@@ -110,16 +95,6 @@
                  poster="../moving-pictures/clips/home-friends.jpg" aria-label="CrankHog Home on a Saturday afternoon: the sidebar, The track is getting crowded. with Start riding and today's suggested workout, the race countdown, two friends under Riding now with a green dot, the velodrome with five friends lapping it, each with the Hogbucks they earned this week, the Drill Sergeant in the infield, and FTP, form, this week and streak under it">
             <source src="../moving-pictures/clips/home-friends.mp4" type="video/mp4">
           </video>
-          <figcaption class="sample-note">A sample week: these riders are made up. Yours fills the track with you and your friends.</figcaption>
-          <div class="pulse-row" aria-label="On CrankHog right now">
-            <p class="pulse-tag"><i class="dot"></i><span data-riding-words>Nobody out riding right now</span></p>
-            <ul class="pulse">
-              <li><span class="num" data-n="on">–</span><span class="unit">on CrankHog now</span></li>
-              <li data-today hidden><span class="num" data-n="rides">–</span><span class="unit">rides today</span></li>
-              <li data-today hidden><span class="num" data-n="hours">–</span><span class="unit">hours today</span></li>
-              <li><span class="num" data-n="week">–</span><span class="unit">riders this week</span></li>
-            </ul>
-          </div>
         </figure>
       </div>
     </section>
@@ -807,30 +782,6 @@ npm run dev</code></pre>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
         new IntersectionObserver(([e]) => (e.isIntersecting ? clip.play().catch(() => {}) : clip.pause())).observe(clip);
       }
-      // The real counts: site_pulse() gives counts only, and leaves today's totals out on a quiet day.
-      const URL = "https://qdyktdfllnemzkkoxbsd.supabase.co/rest/v1/rpc/site_pulse";
-      const KEY = "sb_publishable_jT1-vLUbLgKRb5OzD4DxCQ_hiGafzxQ";
-      const fmt = (v, d) => Number(v).toLocaleString(undefined, { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
-      const set = (k, v) => fig.querySelectorAll('[data-n="' + k + '"]').forEach((el) => (el.textContent = v));
-      function show(p) {
-        const n = p.riding_now;
-        fig.querySelector("[data-riding-words]").textContent = n === 0 ? "Nobody out riding right now" : n === 1 ? "1 rider out right now" : fmt(n) + " riders out right now";
-        set("on", fmt(p.on_now));
-        set("week", fmt(p.riders_week));
-        const today = p.rides_today != null;
-        if (today) { set("rides", fmt(p.rides_today)); set("hours", fmt(p.hours_today, 1)); }
-        fig.querySelectorAll("[data-today]").forEach((el) => (el.hidden = !today));
-        fig.classList.toggle("is-live", n > 0);
-        fig.classList.add("has-pulse");
-      }
-      function load() {
-        fetch(URL, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
-          .then((r) => (r.ok ? r.json() : Promise.reject()))
-          .then((rows) => rows && rows[0] && show(rows[0]))
-          .catch(() => {}); // no numbers: the row stays hidden, or keeps the last ones
-      }
-      load();
-      setInterval(() => document.hidden || load(), 60000);
     })();
   </script>
   <script>
