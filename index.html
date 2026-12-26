@@ -28,6 +28,34 @@
   <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* moving pictures fill the frame the still did. */
+    video.clip { display: block; width: 100%; height: auto; background: var(--panel); }
+    /* the live Home hero. */
+    .hero-top { padding: 1.75rem 0 3rem; }
+    .hero-head { display: flex; flex-wrap: nowrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+    .hero-top h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; margin: 0; }
+    .hero-top .lede { margin: 0.5rem 0 0; font-size: 1.05rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: flex-end; }
+    .hero-cta .fine { flex-basis: 100%; text-align: right; margin: 0; }
+    .hero-top .hero-shot { margin-top: 1.25rem; }
+    .app-bar { display: flex; gap: 0.45rem; padding: 0.6rem 0.8rem; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+    .app-bar i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--line); }
+    .hero-clip { display: block; width: 100%; height: auto; background: var(--panel); }
+    .hero-cta { flex: none; max-width: 26rem; }
+    @media (max-width: 960px) { .hero-head { flex-wrap: wrap; } .hero-cta { flex: 1 1 100%; min-width: 0; justify-content: flex-start; max-width: none; } .hero-cta .fine { text-align: left; } }
+    /* a flipped row keeps the picture on its wide side, and a very wide picture gets the whole row under its text. */
+    @media (min-width: 900px) {
+      .feature.flip { grid-template-columns: 7fr 5fr; }
+      .feature.wide { grid-template-columns: 1fr; }
+      .feature.wide .feature-text { order: 0; columns: 2; column-gap: 3rem; }
+      .feature.wide .feature-text h3 { column-span: all; }
+      .feature.wide .feature-text p:first-of-type { margin-top: 0.85rem; }
+      .feature.wide .feature-text p { break-inside: avoid; }
+      .feature.wide .shots { grid-template-columns: 1fr 1fr; align-items: start; }
+      .feature.wide .feature-text .eyebrow { column-span: all; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,26 +82,30 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top">
+    <!-- Hero: the picture first: the whole Home screen a regular sees on opening the app, recorded from the app
+         itself with made-up riders (a local test server, never CrankHog's own), looping. Reduce Motion keeps the still. -->
+    <section class="hero hero-top" id="top">
       <div class="wrap">
-        <p class="eyebrow">Indoor cycling for macOS, your phone and your browser</p>
-        <h1>You already bought the bike. Stop paying rent to ride it.</h1>
-        <p class="lede">CrankHog drives your smart trainer in ERG, level, slope, road or heart-rate mode, runs structured workouts and FTP tests, rides real roads in 3D, and keeps every second on your Mac as a FIT file. It plans your runs and swims next to your rides, counts your training back from race day, and gives you a coach who rearranges your week when life gets in the way. Bring friends, and train with your crew for a race. It costs nothing, now or later.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/raytfitzgerald/CrankHog/releases" data-dmg>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
-            Download for Mac
-          </a>
-          <a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open in your browser</a>
+        <div class="hero-head">
+          <div>
+            <h1>You already bought the bike. Stop paying rent to ride it.</h1>
+            <p class="lede">Indoor cycling for your Mac, phone and browser. Free now, free later.</p>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/raytfitzgerald/CrankHog/releases" data-dmg>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+              Download for Mac
+            </a>
+            <a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open in your browser</a>
+            <p class="fine"><span data-version>v2.15.0</span> · Apple Silicon · Free and open source (MIT)</p>
+          </div>
         </div>
-        <p class="fine"><span data-version>v2.2.25</span> · Apple Silicon · Free and open source (MIT)</p>
-
-        <figure class="hero-shot">
-          <picture>
-            <source media="(prefers-color-scheme: light)" srcset="assets/img/home-light.png">
-            <img src="assets/img/home.png" width="1600" height="1000" alt="CrankHog Home: a velodrome seen from above with this week's rides lapping it, and the coach standing in the infield">
-          </picture>
+        <figure class="hero-shot live-home" data-live>
+          <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <video class="hero-clip" muted loop playsinline preload="auto" width="1600" height="1000"
+                 poster="assets/clips/home-friends.jpg" aria-label="CrankHog Home on a Saturday afternoon: the sidebar, The track is getting crowded. with Start riding and today's suggested workout, the race countdown, two friends under Riding now with a green dot, the velodrome with five friends lapping it, each with the Hogbucks they earned this week, the Drill Sergeant in the infield, and FTP, form, this week and streak under it">
+            <source src="assets/clips/home-friends.mp4" type="video/mp4">
+          </video>
         </figure>
       </div>
     </section>
@@ -126,11 +158,10 @@
         <article class="feature flip">
           <div class="feature-text">
             <h3>Real roads, in 3D</h3>
-            <p>The ride panel opens on a 3D road with you on it, seen from behind: your rider pedals at your cadence, stands on the climbs and leans into the bends, with your coach alongside. Aerial photos, woods, water and real bridges, on hills pressed to the road's own profile.</p>
-            <p>Press <kbd>F</kbd> and it fills the window, with your numbers, the interval you're in and the road ahead along the bottom. The Pixel Road fills it too. A ride you don't pick a road for is dropped somewhere famous.</p>
-            <p>On a journey, a free ride starts in Road mode: the trainer gets the grade under your dot, so you feel the climbs and coast down the descents. A workout's ERG steps keep their watts.</p>
+            <p>The ride panel opens on a 3D road with you on it, seen from behind: your rider pedals at your cadence, stands on the climbs and leans into the bends, with your coach alongside. The real road's hills, aerial photos and bridges, with leafy woods where the map has them, grass and flowers at the verge, stone walls and fences, houses with tiled roofs, sheep and cows in the fields, and a sun that casts real shadows.</p>
+            <p>Press <kbd>F</kbd> and it fills the window, with your numbers and the road ahead along the bottom. On a journey the trainer gets the grade under your dot, so you feel the climbs and coast the descents, while a workout's ERG steps keep their watts.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/ride-3d.jpg" width="1600" height="1000" alt="The 3D view filling the window on the Golden Gate Bridge: your rider in Stayer Blue and the Drill Sergeant in his olive kit side by side on the deck, the red tower and its cables ahead, the Marin hills and the bay, and the interval, the road ahead and the ride's numbers around them"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/clips/ride-3d-world.jpg" data-clip="ride-3d-world" width="1280" height="800" alt="The 3D view filling the window on the climb from Bormio to the Stelvio: your rider in Stayer Blue with the Drill Sergeant behind, a road through a meadow of grass and flowers past a farmhouse, a fence and sheep grazing, snowy peaks above, and the road ahead and the ride's numbers around them"></figure>
         </article>
 
         <article class="feature">
@@ -139,7 +170,7 @@
             <p>Your coach bikes with you: beside you, at your average power, or at the workout's target. Race them at the target and easing off lets them ride away, and they tell you about it. Push and you drop them, which is the best feeling in indoor cycling.</p>
             <p>Here it's on the Pixel Road: you, your coach and Sir Loin on a 16-bit road, by day or by night where you are, with the coach's lines in a speech bubble. On a route, a journey or a slope, it follows your grade. The big numbers stay big: interval, target and power, with the workout chart filling in as you go.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/workout.png" width="1600" height="1000" alt="A workout mid-ride: the Drill Sergeant bikes next to you on the Pixel Road through the city on a cloudy day, past a hog rider's billboard, Sir Loin up ahead, the big interval, target and power numbers, and the workout chart filling in as you go"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/img/workout.png" data-clip="ride-panel" width="1600" height="1000" alt="A workout mid-ride: the Drill Sergeant bikes next to you on the Pixel Road through the city on a cloudy day, past a hog rider's billboard, Sir Loin up ahead, the big interval, target and power numbers, and the workout chart filling in as you go"></figure>
         </article>
 
         <article class="feature flip">
@@ -165,8 +196,7 @@
           <div class="feature-text">
             <h3>And writes the whole plan</h3>
             <p>Ask for a plan for your race. The coach asks what it needs to know (your days, your hours, your pool, what hurts), then drafts every week: phases and recovery weeks, hours of each sport, and every session with its steps. Say "less swimming" and it rewrites only the weeks that change. Accept it and it lands on your calendar, counted back from race day.</p>
-            <p>Got a plan from a human coach? Drop in the spreadsheet, Word file or PDF, and your AI reads it into sessions you check before anything is saved. Works with Claude, OpenAI, Grok or a local Ollama.</p>
-            <p>Or skip the API key: turn on Claude in Settings, and Claude Desktop or Claude Code can read your training and move sessions, write workouts or build the whole plan with you, on your own Claude plan. Every change Claude makes is listed with Undo.</p>
+            <p>Got a plan from a human coach? Drop in the spreadsheet, Word file or PDF and your AI reads it into sessions you check first. Or let Claude Desktop or Claude Code read your training and build the plan with you on your own Claude plan, every change listed with Undo.</p>
           </div>
           <figure class="shot"><img loading="lazy" src="assets/img/coach-plan.png" width="1600" height="1000" alt="A draft plan in the coach chat: twelve weeks to an Olympic triathlon, a bar for each week's hours, base, build, peak and taper with their key sessions, hours of each sport, and week one's sessions"></figure>
         </article>
@@ -175,8 +205,7 @@
           <div class="feature-text">
             <h3>A calendar for the whole week</h3>
             <p>Every planned workout shows its length, load and shape, a month at a time or a week with every session in full. Done turns green, missed turns red. Drag a session to another day, mark your races and days off, and each week adds up your ride, run, swim and other time against the plan, with fitness and form projected ahead.</p>
-            <p>Runs, swims and squash come in from Garmin Connect, intervals.icu or your watch's FIT files, or you log them by hand. Your plan shows up in Google Calendar.</p>
-            <p>Connect Garmin Connect and it works both ways. What you record lands here a minute after it syncs, and a planned ride, run, swim or gym session goes to your watch, a brick day as one multisport workout. Allow Health on Garmin's page and Home gets a readiness card from last night's sleep, HRV and resting heart rate, with one tap to make today's hard session easier.</p>
+            <p>Runs, swims and the gym come in from Garmin Connect, intervals.icu or FIT files, or you log them by hand. With Garmin Connect it works both ways: planned sessions go to your watch, a brick day as one workout, and Home gets a readiness card from last night's sleep, HRV and resting heart rate.</p>
           </div>
           <figure class="shot"><img loading="lazy" src="assets/img/calendar.png" width="1600" height="1000" alt="The Calendar a month ahead: the triathlon plan's swims, rides and runs on their days, each with its length and load, and beside every week its planned time by sport and the fitness, fatigue and form it leads to"></figure>
         </article>
@@ -214,7 +243,7 @@
             <p>Drag blocks, resize them, type intervals.icu text, or describe it and let the AI write it. Live TSS, IF and zone totals at your FTP.</p>
             <p>Import <code>.zwo</code>, <code>.mrc</code> and <code>.erg</code>, and export straight into Zwift's custom workouts. Runs and swims get a builder of their own: sections and repeats, distance or time, and pace or heart-rate targets. Describe one ("10 x 100 at CSS, drills in the warm-up") and the AI writes that too, in your pool's lengths.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/builder.png" width="1600" height="1000" alt="The builder: name, author and folder, live TSS, IF and zones, blocks you drag and resize, and export to Zwift"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/img/builder.png" data-clip="builder" width="1600" height="1000" alt="The builder: name, author and folder, live TSS, IF and zones, blocks you drag and resize, and export to Zwift"></figure>
         </article>
 
         <article class="feature flip">
@@ -223,32 +252,37 @@
             <p>Ride somewhere real: every ride you don't pick a road for is dropped on the Golden Gate, at Shibuya Crossing, at the foot of the Stelvio or somewhere else famous. Or take on Land's End to John o' Groats, the Danube, Route 66 or Tokyo to Hiroshima, each ride picking up where the last one stopped. The map shows the real roads, the road coloured by grade and today's trail, and the ride lands on Strava with a map.</p>
             <p>Or import a GPX and the trainer climbs when the road does, and race a ghost of your last attempt if you're feeling brave. A real road gets the 3D view and the map too, and CrankHog reads the map along it once for its bridges, towns and missing heights. Send it to your Garmin as a course while you're at it.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/ride-map.jpg" width="1600" height="1000" alt="The real map filling the window: the road from the Golden Gate up through Sausalito, coloured by grade over shaded hills, with the interval, the road ahead and the ride's numbers around it"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/img/ride-map.jpg" data-clip="ride-map" width="1600" height="1000" alt="The real map filling the window: the road from the Golden Gate up through Sausalito, coloured by grade over shaded hills, with the interval, the road ahead and the ride's numbers around it"></figure>
         </article>
 
         <article class="feature">
           <div class="feature-text">
-            <h3>Ride with others <span class="beta">Beta</span></h3>
-            <p>Turn it on and ride Herne Hill or a 250&nbsp;m velodrome with riders of other indoor cycling apps, over <a href="https://github.com/OpenBikeNet">OpenBikeNet</a>, an open network. Everyone on the track is listed, ahead first, with their app, the gap, their speed and their watts, and each one is a dot on the track.</p>
-            <p>You choose the name they see, and whether they get your power and your heart rate. It's off until you turn it on, and nothing is sent before that. Mac app only, for now.</p>
-          </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/group-ride.png" width="1600" height="1000" alt="Herne Hill Velodrome on Ride with others (beta): every rider a dot on the track, and On the track listing Marta and Kofi on OpenRadlr and Ines on CrankHog, each with the gap, their speed and their watts, above you"></figure>
-        </article>
-
-        <article class="feature flip">
-          <div class="feature-text">
             <h3>Dress for it</h3>
-            <p>Click your name at the foot of the sidebar for the You page: your own profile, the way friends see it, and the Wardrobe. Pick a helmet, a jersey, pants, a bike and shades, and choose your rider's body, all of it worn on the Pixel Road, in 3D and on your profile.</p>
+            <p>Click your name at the foot of the sidebar for the You page: your own profile, the way friends see it, and your Locker. Pick a helmet, a jersey, pants, a bike and shades, and choose your rider's body, all of it worn on the Pixel Road, in 3D and on your profile.</p>
             <p>Two helmets, jerseys, pants and bikes are yours from the start. The rest open as you ride: new colours in your first weeks, then a hooped jersey at 1,000&nbsp;km, knee warmers for a week without a day off, polka dots for a month that climbs Everest, a mountain bike for 10,000&nbsp;m of climbing, and a time trial bike for a two-hour workout. A locked one says what it takes and how far along you are. Simulated rides don't count.</p>
             <p>Then 68 more open as your minutes add up, from 30 to 200,000: a party hat, a traffic cone, a turtle shell, a cat in the basket, flame wheels, a rainbow trail, five costumes, and pets from a pigeon to a phoenix. Pets trot along behind you and take any name you give them. The duck family gains a duckling every 1,000 minutes, and the egg hatches on a big ride.</p>
+            <p>Every workout also pays Hogbucks, by the minute and by how hard your heart works, rides, runs, swims and the gym alike. Spend them in the Trough on silly things only: hats, pet treats that make your pet bigger, snow on your road, a statue of you on a famous road. Nothing in it makes you faster.</p>
           </div>
           <div class="shots">
-            <figure class="shot"><img loading="lazy" src="assets/img/wardrobe.png" width="1600" height="1000" alt="The You page on its Wardrobe tab, at Jersey: the picture closed in on the rider's polka dot jersey, side-panel bibs and blue mirrored shades, the same kit riding the Pixel Road under it, and the jerseys: Plain, Club band, Hoops, Polka dot and more open, Sash at 51 of 100 rides, Track lines at a best month of 17 of 20 hours, and Sunrise fade for a ride before 6 am"></figure>
-            <figure class="shot"><img loading="lazy" src="assets/img/wardrobe-ladder.png" width="1600" height="1000" alt="The Wardrobe at Pet: the rider in the polka dot kit and a red hero cape beside their bike with the duck family at their feet, the same look riding the Pixel Road with a cat in the basket and the ducks waddling behind, and the pets: Pigeon, Sausage dog, Crab, The goose and Duck family open, with Paparazzi drone at 15,878 of 16,000 minutes and Friendly ghost and Hatchling still to come"></figure>
-            <figure class="shot"><img loading="lazy" src="assets/img/pixel-road-full.png" width="1600" height="1000" alt="The Pixel Road filling the window at sunset on the coast: you in the polka dot kit, blue mirrored shades and a red hero cape, a cat in the basket and the duck family waddling behind, the Drill Sergeant calling out a count, Sir Loin alongside, and your numbers and the workout chart in a bar under the picture"></figure>
+            <figure class="shot"><img loading="lazy" src="assets/img/wardrobe.png" data-clip="wardrobe" width="1600" height="1000" alt="The You page on its Wardrobe tab, at Jersey: the picture closed in on the rider's polka dot jersey, side-panel bibs and blue mirrored shades, the same kit riding the Pixel Road under it, and the jerseys: Plain, Club band, Hoops, Polka dot and more open, Sash at 51 of 100 rides, Track lines at a best month of 17 of 20 hours, and Sunrise fade for a ride before 6 am"></figure>
+            <figure class="shot"><img loading="lazy" src="assets/img/wardrobe-ladder.png" data-clip="wardrobe-ladder" width="1600" height="1000" alt="The Wardrobe at Pet: the rider in the polka dot kit and a red hero cape beside their bike with the duck family at their feet, the same look riding the Pixel Road with a cat in the basket and the ducks waddling behind, and the pets: Pigeon, Sausage dog, Crab, The goose and Duck family open, with Paparazzi drone at 15,878 of 16,000 minutes and Friendly ghost and Hatchling still to come"></figure>
+            <figure class="shot"><img loading="lazy" src="assets/img/pixel-road-full.png" data-clip="pixel-road" width="1600" height="1000" alt="The Pixel Road filling the window at sunset on the coast: you in the polka dot kit, blue mirrored shades and a red hero cape, a cat in the basket and the duck family waddling behind, the Drill Sergeant calling out a count, Sir Loin alongside, and your numbers and the workout chart in a bar under the picture"></figure>
           </div>
         </article>
-      </div>
+        <article class="feature wide" id="hoggeymon">
+          <div class="feature-text">
+            <p class="eyebrow">Coming soon</p>
+            <h3>Hoggeymon</h3>
+            <p>Hundreds of creatures live out in the water, the mud, the caves and the long grass. Walk from town to town, find your own team, and battle your friends' teams. Your legs are the power, so a move is only as good as the watts behind it.</p>
+            <p>Then there's the campaign, Hogfather's Debt: Sir Loin's own story, ridden chapter by chapter. He would have lived in peace.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot"><img loading="lazy" src="assets/img/hoggeymon-battle.jpg" width="1920" height="1080" alt="A Hoggeymon battle in the Pen: Dreadpike with 69 of 110 Legs left against the Elder dragon with 28 of 106, and the menu asking what Dreadpike will do"></figure>
+            <figure class="shot"><img loading="lazy" src="assets/img/hoggeymon-campaign.jpg" width="1280" height="720" alt="The campaign's title screen: a bloodied Sir Loin holds a glowing blade in front of a burning barn under a red moon"></figure>
+          </div>
+        </article>
+
+     </div>
     </section>
 
     <!-- Friends -->
@@ -258,7 +292,7 @@
         <h2 id="friends-title">Suffer together</h2>
         <p class="section-lede">Friends, their rides and their trophy cases come with an account, which is free: your email and a 6-digit code. Without one, none of this leaves your Mac.</p>
 
-        <article class="feature">
+        <article class="feature flip">
           <div class="feature-text">
             <h3>Your friends' rides, as they land</h3>
             <p>Find riders by name, as on Strava, or add them by email or friend code, and their rides come into a feed: time, distance, watts and TSS, a trace of the power, and a still of the Pixel Road where each ride ended. Give kudos, leave a comment, or react: on fire, strong, hog-worthy or chapeau.</p>
@@ -268,7 +302,7 @@
           <figure class="shot"><img loading="lazy" src="assets/img/community-feed.png" width="1600" height="1000" alt="The Community feed: Marta's ride over the Stelvio this morning, with its numbers, power trace and a Pixel Road still of the pines where it ended, Beat Sir Loin, her coach Angry Goose's line about a twenty-minute best, three kudos, reactions and two comments from friends"></figure>
         </article>
 
-        <article class="feature flip">
+        <article class="feature">
           <div class="feature-text">
             <h3>An Inbox for what's waiting on you</h3>
             <p>Friend requests, workouts friends sent, duels and crew invites wait at the top. Under them, Recent has the kudos, comments and reactions on your rides, cheers, smack board mentions and waves, each a click from where it happened.</p>
@@ -277,17 +311,17 @@
           <figure class="shot"><img loading="lazy" src="assets/img/community-inbox.png" width="1600" height="1000" alt="The Community Inbox: Waiting for you has Priya Nair asking to be friends, Kofi Asante's duel for the most climbing by Monday, Ines Duarte's Over-unders 4x8 with a note and Add to my calendar, and an ask into the crew Hill Repeat Club; under Recent, a reaction, Marta's wave, kudos from three friends and Marta's comment on your ride"></figure>
         </article>
 
-        <article class="feature">
+        <article class="feature flip">
           <div class="feature-text">
             <h3>A trophy case for every friend</h3>
             <p>Click a friend for their profile: their rider stands beside their bike in what they wear, in pixel art or 3D. They breathe, blink and fidget, and how they stand shows how fresh your friend is. Click them for a jump, a flex, a cheer or a spin.</p>
             <p>Around them: their coach, their FTP, their next race counting down for you to cheer, and a trophy case of pixel-art medals for milestones, streaks, bests, journeys and Sir Loin.</p>
             <p>Or send them a workout with a note. Once they take it, it's in their Custom workouts, waiting to hurt them.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/community-profile.png" width="1600" height="1000" alt="Marta's profile: her rider in a cotton cap, shades and green hoops beside her green steel bike, in pixel art, her coach Angry Goose, FTP and W/kg, her rides, distance, climbing, saddle time, work and form, her newest medals, the Lakes Spring Classic in 101 days with Send a cheer, a duel this week and Send a workout"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/img/community-profile.png" data-clip="community-profile" width="1600" height="1000" alt="Marta's profile: her rider in a cotton cap, shades and green hoops beside her green steel bike, in pixel art, her coach Angry Goose, FTP and W/kg, her rides, distance, climbing, saddle time, work and form, her newest medals, the Lakes Spring Classic in 101 days with Send a cheer, a duel this week and Send a workout"></figure>
         </article>
 
-        <article class="feature flip">
+        <article class="feature">
           <div class="feature-text">
             <h3>Numbers to argue about</h3>
             <p>Up top, beside their rider: every ride, mile, foot of climbing, hour and kilojoule since they started, and their form. Further down: a year of training as squares (point at a day to see what they did), their training levels, and their best power from 5 seconds to an hour, drawn over yours. Their passport has the journeys they've ridden, and Hog of the hill the climbs where no friend is faster.</p>
@@ -296,32 +330,31 @@
           <figure class="shot"><img loading="lazy" src="assets/img/community-profile-stats.png" width="1600" height="1220" alt="Further down Marta's profile: a year of training as squares, her training levels, her power curve over the last year beside yours, her passport of journeys, and the climbs where she's Hog of the hill"></figure>
         </article>
 
-        <article class="feature">
+        <article class="feature flip">
           <div class="feature-text">
             <h3>A wave while they ride</h3>
             <p>When a friend is out riding, their rider pedals on their profile, and a Wave button sits there and beside them in Friends. They get a note with your rider waving, and a Wave back.</p>
             <p>In the Mac app, a wave also comes as a system notification when CrankHog is behind another window, like the film you're riding to. Settings → Community → Waves turns them off.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/community-wave.png" width="1600" height="1000" alt="Marta's profile while she's out riding: her rider pedalling in pixel art with a Riding badge, Riding now beside her FTP, and a Wave button; in the corner, her note, Marta Lindqvist waved at you, with her rider waving and Wave back"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/img/community-wave.png" data-clip="community-wave" width="1600" height="1000" alt="Marta's profile while she's out riding: her rider pedalling in pixel art with a Riding badge, Riding now beside her FTP, and a Wave button; in the corner, her note, Marta Lindqvist waved at you, with her rider waving and Wave back"></figure>
         </article>
 
-        <article class="feature flip">
+        <article class="feature">
           <div class="feature-text">
             <h3>Watch them ride, live</h3>
             <p>Press Watch and you're in a friend's ride as it happens: their Pixel Road, or the 3D road on one of CrankHog's journeys, with their numbers and their workout. Everyone watching sits on a cloud in their sky. Send a cheer and it pops up over your cloud; send an emote and it falls out of it.</p>
             <p>The rider points at your cloud for a high five, or holds the little boot to send you off. The eye in the corner shows how many are watching and shuts the door to anyone new. Only friends can watch, nothing of the ride is kept, and Settings → Community → Watching you ride decides what they see.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/watch-along.png" width="1600" height="1000" alt="Watching Marta Lindqvist live: her Pixel Road through snowy mountains, three watchers on clouds in her sky (Kofi Asante with his cheer, Hold it, Marta. Two minutes, you in the middle, and Ines Duarte with fire falling from her cloud), her power, cadence, heart rate, speed, distance and grade, her threshold workout 6 of 7, and the emotes and a box to cheer"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/img/watch-along.png" data-clip="watch-along" width="1600" height="1000" alt="Watching Marta Lindqvist live: her Pixel Road through snowy mountains, three watchers on clouds in her sky (Kofi Asante with his cheer, Hold it, Marta. Two minutes, you in the middle, and Ines Duarte with fire falling from her cloud), her power, cadence, heart rate, speed, distance and grade, her threshold workout 6 of 7, and the emotes and a box to cheer"></figure>
         </article>
 
-        <article class="feature">
+        <article class="feature wide">
           <div class="feature-text">
             <h3>Train for one race together</h3>
-            <p>Give your crew a race: road, gran fondo, gravel, time trial, or a triathlon from sprint to full. The course comes from the race's own GPX, and your AI reads the race page or athlete guide for the facts: water, cutoffs, aid stations and the race-week schedule.</p>
-            <p>The crew page becomes a race poster: the course as a pixel landscape, a clock counting down the seconds, the weather, race-week and packing lists, and everyone who's in going round the course in their own kit. Each rider's bike split is predicted on their own device, from their power, weight and the pace they rode each gradient in past races, and only the prediction goes to the crew.</p>
-            <p>Road to race day charts everyone's hours and how their lines moved. After the race comes the podium, and "Called it" for anyone within 1&nbsp;%. Trash talk goes on the smack board. Ride the course at home in Routes, or take it to your watch as GPX.</p>
+            <p>Give your crew a race: road, gran fondo, gravel, time trial, or a triathlon from sprint to full. The course comes from the race's own GPX, and your AI reads the athlete guide for the water, cutoffs, aid stations and race-week schedule. The crew page becomes this poster, with a clock counting down, the weather, packing lists, and everyone who's in going round the course in their own kit.</p>
+            <p>Each rider's bike split is predicted on their own device from their power, weight and past races, and only the prediction goes to the crew. Road to race day charts everyone's hours, the smack board takes the trash talk, and after the race comes the podium and "Called it" for anyone within 1&nbsp;%.</p>
           </div>
-          <figure class="shot"><img loading="lazy" src="assets/img/crew-race.png" width="1836" height="736" alt="A crew's race poster: Lakeside 70.3 in Lakeside, Minnesota, Sat, Mar 6, 2027, 7:00 AM CST start, a flip clock counting down the days, hours, minutes and seconds, the swim, bike and run, the weather and the water, four riders in, and the whole course as one pixel landscape, from the lake and its buoys up the beach to the first arch, over the bike hills past the aid stations, through the second arch and along the run to the finish, with the crew out on it as little racers"></figure>
+          <figure class="shot"><img loading="lazy" src="assets/img/crew-race.png" data-clip="crew-race" width="1836" height="736" alt="A crew's race poster: Lakeside 70.3 in Lakeside, Minnesota, Sat, Mar 6, 2027, 7:00 AM CST start, a flip clock counting down the days, hours, minutes and seconds, the swim, bike and run, the weather and the water, four riders in, and the whole course as one pixel landscape, from the lake and its buoys up the beach to the first arch, over the bike hills past the aid stations, through the second arch and along the run to the finish, with the crew out on it as little racers"></figure>
         </article>
 
         <article class="feature flip">
@@ -360,6 +393,7 @@
               <li>Interval rescue when a hard rep is failing</li>
               <li>Slope in 0.2&nbsp;% steps, the gears of a one-cog trainer</li>
               <li>FTP tests that save your FTP, even on a Zwift Cog</li>
+              <li>Zwift Click shifters: 24 virtual gears off ERG</li>
               <li>GPX and TCX routes: reactive, steady or ghost race</li>
               <li>Routes on real roads in 3D, with their bridges</li>
             </ul>
@@ -374,7 +408,8 @@
               <li>Journeys across countries, a ride at a time</li>
               <li>Road mode: feel a journey's climbs, coast its descents</li>
               <li>A famous road for every ride you don't pick one for</li>
-              <li>Ride with others over OpenBikeNet (beta)</li>
+              <li>Flat rides go round a loop course, so Strava draws a map</li>
+              <li>Friends riding at the same time ride beside you</li>
               <li>A wardrobe for your rider, earned as you ride</li>
               <li>68 more things to wear by minutes ridden, pets included</li>
             </ul>
@@ -387,7 +422,6 @@
               <li>Calories on the ride screen, with the kJ</li>
               <li>A mini-HUD that floats over Netflix</li>
               <li>Phone remote by QR code</li>
-              <li>Spotify and Apple Music controls</li>
               <li>Night and light themes, metric or imperial</li>
             </ul>
           </div>
@@ -418,13 +452,14 @@
           <div class="card">
             <h3>The coach chat</h3>
             <ul>
-              <li>Claude, OpenAI, Grok or a local Ollama</li>
+              <li>Claude, OpenAI, Grok or a local Ollama, or AI set up for you</li>
+              <li>On the Mac, the web and your phone</li>
+              <li>Send it a photo of a workout or a plan</li>
               <li>Knows your plan, calendar, races and every sport</li>
               <li>Proposes changes as a card you apply or undo</li>
               <li>Builds a whole plan in the conversation</li>
               <li>Reads your coach's plan from a spreadsheet, Word or PDF</li>
-              <li>A master prompt and notes, so it knows you</li>
-              <li>Claude Desktop and Claude Code can use CrankHog too</li>
+              <li>Claude can use CrankHog too, on your Mac, the web or your phone</li>
             </ul>
           </div>
           <div class="card">
@@ -436,6 +471,7 @@
               <li>Plans that count back from race day</li>
               <li>Home counts down to every race ahead</li>
               <li>Planned against done, by sport, every week</li>
+              <li>Mark a session done by hand, or pick the ride that was it</li>
               <li>Your plan in Google Calendar</li>
               <li>Sessions to your Garmin watch, routes as courses</li>
             </ul>
@@ -444,9 +480,10 @@
             <h3>Runs, swims and the rest</h3>
             <ul>
               <li>Runs, swims and squash next to your rides</li>
+              <li>The gym set by set, with your routine from the library</li>
               <li>From Garmin Connect, intervals.icu, FIT files or by hand</li>
               <li>Load on the same scale as ride TSS</li>
-              <li>Swims counted in metres or yards</li>
+              <li>A fuel log for long sessions: carbs, fluid and your stomach</li>
               <li>A brick day to your Garmin as one multisport workout</li>
               <li>Fitness and form count every sport</li>
             </ul>
@@ -459,7 +496,8 @@
               <li>Training levels from endurance to sprint</li>
               <li>Workout cards that say how hard each one is for you</li>
               <li>Power skills on the Allen and Coggan profile</li>
-              <li>Sleep and recovery from Garmin, if you allow Health</li>
+              <li>Sleep and recovery from Garmin or WHOOP, on Home each morning</li>
+              <li>Plain warnings when a week or a long run jumps</li>
             </ul>
           </div>
           <div class="card">
@@ -503,7 +541,9 @@
               <li>Heart-rate straps and Garmin HR broadcast</li>
               <li>Power meters, speed and cadence sensors</li>
               <li>Headwind fans, CORE and Moxy</li>
-              <li>Strava, Garmin Connect, intervals.icu and Google Calendar</li>
+              <li>Zwift Click and Zwift Ride shifters, and the KICKR CLIMB</li>
+              <li>Strava, Garmin Connect, WHOOP, intervals.icu and Google Calendar</li>
+              <li>Garmin's card says if a permission is missing</li>
             </ul>
             <p class="card-note">Tested on a Wahoo KICKR and a heart-rate strap. Everything else follows the Bluetooth specs and is tested against a simulator.</p>
           </div>
@@ -521,8 +561,8 @@
         <div class="data-text">
           <p>Everything lives on your Mac: the ride database, plus a FIT file per ride in <code>~/Documents/CrankHog/Rides</code>. Point that folder at iCloud Drive for free sync.</p>
           <p>An account is optional. Sign in with your email and a 6-digit code, and everything syncs to your own account, hosted on Supabase, and onto every Mac, iPhone or browser you sign in on. Signing in on another device keeps the settings you chose on each. Without an account, nothing changes.</p>
-          <p>Nothing leaves the machine unless you sign in, connect Strava, Garmin Connect, intervals.icu or Google Calendar, turn on an AI provider, let Claude use CrankHog, ride with others, ride with the map or the 3D road (they fetch map tiles and aerial photos for the road on screen, not where you are), download the natural voices, or send a bug report. API keys are encrypted with your macOS Keychain. The <a href="privacy/">privacy page</a> names every service.</p>
-          <p>Your AI provider gets what you keep in CrankHog when you chat: rides, other sports, plans and the calendar. Never your name, and never anything from Strava. Garmin data goes only if you turn on Let my coach see Garmin data. Google Calendar gets only your planned sessions, in a calendar of their own, and Garmin Connect only the sessions and routes you send it.</p>
+          <p>Nothing leaves the machine unless you sign in, connect Strava, Garmin Connect, WHOOP, intervals.icu or Google Calendar, turn on an AI provider, let Claude use CrankHog, ride with others, ride with the map or the 3D road (they fetch map tiles and aerial photos for the road on screen, not where you are), download the natural voices, or send a bug report. API keys are encrypted with your macOS Keychain. The <a href="privacy/">privacy page</a> names every service.</p>
+          <p>Your AI provider gets what you keep in CrankHog when you chat: rides, other sports, plans and the calendar. Never your name, and never anything from Strava. Garmin and WHOOP data go only if you let your coach see them, and it asks once. Google Calendar gets only your planned sessions, in a calendar of their own, and Garmin Connect only the sessions and routes you send it.</p>
         </div>
       </div>
     </section>
@@ -563,7 +603,7 @@
           </div>
         </div>
         <p class="section-lede"><strong>Which browsers can connect your trainer:</strong> Chrome, Edge or Opera on a computer, and Chrome on Android. Safari (on a Mac, iPhone or iPad), Firefox and every iPhone and iPad browser leave out Web Bluetooth, so in them everything works except the trainer and sensors.</p>
-        <p class="section-lede">In the browser, Strava and Garmin Connect connect through your CrankHog account. AI coaching, Google Calendar and intervals.icu need the Mac app.</p>
+        <p class="section-lede">In the browser, Strava, Garmin Connect, WHOOP, intervals.icu and AI coaching work through your CrankHog account. Google Calendar needs the Mac app.</p>
         <p class="section-lede">On its way: a native iPhone app that pairs with your trainer and strap over Bluetooth, so you can ride from an iPhone too. It's in Apple's review now.</p>
         <p class="cta-row"><a class="btn btn-secondary" href="https://raytfitzgerald.github.io/CrankHog/">Open CrankHog in your browser</a></p>
       </div>
@@ -754,5 +794,39 @@ npm run dev</code></pre>
       .catch(() => {});
   </script>
   <script defer src="download-tracking.js"></script>
+  <script>
+    // the Home clip plays unless Reduce Motion is on (then it's the still), and only while it's on screen.
+    (function () {
+      const fig = document.querySelector("[data-live]");
+      const clip = fig.querySelector("video");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => (e.isIntersecting ? clip.play().catch(() => {}) : clip.pause())).observe(clip);
+      }
+    })();
+  </script>
+  <script>
+    // moving pictures. A still with data-clip becomes its clip once it's near the screen, unless Reduce Motion
+    // is on; the clip only starts downloading then, so the page loads as fast as before. A clip that fails stays a still.
+    (function () {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      const BASE = "assets/clips/";
+      const swap = (img) => {
+        const v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        v.poster = img.currentSrc || img.src;
+        v.setAttribute("aria-label", img.alt);
+        v.width = img.width; v.height = img.height;
+        v.className = "clip";
+        v.addEventListener("error", () => v.replaceWith(img), { once: true });
+        v.src = BASE + img.dataset.clip + ".mp4";
+        img.replaceWith(v);
+        // play only while on screen
+        new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v);
+      };
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); swap(e.target); } }), { rootMargin: "300px" });
+      document.querySelectorAll("img[data-clip]").forEach((img) => io.observe(img));
+    })();
+  </script>
 </body>
 </html>
