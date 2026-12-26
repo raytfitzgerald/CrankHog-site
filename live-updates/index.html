@@ -14,7 +14,7 @@
 <div class="topbar"><a href="/">CrankHog</a><a href="/draftwork/">Draft work</a><span class="dim">Live updates: what's built, with demos to try</span></div>
 <main class="lu">
 <h1>Live updates</h1>
-<p class="dim">Pet battles (Hoggeymon when it ships) and Campaign mode, as they're built. Newest first. Every demo runs the app's own code, not a mockup. Code lives on the app's <a href="https://github.com/raytfitzgerald/CrankHog/tree/pet-battles"><code>pet-battles</code></a> branch.</p>
+<p class="dim">Pet battles (Hoggeymon when it ships) and Campaign mode, as they're built. Newest first. Every demo runs the app's own code, not a mockup.</p>
 
 <h2 id="battles">Pet battles</h2>
 <div class="card">
@@ -129,21 +129,18 @@
   <h3>Bigger, sharper riders, side on as they walk</h3>
   <p>The town is drawn finer and a little closer: 16 tiles across instead of 20, with more pixels in every tile and every person. Your avatar now goes on at its own pixels, crisp, instead of being shrunk and blurred, so the eyes read and the face isn't squashed. Walking left or right you're drawn side on, legs and arms swinging, in your whole Locker look (helmet, jersey, shorts, shades, hair, hats). Face on and from behind your arms swing too. The shop's skeleton, hog rider and all eleven costumes walk side on too, tails, backpacks, hoods and all; only the secret rider's photo head stays face on. Friends in the hall get the same.</p>
   <p><b>Try it:</b> in the town demo, pick any kit or costume from "Your kit" and walk left and right. Sam, Jo and Rae in the hall show the side view in their own kits.</p>
-  <p><a class="btn pri" href="battles-7/">Open the town demo</a> <a class="btn" href="battles-8/">Open the hall demo</a></p>
 </div>
 <div class="card" id="u-2026-12-22-avatar">
   <span class="st done">Done</span><span class="dim">22 Dec 2026</span>
   <h3>You walk the town as yourself</h3>
   <p>You no longer walk the town as a pig: it's your own avatar, in everything you wear in the Locker (helmet, jersey, pants, hats and the rest), facing the way you walk, from behind going up. Friends standing in the live hall are drawn as their own avatars too, from their profiles. The trainers, gym leaders, Fen and Ivy stay the town's own people.</p>
   <p><b>Try it:</b> the town and live hall demos now draw you in the default kit, and Sam, Jo and Rae each in a kit of their own. In the app it's your Locker look.</p>
-  <p><a class="btn pri" href="battles-8/">Open the hall demo</a> <a class="btn" href="battles-7/">Open the town demo</a></p>
 </div>
 <div class="card" id="u-2026-12-22-erg">
   <span class="st done">Done</span><span class="dim">22 Dec 2026</span>
   <h3>Live bouts drive the trainer and count as a ride</h3>
   <p>A live bout on the bike is now a ride: it records while the bout is open and saves when you close it (or press Save the ride at the end), so it banks moves, heals your team and can turn up a wild pet like any other ride. Your trainer follows the bout: 55 % of your FTP between moves and in a move's breathers, the middle of each part's band while you ride it, and a fixed level for sprints over 150 % of FTP, where ERG would bog you down. A tick box turns that off if you'd rather ride it yourself, and if you were already riding something when the bout started, your trainer stays as that ride has it. Under ERG a move still tops out at Clean 1.00, your rule from 16 Dec.</p>
   <p><b>Try it:</b> the on-the-bike demo now shows what your trainer would hold at each moment, under the band.</p>
-  <p><a class="btn pri" href="battles-9/">Open the demo</a></p>
 </div>
 <div class="card" id="u-2026-12-22-bike">
   <span class="st done">Done</span><span class="dim">22 Dec 2026</span>
@@ -151,7 +148,6 @@
   <p>The live hall has a second kind of bout: on the bike. Challenge a friend with "On the bike" (at the desk, or walk up to them on the floor) and each round goes like this. You get 15 seconds to pick a move. Its ask then comes up in watts, from your FTP, with a bar showing the band, your power and a red line at half your FTP, and you ride it there and then. How you ride it is how hard it hits: in the band is clean (up to 1.15), soft hits weaker, and way over the band is overcooked. Every second under the red line while riding a move drains the pet in the ring 2 % of its Legs (your rule from 16 Dec), but never in the easy parts, never with no power reading, and never over 95 % of your max heart rate. Between rounds there are 30 seconds easy. Neither of you sees the other's move until both are in, as off the bike.</p>
   <p>In the app it's real: the bout runs on its own clock (3.5 minutes a turn, enough for the longest power skill), your app judges the move from the trainer or power meter a reading a second, and the database checks every turn's numbers (pet_live, on the live database already). For now the trainer isn't set to the move's watts by itself, and the ride isn't saved as a ride: that's next.</p>
   <p><b>Try it:</b> pick your three and your FTP, challenge Sam, and pick a move. Ride it with the power slider, or let auto-ride do it in the band, way over, a bit soft, or stopped (watch the floor drain). The clock button runs it 4 or 10 times faster.</p>
-  <p><a class="btn pri" href="battles-9/">Open the demo</a></p>
   </div>
 <div class="card" id="u-2026-12-22-hall">
   <span class="st done">Done</span><span class="dim">22 Dec 2026</span>
@@ -159,7 +155,6 @@
   <p>The big barn on the town's east road is open. Friends who are in the hall right now stand on its floor under their names: walk up, talk, and challenge them. Ivy at the front desk keeps the challenges waiting for you, bouts under way, and everyone who's here. Bouts in the hall run on the quick clock, a minute a turn, so you fight there and then: you pick your move, they pick theirs, neither sees the other's until both are in, and the arena plays the round. A challenge to you shows over the town wherever you are, with a button straight to the desk.</p>
   <p>In the app this is real: your app tells the database you're in the hall every 20 seconds and reads who else is, friends only, and anyone silent for 45 seconds drops off the floor. It's on the live database already (pet_hall). In the demo, Sam, Jo and Rae are stand-ins: they come and go, Jo challenges you a few seconds after you walk in, and they play like the gym leaders.</p>
   <p><b>Try it:</b> from the start, walk right along the road to the barn and up through its doors. Answer Jo, or walk up to Sam and challenge them.</p>
-  <p><a class="btn pri" href="battles-8/">Open the demo</a></p>
   <p class="dim">Next: live bouts on the bike.</p>
 </div>
 <div class="card" id="u-2026-12-22-town">
@@ -168,7 +163,6 @@
   <p>Pet bouts now have a place to walk round, drawn in pokeHog's own tiles and people at 480x270. Walk up to someone and talk. Five trainers wander the paths (Kit, Moss, Vee, Gus and Ash), each with a line and a team a few levels either side of yours: a practice fight with them costs nothing and wins nothing, so it's where you try moves out. The eight houses round the edge are the gyms, with the leader standing inside, beaten in order as before. Fen keeps the Pen in the house by the start, where you pick your three and see who you've caught. The noticeboard in the square is the leaderboard, and the big barn on the east road is the live hall, open next.</p>
   <p>In the app it's the town button at the top of Pet bouts (a page of its own at /pokehog/town on the pet-battles branch). Every fight opens in the arena in place of the town and drops you back where you stood.</p>
   <p><b>Try it:</b> pick your three at the top, walk with the arrow keys or WASD, Space to talk. Kit is right beside you at the start. Badges you win here are kept in this browser.</p>
-  <p><a class="btn pri" href="battles-7/">Open the demo</a></p>
   <p class="dim">Next: the live hall, with who's online, challenges at the desk and a quick clock to fight there and then.</p>
 </div>
 <div class="card" id="u-2026-12-22-arena">
@@ -177,7 +171,6 @@
   <p>The text-and-buttons fight screen is gone. Every fight (wild pets, gym leaders and friends) now plays out in the arena: twelve stadiums, from the Pen's floodlights to the storm cliff, and an animation for each of the 22 moves, power skills with their full letterboxed show. The pets are the Locker's own drawings, so the pet in the ring is the pet you wear. Every number on screen (damage, Legs, who bonks, who comes in) is the round the rules actually played, so the show never disagrees with the result. Each gym has its own arena: Nell fights in the red canyon, the Warden on the col.</p>
   <p>Leaderboards are done too and on the live database: rating from ranked bouts, wins and losses, badges, and pets caught, among your friends.</p>
   <p><b>Try it:</b> pick three pets, a leader and an arena (or the gym's own) and fight. "Show every move" plays all 22 in a row. The button in the corner speeds it up.</p>
-  <p><a class="btn pri" href="battles-6/">Open the demo</a></p>
   <p class="dim">Next: the town you walk around, then the live building (the town is done, see above).</p>
 </div>
 <div class="card" id="u-2026-12-18-gyms">
@@ -186,7 +179,6 @@
   <p>Eight leaders to beat in order, from Nell's farm yard (level 5) to the Warden's summit hut (level 65). Each has three pets at a set level and a line before the fight. Beat one for its badge and the next gym opens. Fights are off the bike, turn by turn, and every move spends a banked charge, as everywhere else. Since levels only come from riding, gyms give badges, never XP. The leaders play by the same rules as a wild pet, so a fight replays the same on every device.</p>
   <p>In tests, with two charges of every move banked and a team at the gym's level, the first three gyms are easy, the middle ones are won about two times in three, and the summit hut about half the time. In the app, Gyms is a card on the Pet bouts page, between your pen and challenging a friend.</p>
   <p><b>Try it:</b> pick any three, set their level, and work up the gyms. Bank more charges when you run dry.</p>
-  <p><a class="btn pri" href="battles-5/">Open the demo</a></p>
   <p class="dim">For you to judge: the leaders, their places and lines, and whether badges should unlock anything (a Trough item, a title).</p>
 </div>
 <div class="card" id="u-2026-12-18-catching">
@@ -196,7 +188,6 @@
   <p>The wild pet fights alone, so it gets two and a half times your team's average Legs, and its strength is set by your team, not its kind. That keeps an Elder dragon a fair fight for anyone whose minutes make one possible. In tests a team with one banked charge of each move wins about 85 % of the time; a team with nothing banked never wins, so riding still matters. A caught pet joins at level 1, plus up to 5 more for winning with Legs to spare.</p>
   <p>Everyone gets a free starter at level 5: the Pigeon, the Sausage dog or the Crab. In the app, your three for bouts now come from your pen at their real levels (a development build still lends you every pet at 50). The Pet bouts page has the pen at the top: the starter pick, who followed you home with the time left, the fight, and Keep it with a Hog ball. The Hog ball's price is on the live database already, and only builds that know about it show it.</p>
   <p><b>Try it:</b> pick a starter, borrow two more, tap your three, then ride until something turns up. Bank some charges, fight it, buy a ball and keep it. Try "Skip 12 hours" twice to watch one wander off.</p>
-  <p><a class="btn pri" href="battles-4/">Open the demo</a></p>
   <p><b>Update, 19 Dec (your calls):</b> the starters stay the Pigeon, the Sausage dog and the Crab, the Hog ball stays 150, and losing now costs something: on top of the charges spent, the three pets that lost are worn out and sit out every fight (wild pets, gyms and friends) until you do a real ride of 20 minutes or more. Health only comes back from riding, as you set it. The demo does the same.</p>
 </div>
 <div class="card" id="u-2026-12-18-bouts-page">
@@ -212,7 +203,6 @@
   <p>Ask a friend for a bout with your three pets. They take it with theirs (or turn it down), and you each pick a turn whenever you like. Neither of you sees the other's pick until both are in. Whoever asks picks the clock: Quick (a minute a turn, about 10 minutes a bout, for when you're both on), Same day (an hour) or Relaxed (a day, the default while there are few of us). Miss it and whoever went wins. Off the bike every move spends a banked charge and plays at Clean 1.00, so it's your bank and your choices that count, not how fast you tap.</p>
   <p>Under the hood: the database keeps only the pets (ids and levels), the turns and the clock. Each phone works out the stats from its own list and replays the bout from the turns. Nothing in a bout is random, so both phones always agree, and the bout only counts once both report the same winner. The database code is written and tested on a scratch Postgres, but it isn't on the live database yet; that happens when pet battles ship. The screens inside the app come next.</p>
   <p><b>Try it:</b> play both phones, Ray and Sam. Try "Run the clock out" after only one of you has gone.</p>
-  <p><a class="btn pri" href="battles-3/">Open the demo</a></p>
   <p class="dim">For you to judge: Push on (the free move every pet has) is a Diesel move, so it hits Climb pets harder. Should it have no type at all?</p>
 </div>
 <div class="card" id="u-2026-12-17-bank">
@@ -220,7 +210,6 @@
   <h3>Step 2: your real rides bank moves</h3>
   <p>In the app, every real ride is read as it's saved. Any move whose effort you rode at Clean 0.85 or better banks a charge, up to 3 a move. Simulated rides, and riders still on the app's stand-in FTP, bank nothing. The bank syncs to your account, a ride banks once whichever device saved it, and the saved ride's card says which moves it banked. ERG is judged on power, capped at Clean 1.00.</p>
   <p><b>Try it:</b> ride a few made-up workouts at your own FTP, turn up the sloppiness, try ERG, and watch the bank fill. The chart marks each effort that banked.</p>
-  <p><a class="btn pri" href="battles-2/">Open the demo</a></p>
   <p class="dim">For you to judge: one long effort can bank several moves at once (a 20-minute sweet spot block fills Steady drip in one go, and easy riding fills Draft). Is that fine, or should a ride bank at most one charge a move?</p>
 </div>
 <div class="card" id="u-2026-12-17-core">
@@ -228,7 +217,6 @@
   <h3>Step 1: the battle rules, playable</h3>
   <p>The rules every bout runs on are now real, tested code in the app (<code>src/core/battles</code>, 21 tests): the four types and what beats what, stats that start where the pet's unlock puts them and double by level 100, Clean from how much of an effort was in band (ERG capped at 1.00, missing readings skipped, not counted as zero), Grit, the 16 core moves and 5 power skills, the charge bank (3 a move, banked by riding the effort at Clean 0.85 or better), whole bouts round by round, the 2 % a second floor drain, the Level 50 rule, XP to level 100 in about 1,045 hours, and the rating swing.</p>
   <p><b>Try it:</b> pick three pets, "ride" a workout to bank charges, then fight Sam off the bike. Flip on "Live" to choose how cleanly you rode each move, and try sitting up under the floor.</p>
-  <p><a class="btn pri" href="battles-1/">Open the demo</a></p>
   <p class="dim">For you to judge: does a bout feel the right length (about 8 to 15 rounds at even levels)? Does a type advantage matter enough? Damage and Grit numbers are easy to tune.</p>
 </div>
 
@@ -304,7 +292,7 @@
   <span class="st done">Done</span><span class="dim">17 Dec 2026</span>
   <h3>Chapter-by-chapter fight list</h3>
   <p>Every fight in the story: beast or man, which pets you gain or lose, and boss strength. Pet levels follow the battle engine's XP curve. Four calls for Ray at the bottom.</p>
-  <p><a class="btn" href="/draftwork/pet-battles/campaign/">Open it</a></p>
+  <p></p>
 </div>
 </main>
 <script src="/draftwork/notes.js"></script>
