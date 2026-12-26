@@ -43,7 +43,7 @@
     .app-bar i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--line); }
     .hero-clip { display: block; width: 100%; height: auto; background: var(--panel); }
     .hero-cta { flex: none; max-width: 26rem; }
-    @media (max-width: 960px) { .hero-head { flex-wrap: wrap; } .hero-cta { justify-content: flex-start; max-width: none; } .hero-cta .fine { text-align: left; } }
+    @media (max-width: 960px) { .hero-head { flex-wrap: wrap; } .hero-cta { flex: 1 1 100%; min-width: 0; justify-content: flex-start; max-width: none; } .hero-cta .fine { text-align: left; } }
     /* Draft: a flipped row keeps the picture on its wide side, and a very wide picture gets the whole row under its text. */
     @media (min-width: 900px) {
       .feature.flip { grid-template-columns: 7fr 5fr; }
@@ -52,6 +52,8 @@
       .feature.wide .feature-text h3 { column-span: all; }
       .feature.wide .feature-text p:first-of-type { margin-top: 0.85rem; }
       .feature.wide .feature-text p { break-inside: avoid; }
+      .feature.wide .shots { grid-template-columns: 1fr 1fr; align-items: start; }
+      .feature.wide .feature-text .eyebrow { column-span: all; }
     }
   </style>
 </head>
@@ -267,7 +269,20 @@
             <figure class="shot"><img loading="lazy" src="../../assets/img/pixel-road-full.png" data-clip="pixel-road" width="1600" height="1000" alt="The Pixel Road filling the window at sunset on the coast: you in the polka dot kit, blue mirrored shades and a red hero cape, a cat in the basket and the duck family waddling behind, the Drill Sergeant calling out a count, Sir Loin alongside, and your numbers and the workout chart in a bar under the picture"></figure>
           </div>
         </article>
-      </div>
+        <article class="feature wide" id="hoggeymon">
+          <div class="feature-text">
+            <p class="eyebrow">Coming soon</p>
+            <h3>Hoggeymon</h3>
+            <p>Hundreds of creatures live out in the water, the mud, the caves and the long grass. Walk from town to town, find your own team, and battle your friends' teams. Your legs are the power, so a move is only as good as the watts behind it.</p>
+            <p>Then there's the campaign, Hogfather's Debt: Sir Loin's own story, ridden chapter by chapter. He would have lived in peace.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot"><img loading="lazy" src="hoggeymon-battle.jpg" width="960" height="540" alt="A Hoggeymon battle in the Pen: Dreadpike, a blue pike with yellow spines, against the Elder dragon under the stadium lights, each with a level and how much their legs have left"></figure>
+            <figure class="shot"><img loading="lazy" src="hoggeymon-campaign.jpg" width="1280" height="720" alt="The campaign's title screen: a bloodied Sir Loin holds a glowing blade in front of a burning barn under a red moon"></figure>
+          </div>
+        </article>
+
+     </div>
     </section>
 
     <!-- Friends -->
@@ -342,7 +357,7 @@
           <figure class="shot"><img loading="lazy" src="../../assets/img/crew-race.png" data-clip="crew-race" width="1836" height="736" alt="A crew's race poster: Lakeside 70.3 in Lakeside, Minnesota, Sat, Mar 6, 2027, 7:00 AM CST start, a flip clock counting down the days, hours, minutes and seconds, the swim, bike and run, the weather and the water, four riders in, and the whole course as one pixel landscape, from the lake and its buoys up the beach to the first arch, over the bike hills past the aid stations, through the second arch and along the run to the finish, with the crew out on it as little racers"></figure>
         </article>
 
-        <article class="feature">
+        <article class="feature flip">
           <div class="feature-text">
             <h3>Crews, duels and challenges</h3>
             <p>A duel runs Monday to Monday on distance, time, climbing, kilojoules or TSS, and the loser owes a coffee. Or race the ghost of a friend's ride on the Pixel Road.</p>
@@ -351,7 +366,7 @@
           <figure class="shot"><img loading="lazy" src="../../assets/img/community-crew.png" width="1920" height="1282" alt="A crew's Board: the Pacific Coast from Seattle to Los Angeles ridden together, 1,243 of 1,497 mi (83 %), and this week's board of four, Kofi Asante first, with Tom Okafor asked and not joined yet, and a line saying the totals can include activities recorded on Garmin devices"></figure>
         </article>
 
-        <article class="feature flip">
+        <article class="feature">
           <div class="feature-text">
             <h3>Your year, wrapped</h3>
             <p>Every December, CrankHog Wrapped adds up your year: the distance, rides and days ridden, the hours, the climbing, the work in pizzas, your top month, your longest ride and biggest climb, your best power, how far your FTP came, your longest streak and the journeys you finished.</p>
