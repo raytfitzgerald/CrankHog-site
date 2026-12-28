@@ -36,59 +36,11 @@
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">Hoggeymon, Act I and Act II (Chapters 5 to 9): playable</span></div>
+<div class="topbar"><a href="../">&larr; Live updates</a><span class="dim">Hoggeymon: back soon</span></div>
 <main class="lu">
-<h1>Hoggeymon: Act I and Act II, playable</h1>
-<p class="dim">Act I as it stands after 17 rounds of playtesting, built from the app's own code on the <code>pet-battles</code> branch. It opens on a title screen: Continue, or New game. Wake up in the farmhouse, talk to everyone, ride the market haul with Barnaby to the toll bridge at Bramblecross and walk home. Then Chapter 2 (the lane, Hester's race, Pip, the badger), Chapter 3 (the Lowfield Fair) and Chapter 4 (midsummer, the morning after, the road out). Act I's end card now goes on into Act II: Chapter 5, the bridge (Brannock, his dogs and riders, the ditch, Bramblecross, the counting house, the Toll Gate), Chapter 6, the Sawtooth (Mother Agathe), Chapter 7, Gloamwood (Sable and her owls), Chapter 8, the road company (the heath, Isolde's Wardens, the Pan and the Dacre twins), and Chapter 9, Bridgewater (Baron Lucan Vey, his peacocks and his eleven gold bridges), the end of Act II. Arrows or WASD to walk (tap to turn, hold to walk), Z, Space or Enter to talk and go on, X or Esc to say no. On a phone, the pad's A and B do the same, and a tap on the picture goes on or picks a choice (a second tap takes it). The rides run as stand-ins here: leave auto-ride on, or turn it off and hold the band with the power slider (or &uarr; and &darr; while riding). Loin's fights ride each ask the same way; pet fights play on banked charges (all banked here), and Win it and Lose it skip a fight. It saves itself in this browser after every scene.</p>
-<div class="gate" id="gate">
-  <h3>18+</h3>
-  <p>Hogfather's Debt is an 18+ story: cursing, and later on, butchery shown. Chapter 4 is the night the family is killed: it plays in the shorter version, with the camera held on Loin's face. There's no skip.</p>
-  <p><button class="btn pri" id="enter">I'm 18 or over, play</button></p>
-</div>
-<div id="stage" hidden>
-<div class="play">
-  <div>
-    <canvas id="game" tabindex="0"></canvas>
-    <div class="pad">
-      <div class="dpad"><span></span><button data-dir="up">▲</button><span></span><button data-dir="left">◀</button><span></span><button data-dir="right">▶</button><span></span><button data-dir="down">▼</button><span></span></div>
-      <div class="btns"><button id="bbtn" aria-label="No">B</button><button id="abtn" aria-label="Talk, go on">A</button></div>
-    </div>
-  </div>
-  <div class="dev">
-    <div>
-    <h4>Game</h4>
-    <div class="row"><button class="btn" id="new">New game</button><button class="btn" id="save">Save</button><button class="btn" id="load">Load</button></div>
-    <div class="mono" id="saved"></div>
-    <h4>Story rides</h4>
-    <label><input type="checkbox" id="auto"> Auto-ride</label>
-    <label style="display:block;margin-top:8px">Power <b id="powerv"></b> of FTP<input id="power" type="range" min="0" max="1.5" step="0.01" style="width:100%"></label>
-    <label style="display:block;margin-top:8px">Time <select id="speed"><option value="1">1x</option><option value="10">10x</option><option value="60">60x</option><option value="300">300x</option></select></label>
-    <div class="row" style="margin-top:8px"><button class="btn" id="well">Finish well</button><button class="btn" id="badly">Finish badly</button></div>
-    <h4>Fights</h4>
-    <div class="row"><button class="btn" id="win">Win it</button><button class="btn" id="lose">Lose it</button></div>
-    </div>
-    <div>
-    <h4>Jump to</h4>
-    <div id="jumps"></div>
-    </div>
-    <div>
-    <h4>Story flags</h4>
-    <div class="mono" id="flags" style="max-height:14rem;overflow:auto"></div>
-    <div class="mono" id="place" style="margin-top:6px"></div>
-    </div>
-  </div>
-</div>
-</div>
+<h1>Hoggeymon: back soon</h1>
+<p class="dim">The playable demo is down for a moment while we put up a fresh copy. Check back shortly.</p>
 </main>
-<script src="pokehog.js?v=21"></script>
-<script>
-document.getElementById('enter').onclick = function () {
-  document.getElementById('gate').hidden = true
-  document.getElementById('stage').hidden = false
-  PokeHog.start()
-  document.getElementById('game').focus()
-}
-</script>
 <script src="/draftwork/notes.js"></script>
 </body>
 </html>
